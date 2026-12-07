@@ -184,14 +184,14 @@ function check(n, ok, d) {
     window.__nouveauClient = true;
     setNbChiens(1);
     document.querySelector('[data-kind="pension"]').click();
-    const d = document.getElementById('date-debut'); d.value = '2026-09-10'; d.dispatchEvent(new Event('change'));
-    const f = document.getElementById('date-fin'); f.value = '2026-09-13'; f.dispatchEvent(new Event('change'));
+    const d = document.getElementById('date-debut'); d.value = '2027-09-10'; d.dispatchEvent(new Event('change'));
+    const f = document.getElementById('date-fin'); f.value = '2027-09-13'; f.dispatchEvent(new Event('change'));
     document.getElementById('heure-debut-h').value = '09'; document.getElementById('heure-fin-h').value = '08';
     syncTestPrealable();
-    const o = { visible: document.getElementById('test-prealable').style.display !== 'none', bloque: _validateStep2() === false };
+    const o = { visible: document.getElementById('test-prealable').style.display !== 'none', sansDateOk: _validateStep2() === true };
     const td = document.getElementById('test-date');
-    td.value = '2026-09-12'; majTestPrealable(); o.refuseApres = _validateStep2() === false;
-    td.value = '2026-09-08'; majTestPrealable(); o.accepteAvant = _validateStep2() === true;
+    td.value = '2027-09-12'; majTestPrealable(); o.refuseApres = _validateStep2() === false;
+    td.value = '2027-09-08'; majTestPrealable(); o.accepteAvant = _validateStep2() === true;
     o.total = parseInt((document.getElementById('price-total').innerText.match(/(\d+)\s*€/) || [])[1], 10);
     o.ligne = /Test 24 h avant la garde · 08\/09/.test(document.getElementById('price-detail').innerText.replace(/\s+/g, ' '));
     // Client reconnu comme deja venu -> le test disparait tout seul
@@ -202,7 +202,7 @@ function check(n, ok, d) {
     return o;
   });
   check('bloc test affiché pour un nouveau client', tp.visible);
-  check('envoi bloqué sans date de test', tp.bloque);
+  check('sans date de test, la demande part quand même (on rappelle)', tp.sansDateOk);
   check('date de test APRÈS la garde refusée', tp.refuseApres);
   check('date de test AVANT la garde acceptée', tp.accepteAvant);
   check('test facturé 25 € en plus (75 + 25)', tp.total === 100, tp.total + ' €');
