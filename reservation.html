@@ -1491,6 +1491,7 @@ async function verifClientConnu(tel){
   try{ if(localStorage.getItem('mdp_test_fait')==='1') connu=true; }catch(e){}
   window.__nouveauClient=!connu;
   syncTestPrealable();
+  syncTest24Tag();
 }
 
 /* Le client declare que son chien a deja fait son test (souvent cale par
@@ -1508,6 +1509,7 @@ function testDejaFait(on){
     try{ localStorage.removeItem('mdp_test_fait'); }catch(e){}
     majTestPrealable();
   }
+  syncTest24Tag();
   calcPrice();
 }
 
@@ -1592,7 +1594,9 @@ function majTest24(){
   }
   if(hH&&hH.value&&fH) fH.value=hH.value;
   if(hM&&fM) fM.value=hM.value||'00';
-  d2.readOnly=true; if(fH) fH.disabled=true; if(fM) fM.disabled=true;
+  // readonly ne suffit pas : Safari iPhone ouvre quand meme le calendrier
+  // d'un champ date en lecture seule. disabled le bloque vraiment.
+  d2.readOnly=true; d2.disabled=true; if(fH) fH.disabled=true; if(fM) fM.disabled=true;
   var lbl=document.getElementById('label-heure-fin');
   if(lbl) lbl.textContent='Récupération (24 h après l’arrivée)';
   if(msg){ msg.textContent='🌙 Le test dure 24 h, une nuit comprise : c’est la nuit qui nous dit comment votre chien vit la séparation.'; msg.style.display='block'; }
@@ -1600,7 +1604,20 @@ function majTest24(){
 /* Rend la main sur la date de fin quand on quitte le test 24 h */
 function libereTest24(){
   var d2=document.getElementById('date-fin'), fH=document.getElementById('heure-fin-h'), fM=document.getElementById('heure-fin-m');
-  if(d2) d2.readOnly=false; if(fH) fH.disabled=false; if(fM) fM.disabled=false;
+  if(d2){ d2.readOnly=false; d2.disabled=false; } if(fH) fH.disabled=false; if(fM) fM.disabled=false;
+}
+/* Le test 24 h n'est propose qu'aux NOUVEAUX clients : il ne se fait
+   qu'une fois. Client deja venu (ou test deja fait) → le service disparait. */
+function syncTest24Tag(){
+  var tag=document.querySelector('.service-tag[data-kind="test24"]'); if(!tag) return;
+  var dejaVenu=!window.__nouveauClient || !!window.__testDejaFait;
+  if(dejaVenu && tag.classList.contains('active')){
+    tag.classList.remove('active'); var x=tag.querySelector('.tag-close'); if(x) x.remove();
+    libereTest24();
+    var pen=document.querySelector('.service-tag[data-kind="pension"]');
+    if(pen) toggleTag(pen);
+  }
+  tag.style.display=dejaVenu?'none':'';
 }
 
 /* Répercute le choix des animaux sur le reste du formulaire :
@@ -1929,6 +1946,8 @@ function calcPrice(){
   if(d1&&d2){
     nuits=Math.max(0,Math.round((new Date(d2)-new Date(d1))/86400000));
   }
+  // Test 24 h : une seule nuit, meme si la date de fin a ete trafiquee
+  if(document.querySelector('.service-tag[data-kind="test24"].active') && nuits>1) nuits=1;
 
   // Arrivée tardive : après 13h30 → 1ère nuit = 10€
   const arriveMin=hH*60+hM;
@@ -2549,6 +2568,9 @@ async function submitReservation() {
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
+  // Test deja fait sur cet appareil → le service « Test 24 h » est masque d'emblee
+  try{ if(localStorage.getItem('mdp_test_fait')==='1') window.__nouveauClient=false; }catch(e){}
+  if(typeof syncTest24Tag==='function') syncTest24Tag();
   // Sélecteur d'animaux : grille construite depuis VISITE_ANIMALS
   if(typeof renderAutresAnimaux==='function'){ renderAutresAnimaux(); syncAnimaux(); }
   if(typeof bloqueDatesPassees==='function') bloqueDatesPassees();
