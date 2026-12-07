@@ -229,7 +229,7 @@
       <span class="step-label active" id="slbl1">Mon compte</span>
       <div style="width:32px;height:2px;background:var(--border);border-radius:2px;"></div>
       <div class="step-dot" id="sdot2"></div>
-      <span class="step-label" id="slbl2">Mon chien</span>
+      <span class="step-label" id="slbl2">Mon animal</span>
     </div>
 
     <div class="auth-brand" id="step1-brand">
@@ -345,24 +345,43 @@
     <div id="step-chien">
       <div class="auth-brand" style="margin-bottom:24px;">
         <span style="font-size:2.8rem;display:block;margin-bottom:8px;">🐕</span>
-        <h1 style="font-size:1.5rem;">Votre chien</h1>
+        <h1 style="font-size:1.5rem;">Votre animal</h1>
         <p>Dites-nous en plus sur votre compagnon !</p>
       </div>
 
       <form id="chien-form" novalidate>
         <div class="up-photo">
-          <div class="up-avatar" id="dog-avatar" onclick="document.getElementById('dog-photo-input').click()" title="Ajouter une photo du chien">
+          <div class="up-avatar" id="dog-avatar" onclick="document.getElementById('dog-photo-input').click()" title="Ajouter une photo de votre animal">
             🐕<span class="up-cam">📷</span>
           </div>
-          <span class="up-hint">Ajoutez une photo de votre chien <em>(facultatif)</em></span>
+          <span class="up-hint">Ajoutez une photo de votre animal <em>(facultatif)</em></span>
           <input type="file" id="dog-photo-input" accept="image/*" style="display:none;" onchange="handleDogPhoto(this)">
         </div>
         <!-- Formulaire complet, identique a la fiche de l'espace client
              (memes champs, memes cles Firebase). -->
+        <!-- Le client choisit son animal : un client qui n'a qu'un chat (ou un
+             lapin…) peut finir son inscription. Memes valeurs que l'espace client. -->
+        <div class="fiche-section-title">🐾 Type d'animal</div>
+        <div class="form-group">
+          <label for="c-espece">Quel animal ?</label>
+          <select id="c-espece" onchange="especeChange()" style="width:100%;padding:12px 15px;border-radius:12px;border:1.5px solid var(--border);font-family:'Lato',sans-serif;font-size:.93rem;color:var(--text);background:var(--cream);outline:none;">
+            <option value="chien">🐶 Chien</option>
+            <option value="chat">🐱 Chat</option>
+            <option value="lapin">🐰 Lapin</option>
+            <option value="furet">🦡 Furet</option>
+            <option value="poules">🐔 Poules / basse-cour</option>
+            <option value="rongeur">🐹 Rongeur (hamster, cochon d'Inde…)</option>
+            <option value="oiseau">🦜 Oiseau</option>
+            <option value="tortue">🐢 Tortue / reptile</option>
+            <option value="poisson">🐠 Poisson</option>
+            <option value="autre">🐾 Autre</option>
+          </select>
+        </div>
+
         <div class="fiche-section-title">📋 Informations de base</div>
         <div class="form-row-2">
           <div class="form-group">
-            <label for="c-nom">Nom du chien *</label>
+            <label for="c-nom">Nom de l'animal *</label>
             <input type="text" id="c-nom" placeholder="Rex" required>
           </div>
           <div class="form-group">
@@ -463,7 +482,7 @@
           </div>
           <div class="vaccins-warn" id="vaccins-warn">
             <span style="font-size:1.1rem;flex-shrink:0;">⚠️</span>
-            <span>Les vaccins <strong>doivent être à jour</strong> pour l'accueil de votre chien (protection de tous les pensionnaires). Pensez à les mettre à jour avant le séjour — un justificatif pourra vous être demandé.</span>
+            <span>Les vaccins <strong>doivent être à jour</strong> pour l'accueil de votre animal (protection de tous les pensionnaires). Pensez à les mettre à jour avant le séjour — un justificatif pourra vous être demandé.</span>
           </div>
         </div>
         <div class="form-row-2">
@@ -984,7 +1003,7 @@ function _getRadio(name) {
 document.getElementById('chien-form').addEventListener('submit', async e => {
   e.preventDefault();
   const nom = document.getElementById('c-nom').value.trim();
-  if (!nom) { alert('Veuillez indiquer le nom de votre chien.'); return; }
+  if (!nom) { alert('Veuillez indiquer le nom de votre animal.'); return; }
 
   const btn = document.getElementById('btn-save-chien');
   btn.classList.add('loading'); btn.disabled = true;
@@ -993,7 +1012,7 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
     const _v = id => document.getElementById(id).value.trim();
     const chienData = {
       nom,
-      espece          : 'chien',
+      espece          : document.getElementById('c-espece').value || 'chien',
       race            : _v('c-race'),
       age             : _v('c-age'),
       poids           : _v('c-poids'),
@@ -1027,6 +1046,14 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
 
 // Plus de bouton « Passer cette étape » : la fiche du chien est obligatoire
 // a l'inscription (demande de la gerante, decembre 2026).
+// Emoji de l'en-tete et de la photo selon l'animal choisi
+var _EMOJI_ESPECE = {chien:'🐕',chat:'🐱',lapin:'🐰',furet:'🦡',poules:'🐔',rongeur:'🐹',oiseau:'🦜',tortue:'🐢',poisson:'🐠',autre:'🐾'};
+function especeChange(){
+  var e = document.getElementById('c-espece').value, em = _EMOJI_ESPECE[e] || '🐾';
+  var head = document.querySelector('#step-chien .auth-brand > span'); if (head) head.textContent = em;
+  var av = document.getElementById('dog-avatar');
+  if (av && !av.querySelector('img')) av.innerHTML = em + '<span class="up-cam">📷</span>';
+}
 function _detail(id, on){ var e=document.getElementById(id); if(e) e.style.display = on ? '' : 'none'; }
 
 // Carnet de sante : memes regles que l'espace client (images compressees,
