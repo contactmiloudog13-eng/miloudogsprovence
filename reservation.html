@@ -2517,7 +2517,9 @@ async function submitReservation() {
       }
     } catch(ce) { console.warn('Client profile save error:', ce); }
 
-    ejsSendReception({
+    // On ATTEND l'accuse de reception (8 s max) : sans cela la redirection
+    // vers merci.html coupait l'envoi EmailJS en plein vol.
+    await Promise.race([ejsSendReception({
       email      : fbData.email,
       prenom     : fbData.client.prenom,
       chien      : fbData.chien.nom,
@@ -2528,7 +2530,7 @@ async function submitReservation() {
       prix       : (document.getElementById('price-total')||{}).innerText
                      ? document.getElementById('price-total').innerText.replace(/\s+/g,' ').trim() : '',
       devis      : (fbData.prix||'').replace(/<br>/g,'\n').replace(/<[^>]+>/g,''),
-    });
+    }), new Promise(function(res){ setTimeout(res, 8000); })]);
   } catch(e) { console.warn('Firebase save error:', e); }
   })();
   // Firebase a 15 s pour enregistrer : au-dela, on n'immobilise plus le client.
