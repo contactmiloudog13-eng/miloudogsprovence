@@ -165,6 +165,14 @@ body:not(.auth-ready) footer{visibility:hidden;}
 .btn-edit-profile:hover{background:var(--lavande);color:white;}
 
 .form-actions{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+.chien-save-bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:18px;}
+/* Barre flottante « modifications non enregistrees » : rattachee a <body>
+   (le panneau anime cree un contexte qui empechait une barre collante de
+   passer au-dessus des boutons ronds). */
+#chien-float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:none;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:18px;background:#fff;border:1.5px solid #f2c14e;box-shadow:0 10px 34px rgba(26,22,37,.22);max-width:640px;margin:0 auto;font-family:'Lato',sans-serif;}
+#chien-float.show{display:flex;}
+#chien-float span{flex:1;font-size:.82rem;font-weight:700;color:#9a6408;line-height:1.3;}
+#chien-float .btn-save{padding:11px 20px;white-space:nowrap;}
 .btn-save{
   padding:13px 32px;border-radius:40px;border:none;cursor:pointer;
   background:linear-gradient(135deg,var(--lavande),var(--lavande-dark));
@@ -844,16 +852,18 @@ body:not(.auth-ready) footer{visibility:hidden;}
             <div id="carnet-preview"></div>
           </div>
 
-          <div class="form-actions" style="justify-content:space-between;flex-wrap:wrap;">
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-              <button type="button" class="btn-edit-profile" id="btn-edit-chien" onclick="enableChienEdit()">✏️ Modifier</button>
-              <button type="submit" class="btn-save" id="btn-save-chien" style="display:none;">
-                <span class="btn-text">💾 Enregistrer</span>
-                <div class="spinner"></div>
-              </button>
-              <span class="save-feedback" id="chien-ok"></span>
-            </div>
-            <button type="button" class="btn-delete-chien" id="btn-delete-chien" onclick="deleteChien()" style="display:none;">🗑 Supprimer ce chien</button>
+          <!-- Fiche toujours modifiable : plus de bouton « Modifier » a aller
+               chercher en bas. La barre « Enregistrer » reste collee en bas de
+               l'ecran pendant qu'on fait defiler la fiche. -->
+          <div class="chien-save-bar" id="chien-save-bar">
+            <span class="save-feedback" id="chien-ok"></span>
+            <button type="submit" class="btn-save" id="btn-save-chien">
+              <span class="btn-text">💾 Enregistrer</span>
+              <div class="spinner"></div>
+            </button>
+          </div>
+          <div style="text-align:right;margin-top:14px;">
+            <button type="button" class="btn-delete-chien" id="btn-delete-chien" onclick="deleteChien()" style="display:none;">🗑 Supprimer cette fiche</button>
           </div>
         </form>
       </div>
@@ -1737,12 +1747,9 @@ function selectChien(id) {
   }
   // Carnet (liste de photos/PDF)
   showCarnetPreview(getCarnetList(d));
-  // Si le chien n'a pas encore de nom → mode édition direct, sinon lecture
-  if (!d.nom) {
-    enableChienEdit();
-  } else {
-    lockChienEdit();
-  }
+  // Fiche toujours modifiable (plus de mode lecture + bouton « Modifier »)
+  enableChienEdit();
+  _chienPropre();
   document.getElementById('btn-delete-chien').style.display = Object.keys(_chiens).length > 1 ? '' : 'none';
   // Activer dans sélecteur
   renderChienSelector();
@@ -1868,14 +1875,33 @@ function enableChienEdit() {
   _chienRadios.forEach(name => {
     document.querySelectorAll('input[name="'+name+'"]').forEach(r => r.disabled = false);
   });
-  document.getElementById('btn-edit-chien').style.display = 'none';
   document.getElementById('btn-save-chien').style.display = '';
-  // Ne pas forcer le focus sur mobile : le scroll auto + ouverture clavier
-  // provoquait un « tremblement » de la page pendant la saisie.
-  if (!window.matchMedia('(hover:none)').matches) {
-    try { document.getElementById('c-nom').focus({ preventScroll: true }); } catch(e){ document.getElementById('c-nom').focus(); }
-  }
 }
+// Signale les modifications non enregistrees dans la barre du bas
+function _chienPropre(){ var b=document.getElementById('chien-float'); if(b) b.classList.remove('show'); }
+(function(){
+  var f=document.getElementById('chien-form'); if(!f) return;
+  var bar=document.createElement('div'); bar.id='chien-float'; bar.setAttribute('role','status');
+  bar.innerHTML='<span>Modifications non enregistrées</span><button type="button" class="btn-save">💾 Enregistrer</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('button').addEventListener('click',function(){
+    if(f.requestSubmit) f.requestSubmit(document.getElementById('btn-save-chien'));
+    else document.getElementById('btn-save-chien').click();
+  });
+  var panel=document.getElementById('panel-chien');
+  var sale=function(e){ if(e.target && e.target.id==='carnet-input') return;
+    bar.classList.add('show');
+    var ok=document.getElementById('chien-ok'); if(ok) ok.style.display='none'; };
+  f.addEventListener('input',sale); f.addEventListener('change',sale);
+  // Masquee quand on quitte l'onglet de l'animal ; revient si on y retourne
+  // sans avoir enregistre.
+  var vu=false;
+  if(panel && window.MutationObserver) new MutationObserver(function(){
+    var actif=panel.classList.contains('active');
+    if(!actif && bar.classList.contains('show')){ vu=true; bar.classList.remove('show'); }
+    else if(actif && vu){ vu=false; bar.classList.add('show'); }
+  }).observe(panel,{attributes:true,attributeFilter:['class']});
+})();
 
 function lockChienEdit() {
   _chienInputIds.forEach(id => {
@@ -1889,8 +1915,7 @@ function lockChienEdit() {
   _chienRadios.forEach(name => {
     document.querySelectorAll('input[name="'+name+'"]').forEach(r => r.disabled = true);
   });
-  document.getElementById('btn-edit-chien').style.display = '';
-  document.getElementById('btn-save-chien').style.display = 'none';
+  // (plus utilisee pour la fiche animal, toujours modifiable)
 }
 
 // ── Carnet de santé upload (multi-photos) ─────────────────────────────────────
@@ -2029,7 +2054,7 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
     _selectedChienId = savedId;
     document.getElementById('chien-card-title').textContent = nom;
     showFeedback(fb, '✓ Profil de ' + nom + ' enregistré !', true);
-    lockChienEdit();
+    _chienPropre();
     document.getElementById('btn-delete-chien').style.display = Object.keys(_chiens).length > 1 ? '' : 'none';
     renderChienSelector();
   } catch(err) {
