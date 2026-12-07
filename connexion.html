@@ -353,7 +353,6 @@ async function _afterGoogleLogin(res) {
   window.location.href = (typeof _NEXT!=='undefined'?_NEXT:'espace-client.html');
 }
 
-const _isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 // Connexion / inscription via Google (1 clic)
 async function loginGoogle() {
@@ -361,15 +360,15 @@ async function loginGoogle() {
   setLoading(true);
   window.__suppressAuthRedirect = true; // laisse le temps d'écrire le profil d'un nouveau compte Google
   try {
-    await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     const provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
-    // Sur mobile, les popups Google sont souvent bloquées → on bascule en redirect
-    if (_isMobile) {
-      sessionStorage.setItem('googleRedirect', '1');
-      await firebase.auth().signInWithRedirect(provider);
-      return; // la page se recharge, voir getRedirectResult ci-dessous
-    }
+    // POPUP partout, mobile compris. La redirection passait par le domaine
+    // milou-dogs.firebaseapp.com : Safari (iPhone, iPad, Mac) bloque ce
+    // stockage tiers, getRedirectResult revenait vide et le client retombait
+    // sur la page de connexion sans etre connecte (« il ne se passe rien »).
+    // La popup renvoie le resultat directement. Elle doit etre ouverte SANS
+    // await avant, sinon Safari ne la rattache plus au clic et la bloque.
+    // (La persistance LOCAL est celle par defaut dans un navigateur.)
     const res = await firebase.auth().signInWithPopup(provider);
     await _afterGoogleLogin(res);
   } catch (err) {

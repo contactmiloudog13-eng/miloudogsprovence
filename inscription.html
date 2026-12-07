@@ -583,7 +583,7 @@ async function registerGoogle() {
   setLoading(true);
   window.__suppressAuthRedirect = true; // écrit le profil avant de rediriger
   try {
-    await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    // Pas d'await avant la popup : Safari la bloquerait (cf. connexion.html).
     const provider = new firebase.auth.GoogleAuthProvider();
     const res = await firebase.auth().signInWithPopup(provider);
     const u = res.user;
