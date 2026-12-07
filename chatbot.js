@@ -469,10 +469,12 @@ function loadGA() {
     // compte par Google comme un lien qui ne mene nulle part, et annonce comme
     // tel par les lecteurs d'ecran.
     var tlink=document.createElement('button'); tlink.type='button';
-    tlink.setAttribute('data-icon','⋯'); tlink.textContent='Plus ▾';
+    tlink.setAttribute('data-icon','➕'); tlink.textContent='Plus de pages';
     tlink.setAttribute('aria-expanded','false');
     tlink.addEventListener('click',function(){ var o=ul.classList.toggle('show-extra');
-      tlink.textContent=o?'Moins ▴':'Plus ▾'; tlink.setAttribute('aria-expanded',o?'true':'false'); });
+      tlink.textContent=o?'Moins de pages':'Plus de pages';
+      tlink.setAttribute('data-icon',o?'➖':'➕');
+      tlink.setAttribute('aria-expanded',o?'true':'false'); });
     toggle.appendChild(tlink);
 
     // Mon espace / Déconnexion = l'item auth existant (#nav-auth-item), géré par firebase-auth.js
@@ -488,7 +490,15 @@ function loadGA() {
     // Styles (une fois)
     if(!document.getElementById('nav-simpl-css')){
       var st=document.createElement('style'); st.id='nav-simpl-css';
-      st.textContent='.nav-more-toggle button{background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:0;width:100%;text-align:inherit;display:flex;align-items:center;gap:12px;}@media(max-width:760px){.nav-more-toggle{display:block;}#navlinks .nav-extra{display:none!important;}#navlinks.show-extra .nav-extra{display:flex!important;}}';
+      // Le bouton reprend exactement l'apparence d'une entree du menu
+      // (meme marge, meme police, pastille d'icone, separateur), plus une
+      // fleche a droite qui pivote a l'ouverture.
+      st.textContent='.nav-more-toggle button{background:none;border:none;font:inherit;cursor:pointer;width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);font-family:Lato,sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);}'+
+        '.nav-more-toggle button::before{content:attr(data-icon);width:32px;height:32px;border-radius:10px;background:var(--lavande-light);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}'+
+        '.nav-more-toggle button::after{content:"";margin-left:auto;margin-right:4px;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;}'+
+        '.nav-more-toggle button[aria-expanded=true]::after{transform:rotate(-135deg);}'+
+        '.nav-more-toggle button:hover,.nav-more-toggle button[aria-expanded=true]{color:var(--lavande-dark);}'+
+        '@media(max-width:760px){#navlinks{background:#FAF6F0;}.nav-more-toggle{display:block;}#navlinks .nav-extra{display:none!important;}#navlinks.show-extra .nav-extra{display:block!important;}}';
       document.head.appendChild(st);
     }
   }catch(e){}

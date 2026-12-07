@@ -73,8 +73,8 @@ function _dessinerConnecte(prenom) {
   const desktopSlot = document.getElementById('nav-desktop-auth');
 
   if (mobileItem) mobileItem.innerHTML =
-    `<a href="espace-client.html" data-icon="👤" style="color:var(--lavande-dark)!important;font-weight:800;">👤 ${prenom}</a>
-     <a href="#" data-icon="🚪" onclick="logoutUser();return false;" style="color:#c0392b!important;">🚪 Déconnexion</a>`;
+    `<a href="espace-client.html" data-icon="👤" style="color:var(--lavande-dark)!important;font-weight:800;">${prenom}</a>
+     <a href="#" data-icon="🚪" onclick="logoutUser();return false;" style="color:#c0392b!important;">Déconnexion</a>`;
 
   if (desktopSlot) desktopSlot.innerHTML =
     `<a href="espace-client.html" style="
