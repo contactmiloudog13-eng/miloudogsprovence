@@ -57,6 +57,11 @@ let total = 0, ok = 0, ignores = 0;
           goStep(2);
           await dort(120);
 
+          // Nouveau client : c'est le seul cas ou « Test 24 h » est propose
+          // (un client deja venu ne le voit plus, voulu).
+          window.__nouveauClient = true; window.__testDejaFait = false;
+          if (typeof syncTest24Tag === 'function') syncTest24Tag();
+
           // Animaux
           setNbChiens(nc);
           for (const k in esp) {
