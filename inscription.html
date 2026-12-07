@@ -179,6 +179,7 @@
 
 /* Étape 2 — chien */
 #step-chien{display:none;}
+#step-chien .fiche-section-title{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--lavande-dark);margin:18px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--lavande-light,#e6e1f2);}
 .step-indicator{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:28px;}
 .step-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:background .3s;}
 .step-dot.active{background:var(--lavande);}
@@ -356,6 +357,9 @@
           <span class="up-hint">Ajoutez une photo de votre chien <em>(facultatif)</em></span>
           <input type="file" id="dog-photo-input" accept="image/*" style="display:none;" onchange="handleDogPhoto(this)">
         </div>
+        <!-- Formulaire complet, identique a la fiche de l'espace client
+             (memes champs, memes cles Firebase). -->
+        <div class="fiche-section-title">📋 Informations de base</div>
         <div class="form-row-2">
           <div class="form-group">
             <label for="c-nom">Nom du chien *</label>
@@ -366,29 +370,91 @@
             <input type="text" id="c-race" placeholder="Labrador, Beagle…">
           </div>
         </div>
-
-        <div class="form-group">
-          <label>Sexe</label>
-          <div class="radio-group">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Sexe</label>
+            <div class="radio-group">
             <label class="radio-label"><input type="radio" name="c-sexe" value="Mâle"> Mâle</label>
             <label class="radio-label"><input type="radio" name="c-sexe" value="Femelle"> Femelle</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-naissance">Date de naissance</label>
+            <input type="date" id="c-naissance">
           </div>
         </div>
-
         <div class="form-row-2">
+          <div class="form-group">
+            <label for="c-age">Âge</label>
+            <input type="text" id="c-age" placeholder="ex : 3 ans">
+          </div>
           <div class="form-group">
             <label for="c-poids">Poids (kg)</label>
             <input type="number" id="c-poids" placeholder="ex : 12" min="0.5" max="120" step="0.5">
           </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="c-couleur">Couleur / robe</label>
+            <input type="text" id="c-couleur" placeholder="ex : fauve, noir et blanc…">
+          </div>
           <div class="form-group">
             <label>Stérilisé(e)</label>
             <div class="radio-group">
-              <label class="radio-label"><input type="radio" name="c-sterilise" value="Oui"> Oui</label>
-              <label class="radio-label"><input type="radio" name="c-sterilise" value="Non"> Non</label>
+            <label class="radio-label"><input type="radio" name="c-sterilise" value="Oui"> Oui</label>
+            <label class="radio-label"><input type="radio" name="c-sterilise" value="Non"> Non</label>
             </div>
           </div>
         </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="c-identification">Identification</label>
+            <select id="c-identification" style="width:100%;padding:12px 15px;border-radius:12px;border:1.5px solid var(--border);font-family:'Lato',sans-serif;font-size:.93rem;color:var(--text);background:var(--cream);outline:none;">
+              <option value="">— Choisir —</option>
+              <option value="Puce">Puce électronique</option>
+              <option value="Tatouage">Tatouage</option>
+              <option value="Aucune">Aucune</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-numero-id">N° d'identification</label>
+            <input type="text" id="c-numero-id" placeholder="ex : 250268500012345">
+          </div>
+        </div>
 
+        <div class="fiche-section-title">🎭 Caractère &amp; habitudes</div>
+        <div class="form-group">
+          <label for="c-temperament">Tempérament</label>
+          <input type="text" id="c-temperament" placeholder="ex : joueur, câlin, craintif, dominant…">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>S'entend avec les chiens</label>
+            <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="c-chiens" value="Oui"> Oui</label>
+            <label class="radio-label"><input type="radio" name="c-chiens" value="Non"> Non</label>
+            <label class="radio-label"><input type="radio" name="c-chiens" value="À tester"> À tester</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>S'entend avec les chats</label>
+            <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="c-chats" value="Oui"> Oui</label>
+            <label class="radio-label"><input type="radio" name="c-chats" value="Non"> Non</label>
+            <label class="radio-label"><input type="radio" name="c-chats" value="À tester"> À tester</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Niveau d'énergie</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="c-energie" value="Faible"> 🐢 Faible</label>
+            <label class="radio-label"><input type="radio" name="c-energie" value="Modéré"> 🐕 Modéré</label>
+            <label class="radio-label"><input type="radio" name="c-energie" value="Élevé"> ⚡ Élevé</label>
+          </div>
+        </div>
+
+        <div class="fiche-section-title">🏥 Santé</div>
         <div class="form-group">
           <label>Vaccins à jour</label>
           <div class="radio-group">
@@ -400,17 +466,46 @@
             <span>Les vaccins <strong>doivent être à jour</strong> pour l'accueil de votre chien (protection de tous les pensionnaires). Pensez à les mettre à jour avant le séjour — un justificatif pourra vous être demandé.</span>
           </div>
         </div>
-
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Traitement en cours</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="c-traitement" value="Oui" onchange="_detail('c-traitement-detail',true)"> Oui</label>
+              <label class="radio-label"><input type="radio" name="c-traitement" value="Non" onchange="_detail('c-traitement-detail',false)"> Non</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Allergies</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="c-allergies" value="Oui" onchange="_detail('c-allergies-detail',true)"> Oui</label>
+              <label class="radio-label"><input type="radio" name="c-allergies" value="Non" onchange="_detail('c-allergies-detail',false)"> Non</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" id="c-traitement-detail" style="display:none;">
+          <label for="c-traitement-texte">Quel traitement ?</label>
+          <input type="text" id="c-traitement-texte" placeholder="ex : antibiotiques, antiparasitaires…">
+        </div>
+        <div class="form-group" id="c-allergies-detail" style="display:none;">
+          <label for="c-allergies-texte">Quelles allergies ?</label>
+          <input type="text" id="c-allergies-texte" placeholder="ex : poulet, pollen…">
+        </div>
         <div class="form-group">
-          <label for="c-infos">Notes (habitudes, caractère…)</label>
-          <textarea id="c-infos" rows="2" placeholder="ex : craintif avec les inconnus, adore jouer…" style="width:100%;padding:12px 15px;border-radius:12px;border:1.5px solid var(--border);font-family:'Lato',sans-serif;font-size:.93rem;color:var(--text);background:var(--cream);outline:none;resize:none;transition:border-color .2s,box-shadow .2s;"></textarea>
+          <label for="carnet-input">📎 Carnet de santé / vaccins <em style="font-weight:400;">(photos ou PDF)</em></label>
+          <input type="file" id="carnet-input" accept="image/*,.pdf" multiple onchange="handleCarnet(this)" style="font-size:.85rem;">
+          <div id="carnet-info" style="font-size:.8rem;color:var(--text-muted);margin-top:4px;"></div>
+        </div>
+
+        <div class="fiche-section-title">📝 Notes supplémentaires</div>
+        <div class="form-group">
+          <label for="c-infos">Habitudes, peurs, rituels…</label>
+          <textarea id="c-infos" rows="3" placeholder="ex : craintif avec les inconnus, adore jouer…" style="width:100%;padding:12px 15px;border-radius:12px;border:1.5px solid var(--border);font-family:'Lato',sans-serif;font-size:.93rem;color:var(--text);background:var(--cream);outline:none;resize:none;"></textarea>
         </div>
 
         <button type="submit" class="btn-auth" id="btn-save-chien">
           <span class="btn-text">Enregistrer et accéder à mon espace →</span>
           <div class="spinner"></div>
         </button>
-        <button type="button" class="btn-skip" onclick="skipChien()">Passer cette étape →</button>
       </form>
     </div>
 
@@ -895,17 +990,34 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
   btn.classList.add('loading'); btn.disabled = true;
 
   try {
-    await firebase.database().ref('users/' + window._newUid + '/chiens').push({
+    const _v = id => document.getElementById(id).value.trim();
+    const chienData = {
       nom,
-      race     : document.getElementById('c-race').value.trim(),
-      poids    : document.getElementById('c-poids').value.trim(),
-      sexe     : _getRadio('c-sexe'),
-      sterilise: _getRadio('c-sterilise'),
-      vaccins  : _getRadio('c-vaccins'),
-      infos    : document.getElementById('c-infos').value.trim(),
-      photoUrl : _dogPhoto || '',
-      createdAt: Date.now(),
-    });
+      espece          : 'chien',
+      race            : _v('c-race'),
+      age             : _v('c-age'),
+      poids           : _v('c-poids'),
+      couleur         : _v('c-couleur'),
+      naissance       : document.getElementById('c-naissance').value,
+      temperament     : _v('c-temperament'),
+      identification  : document.getElementById('c-identification').value,
+      numeroId        : _v('c-numero-id'),
+      sexe            : _getRadio('c-sexe'),
+      sterilise       : _getRadio('c-sterilise'),
+      entendChiens    : _getRadio('c-chiens'),
+      entendChats     : _getRadio('c-chats'),
+      energie         : _getRadio('c-energie'),
+      vaccins         : _getRadio('c-vaccins'),
+      traitement      : _getRadio('c-traitement'),
+      traitementDetail: _v('c-traitement-texte'),
+      allergies       : _getRadio('c-allergies'),
+      allergiesDetail : _v('c-allergies-texte'),
+      infos           : _v('c-infos'),
+      photoUrl        : _dogPhoto || '',
+      createdAt       : Date.now(),
+    };
+    if (_carnet.length) chienData.carnetUrls = _carnet;
+    await firebase.database().ref('users/' + window._newUid + '/chiens').push(chienData);
     window.location.href = (typeof _NEXT!=='undefined'?_NEXT:'espace-client.html');
   } catch(err) {
     alert('Erreur : ' + err.message);
@@ -913,8 +1025,26 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
   }
 });
 
-function skipChien() {
-  window.location.href = (typeof _NEXT!=='undefined'?_NEXT:'espace-client.html');
+// Plus de bouton « Passer cette étape » : la fiche du chien est obligatoire
+// a l'inscription (demande de la gerante, decembre 2026).
+function _detail(id, on){ var e=document.getElementById(id); if(e) e.style.display = on ? '' : 'none'; }
+
+// Carnet de sante : memes regles que l'espace client (images compressees,
+// PDF limites a 2 Mo), garde en memoire puis enregistre avec la fiche.
+var _carnet = [];
+async function handleCarnet(input){
+  var files = Array.from(input.files || []), info = document.getElementById('carnet-info');
+  for (var k = 0; k < files.length; k++) {
+    var f = files[k], img = f.type.startsWith('image/');
+    if (!img && f.size > 2*1024*1024) { alert('PDF « ' + f.name + ' » trop lourd (max 2 Mo) — ignoré.'); continue; }
+    try {
+      _carnet.push(img ? await _compressPhoto(f, 1400, 0.8) : await new Promise(function(res, rej){
+        var r = new FileReader(); r.onload = function(e){ res(e.target.result); }; r.onerror = rej; r.readAsDataURL(f);
+      }));
+    } catch(e) { alert('Fichier « ' + f.name + ' » illisible — ignoré.'); }
+  }
+  if (info) info.textContent = _carnet.length ? ('✅ ' + _carnet.length + ' document' + (_carnet.length>1?'s':'') + ' ajouté' + (_carnet.length>1?'s':'')) : '';
+  input.value = '';
 }
 </script>
 <script src="site-flags.js"></script>
