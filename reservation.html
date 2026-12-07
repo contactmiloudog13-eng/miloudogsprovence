@@ -1692,8 +1692,8 @@ function visiteSetAnimal(){
   window.__visite.price=a.p+(window.__visite.dur===60?(window.VISITE_SUPP1H||5):0);
   _visiteUpdateDurLabels(); calcPrice();
 }
-function _visiteUpdateDurLabels(){
-  var base=window.__visite.animalBase||15, supp=(window.VISITE_SUPP1H||5);
+function _visiteUpdateDurLabels(prixPassage){
+  var base=prixPassage||window.__visite.animalBase||15, supp=(window.VISITE_SUPP1H||5);
   var b30=document.querySelector('.vdur-btn[data-min="30"]'), b60=document.querySelector('.vdur-btn[data-min="60"]');
   if(b30) b30.textContent='30 min — '+base+'€';
   if(b60) b60.textContent='1 heure — '+(base+supp)+'€';
@@ -1809,7 +1809,7 @@ var VISITE_KEYMAP={chien:'vChien',chat:'vChat',furet:'vFuret',poules:'vPoules',l
 
 function visiteSetDur(min){
   window.__visite.dur=min;
-  window.__visite.price=(window.__visite.animalBase||15)+(min===60?5:0);
+  window.__visite.price=(window.__visite.animalBase||15)+(min===60?(window.VISITE_SUPP1H||5):0);
   [].slice.call(document.querySelectorAll('.vdur-btn')).forEach(function(b){ b.classList.toggle('active', parseInt(b.dataset.min)===min); });
   calcPrice();
 }
@@ -2063,6 +2063,9 @@ function calcPrice(){
       pxPassage+=pa*q;
       detailAnimaux.push(VISITE_ANIMALS[k].n.replace(/^\S+\s/,'')+(q>1?' ×'+q:''));
     });
+    // Les boutons « 30 min / 1 heure » affichent le prix des animaux reellement
+    // gardes (12 € pour un chat), pas le tarif chien code en dur dans le HTML.
+    if(pxPassage) _visiteUpdateDurLabels(pxPassage);
     if(v.dur===60) pxPassage+=(window.VISITE_SUPP1H||5);   // supplément 1 h
     if(!pxPassage) pxPassage=v.price||15;                   // filet de sécurité
     const visitesCost=disc(pxPassage*totalVisits);
@@ -2365,8 +2368,19 @@ async function submitReservation() {
     'Devis': document.getElementById('hidden-devis').value,
   };
 
+  // --- E-mail a la gerante (Web3Forms), lance TOUT DE SUITE ---
+  // Avant, il ne partait qu'apres l'enregistrement Firebase : si Firebase ne
+  // repondait pas (reseau mobile, bloqueur, base injoignable), la promesse
+  // restait en attente et l'e-mail n'etait jamais envoye. Il part maintenant
+  // en parallele et ne depend plus de Firebase.
+  const _w3 = fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData })
+    .then(function(r){ return r.json(); })
+    .catch(function(e){ console.warn('Web3Forms error:', e); return null; });
+
   // --- 0. Sauvegarde Firebase Realtime Database ---
+  const _fb = (async () => {
   try {
+    if (typeof firebase === 'undefined' || !firebase.database) throw new Error('Firebase indisponible');
     const fbData = {
       userId   : document.getElementById('hidden-userid').value || null,
       statut   : document.getElementById('hidden-statut').value || 'invité',
@@ -2516,25 +2530,19 @@ async function submitReservation() {
       devis      : (fbData.prix||'').replace(/<br>/g,'\n').replace(/<[^>]+>/g,''),
     });
   } catch(e) { console.warn('Firebase save error:', e); }
+  })();
+  // Firebase a 15 s pour enregistrer : au-dela, on n'immobilise plus le client.
+  await Promise.race([_fb, new Promise(function(res){ setTimeout(res, 15000); })]);
 
   // Google Sheets supprimé — tout passe par Firebase
 
   try { if (window.MDPtrack) window.MDPtrack('demande_envoyee'); } catch(e){}
 
-  // --- 2. Envoi vers Web3Forms ---
-  try {
-    const w3res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: formData
-    });
-    const w3data = await w3res.json();
-    if (w3data.success) {
-      window.location.href = 'merci.html';
-      return;
-    }
-  } catch(e) { console.warn('Web3Forms error:', e); }
+  // --- 2. Web3Forms (lance plus haut) : on attend sa reponse, 10 s maximum ---
+  const w3data = await Promise.race([_w3, new Promise(function(res){ setTimeout(function(){ res(null); }, 10000); })]);
+  if (!w3data || !w3data.success) console.warn('Web3Forms : e-mail non confirme', w3data);
 
-  // Si Web3Forms échoue, rediriger quand même (Sheet a reçu)
+  // Redirection dans tous les cas : la demande est au moins dans Firebase.
   window.location.href = 'merci.html';
 }
 

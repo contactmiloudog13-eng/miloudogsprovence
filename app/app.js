@@ -184,7 +184,8 @@ const App = (function () {
   }
   function authError(err) {
     const c = (err && err.code) || '';
-    if (c.includes('wrong-password') || c.includes('invalid-credential')) return 'E-mail ou mot de passe incorrect.';
+    if (c.includes('wrong-password') || c.includes('invalid-credential') || c.includes('invalid-login-credentials')
+        || /INVALID_LOGIN_CREDENTIALS/.test((err && err.message) || '')) return 'E-mail ou mot de passe incorrect.';
     if (c.includes('user-not-found')) return 'Aucun compte avec cet e-mail.';
     if (c.includes('email-already-in-use')) return 'Un compte existe déjà avec cet e-mail.';
     if (c.includes('weak-password')) return 'Mot de passe trop court (min. 6 caractères).';

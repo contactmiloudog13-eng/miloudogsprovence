@@ -285,9 +285,20 @@ function setLoading(on) {
   btn.disabled = on;
 }
 
-// Traduction des codes d'erreur Firebase
-function firebaseError(code) {
+// Traduction des codes d'erreur Firebase.
+// Avec la protection contre l'enumeration d'e-mails (active par defaut sur
+// Firebase), un mauvais mot de passe ou un compte inexistant ne renvoie plus
+// auth/wrong-password : le SDK 9.23 remonte auth/invalid-login-credentials,
+// ou auth/internal-error avec INVALID_LOGIN_CREDENTIALS dans le message.
+// Sans ces cas, le client voyait « Une erreur est survenue » au lieu de
+// « mot de passe incorrect ».
+function firebaseError(err) {
+  const code = (err && err.code) || '';
+  const msg  = (err && err.message) || '';
+  if (code === 'auth/invalid-login-credentials' || /INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(msg))
+    return 'E-mail ou mot de passe incorrect. Vous pouvez cliquer sur « Mot de passe oublié ? » pour en choisir un nouveau.';
   const map = {
+    'auth/network-request-failed': 'Connexion internet instable. Vérifiez votre réseau puis réessayez.',
     'auth/user-not-found'      : 'Aucun compte trouvé avec cet e-mail.',
     'auth/wrong-password'      : 'Mot de passe incorrect.',
     'auth/invalid-email'       : 'Adresse e-mail invalide.',
@@ -295,7 +306,8 @@ function firebaseError(code) {
     'auth/user-disabled'       : 'Ce compte a été désactivé.',
     'auth/invalid-credential'  : 'E-mail ou mot de passe incorrect.',
   };
-  return map[code] || 'Une erreur est survenue. Réessayez.';
+  // Code affiche en petit : permet de diagnostiquer a partir d'une simple capture d'ecran.
+  return map[code] || ('Une erreur est survenue. Réessayez.' + (code ? ' (' + code.replace('auth/','') + ')' : ''));
 }
 
 document.getElementById('login-form').addEventListener('submit', async e => {
@@ -318,7 +330,7 @@ document.getElementById('login-form').addEventListener('submit', async e => {
     // onAuthStateChanged dans firebase-auth.js s'en occupe
     window.location.href = (typeof _NEXT!=='undefined'?_NEXT:'espace-client.html');
   } catch (err) {
-    showError(firebaseError(err.code));
+    showError(firebaseError(err));
     setLoading(false);
   }
 });
@@ -402,7 +414,7 @@ async function sendReset() {
     await firebase.auth().sendPasswordResetEmail(email);
     showSuccess('E-mail de réinitialisation envoyé ! Vérifiez votre boîte mail.');
   } catch (err) {
-    showError(firebaseError(err.code));
+    showError(firebaseError(err));
   }
 }
 </script>
