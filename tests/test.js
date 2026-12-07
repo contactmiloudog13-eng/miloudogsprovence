@@ -53,9 +53,9 @@ function check(nom, ok, detail) {
   }
 
   const cas = [
-    ['2026-12-18', '2026-12-22', '08', 110, '2 nuits normales + 2 nuits à 30€'],
-    ['2026-12-23', '2026-12-26', '08', 100, '30 + 35 + 35'],
-    ['2026-12-30', '2027-01-02', '08', 100, '30 + 35 + 35'],
+    ['2026-12-18', '2026-12-22', '08', 100, 'début des vacances → tarif de base'],
+    ['2026-12-23', '2026-12-26', '08', 85, '25 + 30 + 30'],
+    ['2026-12-30', '2027-01-02', '08', 85, '25 + 30 + 30'],
     ['2027-01-03', '2027-01-06', '08', 75, 'après la période → tarif de base'],
     ['2026-09-10', '2026-09-14', '08', 100, 'plein été → aucune majoration'],
     ['2027-02-15', '2027-02-18', '08', 75, 'hors période → tarif de base']
@@ -68,11 +68,11 @@ function check(nom, ok, detail) {
 
   // Mention « uniquement la période » présente dans le devis majoré
   const dNoel = await devis('2026-12-23', '2026-12-26', '08');
-  check('devis majoré : mention de la période', /uniquement du 20 décembre 2026 au 2 janvier 2027/.test(dNoel.detail), dNoel.detail.split('\n').pop().slice(0, 90));
+  check('devis majoré : mention des jours de fête', /uniquement les 24, 25, 31 décembre et 1ᵉʳ janvier/.test(dNoel.detail), dNoel.detail.split('\n').pop().slice(0, 90));
   const _plat = dNoel.detail.replace(/\s+/g, ' ');
   check('devis majoré : une ligne par tarif, avec sa période',
-    /1 nuit · 23\/12 ?30€ = 30€/.test(_plat) && /2 nuits · du 24\/12 au 25\/12 ?35€ × 2 = 70€/.test(_plat),
-    '1 nuit 23/12 à 30€ + 2 nuits 24-25/12 à 35€');
+    /1 nuit · 23\/12 ?25€ = 25€/.test(_plat) && /2 nuits · du 24\/12 au 25\/12 ?30€ × 2 = 60€/.test(_plat),
+    '1 nuit 23/12 à 25€ + 2 nuits 24-25/12 à 30€');
 
   const dNormal = await devis('2026-09-10', '2026-09-14', '08');
   check('devis hors période : aucune mention de Noël', !/Noël|🎄/.test(dNormal.detail), dNormal.detail.trim().slice(0, 70));
@@ -86,7 +86,16 @@ function check(nom, ok, detail) {
     calcPrice();
     return document.getElementById('price-total').innerText;
   });
-  check('arrivée tardive le 24 déc → 35€ (offre suspendue)', /35\s*€/.test(tardifNoel), tardifNoel.trim());
+  check('arrivée tardive le 24 déc → 30€ (offre suspendue)', /30\s*€/.test(tardifNoel), tardifNoel.trim());
+
+  const tardif20 = await page.evaluate(() => {
+    document.getElementById('date-debut').value = '2026-12-20';
+    document.getElementById('date-fin').value = '2026-12-21';
+    document.getElementById('heure-debut-h').value = '15';
+    calcPrice();
+    return document.getElementById('price-total').innerText;
+  });
+  check('arrivée tardive le 20 déc (nuit non majorée) → 10€', /10\s*€/.test(tardif20), tardif20.trim());
 
   const tardifNormal = await page.evaluate(() => {
     document.getElementById('date-debut').value = '2026-09-10';
@@ -106,7 +115,8 @@ function check(nom, ok, detail) {
     return { visible: b && b.style.display === 'block', txt: b ? b.innerText : '' };
   });
   check('bandeau fêtes visible sur des dates de la période', bandeau.visible);
-  check('bandeau : mention « uniquement »', /uniquement du 20 décembre/.test(bandeau.txt));
+  check('bandeau : mention « uniquement »', /uniquement les 24, 25, 31 décembre/.test(bandeau.txt));
+  check('bandeau : tarif habituel sur le reste', /Tarif habituel/.test(bandeau.txt) && !/35€/.test(bandeau.txt));
 
   const bandeauHors = await page.evaluate(() => {
     const d = document.getElementById('date-debut'), f = document.getElementById('date-fin');
@@ -181,9 +191,9 @@ function check(nom, ok, detail) {
   await page.waitForTimeout(800);
   const enc = await page.innerText('#fetes-info').catch(() => '');
   check('encadré fêtes affiché', enc.length > 50);
-  check('grille 30 € / 35 € présente', /30€ \/ nuit/.test(enc) && /35€ \/ nuit/.test(enc));
-  check('mention « uniquement » la période', /uniquement du 20 décembre 2026 au 2 janvier 2027/.test(enc));
-  check('mention « en dehors de cette période »', /En dehors de cette période/.test(enc));
+  check('grille : tarif habituel + 30 €, plus de 35 €', /tarif habituel/.test(enc) && /30€ \/ nuit/.test(enc) && !/35€/.test(enc));
+  check('mention « uniquement » les jours de fête', /uniquement les 24, 25, 31 décembre et 1ᵉʳ janvier/.test(enc));
+  check('mention « en dehors de ces jours »', /En dehors de ces jours/.test(enc));
   check('services non concernés précisés', /garderie/i.test(enc) && /toilettage/i.test(enc));
 
   // ─────────────────────────────────────────────── FAQ

@@ -35,7 +35,10 @@ services tiers appelés depuis le navigateur.
 de repli sont codées en dur dans **5 fichiers**. Toute modification de tarif doit
 être répercutée partout, sinon le site affiche deux prix différents selon la page.
 
-`tarifs-fetes.js` gère les majorations de fin d'année ; `site-flags.js` est un
+`tarifs-fetes.js` gère les majorations de fin d'année (Noël 2026, baissé en
+décembre à la demande de la cliente : tarif habituel sur toute la période,
+`tarifHaut: null`, et **30 €** seulement les nuits des 24, 25, 31 déc et 1er janv ;
+les textes de `faq.html`, `chatbot.js` et `services.html` suivent) ; `site-flags.js` est un
 interrupteur de fonctionnalités. **Ces deux fichiers sont désormais inclus
 directement dans `index.html`** (ils étaient bloquants, 160 ms chacun).
 

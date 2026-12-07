@@ -71,7 +71,7 @@ function check(n, ok, d) {
 
   await reset();
   r = await devis({ chiens: 1, kind: 'pension', d1: '2026-12-23', d2: '2026-12-26' });
-  check('1 chien · pension · 23→26 déc = 100 € (Noël intact)', nb(r.total) === 100, r.total.trim());
+  check('1 chien · pension · 23→26 déc = 85 € (25 + 30 + 30, Noël intact)', nb(r.total) === 85, r.total.trim());
 
   await reset();
   r = await devis({ chiens: 2, kind: 'pension', d1: '2026-09-10', d2: '2026-09-13' });

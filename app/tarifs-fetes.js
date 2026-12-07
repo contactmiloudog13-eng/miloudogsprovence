@@ -20,11 +20,13 @@
   var PERIODES = [{
     id: 'noel-2026',
     label: 'Vacances de Noël',
-    libelleCourt: 'du 20 décembre 2026 au 2 janvier 2027',
+    libelleCourt: 'les 24, 25, 31 décembre et 1ᵉʳ janvier',
     debut: '2026-12-20',
     fin: '2027-01-02',
-    tarifHaut: 30,
-    tarifFort: 35,
+    // null = tarif habituel (celui de Firebase) sur le reste de la période :
+    // seuls les jours forts sont majorés (décision client, décembre 2026).
+    tarifHaut: null,
+    tarifFort: 30,
     joursForts: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01']
   }];
 
@@ -43,7 +45,8 @@
   function tarifNuit(iso, base) {
     var p = periodeDe(iso);
     if (!p) return base;
-    return p.joursForts.indexOf(iso) !== -1 ? p.tarifFort : p.tarifHaut;
+    if (p.joursForts.indexOf(iso) !== -1) return p.tarifFort;
+    return p.tarifHaut == null ? base : p.tarifHaut;
   }
 
   /* Dates ISO des `n` nuits à partir de `isoDebut`.

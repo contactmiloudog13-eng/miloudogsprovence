@@ -1983,10 +1983,9 @@ function calcPrice(){
       // (majoration des périodes de forte affluence, cf. tarifs-fetes.js).
       const F=window.MDP_FETES;
       const prixNuits=F?F.tarifsSejour(d1,nuits,price):Array(Math.max(0,nuits)).fill(price);
-      const perNuit1=F?F.periodeDe(d1):null;
       const majore=prixNuits.some(p=>p!==price);
-      // 1ère nuit : tardive = 10€, sauf en période majorée (geste commercial suspendu)
-      if(arriveTardive&&prixNuits.length&&!perNuit1) prixNuits[0]=10;
+      // 1ère nuit : tardive = 10€, sauf si cette nuit est majorée (geste commercial suspendu)
+      if(arriveTardive&&prixNuits.length&&prixNuits[0]===price) prixNuits[0]=10;
       const prixDepart=F?F.tarifNuit(d2,price):price; // le jour de départ suit sa propre date
 
       const subNuits=disc(prixNuits.reduce((a,b)=>a+b,0)*nbChiens);
@@ -2637,9 +2636,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const forts=per.joursForts.map(_fmtShort2).join(', ');
     _feteMsg.innerHTML=
       '<div style="font-weight:800;margin-bottom:7px;">🎄 '+per.label+'</div>'+
-      '<div style="display:flex;gap:8px;margin-bottom:4px;"><span style="opacity:.6;">•</span><span><strong>'+per.tarifHaut+'€ / nuit</strong> sur la période</span></div>'+
+      '<div style="display:flex;gap:8px;margin-bottom:4px;"><span style="opacity:.6;">•</span><span><strong>'+(per.tarifHaut==null?'Tarif habituel':per.tarifHaut+'€ / nuit')+'</strong> sur le reste des vacances</span></div>'+
       '<div style="display:flex;gap:8px;margin-bottom:9px;"><span style="opacity:.6;">•</span><span><strong>'+per.tarifFort+'€ / nuit</strong> les '+forts+'</span></div>'+
-      '<div style="border-top:1px solid rgba(122,90,26,.22);padding-top:9px;font-size:.79rem;">Majoration appliquée <strong>uniquement '+per.libelleCourt+'</strong>. En dehors de cette période, le tarif habituel s\'applique.</div>';
+      '<div style="border-top:1px solid rgba(122,90,26,.22);padding-top:9px;font-size:.79rem;">Majoration appliquée <strong>uniquement '+per.libelleCourt+'</strong>. Les autres jours, le tarif habituel s\'applique.</div>';
     _feteMsg.style.display='block';
   }
   // « 1 janvier » → « 1ᵉʳ janvier » (le premier du mois prend l'ordinal en français)

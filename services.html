@@ -599,12 +599,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   host.innerHTML=aVenir.map(function(p){
     return '<div style="background:#FDF3E0;border:1.5px solid var(--soleil);border-radius:18px;padding:22px 26px;margin-bottom:26px;">'+
       '<div style="font-family:\'Playfair Display\',serif;font-size:1.15rem;color:#7a5a1a;margin-bottom:6px;">🎄 '+p.label+' — tarifs de la période</div>'+
-      '<p style="font-size:.9rem;color:#7a5a1a;line-height:1.7;margin:0 0 12px;">Pendant les fêtes, la demande dépasse largement le nombre de places. La <strong>pension à la nuit</strong> passe donc à un tarif de période, <strong>uniquement '+p.libelleCourt+'</strong> :</p>'+
+      '<p style="font-size:.9rem;color:#7a5a1a;line-height:1.7;margin:0 0 12px;">Pendant les vacances de Noël, la <strong>pension à la nuit</strong> garde son tarif habituel. Seuls les <strong>jours de fête</strong> sont majorés :</p>'+
       '<ul style="list-style:none;margin:0 0 12px;padding:0;font-size:.9rem;color:#7a5a1a;line-height:1.9;">'+
-        '<li>→ <strong>'+p.tarifHaut+'€ / nuit</strong> sur l\'ensemble de la période</li>'+
-        '<li>→ <strong>'+p.tarifFort+'€ / nuit</strong> les '+p.joursForts.map(fmt).join(', ')+'</li>'+
+        (p.tarifHaut==null
+          ? '<li>→ <strong>tarif habituel</strong> sur le reste des vacances</li>'
+          : '<li>→ <strong>'+p.tarifHaut+'€ / nuit</strong> sur le reste des vacances</li>')+
+        '<li>→ <strong>'+p.tarifFort+'€ / nuit</strong> uniquement '+p.libelleCourt+'</li>'+
       '</ul>'+
-      '<p style="font-size:.86rem;color:#7a5a1a;line-height:1.6;margin:0;"><strong>En dehors de cette période, les tarifs affichés ci-dessous s\'appliquent normalement.</strong> Une nuit est facturée au tarif de son jour d\'arrivée, et seuls les jours situés dans la période sont majorés : un séjour à cheval est calculé jour par jour. La garderie, les promenades, les visites à domicile et le toilettage ne sont pas concernés.</p>'+
+      '<p style="font-size:.86rem;color:#7a5a1a;line-height:1.6;margin:0;"><strong>En dehors de ces jours, les tarifs affichés ci-dessous s\'appliquent normalement.</strong> Une nuit est facturée au tarif de son jour d\'arrivée : un séjour qui contient un jour de fête est calculé jour par jour. La garderie, les promenades, les visites à domicile et le toilettage ne sont pas concernés.</p>'+
     '</div>';
   }).join('');
 })();
