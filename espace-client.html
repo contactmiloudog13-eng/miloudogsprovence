@@ -169,10 +169,10 @@ body:not(.auth-ready) footer{visibility:hidden;}
 /* Barre flottante « modifications non enregistrees » : rattachee a <body>
    (le panneau anime cree un contexte qui empechait une barre collante de
    passer au-dessus des boutons ronds). */
-#chien-float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:none;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:18px;background:#fff;border:1.5px solid #f2c14e;box-shadow:0 10px 34px rgba(26,22,37,.22);max-width:640px;margin:0 auto;font-family:'Lato',sans-serif;}
-#chien-float.show{display:flex;}
-#chien-float span{flex:1;font-size:.82rem;font-weight:700;color:#9a6408;line-height:1.3;}
-#chien-float .btn-save{padding:11px 20px;white-space:nowrap;}
+#chien-float,#profil-float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:none;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:18px;background:#fff;border:1.5px solid #f2c14e;box-shadow:0 10px 34px rgba(26,22,37,.22);max-width:640px;margin:0 auto;font-family:'Lato',sans-serif;}
+#chien-float.show,#profil-float.show{display:flex;}
+#chien-float span,#profil-float span{flex:1;font-size:.82rem;font-weight:700;color:#9a6408;line-height:1.3;}
+#chien-float .btn-save,#profil-float .btn-save{padding:11px 20px;white-space:nowrap;}
 .btn-save{
   padding:13px 32px;border-radius:40px;border:none;cursor:pointer;
   background:linear-gradient(135deg,var(--lavande),var(--lavande-dark));
@@ -558,11 +558,11 @@ body:not(.auth-ready) footer{visibility:hidden;}
           <div class="form-row-2">
             <div class="form-group">
               <label for="f-prenom">Prénom</label>
-              <input type="text" id="f-prenom" placeholder="Sophie" autocomplete="given-name" readonly>
+              <input type="text" id="f-prenom" placeholder="Sophie" autocomplete="given-name">
             </div>
             <div class="form-group">
               <label for="f-nom">Nom</label>
-              <input type="text" id="f-nom" placeholder="Martin" autocomplete="family-name" readonly>
+              <input type="text" id="f-nom" placeholder="Martin" autocomplete="family-name">
             </div>
           </div>
 
@@ -575,11 +575,11 @@ body:not(.auth-ready) footer{visibility:hidden;}
           <div class="form-row-2">
             <div class="form-group">
               <label for="f-telephone">Téléphone</label>
-              <input type="tel" id="f-telephone" placeholder="06 12 34 56 78" autocomplete="tel" readonly>
+              <input type="tel" id="f-telephone" placeholder="06 12 34 56 78" autocomplete="tel">
             </div>
             <div class="form-group" style="position:relative;">
               <label for="f-adresse">Adresse</label>
-              <input type="text" id="f-adresse" placeholder="Tapez votre adresse…" autocomplete="off" oninput="onAdresseInput(this)" readonly>
+              <input type="text" id="f-adresse" placeholder="Tapez votre adresse…" autocomplete="off" oninput="onAdresseInput(this)">
               <div id="adresse-suggest" style="display:none;position:absolute;z-index:40;left:0;right:0;background:#fff;border:1px solid var(--border,#e5e0d8);border-radius:10px;margin-top:2px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:210px;overflow:auto;"></div>
               <div style="font-size:.72rem;color:var(--text-muted);margin-top:4px;">Choisissez une suggestion, ou saisissez-la à la main si elle n'apparaît pas.</div>
             </div>
@@ -588,18 +588,17 @@ body:not(.auth-ready) footer{visibility:hidden;}
           <div class="form-row-2">
             <div class="form-group">
               <label for="f-codepostal">Code postal</label>
-              <input type="text" id="f-codepostal" placeholder="13140" autocomplete="postal-code" inputmode="numeric" maxlength="5" oninput="onCodePostalInput(this)" readonly>
+              <input type="text" id="f-codepostal" placeholder="13140" autocomplete="postal-code" inputmode="numeric" maxlength="5" oninput="onCodePostalInput(this)">
             </div>
             <div class="form-group">
               <label for="f-ville">Ville</label>
-              <input type="text" id="f-ville" placeholder="Miramas" autocomplete="address-level2" list="ville-suggestions" readonly>
+              <input type="text" id="f-ville" placeholder="Miramas" autocomplete="address-level2" list="ville-suggestions">
               <datalist id="ville-suggestions"></datalist>
             </div>
           </div>
 
           <div class="form-actions">
-            <button type="button" class="btn-edit-profile" id="btn-edit-profile" onclick="enableProfileEdit()">✏️ Modifier</button>
-            <button type="submit" class="btn-save" id="btn-save-profile" style="display:none;">
+            <button type="submit" class="btn-save" id="btn-save-profile">
               <span class="btn-text">💾 Enregistrer</span>
               <div class="spinner"></div>
             </button>
@@ -1383,21 +1382,38 @@ function loadAnnonces() {
 
 // ── Mode édition profil ─────────────────────────────────────────────────────
 function enableProfileEdit() {
+  // Le profil est toujours modifiable directement : plus de bouton « Modifier ».
   ['f-prenom','f-nom','f-telephone','f-adresse','f-codepostal','f-ville'].forEach(id => {
     document.getElementById(id).removeAttribute('readonly');
   });
-  document.getElementById('btn-edit-profile').style.display = 'none';
-  document.getElementById('btn-save-profile').style.display = '';
-  document.getElementById('f-prenom').focus();
 }
 
+// Apres enregistrement : on masque juste la barre « non enregistre ».
 function lockProfileEdit() {
-  ['f-prenom','f-nom','f-telephone','f-adresse','f-codepostal','f-ville'].forEach(id => {
-    document.getElementById(id).setAttribute('readonly', true);
-  });
-  document.getElementById('btn-edit-profile').style.display = '';
-  document.getElementById('btn-save-profile').style.display = 'none';
+  var b = document.getElementById('profil-float'); if (b) b.classList.remove('show');
 }
+
+// Barre flottante « Modifications non enregistrees » pour le profil
+(function(){
+  var f=document.getElementById('profile-form'); if(!f) return;
+  var bar=document.createElement('div'); bar.id='profil-float'; bar.setAttribute('role','status');
+  bar.innerHTML='<span>Modifications non enregistrées</span><button type="button" class="btn-save">💾 Enregistrer</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('button').addEventListener('click',function(){
+    var b=document.getElementById('btn-save-profile');
+    if(f.requestSubmit) f.requestSubmit(b); else b.click();
+  });
+  var panel=document.getElementById('panel-profil');
+  var sale=function(){ bar.classList.add('show');
+    var ok=document.getElementById('save-ok'); if(ok) ok.style.display='none'; };
+  f.addEventListener('input',sale); f.addEventListener('change',sale);
+  var vu=false;
+  if(panel && window.MutationObserver) new MutationObserver(function(){
+    var actif=panel.classList.contains('active');
+    if(!actif && bar.classList.contains('show')){ vu=true; bar.classList.remove('show'); }
+    else if(actif && vu){ vu=false; bar.classList.add('show'); }
+  }).observe(panel,{attributes:true,attributeFilter:['class']});
+})();
 
 // ── Adresse → suggestions automatiques (Base Adresse Nationale) ──────────────
 let _adrTimer = null, _adrFeats = [];
