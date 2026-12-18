@@ -367,6 +367,10 @@
       if (!chienNom) { out.classList.add('err'); out.textContent = 'Indiquez votre animal.'; return; }
       if (!arr) { out.classList.add('err'); out.textContent = 'Choisissez une date d\'arrivée.'; return; }
       if (_svc.range && !dep) { out.classList.add('err'); out.textContent = 'Indiquez la date de fin.'; return; }
+      // L'iPhone ignore min : une fin avant l'arrivee passait (19/02 -> 21/12).
+      if (_svc.range && dep && (dep < arr || (_svc.unit === 'nuit' && dep === arr))) {
+        out.classList.add('err'); out.textContent = 'La date de fin doit être après la date d\'arrivée. Vérifiez le mois et l\'année.'; return;
+      }
     }
 
     const btn = document.getElementById('r-btn'); btn.disabled = true;

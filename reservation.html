@@ -710,7 +710,7 @@ function _resaEv(nom){
   var m = document.getElementById('error-msg');
   if (!m || !window.MutationObserver) return;
   var causes = [
-    [/prénom, téléphone/, 'coordonnees'], [/choisir un service\./, 'service'],
+    [/date de fin doit être après/, 'fin_avant_arrivee'], [/prénom, téléphone/, 'coordonnees'], [/choisir un service\./, 'service'],
     [/congés/, 'conges'], [/date du test|Le test doit/, 'test'],
     [/visite à domicile|dates de début\/fin/, 'visite'], [/date et l.heure de fin/, 'fin'],
     [/service, une date et une heure/, 'dates'], [/déjà passée/, 'date_passee'],
@@ -875,7 +875,7 @@ function _validateStep2() {
   if (!hH.value) { hH.style.borderColor = '#c0392b'; err = true; }
   else hH.style.borderColor = '';
   // Date & heure de fin obligatoires dès que la section de fin est affichée
-  let errFin = false;
+  let errFin = false, errOrdre = false;
   const rowFin = document.getElementById('row-date-fin');
   if (rowFin && rowFin.style.display !== 'none') {
     const dFinEl = document.getElementById('date-fin');
@@ -887,6 +887,15 @@ function _validateStep2() {
     const hFinEl = document.getElementById('heure-fin-h');
     if (!hFinEl.value) { hFinEl.style.borderColor = '#c0392b'; err = true; errFin = true; }
     else hFinEl.style.borderColor = '';
+    // Fin AVANT l'arrivee (ou le jour meme pour une pension) : refusee.
+    // Sur iPhone, le calendrier ignore l'attribut min de la date de fin : une
+    // cliente a pu envoyer « 19/02/2027 → 21/12/2026 » (novembre 2026).
+    if (colDateFin && colDateFin.style.display !== 'none' && dFinEl.value && dateEl.value) {
+      const _nuitee = services.some(t => t.dataset.sameday !== '1');
+      if (dFinEl.value < dateEl.value || (_nuitee && dFinEl.value === dateEl.value)) {
+        dFinEl.style.borderColor = '#c0392b'; err = true; errOrdre = true;
+      }
+    }
   }
   // ── Visite a domicile EN PLUS d'un sejour ────────────────────────────────
   // Le chien part en pension et les autres animaux sont visites chez eux. Ce
@@ -927,7 +936,9 @@ function _validateStep2() {
   if (err) {
     const msg = document.getElementById('error-msg');
     msg.style.display = 'block';
-    msg.textContent = errTest
+    msg.textContent = errOrdre
+      ? '⚠️ La date de fin doit être après la date d\'arrivée. Vérifiez le mois et l\'année.'
+      : errTest
       ? '⚠️ La date du test doit être avant votre garde (au plus tard la veille). Ou laissez-la vide : on la fixera ensemble.'
       : errVisite
       ? '⚠️ Pour la visite à domicile : indiquez les dates et l\'adresse (attendez le calcul du déplacement).'
@@ -2631,6 +2642,25 @@ document.addEventListener('DOMContentLoaded',()=>{
       e.addEventListener(ev, function(){ refuseDatePassee(e); });
     });
   });
+  // Date de fin avant l'arrivee : refusee tout de suite (l'iPhone ignore min).
+  (function(){
+    var f=document.getElementById('date-fin'), d=document.getElementById('date-debut');
+    if(!f||!d) return;
+    ['change','blur'].forEach(function(ev){
+      f.addEventListener(ev, function(){
+        if(!f.value||!d.value||f.value>=d.value) return;
+        f.value='';
+        f.style.borderColor='#c0392b';
+        var m=document.getElementById('error-msg');
+        if(m){ var panel=document.getElementById('step-panel-2')||m.parentElement;
+          panel.appendChild(m); m.style.display='block';
+          m.textContent='⚠️ La date de fin doit être après la date d\'arrivée. Vérifiez le mois et l\'année.';
+          setTimeout(function(){ m.style.display='none'; },5000); }
+        setTimeout(function(){ f.style.borderColor=''; },3000);
+        if(typeof calcPrice==='function') calcPrice();
+      });
+    });
+  })();
   // Les cartes balades et transport existaient deja plus haut dans la page :
   // on les regroupe avec les autres questions de fin de parcours.
   (function(){
