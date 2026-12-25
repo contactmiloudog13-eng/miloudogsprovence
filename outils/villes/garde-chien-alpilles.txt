@@ -1,0 +1,51 @@
+ville: Maussane-les-Alpilles
+zone: les Alpilles
+lieu: dans les Alpilles
+communes: Mouriès, Aureille, Paradou, Maussane-les-Alpilles, Eygalières, Les Baux-de-Provence, Fontvieille, Saint-Rémy-de-Provence
+genre: chien
+titre: Garde de chien dans les Alpilles : gîte, hôtel, visite des Baux
+desc: Vacances dans les Alpilles avec un chien ? Confiez-le pour une journée (20 €) ou quelques nuits (25 €) près de Miramas. Temps de route depuis chaque village.
+h1: Garde de chien dans les Alpilles
+chapo: Les Carrières des Lumières, un déjeuner étoilé, un mariage dans un mas, la piscine du gîte : les Alpilles ont beaucoup de portes où l'on lit « nos amis les chiens… ». Pendant ce temps, le vôtre peut passer une bonne journée.
+service: Pension et garderie pour chien
+visites: non
+note: Distance prise depuis Maussane-les-Alpilles. Le tableau donne les autres villages.
+avis: lachaud
+---
+## La route depuis chaque village
+
+{{table}}
+
+Mouriès et Aureille sont les plus proches : la garderie s'y envisage pour une simple journée. Depuis Saint-Rémy ou Les Baux, mieux vaut regrouper deux visites, ou prévoir une nuit.
+
+## Vacanciers : la journée sans lui
+
+Partez tôt. À 8 heures, il est chez nous, à 9 heures vous êtes devant l'entrée des Carrières, sans file d'attente. Vous déjeunez, vous visitez Glanum ou le château des Baux, et vous le retrouvez avant 19 heures. Prix de la journée : 20 €.
+
+Pour un mariage, comptez plutôt une nuit. Dépose l'après-midi, retour le lendemain matin : 20 € également, puisque la nuit commencée après 13 h 30 est à 10 € et la matinée de départ à 10 €.
+
+! lieu-miramas-le-vieux | Toits de tuiles, oliviers et étang de Berre au loin, vus d'un village perché | À une demi-heure des Alpilles, un autre village perché : Miramas-le-Vieux.
+
+## Vous habitez le massif
+
+Les propriétaires de gîtes et de chambres d'hôtes n'ont pas de vacances en été, et leur chien non plus. En hiver, c'est l'inverse : quand vous partez enfin, en janvier, les places se trouvent bien plus facilement. Deux semaines reviennent à 345 €.
+
+Le moment délicat, ce sont les récoltes : l'olive de novembre, les vendanges de septembre. Un chien au milieu des filets et des remorques se blesse facilement.
+
+## En balade dans le massif
+
+Le Parc demande de tenir les chiens en laisse et de rester sur les sentiers, à cause des troupeaux et des oiseaux qui nichent dans les falaises. De juin à septembre, l'accès peut être interdit selon le vent. La carte sort chaque soir vers 18 heures pour le lendemain.
+
+À éviter en plein été : le plateau des Caisses de Jean-Jean et les crêtes, sans eau ni ombre. À préférer : les canaux, tôt le matin.
+
+?? Notre hôtel accepte les chiens, pourquoi le faire garder ?
+Parce qu'accepter ne veut pas dire surveiller. La plupart des établissements interdisent de le laisser seul dans la chambre.
+
+?? Parlez-vous anglais ?
+Écrivez-nous en anglais sur WhatsApp, nous répondrons avec un traducteur si besoin. Pour un chien étranger, apportez son passeport.
+
+?? Pouvez-vous venir le chercher au gîte ?
+Oui, jusqu'à Maussane comptez {chercher} pour un trajet. À deux chiens, le prix ne change pas.
+
+?? Est-ce une adresse chic ?
+C'est une maison, avec un jardin et des chiens dedans. Le vôtre sera sale et ravi.

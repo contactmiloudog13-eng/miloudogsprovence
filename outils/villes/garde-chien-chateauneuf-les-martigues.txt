@@ -1,0 +1,45 @@
+ville: Châteauneuf-les-Martigues
+genre: mixte
+titre: Garde de chien et chat à Châteauneuf-les-Martigues
+desc: Feu de colline, canicule, vacances : à Châteauneuf-les-Martigues et La Mède, anticipez pour votre chien et votre chat. Pension à {min}, visite {chat}.
+h1: Garde de chien et de chat à Châteauneuf-les-Martigues
+chapo: Entre l'étang et la colline, Châteauneuf a deux visages, et un même ennemi l'été : le feu. Avant même de parler vacances, voici comment mettre vos animaux à l'abri, puis comment nous pouvons aider.
+service: Pension et visites à domicile
+avis: bouaga
+---
+## Le sac d'urgence, à préparer avant juin
+
+Quand la fumée arrive, on a dix minutes. Un sac prêt, accroché près de la porte, fait la différence.
+
+- Une laisse et un harnais, plus une caisse de transport par chat.
+- Les carnets de santé dans une pochette, avec une photo récente de chaque animal.
+- Trois jours de nourriture, une gamelle pliante, une bouteille d'eau.
+- Les médicaments en cours.
+
+Entraînez le chat à entrer seul dans sa caisse : laissez-la ouverte dans le salon, avec une friandise au fond. Le jour où il faut partir, vous gagnez cinq minutes et vous évitez les griffures.
+
+Si vous êtes évacué, appelez-nous au 07 77 23 40 88. Si une place est libre, nous pouvons prendre votre chien le jour même.
+
+! IMG_1140 | Deux chiens dans un petit bassin, l'un debout, l'autre couché dans l'eau | Le remède contre l'été, en version canine.
+
+## Partir l'esprit libre
+
+La pension est à {min}, par l'A55 puis Martigues. Une semaine coûte 170 €, dix jours 245 €. Votre chien passe la nuit dans une maison, sous un toit frais, et non dans un jardin au pied d'une colline sèche. C'est aussi pour cela qu'il vaut mieux l'emmener que le faire nourrir sur place.
+
+Le chat, lui, reste à l'intérieur, fenêtres fermées : {chat} la visite, {chat2} pour deux dans la même journée. Notez sur la porte d'entrée « un chat à l'intérieur » et votre numéro. Les pompiers regardent.
+
+## La Mède, l'étang, la colline
+
+À La Mède, les abords du port se prêtent à une promenade du soir. Côté colline, les vallons montent vers la chaîne de l'Estaque avec un sol caillouteux et peu d'ombre. Le massif est fermé les jours de vent fort. Hors saison, c'est l'une des plus belles vues sur l'étang de Berre, et l'on y croise peu de monde.
+
+?? Prenez-vous un animal en urgence, sans l'essai ?
+En cas d'évacuation, oui, s'il s'entend avec les autres. Dans les autres cas, l'essai de 24 heures reste la règle.
+
+?? La fumée est-elle dangereuse pour lui ?
+Oui, surtout pour les chiens à nez court et les cardiaques. Fermez tout, mouillez une serviette au bas de la porte, et ne le sortez que pour ses besoins.
+
+?? Faites-vous la route jusqu'à La Mède ?
+Oui. Un trajet pour emmener ou ramener un chien coûte {chercher}.
+
+?? Que se passe-t-il si votre propre secteur est touché ?
+Les chiens de la pension partent avec nous. Vous êtes prévenu en premier.

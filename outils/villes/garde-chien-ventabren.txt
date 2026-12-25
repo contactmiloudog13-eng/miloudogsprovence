@@ -1,0 +1,50 @@
+ville: Ventabren
+genre: mixte
+titre: Garde de chiens à Ventabren et Coudoux : deux chiens ou plus
+desc: Deux chiens à faire garder à Ventabren ou à Coudoux ? 10 % de moins, ensemble dans la maison, à {min}. Repas séparés, jeux, prix détaillés, chat à domicile.
+h1: Faire garder deux chiens à Ventabren ou à Coudoux
+chapo: Un chien, la famille se dévoue. Deux chiens, plus personne ne répond. À {min} de Ventabren et un peu moins de Coudoux, nous les prenons ensemble, sans les séparer et sans doubler la facture.
+service: Pension et visites à domicile
+avis: chauvet
+---
+## Le prix pour deux, pour trois
+
+- **Un week-end** du vendredi soir au dimanche matin : 81 € pour deux, au lieu de 90 €.
+- **Une semaine** : 306 € pour deux, au lieu de 340 €.
+- **Une semaine à trois** : 433 €, car la remise passe à 15 %.
+
+Le calcul se fait tout seul dans le formulaire, vous n'avez rien à négocier.
+
+## Vivre à deux chez les autres
+
+Deux chiens d'un même foyer se rassurent, mais ils peuvent aussi se liguer contre un nouveau ou se disputer un canapé. Dites-nous qui décide, qui mange le plus vite, qui dort collé à l'autre. Nous nourrissons à distance, nous retirons les gamelles vides, et nous évitons les os à partager.
+
+S'ils se sont déjà battus sérieusement, soyez franc. Il existe des solutions, encore faut-il le savoir avant le premier soir.
+
+! IMG_1075 | Trois chiens allongés côte à côte sur la pelouse, à l'ombre | Rien ne rapproche comme une sieste.
+
+## La route, les virages, le mal des transports
+
+La descente de Ventabren secoue un estomac de chien. Ne le nourrissez pas dans les trois heures avant le départ, ouvrez un peu les vitres, et faites une pause à Coudoux ou à La Fare. S'il est toujours malade, votre vétérinaire a de quoi l'aider.
+
+Vous préférez que nous venions ? Le trajet coûte {chercher}, pour un ou plusieurs chiens dans la même voiture.
+
+## Autour du village
+
+De Ventabren à l'aqueduc de Roquefavour, le chemin offre de l'ombre et une vue rare. Le pont du canal attire les curieux, tenez les chiens courts. Vers les Quatre Termes, on est en pleine garrigue : interdit certains jours d'été, et risqué avec un chasseur dans l'âme, car les sangliers y sont chez eux.
+
+## Et le chat de la maison ?
+
+Il profite enfin du calme. Une visite chez vous revient à {chat}, deux le même jour à {chat2}. Avec les deux chiens en pension, il fait passer la remise à 15 % sur l'ensemble.
+
+?? Peuvent-ils dormir dans le même panier ?
+Oui, comme chez vous. Apportez-le s'il est grand, nous n'en avons pas toujours à leur taille.
+
+?? L'un est vieux, l'autre a un an. Que faire ?
+Écrivez-le dans leur fiche. Le jeune court avec les autres pendant que l'ancien se repose, et ils se retrouvent pour dormir.
+
+?? Faut-il l'essai de 24 heures pour les deux ?
+Oui, en même temps. On voit ainsi comment ils se comportent à deux dans un groupe.
+
+?? Et si l'un d'eux tombe malade ?
+Nous l'isolons dans une autre pièce, nous vous appelons, et nous surveillons le second de près.

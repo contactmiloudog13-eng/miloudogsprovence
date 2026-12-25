@@ -161,13 +161,26 @@ def lire(p):
     return d
 
 
-def de(v):   # d'Istres, de Grans
-    return ("d'" if v[0] in 'AEIOUÉÈHaeiou' else 'de ') + v
+def nom_de(o):
+    z = o.get('zone') or o['ville']; return z[0].upper() + z[1:]
+
+
+def vivant(km, base):
+    d = 0 if km is None else FIXE + 2 * km * PAR_KM
+    return prix(d + base) if km is None else f'<span data-km="{km}" data-base="{base}">{prix(d + base)}</span>'
+
+
+def tableau(communes):
+    """Temps de route et prix du trajet pour les communes d'une page de secteur."""
+    L = ''.join(f'<tr><td>{x}</td><td>{C[x]["km"]} km · {C[x]["min"]} min</td><td>{vivant(C[x]["km"], 0)}</td></tr>' for x in sorted(communes, key=lambda x: C[x]['min']))
+    return typo(f'<table class="v-table"><thead><tr><th>Commune</th><th>Route</th><th>Transport par nos soins</th></tr></thead><tbody>{L}</tbody></table>')
 
 
 def page(d, i, toutes):
     v = d['ville']; genre = d['genre']; visites = d.get('visites') != 'non'
     brut, vif = valeurs(v); c = C[v]
+    zone = d.get('zone'); nom = zone or v; Nom = nom[0].upper() + nom[1:]
+    communes = [x.strip() for x in d['communes'].split(',')] if zone else [v]
     k = CARTE[i % 5]; url = SITE + d['slug'] + '.html'
     route = 'À Miramas même' if v == 'Miramas' else f"{brut['km']} · {c['min']} min"
     # corps
@@ -183,6 +196,7 @@ def page(d, i, toutes):
             out.append(f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(avis["t"], quote=False))}\u00a0»</blockquote><figcaption>{avis["n"]}, avis Google{" pour la garde de son chien" if genre == "chat" else ""}</figcaption></figure>'); avis = None
         n += 1
         if b.startswith('## '): out.append(f'<h2>{en_ligne(b[3:], vif)}</h2>')
+        elif b == '{{table}}': out.append(tableau(communes))
         elif b.startswith('! '): out.append(photo(b, vif)); n -= 1
         elif b.startswith('1. '): out.append('<ol>' + ''.join(f'<li>{en_ligne(re.sub(r"^[0-9]+[.] ", "", x), vif)}</li>' for x in b.split('\n')) + '</ol>')
         elif b.startswith('- '): out.append('<ul>' + ''.join(f'<li>{en_ligne(x[2:], vif)}</li>' for x in b.split('\n')) + '</ul>')
@@ -200,12 +214,13 @@ def page(d, i, toutes):
     if genre != 'chat' and v != 'Miramas' and visites: L.append((k['cherche'], vif['chercher']))
     note = k['note'] if visites and v != 'Miramas' else ('Miramas est notre commune : aucun frais de route.' if v == 'Miramas' else d.get('note', ''))
     lien = 'reservation.html?animal=chat' if genre == 'chat' else 'reservation.html?service=pension'
-    carte = (f'<aside class="v-carte"><h2>{typo(k["t"].format(v=v))}</h2><dl>' + ''.join(f'<div><dt>{typo(a)}</dt><dd>{typo(b)}</dd></div>' for a, b in L) + '</dl>'
+    carte = (f'<aside class="v-carte"><h2>{typo((k["t"] if not zone else "Depuis {v}").format(v=nom))}</h2><dl>' + ''.join(f'<div><dt>{typo(a)}</dt><dd>{typo(b)}</dd></div>' for a, b in L) + '</dl>'
              + (f'<p>{typo(note)}</p>' if note else '') + f'<a class="btn-primary" href="{lien}">{BTN1[(i + 2) % 5]}</a></aside>')
     faits = [typo(x.format(r=route if v != 'Miramas' else 'À Miramas')) for x in (FAITS_CHAT if genre == 'chat' else FAITS)[i % 5]]
     btns = f'<a class="v-or" href="{lien}">{BTN1[i % 5]}</a>'
     if genre == 'mixte': btns += '<a href="reservation.html?animal=chat">Faire garder un chat</a>'
-    wa = 'https://wa.me/33777234088?text=' + urllib.parse.quote(f"Bonjour, j'habite {'à ' if not v.startswith(('La ', 'Le ')) else 'à '}{v} et je cherche une garde pour mon {'chat' if genre == 'chat' else 'animal'}.")
+    ici = 'je suis ' + d['lieu'] if zone else f"j'habite à {v}"
+    wa = 'https://wa.me/33777234088?text=' + urllib.parse.quote(f"Bonjour, {ici} et je cherche une garde pour mon {dict(chat='chat', chien='chien').get(genre, 'animal')}.")
     btns += f'<a href="{wa}" target="_blank" rel="noopener">{BTN2[i % 5]}</a>'
     # voisines : les pages les plus proches, à vol d'oiseau
     def dist(o):
@@ -217,7 +232,7 @@ def page(d, i, toutes):
         if len(pres) == 6: break
     jumelle = [o for o in toutes if o['ville'] == v and o['slug'] != d['slug']]
     puces = [f'<li><a href="{o["slug"]}.html">{"Garde de chat" if o["genre"] == "chat" else "Garde de chien"} à {v}</a></li>' for o in jumelle]
-    puces += [f'<li><a href="{o["slug"]}.html">{o["ville"]}</a></li>' for o in pres] + ['<li><a href="zone-desservie.html">Toutes les communes</a></li>']
+    puces += [f'<li><a href="{o["slug"]}.html">{nom_de(o)}</a></li>' for o in pres] + ['<li><a href="zone-desservie.html">Toutes les communes</a></li>']
     # données structurées
     pro = {"@type": "LocalBusiness", "@id": SITE + "#entreprise", "name": "Milou Dogs Provence", "url": SITE, "telephone": "+33777234088", "image": SITE + "hero-banner.webp",
            "priceRange": "8 € – 35 €", "address": {"@type": "PostalAddress", "addressLocality": "Miramas", "postalCode": "13140", "addressRegion": "Bouches-du-Rhône", "addressCountry": "FR"}}
@@ -225,14 +240,14 @@ def page(d, i, toutes):
     offres = ([offre('Pension pour chien, la nuit', '25'), offre('Garderie pour chien, la journée', '20', 'garderie-chien.html')] if genre != 'chat' else [])
     if visites and genre != 'chien': offres.append(offre('Visite à domicile pour un chat, 30 minutes, hors déplacement', '12'))
     if visites and genre != 'chat': offres.append(offre('Visite à domicile pour un chien, 30 minutes, hors déplacement', '15'))
-    fil = [('Accueil', '')] + ([('Garde de chat à domicile', 'garde-chat-domicile.html')] if genre == 'chat' else [('Communes desservies', 'zone-desservie.html')]) + [(v, d['slug'] + '.html')]
+    fil = [('Accueil', '')] + ([('Garde de chat à domicile', 'garde-chat-domicile.html')] if genre == 'chat' else [('Communes desservies', 'zone-desservie.html')]) + [(Nom, d['slug'] + '.html')]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": d['titre'], "description": nu(d['desc'], brut), "inLanguage": "fr-FR", "dateModified": JOUR, "about": {"@id": SITE + "#entreprise"}},
         {"@type": "Service", "name": nu(d['h1'], brut), "serviceType": d['service'], "provider": pro,
-         "areaServed": {"@type": "City", "name": v, "containedInPlace": {"@type": "AdministrativeArea", "name": 'Vaucluse' if c['insee'].startswith('84') else "Bouches-du-Rhône"}}, "offers": offres},
+         "areaServed": [{"@type": "City", "name": x, "containedInPlace": {"@type": "AdministrativeArea", "name": 'Vaucluse' if C[x]['insee'].startswith('84') else "Bouches-du-Rhône"}} for x in communes], "offers": offres},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": a + 1, "name": n_, "item": SITE + u_} for a, (n_, u_) in enumerate(fil)]}]}
     if faq: ld["@graph"].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": nu(q, brut), "acceptedAnswer": {"@type": "Answer", "text": nu(r, brut)}} for q, r in faq]})
-    ariane = ' › '.join([f'<a href="{u_ or "index.html"}">{n_}</a>' for n_, u_ in fil[:-1]] + [f'<span>{v}</span>'])
+    ariane = ' › '.join([f'<a href="{u_ or "index.html"}">{n_}</a>' for n_, u_ in fil[:-1]] + [f'<span>{Nom}</span>'])
     e = lambda t: html.escape(nu(t, brut), quote=True)
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -271,7 +286,7 @@ def page(d, i, toutes):
 {carte}
 </div>
 <div class="v-pres"><div class="v-in">
-  <h2>{PRES[i % 5].format(v=v)}</h2>
+  <h2>{PRES[i % 5 if not zone else 4].format(v=v)}</h2>
   <ul>{''.join(puces)}</ul>
 </div></div>
 </main>
@@ -289,6 +304,67 @@ document.addEventListener('DOMContentLoaded',function(){try{MDPdb.lire('site_con
 def ordre(D): return sorted(D, key=lambda d: (C[d['ville']]['km'], d['genre'] == 'chat'))
 
 
+def entre(texte, debut, fin, neuf):
+    a, b = texte.index(debut) + len(debut), texte.index(fin)
+    return texte[:a] + neuf + texte[b:]
+
+
+def ecrire_accueil(D):
+    """Liste des villes de l'accueil, entre deux repères."""
+    p = os.path.join(R, 'index.html'); t = open(p, encoding='utf8').read()
+    chien = [d for d in D if d['genre'] != 'chat']; chat = [d for d in D if d['genre'] == 'chat']
+    li = lambda L: ''.join(f'<li><a href="{d["slug"]}.html">{nom_de(d)}</a></li>' for d in L)
+    neuf = f'''
+    <h3>Garde de chien</h3>
+    <ul class="villes-liste">{li(chien)}</ul>
+    <h3>Garde de chat à domicile</h3>
+    <ul class="villes-liste">{li(chat)}</ul>
+    '''
+    open(p, 'w', encoding='utf8').write(entre(t, '<!-- villes:debut -->', '<!-- villes:fin -->', neuf))
+
+
+def ecrire_zone(D):
+    """zone-desservie.html : toutes les communes, avec la route et les prix."""
+    p = os.path.join(R, 'zone-desservie.html')
+    if not os.path.exists(p): return
+    t = open(p, encoding='utf8').read()
+    liens = {}
+    for d in D:
+        for x in ([y.strip() for y in d['communes'].split(',')] if d.get('zone') else [d['ville']]):
+            if x not in liens or (d['genre'] != 'chat' and not d.get('zone')): liens[x] = d['slug']
+    paliers = [('Moins de 15 km', 0, 15), ('De 15 à 25 km', 15, 25), ('De 25 à 40 km', 25, 40.5), ('Plus loin, pour les longs séjours', 40.5, 75)]
+    out = []
+    for titre, a, b in paliers:
+        L = sorted((x for x in C if a <= C[x]['km'] < b and (b < 60 or x in liens)), key=lambda x: (C[x]['km'], x))
+        lignes = ''
+        for x in L:
+            c = C[x]; nom = f'<a href="{liens[x]}.html">{x}</a>' if x in liens else x
+            if x == 'Miramas': lignes += f'<tr><td>{nom}</td><td>sur place</td><td>12 €</td><td>15 €</td><td>offert</td></tr>'; continue
+            loin = c['km'] > 40
+            lignes += (f'<tr><td>{nom}</td><td>{c["km"]} km · {c["min"]} min</td>' + ('<td>—</td><td>—</td>' if loin else f'<td>{vivant(c["km"], CHAT)}</td><td>{vivant(c["km"], CHIEN)}</td>') + f'<td>{vivant(c["km"], 0)}</td></tr>')
+        out.append(typo(f'<h2>{titre}</h2><div class="v-defile"><table class="v-table z"><thead><tr><th>Commune</th><th>Route</th><th>Chat</th><th>Chien</th><th>Transport</th></tr></thead><tbody>{lignes}</tbody></table></div>'))
+    t = entre(t, '<!-- communes:debut -->', '<!-- communes:fin -->', '\n' + '\n'.join(out) + '\n')
+    open(p, 'w', encoding='utf8').write(t)
+
+
+def ecrire_sitemap(D):
+    """Ajoute les pages manquantes ; la date ne change que si le contenu a changé (git)."""
+    import subprocess
+    p = os.path.join(R, 'sitemap.xml'); t = open(p, encoding='utf8').read()
+    def touche(f):
+        s = subprocess.run(['git', '-C', R, 'status', '--porcelain', '--', f], capture_output=True, text=True).stdout.strip()
+        return JOUR if s else (subprocess.run(['git', '-C', R, 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True).stdout.strip() or JOUR)
+    for f in sorted(glob.glob(os.path.join(R, '*.html'))):
+        n = os.path.basename(f); h = open(f, encoding='utf8').read()
+        if re.search(r'name="robots"[^>]*noindex|http-equiv="refresh"', h, re.I): continue
+        u = SITE + ('' if n == 'index.html' else n)
+        if f'<loc>{u}</loc>' in t:
+            t = re.sub(r'(<loc>' + re.escape(u) + r'</loc>\s*<lastmod>)[^<]*', lambda m: m.group(1) + touche(n), t)
+        elif re.search(r'rel="canonical" href="' + re.escape(u) + '"', h):
+            t = t.replace('</urlset>', f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{touche(n)}</lastmod>\n  </url>\n</urlset>')
+    open(p, 'w', encoding='utf8').write(t)
+
+
 if __name__ == '__main__':
     filtre = sys.argv[1] if len(sys.argv) > 1 else ''
     D = ordre([lire(p) for p in glob.glob(os.path.join(ICI, 'villes', '*.txt'))])
@@ -296,7 +372,5 @@ if __name__ == '__main__':
     for i, d in enumerate(D):
         if filtre and filtre not in d['slug']: continue
         open(os.path.join(R, d['slug'] + '.html'), 'w', encoding='utf8').write(page(d, i, D)); n += 1
+    ecrire_accueil(D); ecrire_zone(D); ecrire_sitemap(D)
     print(n, 'pages écrites')
-    try:
-        import zone; zone.ecrire(D, C, R)
-    except ImportError: pass

@@ -1,0 +1,50 @@
+ville: Pélissanne
+genre: mixte
+titre: Garde de chien et chat à Pélissanne : vacances en famille
+desc: Enfants, bagages, chien : à Pélissanne, faites garder votre animal à {min}. Pension en maison 25 € la nuit, visite pour chat {chat}, calendrier et conseils.
+h1: Garde de chien et de chat à Pélissanne
+chapo: Deux enfants, trois valises, et un chien qui a compris que quelque chose se prépare. Pour les familles de Pélissanne, voici comment organiser sa garde sans que le départ tourne au drame.
+service: Pension et visites à domicile
+avis: sam
+---
+## Le dire aux enfants
+
+Pour un enfant, laisser le chien, c'est l'abandonner. Prenez dix minutes pour expliquer, et donnez-lui un rôle.
+
+- Il prépare le sac : la gamelle, la couverture, un jouet.
+- Il dessine le mode d'emploi : « il aime qu'on lui gratte le ventre, il a peur de l'aspirateur ». Nous le lisons vraiment.
+- Il choisit l'heure de la photo du jour.
+
+Le jour de la dépose, tout le monde peut venir. On fait le tour du terrain ensemble, et l'on part sur une bonne image.
+
+## Vacances scolaires : quand s'y prendre
+
+Pélissanne dépend de l'académie d'Aix-Marseille, zone B. Les semaines de cette zone sont donc les plus demandées chez nous, avec les ponts de mai. Réservez dès que vos billets sont pris. Si vous pouvez partir pendant les congés des autres zones, vous aurez le choix.
+
+Une semaine revient à 170 €. Un week-end prolongé, du vendredi soir au lundi matin, à 70 €. Le montant exact s'affiche en ligne avant l'envoi, et vous ne payez qu'au retour.
+
+! IMG_3307 | Quatre chiens réunis sur un terrain ombragé, un border collie au centre | Réunion de rentrée. Ordre du jour : la balle.
+
+## Le jeune chien de la famille
+
+Le chiot arrive souvent à Noël ou au printemps, et l'été suivant pose problème. Avant six mois, il a besoin de sortir toutes les trois ou quatre heures et de dormir entre deux. Une demi-journée de garderie par semaine, à 10 €, lui apprend les autres chiens au bon âge. La première séparation longue se passe alors bien mieux.
+
+## Autour de Pélissanne
+
+Le **parc Maureau** se prête à une sortie courte avec une poussette. Pour marcher davantage, le **massif des Costes**, entre La Barben, Aurons, Vernègues et Alleins, compte neuf itinéraires où les chiens sont les bienvenus ; l'office de tourisme donne le plan. En été, vérifiez que le massif est ouvert.
+
+## Le chat reste au salon
+
+Un passage à Pélissanne coûte {chat}, un matin et un soir {chat2}. Nous nous chargeons de la litière, des repas et des câlins. Si un poisson rouge ou un hamster partage la chambre des enfants, nous nous en occupons au même moment.
+
+?? Dans quel état le retrouve-t-on ?
+Fatigué, content, et souvent poussiéreux. Pour ménager la voiture familiale, ajoutez un [bain et un brossage](toilettage-chien.html) à 30 € le jour du retour.
+
+?? Notre chien a mordillé un enfant, le prendrez-vous ?
+Racontez-nous comment c'est arrivé. Un chiot qui mordille en jouant n'inquiète personne. Un adulte qui menace, si.
+
+?? Pouvez-vous venir le chercher à Pélissanne ?
+Oui, pour {chercher} le trajet, à l'aller comme au retour.
+
+?? La pension est-elle ouverte le dimanche soir ?
+Oui, jusqu'à 19 heures. Si vous rentrez plus tard, passez le lundi matin avant le travail.

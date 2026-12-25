@@ -1,0 +1,44 @@
+ville: Marignane
+genre: mixte
+titre: Garde de chien à Marignane : horaires d'avion, vols, équipes
+desc: Équipages, équipes de nuit, vol à 6 h : à Marignane, Saint-Victoret et Gignac, comment caler la garde de votre chien. Pension à {min}, 25 € la nuit.
+h1: Garde de chien à Marignane, au rythme de l'aéroport
+chapo: À Marignane, on vit avec les avions, qu'on les prenne, qu'on les répare ou qu'on les fasse voler. Les départs à 5 heures du matin ne facilitent pas la vie du chien. Voici des solutions, y compris pour Saint-Victoret et Gignac-la-Nerthe.
+service: Pension et visites à domicile
+avis: greeno
+---
+## Votre vol, notre porte
+
+Nous accueillons de 8 heures à midi et de 13 h 30 à 19 heures. En partant de là :
+
+- **Vol le matin** : déposez-le la veille avant 19 heures. Nuit d'arrivée à 10 €.
+- **Vol l'après-midi** : déposez-le le jour même en matinée, puis filez vers l'aéroport. Comptez {min} de route, et une marge pour les bouchons de la D113.
+- **Retour avant 17 h** : vous pouvez le reprendre le soir même.
+- **Retour tardif** : il finit sa nuit, vous venez le lendemain matin, 10 € de plus.
+
+Un vol annulé, une correspondance ratée ? Un message suffit, il reste.
+
+## Équipes de nuit, déplacements, missions
+
+Pour ceux qui enchaînent quatre nuits à l'atelier ou une semaine de déplacement, le plus simple est un séjour court et régulier. Le chien garde le même rythme, vous rentrez dormir sans l'entendre gratter. Quatre nuits : 95 €.
+
+! IMG_1146 | Portrait d'un chien de berger au masque clair, assis sur une terrasse | Lui n'a jamais raté un embarquement.
+
+## À Marignane avec un chien
+
+La plage du Jaï tolère les chiens en laisse sur ses parties non surveillées, en dehors de juillet et août. Le sentier des Paluns, au bord de l'étang de Bolmon, se fait en laisse à cause des oiseaux. La colline Notre-Dame, courte et dégagée, convient pour un aller-retour avant le travail.
+
+Au sujet du bruit : un chien né ici ne lève plus la tête au passage d'un avion. Un chien arrivé récemment peut mettre un mois à s'y faire. La pension, elle, est dans un quartier calme.
+
+## Et le chat ?
+
+Il reste à Marignane, dans son appartement ou sa maison. Le passage est à {chat}, deux passages à {chat2}, route comprise. À {km}, il faut le reconnaître, un voisin attentif coûte moins cher pour un week-end. Pour dix jours, un professionnel assuré vous évite de devoir un service.
+
+?? Y a-t-il un train entre Miramas et l'aéroport ?
+Oui, jusqu'à la gare de Vitrolles-Aéroport, en une vingtaine de minutes, puis une navette. Vérifiez les horaires, il y a peu de trains tôt le matin.
+
+?? Et si mon planning tombe la veille pour le lendemain ?
+Appelez. S'il connaît déjà la maison et qu'une place est libre, c'est oui.
+
+?? Prenez-vous les chiens de Gignac et des Pennes ?
+Oui, dans les mêmes conditions. Il faut cinq à dix minutes de plus par la route.

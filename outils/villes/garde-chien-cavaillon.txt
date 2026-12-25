@@ -1,0 +1,48 @@
+ville: Cavaillon
+genre: chien
+titre: Pension pour chien près de Cavaillon, au sud du Luberon
+desc: Pension familiale à {min} de Cavaillon par l'A7 : maison sans box, 2 000 m² clos, 25 € la nuit. Venir en voiture ou en train, horaires, prix d'une semaine.
+h1: Pension pour chien près de Cavaillon
+chapo: Le Luberon a ses propres pensions, et certaines sont très bien. La nôtre s'adresse à ceux qui descendent vers la mer, prennent un avion à Marignane, ou cherchent une vraie maison plutôt qu'un box.
+service: Pension pour chien
+visites: non
+note: Par l'A7 et l'A54, avec péage. Le train direct depuis Cavaillon arrive en gare de Miramas.
+avis: sky
+---
+## Sur votre route, pas à côté
+
+Cavaillon, Orgon, Sénas, Salon, Miramas : l'axe est droit. En partant pour l'aéroport, pour Marseille ou pour l'Espagne, le crochet est minime. Déposez-le à l'aller entre 8 heures et midi, ou après 13 h 30.
+
+Le train est une autre solution. La ligne qui suit la Durance passe par Cavaillon et Salon avant de s'arrêter à Miramas. Nous venons le prendre devant la gare, sans supplément. Prévoyez sa muselière et son billet.
+
+## Une semaine, deux semaines, tout l'été
+
+- Sept nuits : 170 €.
+- Quatorze nuits : 345 €.
+- Vingt et une nuits : 520 €.
+
+Ces montants supposent une arrivée l'après-midi et un départ le matin, la combinaison la plus économique. Si vous arrivez le matin, la première journée compte en entier, à 25 €.
+
+! IMG_1080 | Deux chiens à l'ombre d'une haie, sur une grande pelouse vide | Au soleil ou à l'ombre ? Ils ont choisi leur camp.
+
+## Ceux qui se lèvent à trois heures
+
+Au marché de gros, la journée commence quand les autres dorment. Un chien seul de deux heures du matin à midi finit par inverser ses nuits. Si vous avez une semaine chargée, regroupez : du lundi après-midi au vendredi matin, quatre nuits reviennent à 95 €, et vous retrouvez un animal reposé pour le week-end.
+
+## Du Luberon à la Crau : s'acclimater
+
+Chez nous, l'été est sec et le mistral souffle fort. Un chien à poil long s'habitue en deux jours si on lui laisse du calme. Ne le faites pas tondre juste avant : le pelage protège aussi du soleil. Un bon brossage suffit.
+
+La colline Saint-Jacques, votre balade habituelle, a son équivalent ici : Miramas-le-Vieux, son sentier et ses oliviers. Il ne sera pas dépaysé.
+
+?? L'essai de 24 heures m'oblige à faire la route deux fois, non ?
+Vous avez le choix. Un essai un week-end, ou un entretien en vidéo puis un séjour dont le premier jour sert de test.
+
+?? Vous déplacez-vous jusqu'à Cavaillon ?
+Pour amener ou ramener un chien, oui : {chercher}. Pour des visites quotidiennes, non, c'est trop loin pour être honnête.
+
+?? Quels chiens refusez-vous ?
+Ceux qui attaquent leurs semblables, et ceux qui ne sont pas vaccinés. La race, seule, ne nous dit rien.
+
+?? Comment réserver ?
+En ligne, avec vos dates : le prix s'affiche avant l'envoi. Vous recevez une réponse sous vingt-quatre heures.

@@ -1,0 +1,45 @@
+ville: Saint-Martin-de-Crau
+genre: mixte
+titre: Garde de chien et chat à Saint-Martin-de-Crau
+desc: Berger, patou, chien de garde : à Saint-Martin-de-Crau, les grands gabarits aussi ont droit aux vacances. Pension à {min} par la D113, chat à domicile {chat}.
+h1: Garde de chien et de chat à Saint-Martin-de-Crau
+chapo: La Crau, c'est du foin, du vent et des troupeaux. Les chiens d'ici sont souvent grands, costauds, et habitués à dehors. Ils ont leur place chez nous, à {min} par la D113, puis la route d'Istres.
+service: Pension et visites à domicile
+avis: dryd
+---
+## Un grand chien, qu'est-ce que cela change ?
+
+Pour le prix : rien. Vingt-cinq euros la nuit, qu'il pèse trois kilos ou cinquante. Pour l'organisation, quelques détails.
+
+- **La ration.** Un chien de quarante kilos mange près de trois kilos de croquettes par semaine. Pesez avant de partir, un sac entamé trompe toujours.
+- **Le couchage.** Un tapis épais évite les cals aux coudes. Apportez le sien.
+- **Le jeu.** Un molosse de deux ans n'a pas conscience de son poids. Nous le faisons jouer avec des chiens de son format.
+- **L'estomac.** Pas de course dans l'heure qui suit le repas : chez les grandes races, la torsion d'estomac est une urgence vitale.
+
+## Chien de troupeau, chien de garde
+
+Un berger qui travaille toute l'année vit mal l'oisiveté. Il regroupe les autres chiens, il surveille le portail. Ce n'est pas un défaut, mais il lui faut des tâches : rapporter, chercher, attendre un signal. Un chien de protection, lui, défend un lieu ou un troupeau. Avec lui, l'essai de 24 heures est indispensable, et la réponse peut être non.
+
+! IMG_1191 | Deux bergers belges assis à distance l'un de l'autre, attentifs | Deux gardiens, une pelouse, un accord.
+
+## Sortir en Crau
+
+L'étang des Aulnes et ses grands arbres offrent la meilleure ombre du secteur. Dans la réserve des Coussouls, les chiens ne sont pas admis sur le sentier de Peau de Meau : les oiseaux nichent au sol, sous leurs pattes. Ailleurs, la laisse s'impose dès qu'un troupeau est en vue. Un chien qui veut seulement jouer peut faire courir une brebis jusqu'à l'épuisement.
+
+Le mistral compte aussi. Il assèche les yeux et projette du sable ; un rinçage au sérum physiologique suffit.
+
+## Le chat, les poules, et le trajet
+
+Une visite à Saint-Martin revient à {chat} pour un chat, à cause des {km} de route. Dès que vous ajoutez les poules, l'écart est faible : {=25;r10} pour les deux. Pour plus de trois jours, demandez-nous un devis qui combine la pension du chien et ces passages.
+
+?? Mon chien vit au bout d'une chaîne la nuit, saura-t-il dormir dedans ?
+Laissez-lui une soirée. L'odeur de la cuisine et un tapis règlent souvent la question avant minuit. Et l'attache à la chaîne, en France, est encadrée par des règles strictes : profitez-en pour changer.
+
+?? Les chiens de catégorie 2 sont-ils admis ?
+Appelez-nous avant de réserver. Permis de détention, assurance et muselière sont obligatoires, et la décision dépend du groupe déjà présent.
+
+?? Faites-vous le trajet jusqu'à Saint-Martin ?
+Oui, {chercher} pour venir le prendre ou vous le ramener.
+
+?? Puis-je le laisser pendant la fenaison ?
+Oui. De mai à septembre, prévenez-nous dès que vous connaissez vos dates de coupe, même approximatives.

@@ -1,0 +1,53 @@
+ville: Sausset-les-Pins
+zone: la Côte Bleue
+lieu: sur la Côte Bleue
+communes: Châteauneuf-les-Martigues, Sausset-les-Pins, Carry-le-Rouet, Ensuès-la-Redonne, Le Rove
+genre: chien
+titre: Garde de chien sur la Côte Bleue : Carry, Sausset, Ensuès
+desc: Plages fermées aux chiens l'été, criques, plongée, train : sur la Côte Bleue, quand faire garder son chien et combien cela coûte. Pension sans box, 25 € la nuit.
+h1: Garde de chien sur la Côte Bleue
+chapo: Carry, Sausset, La Redonne, Niolon : la mer est à deux minutes, et le chien n'y a pas droit au moment où il en aurait le plus envie. Quarante minutes plus au nord, il a le droit de tout faire, ou presque.
+service: Pension et garderie pour chien
+visites: non
+note: Distance prise depuis Sausset-les-Pins, par Martigues et Istres.
+avis: ferit
+---
+## L'année d'un chien sur la côte
+
+**De janvier à mars.** Les plages sont vides. Les oursinades attirent du monde le dimanche : attention aux coquilles jetées, une épine dans un coussinet se retire chez le vétérinaire.
+
+**D'avril à juin.** La meilleure saison. À Sausset, la commune tolère les chiens hors période estivale ; vérifiez les panneaux, car les dates varient d'une plage à l'autre.
+
+**En juillet et août.** Presque tout ferme : plages surveillées, puis massif, dès que le vent se lève. C'est là que la garderie à 20 € ou une semaine à 170 € prennent leur sens.
+
+**De septembre à décembre.** L'eau est encore bonne, les criques se vident. La chasse ouvre dans les vallons, sortez-le attaché.
+
+## La route, commune par commune
+
+{{table}}
+
+Le train de la Côte Bleue longe la mer jusqu'à Port-de-Bouc et Miramas, avec peu de passages par jour. Si vous arrivez par le rail, nous vous retrouvons à la gare, sans supplément.
+
+! lieu-etang-de-berre | L'étang de Berre au petit matin, vu depuis la rive nord | Pas la mer, mais presque. L'étang de Berre, côté pension.
+
+## Criques, rochers et accidents
+
+Les sentiers du littoral sont étroits, avec du vide. Un chien qui poursuit un goéland ne voit pas le bord. Gardez une laisse courte sur les portions rocheuses entre Niolon et Méjean, et emportez de l'eau : il n'y en a nulle part.
+
+Le rocher coupe aussi. Prévoyez une bande et une chaussette dans le sac. Si la plaie s'ouvre quand il marche, il faut des points.
+
+## Plongeurs, plaisanciers, habitants
+
+Une sortie en bateau dure une demi-journée : 10 € de garderie, si vous êtes prêt à faire la route. Pour un vrai départ, la distance s'amortit dès la deuxième nuit. Un week-end du vendredi soir au dimanche matin revient à 45 €. Le dimanche soir, les retours sur l'A55 sont longs : reprenez-le plutôt le lundi matin, 70 € en tout.
+
+?? Existe-t-il plus près de chez nous ?
+Sans doute, chez des particuliers. Demandez-leur s'ils sont déclarés et assurés, et où dort l'animal.
+
+?? Faites-vous le déplacement ?
+Pour transporter un chien, oui : {chercher} depuis Sausset. Pour une visite quotidienne, non.
+
+?? Mon chien a de l'arthrose, la mer lui fait-elle du bien ?
+Nager soulage souvent les articulations, dans une eau calme et tempérée. Le sable mou, au contraire, fatigue. Demandez l'avis de votre vétérinaire.
+
+?? Que faire des chats de la maison ?
+À cette distance, une voisine sera plus utile que nous. Pour un long séjour, parlons-en, nous vous dirons si cela a du sens.

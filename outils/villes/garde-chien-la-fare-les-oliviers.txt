@@ -1,0 +1,46 @@
+ville: La Fare-les-Oliviers
+genre: mixte
+titre: La Fare-les-Oliviers : garde de chien âgé, de chat, visites
+desc: Votre vieux chien supporterait-il la pension ? À La Fare-les-Oliviers, nous comparons avec vous : visite à domicile {chien}, pension 25 €, chat {chat}.
+h1: Garde de chien et de chat à La Fare-les-Oliviers
+chapo: Il a douze ans, il entend moins bien, il dort sous l'olivier. Faut-il l'emmener quelque part ou faire venir quelqu'un ? Tous les maîtres de vieux chiens se posent la question. Voici comment y répondre.
+service: Pension et visites à domicile
+avis: lachaud
+---
+## Cinq questions pour choisir
+
+1. **Se lève-t-il la nuit ?** Si oui, il faut quelqu'un sur place : la pension.
+2. **Mange-t-il quand il est seul ?** Sinon, il a besoin de compagnie : la pension aussi.
+3. **Glisse-t-il sur le carrelage, craint-il les marches ?** Chez lui, il connaît chaque piège : la visite.
+4. **Les jeunes chiens l'agacent-ils ?** La visite, sans hésiter.
+5. **Combien de temps partez-vous ?** Au-delà de trois jours, la solitude pèse plus que le changement.
+
+Trois réponses du même côté, et la décision est prise. Un doute ? Faites l'essai de 24 heures, à 25 €. Il dira ce qu'aucun questionnaire ne dit.
+
+## Ce que cela coûte depuis La Fare
+
+En visites, un passage revient à {chien}, deux passages à {chien2} : notre trajet, {km} par la D10, ne se compte qu'une fois par jour. En pension, la nuit est à 25 €, et une semaine de l'après-midi au matin fait 170 €. Le chat, lui, reste toujours chez vous : {chat} la visite.
+
+! IMG_1078 | Vue large du terrain clos de la pension, en herbe | De l'herbe et du plat : les genoux des anciens disent merci.
+
+## Soigner un senior pendant votre absence
+
+Comprimés pour l'arthrose, gouttes, régime mixé : nous suivons l'ordonnance à la lettre. Nous le sortons plus souvent et moins longtemps, nous levons la gamelle s'il a mal au cou, et nous glissons un tapis là où il se couche. Vous êtes informé de ce qu'il a mangé, bu, et de sa façon de marcher.
+
+Préparez trois choses : l'ordonnance, une avance de médicaments et l'accord pour consulter votre vétérinaire si nous ne pouvons pas vous joindre.
+
+## Les coteaux et la saison de chasse
+
+Des oliviers, des vignes, l'Arc en contrebas : les chemins de La Fare sont doux pour un vieux chien. De la mi-septembre à la fin février, la chasse est ouverte certains jours. Un gilet orange coûte une dizaine d'euros, la laisse ne coûte rien, et un chien sourd ne reviendra pas à l'appel. Pendant la récolte des olives, en novembre, tenez-le loin des filets : il s'y prend les griffes.
+
+?? Il est aveugle, le gardez-vous ?
+Oui, plutôt chez vous. Un chien aveugle mémorise sa maison, et la nôtre lui demanderait des efforts inutiles.
+
+?? Est-il possible de dormir chez nous ?
+Non, nous ne proposons pas de nuit à votre domicile. Les chiens de la pension comptent sur nous.
+
+?? Jusqu'à combien de passages par jour ?
+Trois. Pour un senior sous traitement, deux suffisent presque toujours.
+
+?? Que se passe-t-il s'il meurt pendant mon absence ?
+Nous vous appelons, à n'importe quelle heure, et le vétérinaire le prend en charge selon vos souhaits. C'est rare, mais mieux vaut en parler avant pour un très vieux chien.

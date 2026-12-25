@@ -1,0 +1,47 @@
+ville: Port-Saint-Louis-du-Rhône
+genre: mixte
+titre: Garde de chien à Port-Saint-Louis-du-Rhône : plage, bateau
+desc: Plages ouvertes aux chiens, sable, moustiques, départs en mer : à Port-Saint-Louis-du-Rhône, ce qu'il faut savoir, et une pension à {min} pour 25 € la nuit.
+h1: Garde de chien à Port-Saint-Louis-du-Rhône
+chapo: C'est l'une des rares communes de la côte où un chien peut courir sur le sable presque toute l'année. Il ne lui manque qu'un point de chute quand vous prenez la mer sans lui.
+service: Pension et visites à domicile
+avis: rebecca
+---
+## La plage, le grand luxe
+
+Napoléon, Olga, Carteau : les chiens y sont acceptés, sauf dans la zone surveillée de Napoléon en saison. C'est rare, et cela tient au bon comportement de chacun. Relisez tout de même l'arrêté affiché à l'entrée, il peut changer d'un été à l'autre.
+
+- Ramassez, même loin des serviettes.
+- Tenez-le en laisse près des kitesurfs : une aile qui claque ou une ligne tendue peuvent le blesser.
+- Interdisez-lui les poissons morts et les seiches échouées, qui rendent vraiment malade.
+- Vérifiez ses pattes : coquilles, hameçons et goudron sont les trois ennuis du bord de mer.
+
+Au retour, eau douce, oreilles sèches, et un long sommeil.
+
+## Vous partez en mer, il reste à terre
+
+Un week-end de pêche, une croisière côtière, un convoyage de trois semaines : tous les chiens n'ont pas le pied marin. Le mal de mer existe chez eux aussi, avec de la bave, des tremblements, et parfois une panique dangereuse à bord.
+
+Déposez-le avant de larguer les amarres. Un week-end coûte 45 €, une semaine 170 €, trois semaines 520 €. Si la météo vous retient au port d'en face, il attend avec les autres, et vous nous dites quand vous rentrez.
+
+! IMG_1077 | Deux chiens de taille moyenne dans l'eau d'un canal bordé de terre | Faute de mer, ils ont adopté le canal.
+
+## Moustiques : prenez-les au sérieux
+
+Entre le Rhône et la Camargue, ils sont là d'avril à novembre. Chez le chien, ils peuvent transmettre le ver du cœur, qui se soigne mal et se prévient bien : un comprimé par mois ou une injection par an, sur ordonnance. Demandez aussi une protection contre les phlébotomes. Un chien qui dort dedans, la nuit, est nettement moins piqué.
+
+## Le trajet et le chat
+
+Par Fos et la N569, il faut {min} pour faire {km}. Nous pouvons nous déplacer pour prendre votre chien, à {chercher} le trajet. Pour un chat qui reste à l'appartement ou au mas, comptez {chat} la visite. À ce prix, deux passages dans la même journée ({chat2}) valent mieux qu'un seul très rapide.
+
+?? Mon chien boit de l'eau de mer, que faire ?
+Proposez-lui de l'eau douce avant, pendant et après. S'il vomit ou titube, voyez un vétérinaire le jour même.
+
+?? Nous sommes en camping-car, pouvez-vous le garder deux jours ?
+Oui, avec son carnet de santé. Deux jours permettent de visiter Arles et la Camargue sans le laisser au soleil.
+
+?? Peut-il venir sur la plage pendant son séjour chez vous ?
+Non, nous restons autour de Miramas. Il a de l'herbe, de l'ombre et de quoi se tremper.
+
+?? Il a peur des coups de vent.
+Le mistral souffle aussi à Miramas. À l'intérieur, avec du monde, il s'en occupe beaucoup moins.

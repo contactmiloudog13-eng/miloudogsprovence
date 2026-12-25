@@ -1,0 +1,46 @@
+ville: Rognac
+genre: mixte
+titre: Garde de chien à Rognac, avec ou sans voiture
+desc: De Rognac à la pension, {min} par la route, ou le TER jusqu'à Miramas. Chien 25 € la nuit, chat à domicile {chat}. Comment organiser une garde sans voiture.
+h1: Garde de chien et de chat à Rognac
+chapo: Pas de voiture, ou une seule pour deux ? À Rognac, la ligne de train qui longe l'étang s'arrête aussi à Miramas. C'est une façon simple d'amener votre chien, et peu de gens y pensent.
+service: Pension et visites à domicile
+avis: elianeope
+---
+## Venir en train avec son chien
+
+Les TER de la ligne Marseille-Miramas desservent Rognac, Berre et Saint-Chamas avant d'arriver chez nous. Un petit chien voyage dans un sac. Un grand doit être en laisse, avec une muselière, et avoir son propre billet. Évitez les trains de 17 heures, bondés, qui stressent tout le monde.
+
+À la gare de Miramas, vous n'avez pas à finir à pied : dans la commune, notre déplacement est offert. Prévenez-nous de l'heure d'arrivée, nous venons vous retrouver devant la gare. Au retour, c'est la même chose dans l'autre sens.
+
+## Venir en voiture
+
+Par la D113 puis la D10, il y a {km}. Le matin, le trafic va vers Marseille et Vitrolles, donc dans l'autre sens : la route est souvent dégagée. Vous pouvez aussi nous laisser faire le trajet, pour {chercher}.
+
+## Ce qui vaut la peine depuis Rognac
+
+- **Deux nuits et plus** : la pension, sans hésiter. 45 € le week-end, du vendredi soir au dimanche matin.
+- **Une journée** : la garderie à 20 €, si vous passez par Berre ou Miramas.
+- **Un chat** : la visite à {chat}, ou deux dans la journée à {chat2}. Pour une absence courte, demandez d'abord à un voisin, le trajet pèse dans ce prix.
+
+! IMG_1191 | Deux malinois aux aguets devant une haie, assis dans l'herbe sèche | Surveillance du portail, équipe de l'après-midi.
+
+## Balades : l'étang en bas, le plateau en haut
+
+Aux Barjaquets et au bord de l'eau, le terrain est plat, idéal pour un chien qui reprend l'exercice. Au-dessus, vers le plateau de l'Arbois, le paysage change : garrigue, pierres et grand vent. Le sol y est coupant et l'eau absente, prenez une gourde pour deux. Un jour rouge sur la carte des massifs, on reste en bas.
+
+## Un avis qui parle de cela
+
+Laisser son chien trois jours pour la première fois, c'est surtout attendre des nouvelles. Nous en envoyons tous les jours, sans que vous ayez à demander.
+
+?? Le prix est-il le même si je viens en train ?
+Oui. Le trajet entre la gare et la pension ne s'ajoute pas.
+
+?? Et si mon train a du retard ?
+Envoyez un message. Nous fermons à 19 heures ; au-delà, il dort ici et vous revenez le lendemain matin.
+
+?? Peut-on rencontrer Lilou avant ?
+Oui, à Miramas, ou en visio le soir. Pour un chien, les 24 heures d'essai restent la meilleure rencontre.
+
+?? Mon chien n'a jamais porté de muselière.
+Habituez-le chez vous une semaine avant, en y glissant une friandise. Une muselière panier lui permet de haleter et de boire.

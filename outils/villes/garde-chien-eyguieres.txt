@@ -1,0 +1,47 @@
+ville: Eyguières
+genre: mixte
+titre: Garde de chien à Eyguières : pension pour chien sportif
+desc: Canicross, rando aux Opies, jeune chien infatigable : à {min} d'Eyguières, une pension où il se dépense vraiment. 25 € la nuit, visites pour chat dès {chat}.
+h1: Garde de chien à Eyguières pour ceux qui ne tiennent pas en place
+chapo: Un chien qui monte aux Opies le dimanche ne se contente pas d'un tour de pâté de maisons quand vous partez. Chez nous, à {min} au sud, il court en liberté le matin et récupère l'après-midi.
+service: Pension et visites à domicile
+avis: dryd
+---
+## Fatiguer un chien sportif sans l'abîmer
+
+La distance ne fait pas tout. Un border collie ou un malinois peut courir vingt kilomètres et rester surexcité le soir. Ce qui l'apaise, c'est l'alternance.
+
+- **Courir** avec d'autres chiens, par séquences de dix minutes.
+- **Chercher** : croquettes dans l'herbe, objet caché, piste courte.
+- **Attendre** : apprendre à se poser pendant que les autres jouent.
+- **Dormir** une bonne partie de la journée, sans être réveillé.
+
+S'il s'entraîne pour le canicross, dites-nous où il en est. Après une blessure, au contraire, demandez du calme : nous limitons les jeux et rien ne presse.
+
+## La sortie du samedi
+
+Chaque samedi, cinq chiens au maximum partent marcher deux heures autour de Miramas. La journée complète coûte 35 €, garderie comprise. C'est une bonne façon de faire connaissance avant de grandes vacances. Tout est expliqué sur la page [Forfait Évasion](forfait-evasion.html).
+
+! IMG_1079 | La pelouse de la pension, un palmier et de grands arbres au fond | Le stade, en quelque sorte.
+
+## Eyguières et les Alpilles, avec un chien
+
+Le massif commence au bout de la rue, c'est le luxe d'Eyguières. Les Opies offrent la plus belle vue, avec un sol qui coupe : contrôlez les coussinets en rentrant. Vers Roquemartine, des troupeaux pâturent une bonne partie de l'année, avec parfois un patou qui prend son travail au sérieux. Contournez largement, sans courir.
+
+De juin à fin septembre, le préfet peut interdire l'accès au massif du jour au lendemain. Un jour de fermeture peut devenir un jour de garderie, à 20 €.
+
+## Et le chat ?
+
+Il préfère rester. Une visite à Eyguières revient à {chat}, deux visites à {chat2}, notre trajet étant compté une fois. Nous venons aussi à Lamanon, pour un prix voisin.
+
+?? Il tire comme un tracteur, pouvez-vous le promener ?
+Oui. Apportez son harnais plutôt qu'un collier, et dites-nous ce que vous travaillez avec lui.
+
+?? À partir de quel âge le prenez-vous ?
+Dès que ses vaccins sont complets, vers trois à quatre mois. Un chiot dort beaucoup et joue peu, nous adaptons.
+
+?? Que mange-t-il chez vous ?
+Ce que vous apportez. Un chien sportif supporte mal un changement brutal d'aliment, surtout le jour du départ.
+
+?? Le prix augmente-t-il s'il demande plus d'attention ?
+Non, 25 € la nuit pour tous. Une balade individuelle en plus coûte 6 € les trente minutes, si vous la souhaitez.

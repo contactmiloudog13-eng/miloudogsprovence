@@ -1,0 +1,44 @@
+ville: Mallemort
+genre: mixte
+titre: Garde de chien à Mallemort et Pont-Royal, à la journée
+desc: Golf, résidence de vacances, festival : autour de Mallemort et Pont-Royal, confiez votre chien pour 20 € la journée ou 25 € la nuit. Chat sur place {chat}.
+h1: Garde de chien à Mallemort et Pont-Royal
+chapo: On vient à Pont-Royal pour le golf, à La Roque-d'Anthéron pour le piano, à Mallemort pour le calme. Le chien, lui, n'a droit ni au green, ni au concert. Il peut avoir mieux à {min} de là.
+service: Pension, garderie et visites à domicile
+avis: avane
+---
+## Vous êtes en vacances ici
+
+Vous avez loué une semaine, et une ou deux sorties sont impossibles avec lui. Pas besoin d'une pension entière.
+
+**Un parcours de golf ou une visite des Baux.** La garderie, 20 € la journée. Dépose à partir de 8 heures, retour jusqu'à 19 heures.
+
+**Un concert au château de Florans.** Le festival de piano joue le soir, en juillet et en août. Déposez-le en fin d'après-midi, reprenez-le le lendemain matin : 20 € en tout, la nuit d'arrivée à 10 € et la matinée à 10 €.
+
+**Une journée à la mer.** Même tarif, 20 €, et il évite deux heures de voiture sous le soleil.
+
+Pour un premier accueil, prévoyez son carnet de santé et un peu de temps le matin. S'il n'a jamais été gardé, dites-le au moment de réserver.
+
+! IMG_1240 | Un border collie souriant devant deux malinois, sur une dalle de pierre | Les locaux. Ils connaissent les meilleurs coins d'ombre.
+
+## Vous habitez ici à l'année
+
+Pour vos propres congés, le séjour classique s'applique : 45 € le week-end du vendredi soir au dimanche matin, 170 € la semaine. Entre Mallemort, Alleins, Charleval et Vernègues, certaines maisons restent vides une partie de l'année. Si un chat y reste, nous venons le voir : {chat} pour une visite, {chat2} pour deux.
+
+Si vous louez votre logement à des vacanciers, notez notre numéro dans le livret d'accueil. Un hôte avec un chien réserve plus volontiers quand il sait qu'une solution existe.
+
+## Où marcher
+
+Le long du canal, c'est plat et ombragé, mais les berges sont raides : gardez-le attaché. Vers Vernègues et Alleins, les sentiers du massif des Costes admettent les chiens. Les ruines du vieux village donnent une vue immense, à éviter en plein vent.
+
+?? Mon chien loue la maison avec nous et ne connaît personne. Va-t-il être perdu ?
+Moins qu'enfermé dans une location inconnue. Chez nous, il trouve d'autres chiens et une routine en une heure.
+
+?? Peut-on venir le chercher à la résidence ?
+Oui, {chercher} le trajet. La plupart des vacanciers préfèrent faire la route et découvrir Miramas au passage.
+
+?? Quels papiers pour un chien étranger ?
+Le passeport européen avec le vaccin contre la rage, ou le carnet équivalent, et la preuve d'identification.
+
+?? Y a-t-il de la place en août ?
+Parfois, à la journée surtout. L'agenda en ligne affiche les dates complètes.

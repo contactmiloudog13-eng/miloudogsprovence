@@ -1,0 +1,46 @@
+ville: Sénas
+genre: mixte
+titre: Garde de chien et chat à Sénas, pendant la récolte aussi
+desc: Récolte, marchés, départ par l'A7 : à Sénas, votre chien peut attendre au frais. Pension en maison à {min}, 25 € la nuit, visite pour le chat à {chat}.
+h1: Garde de chien et de chat à Sénas
+chapo: D'août à octobre, à Sénas, la journée commence avant le soleil et finit dans un verger. Le chien suit, ou il attend au camion. Il existe une troisième possibilité, à {min} au sud.
+service: Pension et visites à domicile
+avis: rebecca
+---
+## Le chien au verger : le faux bon plan
+
+Il aime vous suivre, c'est vrai. Mais les caisses roulent, les tracteurs reculent, et les produits de traitement restent sur l'herbe qu'il lèche. Le camion fermé chauffe, même vitres entrouvertes. Pour les semaines de pointe, une formule marche bien : trois jours chez nous, deux jours avec vous.
+
+Trois jours, du lundi matin au mercredi soir, reviennent à 75 €. Les nuits sont comprises, et il revient lavé si vous ajoutez [le bain](toilettage-chien.html).
+
+## Partir par l'A7
+
+Si vous montez vers Lyon, nous sommes à l'opposé : amenez-le la veille, vous dormirez mieux. Si vous descendez vers Marseille ou l'Espagne, c'est sur la route. La sortie de Salon est à 17 minutes de la maison.
+
+- Dépose après 13 h 30 : la première nuit est à 10 €.
+- Retour avant midi : la dernière journée est à 10 €.
+- Retour l'après-midi : comptez une journée entière, 25 €.
+
+! IMG_1138 | Trois bergers allongés à l'ombre d'une table de jardin | La pause, ils connaissent aussi.
+
+## Le chat du hangar
+
+Celui-là n'est pas vraiment à vous, mais vous le nourrissez depuis quatre ans. Nous nous en occupons comme d'un chat de salon : eau, croquettes, coup d'œil. Une visite coûte {chat}, une deuxième dans la journée porte le total à {chat2}. Si vous ne l'avez pas encore fait stériliser, une seule portée suffit à remplir le hangar en un an.
+
+## Balades près de la Durance
+
+Les iscles, ces bois au bord de la Durance, sont frais et peu fréquentés. Le niveau de la rivière peut monter vite, même par beau temps, après une manœuvre de barrage : respectez les panneaux et ne laissez pas le chien dans le lit. Les filioles d'irrigation, elles, sont glissantes et profondes. Un chien y entre sans peine et n'en remonte pas toujours.
+
+Nous venons aussi à Orgon, à Lamanon et à Alleins. Les distances figurent sur la page des [communes desservies](zone-desservie.html).
+
+?? Sans voiture, comment faire ?
+Le train de la vallée relie Sénas, Salon et Miramas. Nous venons prendre le chien devant la gare de Miramas, sans supplément.
+
+?? Il a mangé une pomme tombée, est-ce grave ?
+La chair, non. Les pépins en quantité et les fruits fermentés, si. S'il titube, appelez un vétérinaire.
+
+?? Pouvez-vous le garder deux mois, pendant la saison ?
+Pas d'un seul bloc au départ. Commençons par deux semaines, puis un point ensemble. S'il se plaît, on prolonge.
+
+?? Ouvrez-vous le dimanche ?
+Oui, tous les jours, de 8 heures à midi, puis de 13 h 30 à 19 heures.

@@ -1,0 +1,49 @@
+ville: Lambesc
+genre: mixte
+titre: Garde de chien et chat à Lambesc pour voyageurs réguliers
+desc: Quatre voyages par an, une seule adresse : à {min} de Lambesc, votre chien retrouve la même maison à chaque départ. Pension 25 € la nuit, chat à domicile {chat}.
+h1: Garde de chien et de chat à Lambesc, voyage après voyage
+chapo: La première garde est un essai. La troisième, une habitude. À la cinquième, le chien connaît le portail et vous oublie avant que vous ayez redémarré. C'est cette relation que nous proposons aux Lambescains qui voyagent souvent.
+service: Pension et visites à domicile
+avis: snoopy3
+---
+## Une année de voyages, en chiffres
+
+Prenons un couple qui part quatre fois : une semaine en février, dix jours en mai, trois semaines en septembre, un long week-end en novembre.
+
+- Février, sept nuits : 170 €
+- Mai, dix nuits : 245 €
+- Septembre, vingt et une nuits : 520 €
+- Novembre, trois nuits : 70 €
+
+Soit 1 005 € sur l'année pour un chien, au tarif habituel, sans abonnement ni engagement. Et la carte de fidélité, gratuite, offre une demi-journée à la dixième visite.
+
+## Bloquez vos dates en une fois
+
+Dès janvier, envoyez-nous le calendrier complet. Nous réservons la place, sans acompte. Si un voyage tombe à l'eau, vous annulez avant la date et vous ne devez rien. Les clients réguliers sont ainsi servis avant l'affluence de l'été.
+
+Sa fiche reste dans votre espace client : repas, habitudes, traitement. Vous corrigez ce qui a changé, et vous n'avez rien à répéter.
+
+! IMG_1240 | Border collie au premier plan et deux malinois assis sur une terrasse en pierre | Les anciens accueillent toujours les nouveaux au même endroit.
+
+## Le chat, ou les deux
+
+Un chat habitué à vos départs s'organise. Une visite à Lambesc coûte {chat}, deux {chat2}. Si vous avez aussi un chien, la remise de 10 % s'applique à toute la réservation. Pour trois semaines, deux passages par jour ne sont pas du luxe.
+
+Lambesc est à {km} de Miramas, par Pélissanne et Salon. La distance se sent dans le prix de la visite ; elle ne change rien à celui de la pension.
+
+## Marcher près de Lambesc
+
+La chaîne des Côtes, au nord, reste fraîche jusqu'en juin. Les chemins sont larges et les chiens y croisent surtout des chevaux : passez au pas, chien du côté opposé. En plein été, le massif peut fermer selon le vent.
+
+?? Peut-on réserver plusieurs séjours à la fois ?
+Oui. Envoyez toutes vos dates dans un seul message, ou faites une demande en ligne par séjour.
+
+?? Que se passe-t-il si vous êtes en vacances ?
+Nos congés sont indiqués dans l'agenda en ligne. En réservant tôt, vous évitez la surprise.
+
+?? Notre chien prend un traitement à vie.
+Laissez la boîte et l'ordonnance. Nous donnons les comprimés à l'heure habituelle, sans supplément.
+
+?? Le tarif sera-t-il le même l'an prochain ?
+C'est le prix en vigueur à la confirmation qui compte. Une fois confirmé, il ne bouge plus.

@@ -3,7 +3,7 @@ genre: mixte
 titre: Garde de chien et chat à Saint-Mitre-les-Remparts
 desc: Chien qui nage à Varage, chat du village fortifié : à Saint-Mitre-les-Remparts, pension à {min}, visites à domicile dès {chat}, et nos conseils pour l'eau.
 h1: Garde d'animaux à Saint-Mitre-les-Remparts
-chapo: Six étangs, deux plages, un village dans ses remparts : Saint-Mitre est une commune de chiens mouillés et de chats perchés. Nous gardons les uns à la maison et les autres chez vous.
+chapo: Des étangs, deux plages, un village dans ses remparts : Saint-Mitre est une commune de chiens mouillés et de chats perchés. Nous gardons les uns à la maison et les autres chez vous.
 service: Pension et visites à domicile
 avis: ranii
 ---
@@ -27,7 +27,7 @@ Autour du Pourra, de Citis ou d'Engrenier vivent des oiseaux que l'on ne voit pa
 
 La pension demande une demi-heure de route au plus, par Istres. Deux nuits reviennent à 45 €, une semaine à 170 €. Il court sur un terrain fermé, puis il dort à l'intérieur, comme à la maison.
 
-Pour un aller-retour dans la journée, la garderie est à 20 €. Beaucoup la prennent le jour d'un mariage ou d'un déménagement, quand personne n'a le temps de surveiller une porte ouverte.
+Pour un aller-retour dans la journée, la garderie est à 20 €. Elle rend service le jour d'un mariage ou d'un déménagement, quand personne n'a le temps de surveiller une porte ouverte.
 
 ## Un chat dans les remparts
 

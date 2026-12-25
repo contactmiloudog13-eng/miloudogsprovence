@@ -1,0 +1,50 @@
+ville: Velaux
+genre: mixte
+titre: Garde de chien et chat à Velaux : le chien qui a peur
+desc: Orages, coups de fusil, inconnus : à Velaux, faire garder un chien peureux demande de la méthode. Pension en maison à {min}, visites pour chat {chat}.
+h1: Garde de chien et de chat à Velaux
+chapo: Un chien timide ne se confie pas comme un chien jovial. À {min} de Velaux, la maison est calme et le groupe est petit. C'est ce qu'il faut à un animal qui sursaute au moindre bruit, à condition de suivre quelques étapes.
+service: Pension et visites à domicile
+avis: luigi
+---
+## Reconnaître la peur
+
+Il bâille sans avoir sommeil. Il se lèche les babines, détourne la tête, garde la queue basse. Ces signaux passent souvent inaperçus, et l'on croit que le chien « grogne d'un coup ». Notez ce qui les déclenche chez vous : une voix d'homme, un balai, un chien trop direct. Ce petit carnet nous fait gagner deux jours.
+
+## Une arrivée en douceur
+
+**Arrivez en milieu de matinée**, quand la maison est tranquille, pas à 18 heures.
+
+**Personne ne se penche sur lui.** On s'assoit, on parle entre nous, on attend qu'il vienne.
+
+**Un seul chien pour commencer**, le plus posé, puis les autres quand il cherche le contact.
+
+**Un coin à lui**, avec sa couverture. Il peut s'y retirer, et personne ne va le déranger.
+
+La plupart se détendent dans la journée. Quelques-uns non : dans ce cas, nous vous le disons, et la [visite à domicile](garde-chien-domicile.html) prend le relais.
+
+! IMG_1215 | Un petit chien noir aux longues oreilles, assis seul au milieu d'une pelouse | Il a choisi le milieu de la pelouse. Personne n'a discuté.
+
+## Orages et chasse
+
+Le plateau au-dessus de Velaux résonne, entre l'orage d'août et les battues d'octobre. À la maison : volets fermés, radio allumée, et surtout ne le grondez pas. Le consoler n'aggrave pas la peur, contrairement à ce que l'on répète. S'il tremble ou détruit, un vétérinaire peut prescrire un traitement de quelques heures ; nous le donnerons si l'alerte tombe pendant son séjour.
+
+Sur les sentiers vers Roquepertuse ou au bord de l'Arc, un chien peureux garde sa laisse, même parfaitement dressé. Une détonation, et il peut courir plusieurs kilomètres sans se retourner.
+
+## Prix et trajet
+
+La D20 puis la D10 mènent à Miramas en {min}. La nuit coûte 25 €, la semaine 170 €. Si l'essai se passe bien, enchaînez avec un séjour court dans les deux mois, pour qu'il s'en souvienne.
+
+Le chat, souvent le plus inquiet de la maison, reste sur place : {chat} pour une visite, {chat2} pour deux. Il nous boudera un jour, puis il viendra réclamer.
+
+?? Il se sauve dès qu'une porte s'ouvre, est-ce sûr ?
+Le terrain est clos de tous côtés. Dites-le-nous quand même à l'arrivée, et laissez-lui un collier bien ajusté, avec votre numéro.
+
+?? Faut-il lui donner un calmant avant la route ?
+Seulement si votre vétérinaire l'a prescrit. Un essai chez vous, avant, évite les surprises.
+
+?? Mon chien vient d'un refuge, est-ce trop tôt ?
+Attendez deux à trois mois après l'adoption, si vous le pouvez. Il doit d'abord comprendre où est sa maison.
+
+?? Combien de personnes s'occupent de lui ?
+Nous sommes un couple. Il voit les mêmes visages du premier au dernier jour.
