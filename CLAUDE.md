@@ -225,6 +225,32 @@ Une section `#autres-animaux` a été ajoutée à `index.html`.
 **112 combinaisons** (4 nombres de chiens × 4 compositions d'espèces × 7 services)
 sont balayées par `tests/matrice.js` — toutes au vert.
 
+### Comptes, fiches clients et envois (décembre 2026)
+
+Du 5 août à décembre 2026, l'espace client affichait « Chargement… » à la place des
+réservations : deux fonctions avaient été écrites **dans** une balise
+`<script src="…">`, dont le contenu n'est jamais lu. Aucun test n'ouvrait cette page
+avec un compte. Depuis :
+
+- **`tests/test-code.js`** relit toutes les pages en une seconde ; `test-espace.js`
+  ouvre l'espace client et l'application avec un compte ; `test-pannes.js` coupe la
+  base, l'e-mail ou les deux. Ils tournent sur `tests/faux-firebase.js`, une base en
+  mémoire qui applique **les mêmes droits que la vraie** (`droit()`) : à tenir à jour
+  si les règles changent dans Firebase.
+- **Une fiche `clients/<téléphone>` ne s'écrit jamais avec `set()`, toujours avec
+  `update()`** : `set()` effaçait les chiens, les notes et la preuve des CGV. La clé
+  vient de `mdpTelKey()` (06.12…, +33 6 12… → la même).
+- Les animaux d'un compte sont dans `users/{uid}/chiens/{id}`. L'ancien
+  `users/{uid}/chien` n'est plus lu qu'en secours.
+- **Jamais « demande envoyée » sans confirmation** de la base ou de l'e-mail. Sinon :
+  message WhatsApp déjà écrit, téléphone, bouton pour réessayer (`_demandePasPartie`,
+  `evPasPartie`, `pasPartie`). Firebase ne répond jamais sans réseau : toute attente
+  passe par `mdpBorne()` (12 s).
+- La gérance n'est prévenue que par **Web3Forms** (`mdpMail()`), EmailJS n'écrit qu'au
+  client. Site, Forfait Évasion, application et annulations passent tous par là.
+- Un visiteur ne peut lire ni les comptes ni les fiches : pas de contrôle du code
+  parrain à l'écran, la gérance le vérifie.
+
 ### SEO multi-services (octobre 2026)
 
 Problème du client : des demandes pour la pension, presque aucune pour chats,
@@ -354,6 +380,9 @@ node tests/matrice.js               # 112 combinaisons de réservation (0, 1, 2 
 node tests/test-etapes.js           # ordre des étapes, client connu, client connecté
 node tests/test-adresse.js          # 9 façons de donner son adresse
 node tests/test-envoi.js            # ce que reçoivent l'administration et les e-mails
+node tests/test-code.js             # le code de toutes les pages, en une seconde
+node tests/test-espace.js           # espace client et application, avec un compte
+node tests/test-pannes.js           # base ou e-mail en panne (envois | fiches : une partie)
 node tests/a11y-etapes.js           # accessibilité de chaque étape du formulaire
 node tests/a11y.js index.html …     # accessibilité (axe-core)
 node tests/lh.js index.html …       # vitesse, bridage Lighthouse exact

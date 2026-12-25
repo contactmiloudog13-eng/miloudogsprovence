@@ -37,6 +37,9 @@ python3 tests/serveur.py /autre/dossier 8898 &   # une autre version, pour compa
 | `test-etapes.js` | L'ordre du formulaire : séjour et prix, coordonnées, envoi ; client déjà venu, client connecté |
 | `test-adresse.js` | Neuf façons de donner son adresse (visite, transport), services en panne compris |
 | `test-envoi.js` | Ce qu'une demande envoie, comparé à `envoi-reference.json` ; `--ecrire` enregistre une nouvelle référence |
+| `test-pannes.js` | Base ou e-mail en panne, pour le site, le Forfait Évasion et l'application : rien ne se perd, aucun faux « envoyé », aucune fiche client écrasée ; `envois` ou `fiches` pour une seule partie |
+| `test-espace.js` | L'espace client **avec un compte** : réservations, annulation, avis, animaux, profil ; puis les six écrans de l'application |
+| `test-code.js` | Sans navigateur, en une seconde : chaque script se lit, aucun code dans une balise `<script src>`, aucun fichier manquant |
 | `test-visite.js` | Visite à domicile, seule ou combinée avec une pension |
 | `test-mobile.js` | Affichage mobile, débordements, zones tactiles |
 | `test-carnet.js` | Espace client et carnet |
@@ -64,6 +67,10 @@ lancés en parallèle vont quatre fois plus vite.
 `envoi-reference.json` ne doit jamais contenir l'adresse exacte : le dépôt est
 public. `test-envoi.js` la remplace par « (confidentielle) ».
 
+`faux-firebase.js` est une base en mémoire pour les tests : elle garde ce qu'on lui
+écrit et refuse ce que les vraies règles refusent (fonction `droit()`). Un test qui
+accepte tout ne voit pas les fonctions que la vraie base bloque.
+
 ### Qualité mesurée comme Lighthouse
 
 | Script | Ce qu'il mesure |
@@ -87,9 +94,8 @@ deux minutes.
 Trois comportements du site ressemblent à des bugs quand on teste, mais sont
 voulus. Ils sont documentés ici pour ne pas être « corrigés » par erreur.
 
-1. **`goStep(1→2)` est bloqué** tant que la fenêtre « créez un compte » est
-   ouverte. Elle n'apparaît qu'une fois par session.
-   Neutraliser avec `sessionStorage.setItem('mdp_acct','1')`.
+1. **L'étape 2 est sautée** pour un client connecté dont on connaît le téléphone et
+   l'animal. S'il a plus d'animaux que demandé, elle s'affiche pour qu'il choisisse.
 2. **Sans chien**, le bloc « quel service » est masqué et la visite à domicile
    est activée d'office. Les services réservés au chien sont alors sans objet.
 3. **`toggleAnimal(k, on)` exige son second argument.** Appelée sans lui, elle
