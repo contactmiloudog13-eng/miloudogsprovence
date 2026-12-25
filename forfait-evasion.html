@@ -853,7 +853,7 @@
       <details><summary>Mon chien est âgé, ou pas très sportif</summary><div class="rep">Dites-le-nous à la réservation. Certains samedis sont volontairement calmes : terrain plat au bord de l'étang, distances courtes, longues pauses. On cale toujours le rythme sur le chien le moins en forme du groupe. En cas de doute médical, demandez l'avis de votre vétérinaire.</div></details>
       <details><summary>Comment se passe le paiement ?</summary><div class="rep">Rien à payer en ligne. On vous confirme la place par téléphone ou WhatsApp, et le règlement se fait le jour de la sortie : espèces, virement ou Wero. Une facture vous est envoyée si vous la demandez.</div></details>
       <details><summary>Je peux annuler ?</summary><div class="rep">Oui, gratuitement jusqu'à 48 h avant — la place repart alors à quelqu'un d'autre. Passé ce délai la sortie reste due, sauf raison médicale justifiée : dans ce cas elle est simplement reportée.</div></details>
-      <details><summary>Et si toutes les places sont prises ?</summary><div class="rep">Inscrivez-vous sur la liste d'attente du samedi concerné : on vous prévient en premier dès qu'une place se libère — ça arrive presque chaque semaine. Vous pouvez aussi réserver directement le samedi suivant.</div></details>
+      <details><summary>Et si toutes les places sont prises ?</summary><div class="rep">Inscrivez-vous sur la liste d'attente du samedi concerné : on vous prévient en premier dès qu'une place se libère. Vous pouvez aussi réserver directement le samedi suivant.</div></details>
     </div>
     <div style="text-align:center;margin-top:36px;">
       <a class="btn-primary" href="#reserver" data-ev="evasion_cta_faq">🎒 Réserver un samedi</a>
@@ -965,6 +965,8 @@ function evProchainsSamedis(n){
   for (var i = 0; i < n; i++) { out.push(evCle(d)); d.setDate(d.getDate() + 7); }
   return out;
 }
+// « 08:00 » → « 8 h », « 09:10 » → « 9 h 10 » (affichage seulement)
+function evH(h){ var p=String(h).split(':'); return p.length<2 ? h : (+p[0])+' h'+(+p[1] ? ' '+p[1] : ''); }
 function evTropTard(cle){
   var p = cle.split('-');
   var depot = new Date(+p[0], +p[1]-1, +p[2], 8, 0, 0);
@@ -1025,20 +1027,22 @@ function evRendreCarte(){
   if (!prochain) {
     dt.textContent = 'Tout est complet 🎉';
     pa.innerHTML = '';
-    no.innerHTML = 'Inscrivez-vous sur la liste d\'attente : une place se libère presque chaque semaine.';
+    no.innerHTML = 'Inscrivez-vous sur la liste d\'attente : vous êtes prévenu en premier si une place se libère.';
     return;
   }
   var p = prochain.cle.split('-'), d = new Date(+p[0], +p[1]-1, +p[2]);
   dt.innerHTML = 'Samedi <span>' + d.getDate() + ' ' + MOIS[d.getMonth()] + '</span>';
   var h = '';
   for (var k = 0; k < prochain.e.total; k++) h += '<div class="ev-pastille' + (k < prochain.e.pris ? ' prise' : '') + '"></div>';
-  pa.innerHTML = h;
-  var txt = prochain.e.reste === prochain.e.total
-    ? 'Les <b>' + prochain.e.total + ' places</b> sont encore libres.'
+  // Personne d'inscrit : on annonce la taille du groupe, pas des places vides
+  var vide = prochain.e.reste === prochain.e.total;
+  pa.innerHTML = vide ? '' : h;
+  var txt = vide
+    ? 'Petit groupe : <b>' + prochain.e.total + ' chiens au plus</b>.'
     : (prochain.e.reste === 1 ? '⚠️ <b>Dernière place disponible !</b>' : 'Il reste <b>' + prochain.e.reste + ' places</b> sur ' + prochain.e.total + '.');
-  no.innerHTML = txt + '<br>Dépôt entre ' + EV.depotDebut + ' et ' + EV.depotFin + ', retour le soir.'
+  no.innerHTML = txt + '<br>Dépôt entre ' + evH(EV.depotDebut) + ' et ' + evH(EV.depotFin) + ', retour le soir.'
     + (prochain.e.lieu ? '<br>📍 ' + prochain.e.lieu : '');
-  if (bs) bs.textContent = prochain.e.reste === 1 ? 'Dernière place samedi !' : ('Il reste ' + prochain.e.reste + ' places samedi');
+  if (bs) bs.textContent = prochain.e.reste === 1 ? 'Dernière place samedi !' : vide ? (prochain.e.total + ' chiens au plus par samedi') : ('Il reste ' + prochain.e.reste + ' places samedi');
 }
 
 // ── Cartes des samedis ────────────────────────────────────────────────────
@@ -1061,6 +1065,7 @@ function evRendreDates(){
     else if (e.etat === 'tard')    { dispo = '<span class="ev-dispo d-warn">Trop tard — appelez-nous</span>'; off = true; }
     else if (e.reste === 1)        { dispo = '<span class="ev-dispo d-warn">🔥 Dernière place</span>'; }
     else if (e.reste <= 2)         { dispo = '<span class="ev-dispo d-warn">Plus que ' + e.reste + ' places</span>'; }
+    else if (e.reste === e.total)  { dispo = '<span class="ev-dispo d-ok">Places disponibles</span>'; }
     else                           { dispo = '<span class="ev-dispo d-ok">' + e.reste + ' places libres</span>'; }
     return '<button type="button" class="ev-date' + (off ? ' off' : '') + (EV_CHOIX === cle ? ' sel' : '') + '" '
       + (off ? 'disabled' : 'onclick="evChoisir(\'' + cle + '\')"') + '>'
@@ -1086,12 +1091,13 @@ function evChoisir(cle){
   document.getElementById('ev-succes').style.display = 'none';
   if (e.etat === 'complet') {
     t.textContent = '⏳ Liste d\'attente — ' + evLisible(cle);
-    s.innerHTML = 'Les ' + e.total + ' places sont prises pour ce samedi. Laissez vos coordonnées : <strong>vous serez appelé en premier</strong> si quelqu\'un se désiste — ça arrive presque chaque semaine.';
+    s.innerHTML = 'Les ' + e.total + ' places sont prises pour ce samedi. Laissez vos coordonnées : <strong>vous serez appelé en premier</strong> si quelqu\'un se désiste.';
     b.textContent = '⏳ M\'inscrire sur la liste d\'attente';
   } else {
     t.textContent = '🎒 Votre place du ' + evLisible(cle);
-    s.innerHTML = 'Dépôt du chien entre <strong>' + EV.depotDebut + ' et ' + EV.depotFin + '</strong>, récupération entre <strong>'
-      + EV.retourDebut + ' et ' + EV.retourFin + '</strong>. Il reste <strong>' + e.reste + ' place' + (e.reste>1?'s':'') + '</strong> sur ' + e.total + '.';
+    s.innerHTML = 'Dépôt du chien entre <strong>' + evH(EV.depotDebut) + ' et ' + evH(EV.depotFin) + '</strong>, récupération entre <strong>'
+      + evH(EV.retourDebut) + ' et ' + evH(EV.retourFin) + '</strong>.'
+      + (e.reste < e.total ? ' Il reste <strong>' + e.reste + ' place' + (e.reste>1?'s':'') + '</strong> sur ' + e.total + '.' : '');
     b.textContent = '🎒 Je réserve la place de mon chien';
   }
   evRecap();
@@ -1111,7 +1117,7 @@ function evRecap(){
     return;
   }
   var total = EV.prix + (nb > 1 ? EV.prixDuo : 0) + (nuit ? EV.prixNuit * nb : 0);
-  box.innerHTML = '<div class="l"><span>' + evLisible(EV_CHOIX) + '</span><span>' + EV.depotDebut + ' → ' + EV.retourFin + '</span></div>'
+  box.innerHTML = '<div class="l"><span>' + evLisible(EV_CHOIX) + '</span><span>' + evH(EV.depotDebut) + ' → ' + evH(EV.retourFin) + '</span></div>'
     + '<div class="l"><span>1er chien — balade + journée</span><span>' + EV.prix + ' €</span></div>'
     + (nb > 1 ? '<div class="l"><span>2ᵉ chien du foyer</span><span>' + EV.prixDuo + ' €</span></div>' : '')
     + (nuit ? '<div class="l"><span>🌙 Nuit à la pension' + (nb>1?' (×'+nb+')':'') + '</span><span>' + (EV.prixNuit*nb) + ' €</span></div>' : '')
@@ -1250,10 +1256,10 @@ function evEnvoyer(ev){
       ? 'Vous êtes sur la <strong>liste d\'attente du ' + evLisible(EV_CHOIX) + '</strong>.<br>'
         + 'On vous appelle en priorité dès qu\'une place se libère — et on vous propose le samedi suivant si rien ne bouge.'
       : '<strong>' + fiche.chien + '</strong> a sa place pour le <strong>' + evLisible(EV_CHOIX) + '</strong>.<br><br>'
-        + 'Vous le déposez à la pension entre <strong>' + EV.depotDebut + ' et ' + EV.depotFin + '</strong>'
+        + 'Vous le déposez à la pension entre <strong>' + evH(EV.depotDebut) + ' et ' + evH(EV.depotFin) + '</strong>'
         + (nuit
             ? ', et vous le récupérez <strong>le lendemain</strong> — il dort sur place.'
-            : ', et vous venez le chercher entre <strong>' + EV.retourDebut + ' et ' + EV.retourFin + '</strong>.')
+            : ', et vous venez le chercher entre <strong>' + evH(EV.retourDebut) + ' et ' + evH(EV.retourFin) + '</strong>.')
         + '<br><br>On vous rappelle au <strong>' + fiche.tel + '</strong> pour confirmer et vous donner l\'adresse exacte. '
         + 'Le règlement de <strong>' + total + ' €</strong> se fait le jour de la sortie.<br>'
         + '<span style="font-size:.86rem;">Pensez à préparer le carnet de vaccination pour la première sortie.</span>';

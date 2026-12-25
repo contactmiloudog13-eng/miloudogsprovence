@@ -22,11 +22,10 @@ function check(nom, ok, detail) {
 
   check('module tarifs-fetes.js chargé', await page.evaluate(() => !!window.MDP_FETES));
 
-  // Remplit l'étape 1
+  // Remplit les coordonnées (étape 2) d'avance
   await page.evaluate(()=>{document.getElementById('prenom').value='Test';});
   await page.evaluate(()=>{document.getElementById('tel').value='0600000000';});
   await page.evaluate(()=>{document.getElementById('chien').value='Rex';});
-  await page.evaluate(() => goStep(2));
   await page.waitForTimeout(300);
 
   // Sélectionne la pension à la nuit
@@ -158,15 +157,15 @@ function check(nom, ok, detail) {
     'parent=' + msg.parent + ', visible=' + msg.visible);
   check('message explicite', /attester|conditions générales/.test(msg.txt), msg.txt.trim());
 
-  // Simule une erreur d'étape 1 d'abord (déplace #error-msg), puis revérifie
-  await page.evaluate(() => { document.getElementById('prenom').value = ''; _validateStep1(); });
+  // Simule une erreur d'étape 2 d'abord (déplace #error-msg), puis revérifie
+  await page.evaluate(() => { document.getElementById('prenom').value = ''; _validateStep2(); });
   const deplace = await page.evaluate(() => document.getElementById('error-msg').parentElement.id);
   await page.evaluate(() => prepareSubmit());
   const rapatrie = await page.evaluate(() => {
     const m = document.getElementById('error-msg');
     return { parent: m.parentElement.id, visible: m.offsetParent !== null };
   });
-  check('#error-msg rapatrié dans l\'étape 3 après une erreur d\'étape 1',
+  check('#error-msg rapatrié dans l\'étape 3 après une erreur d\'étape 2',
     rapatrie.parent === 'step-panel-3' && rapatrie.visible, 'était dans ' + deplace + ' → ' + rapatrie.parent);
 
   await page.evaluate(() => { document.getElementById('cgv-accept').checked = true; document.getElementById('sante-accept').checked = true; });

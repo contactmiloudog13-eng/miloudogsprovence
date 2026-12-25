@@ -20,13 +20,12 @@ function check(n, ok, d) {
   await page.goto(BASE + '/reservation.html', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(1500);
 
-  // Aller à l'étape 2
+  // Coordonnées (étape 2) remplies d'avance ; l'étape 1 est le séjour
   await page.evaluate(() => {
     window.__acctOk = true;
     document.getElementById('prenom').value = 'Marie';
     document.getElementById('tel').value = '0612345678';
     document.getElementById('chien').value = 'Nala';
-    goStep(2);
     const m = document.getElementById('acct-modal'); if (m) m.remove();
   });
   await page.waitForTimeout(400);
@@ -38,7 +37,7 @@ function check(n, ok, d) {
   check('1 chien par défaut', await page.evaluate(() => mdpNbChiens()) === 1);
   check('services chiens visibles', await page.evaluate(() => document.getElementById('svc-chiens').style.display !== 'none'));
   check('Pack Duo absent du DOM', await page.$('[data-pack]') === null);
-  check('lien Forfait Évasion retiré de l\'étape 2', await page.$('#ev-resa-places') === null);
+  check('lien Forfait Évasion retiré de l\'étape 1', await page.$('#ev-resa-places') === null);
   check('Test 24 h présent, Test demi-journée absent',
     await page.evaluate(() => !!document.querySelector('[data-kind="test24"]') && !/Test demi/.test(document.body.innerText)));
 
@@ -191,10 +190,10 @@ function check(n, ok, d) {
     const f = document.getElementById('date-fin'); f.value = '2027-09-13'; f.dispatchEvent(new Event('change'));
     document.getElementById('heure-debut-h').value = '09'; document.getElementById('heure-fin-h').value = '08';
     syncTestPrealable();
-    const o = { visible: document.getElementById('test-prealable').style.display !== 'none', sansDateOk: _validateStep2() === true };
+    const o = { visible: document.getElementById('test-prealable').style.display !== 'none', sansDateOk: _validateStep1() === true };
     const td = document.getElementById('test-date');
-    td.value = '2027-09-12'; majTestPrealable(); o.refuseApres = _validateStep2() === false;
-    td.value = '2027-09-08'; majTestPrealable(); o.accepteAvant = _validateStep2() === true;
+    td.value = '2027-09-12'; majTestPrealable(); o.refuseApres = _validateStep1() === false;
+    td.value = '2027-09-08'; majTestPrealable(); o.accepteAvant = _validateStep1() === true;
     o.total = parseInt((document.getElementById('price-total').innerText.match(/(\d+)\s*€/) || [])[1], 10);
     o.ligne = /Test 24 h avant la garde · 08\/09/.test(document.getElementById('price-detail').innerText.replace(/\s+/g, ' '));
     // Client reconnu comme deja venu -> le test disparait tout seul

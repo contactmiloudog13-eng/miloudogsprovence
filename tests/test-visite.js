@@ -20,7 +20,6 @@ async function etape1(p) {
     document.getElementById('prenom').value = 'Test';
     document.getElementById('tel').value = '0600000000';
     document.getElementById('chien').value = 'Rex';
-    goStep(2);
   });
   await p.waitForTimeout(300);
 }
@@ -67,7 +66,7 @@ async function etape1(p) {
   });
   await p.waitForTimeout(400);
 
-  const passe = await p.evaluate(() => _validateStep2());
+  const passe = await p.evaluate(() => _validateStep1());
   T('« Étape suivante » n\'est plus bloquée', passe === true, passe ? 'validation acceptée' : 'ENCORE BLOQUÉ');
 
   const msg = await p.evaluate(() => {
@@ -93,7 +92,7 @@ async function etape1(p) {
     if (typeof calcPrice === 'function') calcPrice();
   });
   await p.waitForTimeout(400);
-  T('validation acceptée', await p.evaluate(() => _validateStep2()) === true);
+  T('validation acceptée', await p.evaluate(() => _validateStep1()) === true);
   await ctx.close();
 
   // ── Cas voisin : chien en PENSION + chats visités (validation complète) ──
@@ -107,7 +106,7 @@ async function etape1(p) {
     if (!n.classList.contains('active')) toggleTag(n);
   });
   await p.waitForTimeout(400);
-  const sansDates = await p.evaluate(() => _validateStep2());
+  const sansDates = await p.evaluate(() => _validateStep1());
   T('refuse tant que les dates de pension manquent', sansDates === false,
     sansDates ? 'accepté à tort' : 'refusé, comme attendu');
 
@@ -124,7 +123,7 @@ async function etape1(p) {
   });
   await p.waitForTimeout(400);
   T('refuse encore : la visite des chats n\'est pas renseignée',
-    await p.evaluate(() => _validateStep2()) === false,
+    await p.evaluate(() => _validateStep1()) === false,
     await p.evaluate(() => (document.getElementById('error-msg').textContent || '').trim()));
 
   await p.evaluate(() => {
@@ -135,7 +134,7 @@ async function etape1(p) {
     if (typeof calcPrice === 'function') calcPrice();
   });
   await p.waitForTimeout(400);
-  T('accepte une fois séjour ET visite renseignés', await p.evaluate(() => _validateStep2()) === true);
+  T('accepte une fois séjour ET visite renseignés', await p.evaluate(() => _validateStep1()) === true);
   await ctx.close();
 
   // ── Le trou signale : reservation acceptee sans adresse de visite ────────
@@ -157,7 +156,7 @@ async function etape1(p) {
   });
   await p.waitForTimeout(400);
   T('la réservation est refusée (adresse des chats manquante)',
-    await p.evaluate(() => _validateStep2()) === false,
+    await p.evaluate(() => _validateStep1()) === false,
     await p.evaluate(() => (document.getElementById('error-msg').textContent || '').trim()));
   await ctx.close();
 

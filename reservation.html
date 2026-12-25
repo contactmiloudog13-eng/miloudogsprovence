@@ -138,7 +138,7 @@
 .dv-note{padding:7px 0;font-size:.78rem;color:var(--text-muted);line-height:1.5;border-top:1px dashed rgba(123,111,160,.25);}
 .dv-st{display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem;padding:4px 0;color:var(--text-muted);}
 .dv-st b{color:var(--lavande-dark);font-weight:700;}
-.dv-rem b,.dv-rem span{color:#159067;}
+.dv-rem b,.dv-rem span{color:#0d7350;}
 .dv-tl{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);}
 .dv-tv{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:2rem;font-weight:700;color:var(--lavande-dark);line-height:1;}
 @media(max-width:430px){
@@ -148,14 +148,14 @@
 }
 .tp-t{font-size:.92rem;font-weight:800;color:#7a5a1a;margin-bottom:6px;}
 .tp-d{font-size:.84rem;color:#7a5a1a;line-height:1.65;margin-bottom:12px;}
-#test-prealable{background:#FDF3E0;border:1.5px solid var(--soleil);border-radius:14px;padding:16px 18px;margin:2px 0 16px;}
+#test-prealable{background:#FDF3E0;border:1.5px solid var(--soleil);border-radius:14px;padding:16px 18px;margin:14px 0 16px;}
 #test-prealable label{color:#7a5a1a;}
 .tp-deja-l{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:10px 12px;background:rgba(255,255,255,.6);border-radius:10px;cursor:pointer;text-transform:none;letter-spacing:0;}
 .tp-deja-l input{width:17px;height:17px;accent-color:var(--soleil);flex-shrink:0;margin-top:1px;cursor:pointer;}
 .tp-deja-l span{font-size:.82rem;color:#7a5a1a;line-height:1.5;}
 .tp-msg{font-size:.8rem;line-height:1.5;margin-top:2px;min-height:18px;}
 .tp-msg.ko{color:#c0392b;font-weight:700;}
-.tp-msg.ok{color:#159067;font-weight:700;}
+.tp-msg.ok{color:#0d7350;font-weight:700;}
 .opt-titre{font-size:.86rem;font-weight:800;color:var(--lavande-dark);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
 .ev-sam{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1.5px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;margin-bottom:7px;text-transform:none;letter-spacing:0;}
 .ev-sam:has(input:checked){border-color:var(--lavande);background:var(--lavande-light);}
@@ -193,6 +193,27 @@
 .table-wrap{overflow-x:auto;}
 .form-group select:disabled{background:#f0edf8;color:var(--lavande-dark);cursor:not-allowed;opacity:1;}
 
+/* ── PRIX DÈS L'ÉTAPE 1 ── */
+#prix-zone{margin-top:20px;}
+#btn-etape-1{width:100%;}
+#barre-prix{display:none;}
+@media(max-width:760px){
+  /* Rappel du prix, tant que le vrai bouton est plus bas. Il s'efface pendant la
+     saisie d'une adresse, pour ne pas couvrir la liste des propositions. */
+  #barre-prix:not([hidden]){display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(26,22,37,.97);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.28);}
+  #barre-prix span{color:#fff;font-size:.78rem;line-height:1.25;white-space:nowrap;}
+  #barre-prix b{display:block;font-size:1.25rem;}
+  #barre-prix button{flex:1;border:0;border-radius:12px;padding:14px 8px;background:linear-gradient(135deg,#F5C84A,#E8A030);color:#1a0e00;font:800 .92rem 'Lato','Lato secours','Lato Android',sans-serif;cursor:pointer;}
+  body:has(#resa-form input[type=text]:focus) #barre-prix{display:none;}
+  body.barre-prix-on #mdp-btn{bottom:88px;}
+  body.barre-prix-on #mdp-top{bottom:160px;}
+  body.barre-prix-on #mdp-notif,body.barre-prix-on #mdp-box{bottom:158px;}
+}
+.prix-attente{background:var(--lavande-light);border:1.5px dashed var(--lavande);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:.88rem;line-height:1.55;color:var(--lavande-dark);}
+.prix-rien{margin:-8px 0 18px;font-size:.84rem;color:var(--text-muted);text-align:center;}
+#prix-zone:not(.incomplet) .prix-attente,#prix-zone.incomplet #price-box,#prix-zone.incomplet .prix-rien,#step-panel-3 .prix-rien{display:none!important;}
+.prix-rappel{font-size:.92rem;line-height:1.55;color:var(--lavande-dark);margin-bottom:18px;}
+.note-connu{background:#E9F5EC;border:1px solid var(--vert);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:.88rem;line-height:1.5;color:#2f5f35;}
 /* ── STEP PROGRESS ── */
 .step-progress{display:flex;align-items:center;margin-bottom:28px;gap:0;}
 .step-prog-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;}
@@ -247,7 +268,7 @@
   <div class="resa-hero-inner">
     <div class="resa-hero-label">📅 Réservation en ligne</div>
     <h1>Réservez en <em>quelques minutes</em></h1>
-    <p>Le prix s'affiche avant l'envoi · Rien à payer en ligne · Réponse sous 24 h 🐾</p>
+    <p>Votre prix s'affiche tout de suite · Rien à payer en ligne · Réponse sous 24 h 🐾</p>
     <div class="resa-hero-stats">
       <div class="rhs"><strong>24 h</strong><span>Pour répondre</span></div>
       <div class="rhs"><strong>5★</strong><span>89 avis Google</span></div>
@@ -299,17 +320,17 @@
         <div class="step-progress" id="step-progress">
           <div class="step-prog-item active" data-step="1">
             <div class="step-prog-num"><span class="step-prog-num-txt">1</span></div>
-            <div class="step-prog-label">Vos infos</div>
+            <div class="step-prog-label">Dates &amp; prix</div>
           </div>
           <div class="step-prog-line" id="line-1-2"></div>
           <div class="step-prog-item" data-step="2">
             <div class="step-prog-num"><span class="step-prog-num-txt">2</span></div>
-            <div class="step-prog-label">Réservation</div>
+            <div class="step-prog-label">Vos infos</div>
           </div>
           <div class="step-prog-line" id="line-2-3"></div>
           <div class="step-prog-item" data-step="3">
             <div class="step-prog-num"><span class="step-prog-num-txt">3</span></div>
-            <div class="step-prog-label">Confirmation</div>
+            <div class="step-prog-label">Envoi</div>
           </div>
         </div>
 
@@ -329,11 +350,11 @@
           <input type="hidden" id="hidden-userid" value="">
           <input type="hidden" id="hidden-statut" value="invité">
 
-          <!-- ═══ ÉTAPE 1 : Vos informations ═══ -->
+          <!-- ═══ ÉTAPE 1 : Le séjour et son prix ═══ -->
           <div class="step-panel" id="step-panel-1">
-            <p class="step-title">👤 Étape 1 — Vos informations</p>
+            <p class="step-title">📅 Étape 1 — Vos dates et votre prix</p>
 
-            <!-- Bannière client connecté -->
+            <!-- Client connecté : ses coordonnées sont connues, l'étape 2 est sautée -->
             <div id="connected-banner" style="display:none;background:linear-gradient(135deg,var(--lavande-light),#f0ecfb);border:1.5px solid var(--lavande);border-radius:16px;padding:16px 20px;margin-bottom:20px;">
               <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                 <span style="font-size:1.4rem;">👤</span>
@@ -344,38 +365,13 @@
                 <a href="espace-client.html" style="font-size:.78rem;color:var(--lavande);font-weight:700;text-decoration:none;white-space:nowrap;">Modifier ↗</a>
               </div>
             </div>
-
-            <!-- Champs client (masqués si connecté) -->
-            <div id="client-section">
-              <!-- Le compte est proposé, jamais imposé : la fenêtre qui s'ouvrait
-                   ici envoyait les gens s'inscrire au milieu de leur demande. -->
-              <p class="resa-compte">👤 Déjà un compte ? <a href="connexion.html?next=reservation.html" data-ev="resa_compte_connexion">Connectez-vous</a>, tout sera pré-rempli. Sinon continuez : <strong>pas besoin de compte pour réserver.</strong></p>
-              <div class="form-row">
-                <div class="form-group"><label for="prenom">Prénom *</label><input id="prenom" autocomplete="given-name" name="Prénom" type="text" placeholder="Votre prénom"></div>
-                <div class="form-group"><label for="nom">Nom</label><input id="nom" autocomplete="family-name" name="Nom" type="text" placeholder="Votre nom"></div>
-              </div>
-              <div class="form-row">
-                <div class="form-group"><label for="tel">Téléphone *</label><input id="tel" autocomplete="tel" name="Téléphone" type="tel" placeholder="07 00 00 00 00" oninput="validTel(this);verifClientConnu(this.value)"><small id="tel-msg" style="font-size:.78rem;margin-top:4px;display:none;"></small></div>
-                <div class="form-group"><label for="email">Email <span style="font-weight:400;text-transform:none;letter-spacing:0;">(pour recevoir le récapitulatif)</span></label><input id="email" autocomplete="email" name="Email" type="email" placeholder="votre@email.fr"></div>
-              </div>
-              <div class="form-row">
-                <div class="form-group"><label id="chien-label" for="chien">Nom de votre animal *</label><input id="chien" name="Chien" type="text" placeholder="Ex : Rex, Minette…"></div>
-                <div class="form-group"><label for="race">Race</label><input id="race" name="Race" type="text" placeholder="Ex : labrador, chat européen…"></div>
-              </div>
-              <input type="hidden" id="age-chien" name="Âge chien" value="">
-              <input type="hidden" id="poids-chien" name="Poids chien" value="">
-            </div><!-- /client-section -->
-
-            <button type="button" class="step-next-btn" onclick="goStep(2)">Étape suivante →</button>
-          </div>
-
-          <!-- ═══ ÉTAPE 2 : La réservation ═══ -->
-          <div class="step-panel" id="step-panel-2" style="display:none">
-            <p class="step-title">📅 Étape 2 — La réservation</p>
+            <!-- Le compte est proposé, jamais imposé, et avant d'avoir rempli quoi que
+                 ce soit : se connecter recharge la page. -->
+            <p class="resa-compte" id="ligne-compte">👤 Déjà un compte ? <a href="connexion.html?next=reservation.html" data-ev="resa_compte_connexion">Connectez-vous</a>. Sinon continuez : <strong>pas besoin de compte pour réserver.</strong></p>
 
             <!-- ═══ 1. Qui dois-je garder ? ═══ -->
-            <div class="form-group" id="row-animaux">
-              <label>Qui dois-je garder ? *</label>
+            <div class="form-group" id="row-animaux" role="group" aria-labelledby="lbl-animaux">
+              <label id="lbl-animaux">Qui dois-je garder ? *</label>
 
               <div class="an-bloc">
                 <span class="an-bloc-t">🐶 Combien de chiens ?</span>
@@ -396,19 +392,19 @@
             </div>
 
             <!-- ═══ 2. Quel service ? (piloté par les animaux) ═══ -->
-            <div class="form-group" id="row-service">
-              <label>Quel service ? *</label>
+            <div class="form-group" id="row-service" role="group" aria-labelledby="lbl-service">
+              <label id="lbl-service">Quel service ? *</label>
               <div class="svc-groups">
                 <div class="svc-group" id="svc-chiens">
                   <div class="svc-group-title">🐶 Pour votre chien <small>la pension n'accueille que des chiens</small></div>
                   <div class="form-service-tags">
-                    <span class="service-tag" data-kind="pension" data-price="25" data-unit="nuit" onclick="toggleTag(this)">🏠 Pension nuit &amp; journée</span>
-                    <span class="service-tag" data-kind="garderie-jour" data-price="20" data-unit="jour" data-sameday="1" onclick="toggleTag(this)">☀️ Garderie journée</span>
-                    <span class="service-tag" data-kind="garderie-demi" data-price="10" data-unit="jour" data-sameday="1" onclick="toggleTag(this)">🌤️ Garderie demi-journée</span>
-                    <span class="service-tag" data-kind="test24" data-price="25" data-unit="nuit" onclick="toggleTag(this)">🐣 Test 24 h</span>
-                    <span class="service-tag" data-kind="promenade" data-price="15" data-unit="fixe" data-sameday="1" data-duration="60" onclick="toggleTag(this)">🦮 Promenade seule</span>
-                    <span class="service-tag" data-kind="toilettage" data-price="30" data-unit="fixe" data-sameday="1" onclick="toggleTag(this)">🛁 Toilettage seul</span>
-                    <span class="service-tag" data-kind="visite" data-price="15" data-unit="fixe" data-sameday="1" data-visite="1" onclick="toggleTag(this);toggleVisitePanel()">🏡 Visite à domicile</span>
+                    <span class="service-tag" role="button" tabindex="0" aria-pressed="false" data-kind="pension" data-price="25" data-unit="nuit" onclick="toggleTag(this)">🏠 Pension nuit &amp; journée</span>
+                    <span class="service-tag" role="button" tabindex="0" aria-pressed="false" data-kind="garderie-jour" data-price="20" data-unit="jour" data-sameday="1" onclick="toggleTag(this)">☀️ Garderie journée</span>
+                    <span class="service-tag" role="button" tabindex="0" aria-pressed="false" data-kind="garderie-demi" data-price="10" data-unit="jour" data-sameday="1" onclick="toggleTag(this)">🌤️ Garderie demi-journée</span>
+                    <span class="service-tag" role="button" tabindex="0" aria-pressed="false" data-kind="test24" data-price="25" data-unit="nuit" onclick="toggleTag(this)">🐣 Test 24 h</span>
+                    <span class="service-tag" role="button" tabindex="0" aria-pressed="false" data-kind="promenade" data-price="15" data-unit="fixe" data-sameday="1" data-duration="60" onclick="toggleTag(this)">🦮 Promenade seule</span>
+                    <span class="service-tag" role="button" tabindex="0" aria-pressed="false" data-kind="toilettage" data-price="30" data-unit="fixe" data-sameday="1" onclick="toggleTag(this)">🛁 Toilettage seul</span>
+                    <span class="service-tag" role="button" tabindex="0" aria-pressed="false" data-kind="visite" data-price="15" data-unit="fixe" data-sameday="1" data-visite="1" onclick="toggleTag(this);toggleVisitePanel()">🏡 Visite à domicile</span>
                   </div>
                 </div>
                 <!-- Autres espèces : la visite à domicile s'impose, on l'explique -->
@@ -439,12 +435,12 @@
                     <span><b>⬅️ Dépose seule</b><small>Vous nous l'amenez — on le ramène chez vous après la garde</small></span>
                   </label>
                 </div>
-                <label class="addon-flabel">Votre adresse</label>
+                <label class="addon-flabel" for="pickup-addr">Votre adresse</label>
                 <div style="position:relative;">
                   <input id="pickup-addr" class="addon-input" type="text" autocomplete="off" placeholder="Ex : 12 rue des Lilas, 13800 Istres" oninput="pickupAddrInput()">
                   <div id="pickup-suggest" class="addon-suggest"></div>
                 </div>
-                <div id="pickup-result" class="addon-result"></div>
+                <div id="pickup-result" class="addon-result" aria-live="polite"></div>
               </div>
             </div>
 
@@ -453,9 +449,9 @@
               <span class="addon-title">🏡 Visite à domicile</span>
               <span class="addon-sub">Votre animal reste chez lui, je passe m'en occuper : repas, eau fraîche, soins, câlins et un vrai moment ensemble. Chiens, chats, lapins, poules, furets, rongeurs, oiseaux, tortues, poissons… (pas de serpents 🙂)</span>
               <div class="addon-panel" style="border-top:none;padding-top:14px;">
-                <!-- Le choix de l'animal se fait desormais en haut de l'etape 2 : ce
+                <!-- Le choix de l'animal se fait desormais en haut de l'etape 1 : ce
                      select reste dans le DOM (utilise par visiteSetAnimal) mais masque. -->
-                <label class="addon-flabel" id="visite-animal-lbl" style="display:none;">Quel animal dois-je garder ?</label>
+                <label class="addon-flabel" id="visite-animal-lbl" for="visite-animal" style="display:none;">Quel animal dois-je garder ?</label>
                 <select id="visite-animal" class="addon-select" onchange="visiteSetAnimal()" style="margin-bottom:12px;display:none;">
                   <option value="chien">🐶 Chien — dès 15€</option>
                   <option value="chat">🐱 Chat — dès 12€</option>
@@ -475,16 +471,16 @@
                 <!-- Période de la garde à domicile -->
                 <div class="addon-row" id="visite-period-row">
                   <div>
-                    <label class="addon-flabel">Du (1ᵉʳ passage)</label>
+                    <label class="addon-flabel" for="visite-start">Du (1ᵉʳ passage)</label>
                     <input id="visite-start" class="addon-input" type="date" oninput="visiteRecalc()">
                   </div>
                   <div>
-                    <label class="addon-flabel">Au (dernier passage)</label>
+                    <label class="addon-flabel" for="visite-end">Au (dernier passage)</label>
                     <input id="visite-end" class="addon-input" type="date" oninput="visiteRecalc()">
                   </div>
                 </div>
                 <!-- Fréquence des passages -->
-                <label class="addon-flabel">À quelle fréquence dois-je passer ?</label>
+                <label class="addon-flabel" for="visite-freq">À quelle fréquence dois-je passer ?</label>
                 <div class="addon-row">
                   <div>
                     <select id="visite-freq" class="addon-select" onchange="visiteRecalc()">
@@ -495,7 +491,7 @@
                     </select>
                   </div>
                   <div>
-                    <select id="visite-unit" class="addon-select" onchange="visiteRecalc()">
+                    <select id="visite-unit" aria-label="Par jour ou par semaine" class="addon-select" onchange="visiteRecalc()">
                       <option value="jour">par jour</option>
                       <option value="semaine">par semaine</option>
                     </select>
@@ -503,11 +499,11 @@
                 </div>
                 <div id="visite-summary" style="display:none;background:var(--lavande-light);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.85rem;color:var(--lavande-dark);font-weight:700;line-height:1.5;"></div>
                 <div style="position:relative;margin-top:12px;">
-                  <label class="addon-flabel">Adresse où je dois passer</label>
+                  <label class="addon-flabel" for="visite-addr">Adresse où je dois passer</label>
                   <input id="visite-addr" class="addon-input" type="text" autocomplete="off" placeholder="Ex : 5 rue des Écoles, 13300 Salon-de-Provence" oninput="visiteAddrInput()">
                   <div id="visite-suggest" class="addon-suggest"></div>
                 </div>
-                <div id="visite-result" class="addon-result"></div>
+                <div id="visite-result" class="addon-result" aria-live="polite"></div>
               </div>
             </div>
             <!-- Places libres : à voir AVANT de choisir ses dates -->
@@ -528,18 +524,18 @@
               <span class="addon-sub" id="sejour-sous"></span>
               <div class="addon-panel" style="border-top:none;padding-top:14px;">
             <div class="form-row" id="row-date-debut">
-              <div class="form-group"><label>Date *</label><input id="date-debut" name="Date arrivée" type="date" required oninput="calcPrice()"></div>
-              <div class="form-group"><label>Heure d'arrivée *</label><div style="display:flex;gap:8px;">
+              <div class="form-group"><label for="date-debut">Date *</label><input id="date-debut" name="Date arrivée" type="date" required oninput="calcPrice()"></div>
+              <div class="form-group"><label for="heure-debut-h">Heure d'arrivée *</label><div style="display:flex;gap:8px;">
                 <select id="heure-debut-h" name="Heure arrivée H" style="flex:1" required onchange="autoDepart();calcPrice()"><option value="">HH</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option></select>
-                <select id="heure-debut-m" name="Heure arrivée M" style="flex:1" required onchange="autoDepart();calcPrice()"><option value="">MM</option><option selected>00</option><option>15</option><option>30</option><option>45</option></select>
+                <select id="heure-debut-m" name="Heure arrivée M" aria-label="Heure d'arrivée, minutes" style="flex:1" required onchange="autoDepart();calcPrice()"><option value="">MM</option><option selected>00</option><option>15</option><option>30</option><option>45</option></select>
               </div><small style="color:var(--text-muted);font-size:.75rem;">Ouvert 8h–12h et 13h30–19h</small></div>
             </div>
             <div id="row-date-fin" style="display:none">
               <div class="form-row">
-                <div id="col-date-fin" class="form-group"><label>Date de fin *</label><input id="date-fin" name="Date départ" type="date" oninput="calcPrice()"></div>
-                <div class="form-group" id="col-heure-fin"><label id="label-heure-fin">Heure de départ *</label><div style="display:flex;gap:8px;">
+                <div id="col-date-fin" class="form-group"><label for="date-fin">Date de fin *</label><input id="date-fin" name="Date départ" type="date" oninput="calcPrice()"></div>
+                <div class="form-group" id="col-heure-fin"><label id="label-heure-fin" for="heure-fin-h">Heure de départ *</label><div style="display:flex;gap:8px;">
                   <select id="heure-fin-h" name="Heure départ H" style="flex:1" onchange="calcPrice()"><option value="">HH</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option></select>
-                  <select id="heure-fin-m" name="Heure départ M" style="flex:1"><option value="">MM</option><option selected>00</option><option>15</option><option>30</option><option>45</option></select>
+                  <select id="heure-fin-m" name="Heure départ M" aria-label="Heure de départ, minutes" style="flex:1"><option value="">MM</option><option selected>00</option><option>15</option><option>30</option><option>45</option></select>
                 </div><small style="color:var(--text-muted);font-size:.75rem;">Ouvert 8h–12h et 13h30–19h</small></div>
               </div>
               <small id="msg-depart" style="display:none;margin-top:-8px;margin-bottom:14px;background:#FDF3E0;border:1px solid var(--soleil);border-radius:8px;padding:7px 10px;font-size:.78rem;color:#7a5a1a;line-height:1.5;">⏰ <strong>Heure limite de récupération.</strong> Vous pouvez venir avant, mais pas après — merci de respecter ce créneau ❤️</small>
@@ -551,25 +547,27 @@
             <div id="test-prealable" style="display:none;">
               <div class="tp-t" id="tp-titre">🐣 Test 24 h — pour votre chien</div>
               <p class="tp-d">On ne découvre pas un chien le jour où ses maîtres partent. Avant votre première garde, votre chien passe <strong>24 h chez nous</strong> — il visite les lieux, rencontre les autres, et on voit comment il vit la nuit. C’est ce qui fait qu’un séjour se passe bien. Il coûte le prix d’une nuit : <strong id="tp-prix">25€</strong>.</p>
-              <p class="tp-d" style="margin-top:-4px"><strong>Pas encore de date ?</strong> Envoyez quand même votre demande : on vous appelle pour fixer le test ensemble.</p>
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Date du test <span style="font-weight:400;opacity:.75">(si vous la connaissez)</span></label>
-                  <input id="test-date" name="Date du test" type="date" oninput="majTestPrealable()">
-                </div>
-                <div class="form-group">
-                  <label>Heure d’arrivée du test</label>
-                  <div style="display:flex;gap:8px;">
-                    <select id="test-h" style="flex:1" onchange="majTestPrealable()"><option value="">HH</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option></select>
-                    <select id="test-m" style="flex:1" onchange="majTestPrealable()"><option selected>00</option><option>15</option><option>30</option><option>45</option></select>
-                  </div>
-                </div>
-              </div>
-              <div id="test-msg" class="tp-msg"></div>
               <label class="tp-deja-l"><input type="checkbox" id="test-deja" onchange="testDejaFait(this.checked)">
                 <span>Mon chien a <b>déjà fait son test</b> chez vous — inutile d’en refaire un.</span></label>
               <label class="tp-deja-l"><input type="checkbox" id="test-loin" onchange="testLoin(this.checked)">
                 <span><b>J’habite loin</b> (plus de 100 km) ou je suis en vacances ici : on fait connaissance en visio, et les 24 premières heures du séjour servent de test.</span></label>
+              <div id="tp-dates">
+              <p class="tp-d" style="margin-top:12px"><strong>Pas encore de date ?</strong> Envoyez quand même votre demande : on vous appelle pour fixer le test ensemble.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="test-date">Date du test <span style="font-weight:400">(si vous la connaissez)</span></label>
+                  <input id="test-date" name="Date du test" type="date" oninput="majTestPrealable()">
+                </div>
+                <div class="form-group">
+                  <label for="test-h">Heure d’arrivée du test</label>
+                  <div style="display:flex;gap:8px;">
+                    <select id="test-h" style="flex:1" onchange="majTestPrealable()"><option value="">HH</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option></select>
+                    <select id="test-m" aria-label="Heure d'arrivée du test, minutes" style="flex:1" onchange="majTestPrealable()"><option selected>00</option><option>15</option><option>30</option><option>45</option></select>
+                  </div>
+                </div>
+              </div>
+              </div>
+              <div id="test-msg" class="tp-msg"></div>
             </div>
 
             <!-- Balades pendant le séjour (pension) -->
@@ -587,7 +585,7 @@
                   <button type="button" class="bdur-btn active" data-min="30" data-price="6" onclick="baladeSetDur(30)">30 min — 6€</button>
                   <button type="button" class="bdur-btn" data-min="45" data-price="9" onclick="baladeSetDur(45)">45 min — 9€</button>
                 </div>
-                <label class="addon-flabel" style="margin-top:12px;">Combien de balades ?</label>
+                <label class="addon-flabel" style="margin-top:12px;" for="balade-freq">Combien de balades ?</label>
                 <div class="addon-row">
                   <div>
                     <select id="balade-freq" class="addon-select" onchange="calcPrice()">
@@ -598,7 +596,7 @@
                     </select>
                   </div>
                   <div>
-                    <select id="balade-unit" class="addon-select" onchange="calcPrice()">
+                    <select id="balade-unit" aria-label="Par jour ou par semaine" class="addon-select" onchange="calcPrice()">
                       <option value="jour">par jour</option>
                       <option value="semaine">par semaine</option>
                     </select>
@@ -639,23 +637,57 @@
             </div>
 
 
+            <!-- Le prix, dès la première étape. Il est déplacé en tête de l'étape 3
+                 par goStep() : un seul bloc, donc jamais deux prix différents. -->
+            <div id="prix-zone" class="incomplet">
+              <p id="prix-attente" class="prix-attente">💶 Choisissez un service et vos dates : votre prix s'affichera ici.</p>
+              <div id="price-box" style="display:none;background:var(--lavande-light);border:1px solid var(--lavande);border-radius:14px;padding:16px 20px;margin-bottom:18px;font-size:.92rem;color:var(--lavande-dark);">
+                <div id="price-detail" style="line-height:1.8;"></div>
+                <div id="price-total" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;border-top:1.5px solid var(--lavande);padding-top:12px;"></div>
+              </div>
+              <p class="prix-rien">🔒 Rien à payer maintenant : vous réglez à la fin du séjour.</p>
+            </div>
+
+            <button type="button" class="step-next-btn" id="btn-etape-1" onclick="goStep(2)">Étape suivante →</button>
+          </div>
+
+          <!-- ═══ ÉTAPE 2 : Vos informations ═══ -->
+          <div class="step-panel" id="step-panel-2" style="display:none">
+            <p class="step-title">👤 Étape 2 — Vos informations</p>
+            <p id="prix-rappel" class="prix-rappel"></p>
+
+            <!-- Champs client (masqués si connecté) -->
+            <div id="client-section">
+              <div class="form-row">
+                <div class="form-group"><label for="prenom">Prénom *</label><input id="prenom" autocomplete="given-name" name="Prénom" type="text" placeholder="Votre prénom"></div>
+                <div class="form-group"><label for="nom">Nom</label><input id="nom" autocomplete="family-name" name="Nom" type="text" placeholder="Votre nom"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label for="tel">Téléphone *</label><input id="tel" autocomplete="tel" name="Téléphone" type="tel" placeholder="07 00 00 00 00" oninput="validTel(this);verifClientConnu(this.value)"><small id="tel-msg" style="font-size:.78rem;margin-top:4px;display:none;"></small></div>
+                <div class="form-group"><label for="email">Email <span style="font-weight:400;text-transform:none;letter-spacing:0;">(pour recevoir le récapitulatif)</span></label><input id="email" autocomplete="email" name="Email" type="email" placeholder="votre@email.fr"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label id="chien-label" for="chien">Nom de votre animal *</label><input id="chien" name="Chien" type="text" placeholder="Ex : Rex, Minette…"></div>
+                <div class="form-group"><label for="race">Race</label><input id="race" name="Race" type="text" placeholder="Ex : labrador, chat européen…"></div>
+              </div>
+              <input type="hidden" id="age-chien" name="Âge chien" value="">
+              <input type="hidden" id="poids-chien" name="Poids chien" value="">
+            </div><!-- /client-section -->
+
             <div class="step-panel-nav">
               <button type="button" class="step-back-btn" onclick="goStep(1)">← Retour</button>
               <button type="button" class="step-next-btn" onclick="goStep(3)">Étape suivante →</button>
             </div>
           </div>
 
-          <!-- ═══ ÉTAPE 3 : Confirmation ═══ -->
+          <!-- ═══ ÉTAPE 3 : L'envoi ═══ -->
           <div class="step-panel" id="step-panel-3" style="display:none">
-            <p class="step-title">✅ Étape 3 — Finalisation</p>
+            <p class="step-title">✅ Étape 3 — Envoi de votre demande</p>
 
-            <div id="price-box" style="display:none;background:var(--lavande-light);border:1px solid var(--lavande);border-radius:14px;padding:16px 20px;margin-bottom:18px;font-size:.92rem;color:var(--lavande-dark);">
-              <div id="price-detail" style="line-height:1.8;"></div>
-              <div id="price-total" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;border-top:1.5px solid var(--lavande);padding-top:12px;"></div>
-            </div>
-            <div class="form-group"><label>Message</label><textarea id="message" name="Message" placeholder="Ses habitudes, ses allergies, un traitement, ce qui lui fait peur…"></textarea></div>
+            <p id="note-connu" class="note-connu" style="display:none">🐾 On se connaît déjà : pas de nouveau test à prévoir pour votre chien. Le prix est à jour.</p>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" name="Message" placeholder="Ses habitudes, ses allergies, un traitement, ce qui lui fait peur…"></textarea></div>
             <div class="form-group">
-              <label>🎁 Code parrain <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#aaa;">(optionnel)</span></label>
+              <label for="parrainage">🎁 Code parrain <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optionnel)</span></label>
               <input id="parrainage" name="Parrainage" type="text" placeholder="ex : SOPHIE-A3F2" style="text-transform:uppercase;letter-spacing:.08em;" oninput="this.value=this.value.toUpperCase();validateParrainCode(this.value)">
               <div id="parrain-feedback" style="font-size:.78rem;margin-top:6px;min-height:18px;"></div>
               <div style="font-size:.75rem;color:var(--text-muted);margin-top:3px;">Votre ami vous a donné un code ? Entrez-le ici pour lui offrir 10€ de réduction sur sa prochaine garde 🎉</div>
@@ -667,7 +699,7 @@
                 <span class="cgu-req">Obligatoire</span>
                 J'atteste que mon chien est <strong>à jour de ses vaccins</strong>, <strong>identifié</strong>
                 et <strong>traité contre les parasites</strong> (puces, tiques, vers).
-                <span style="display:block;margin-top:5px;opacity:.8;">J'apporterai son carnet de santé le jour du dépôt. 🩺</span>
+                <span style="display:block;margin-top:5px;color:var(--text-muted);">J'apporterai son carnet de santé le jour du dépôt. 🩺</span>
               </label>
             </div>
 
@@ -684,7 +716,7 @@
               <button type="button" class="step-back-btn" onclick="goStep(2)">← Retour</button>
               <button type="button" class="form-submit" id="btn-submit" onclick="submitReservation()" style="flex:1;margin-top:0;">📅 Envoyer ma demande</button>
             </div>
-            <div id="error-msg" style="display:none;background:#fdecea;border:1px solid #c0392b;border-radius:12px;padding:14px;color:#c0392b;font-weight:700;text-align:center;margin-top:12px;font-size:.9rem;"></div>
+            <div id="error-msg" role="alert" style="display:none;background:#fdecea;border:1px solid #c0392b;border-radius:12px;padding:14px;color:#c0392b;font-weight:700;text-align:center;margin-top:12px;font-size:.9rem;"></div>
           </div>
 
         </form>
@@ -694,6 +726,11 @@
   </div>
 </section>
 
+
+<div id="barre-prix" role="region" aria-label="Votre prix" hidden>
+  <span>Votre garde <b id="barre-total"></b></span>
+  <button type="button" onclick="_barreSuivant()">Étape suivante →</button>
+</div>
 
 </main>
 <footer>
@@ -740,32 +777,54 @@ function _resaEv(nom){
 })();
 
 // ── Navigation étapes ─────────────────────────────────────────────────────────
+// 1. le séjour et son prix · 2. les coordonnées · 3. l'envoi.
+// Le prix passe avant les coordonnées : c'est lui que les gens viennent chercher,
+// et ceux qui arrivent du simulateur retrouvent leurs dates tout de suite.
 let _currentStep = 1;
+
+// Client connecté, profil complet : l'étape 2 n'a rien à demander, on la saute.
+function _infosConnues() { return document.getElementById('client-section').style.display === 'none'; }
+
 function goStep(n) {
-  if (n > _currentStep) {
-    if (_currentStep === 1 && !_validateStep1()) return;
-    if (_currentStep === 2 && !_validateStep2()) return;
+  if (_currentStep === 1 && n > 1) {
+    const calculs = _calculsEnCours();
+    if (calculs.length) { _suite = n; _attente(true); calculs.forEach(_chercheAdresse); return; }
   }
-  document.getElementById('step-panel-' + _currentStep).style.display = 'none';
-  document.getElementById('step-panel-' + n).style.display = '';
-  // Progress bar
-  document.querySelectorAll('.step-prog-item').forEach(el => {
-    const s = parseInt(el.dataset.step);
-    el.classList.toggle('active', s === n);
-    el.classList.toggle('done', s < n);
-    const numSpan = el.querySelector('.step-prog-num-txt');
-    if (s < n && numSpan) numSpan.style.display = 'none';
-    if (s >= n && numSpan) numSpan.style.display = '';
-  });
-  const l1 = document.getElementById('line-1-2');
-  const l2 = document.getElementById('line-2-3');
-  if (l1) l1.classList.toggle('done', n > 1);
-  if (l2) l2.classList.toggle('done', n > 2);
+  // En avançant, chaque étape traversée doit être valide : on s'arrête à la
+  // première qui ne l'est pas, avec son message.
+  for (let s = _currentStep; s < n; s++) {
+    if (s === 1 ? _validateStep1() : _validateStep2()) continue;
+    if (s !== _currentStep) _montreEtape(s);
+    return;
+  }
+  if (n === 2 && _infosConnues()) n = _currentStep < 2 ? 3 : 1;
+  _montreEtape(n);
+}
+
+function _montreEtape(n) {
   _currentStep = n;
+  [1, 2, 3].forEach(i => { document.getElementById('step-panel-' + i).style.display = i === n ? '' : 'none'; });
+  _majBarre();
+  // Le bloc de prix suit : au bas de l'étape 1, en tête de l'étape 3
+  const zone = document.getElementById('prix-zone');
+  if (n === 3) document.getElementById('note-connu').after(zone);
+  else document.getElementById('btn-etape-1').before(zone);
   _resaEv('resa_etape_' + n);
   document.getElementById('resa-form').scrollIntoView({behavior:'smooth', block:'start'});
-  // Forcer calcul prix à l'étape 3
-  if (n === 3) calcPrice();
+  calcPrice();
+}
+
+function _majBarre() {
+  document.querySelectorAll('.step-prog-item').forEach(el => {
+    const s = parseInt(el.dataset.step), fait = s < _currentStep || (s === 2 && _infosConnues());
+    el.classList.toggle('active', s === _currentStep);
+    if (s === _currentStep) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
+    el.classList.toggle('done', fait);
+    const num = el.querySelector('.step-prog-num-txt');
+    if (num) num.style.display = fait ? 'none' : '';
+  });
+  document.getElementById('line-1-2').classList.toggle('done', _currentStep > 1);
+  document.getElementById('line-2-3').classList.toggle('done', _currentStep > 2);
 }
 
 // Garde les coordonnées saisies pour pré-remplir l'inscription, proposée APRÈS
@@ -782,12 +841,13 @@ function memoriseCoordonnees(){
     sessionStorage.setItem('mdp_demande', JSON.stringify({
       chiens:mdpNbChiens(),
       test:!!(tb && tb.style.display!=='none' && !window.__testDejaFait),
-      loin:!!window.__testLoin
+      loin:!!window.__testLoin,
+      visite:_visiteSeule()
     }));
   }catch(e){}
 }
 
-function _validateStep1() {
+function _validateStep2() {   // les coordonnées
   if (document.getElementById('client-section').style.display === 'none') return true;
   let err = false;
   ['prenom','tel','chien'].forEach(id => {
@@ -806,13 +866,13 @@ function _validateStep1() {
     msg.textContent = telCourt
       ? '⚠️ Vérifiez votre numéro : c\'est là qu\'on vous confirme la garde.'
       : '⚠️ Merci de remplir votre prénom, votre téléphone et le nom de votre animal.';
-    document.getElementById('step-panel-1').appendChild(msg);
+    document.getElementById('step-panel-2').appendChild(msg);
     setTimeout(() => msg.style.display = 'none', 4000);
   }
   return !err;
 }
 
-function _validateStep2() {
+function _validateStep1() {   // le séjour
   let err = false;
   const services = [...document.querySelectorAll('.service-tag.active')];
   if (!services.length) {
@@ -838,12 +898,12 @@ function _validateStep2() {
     var vErr = false;
     if (!vs.value) { vs.style.borderColor = '#c0392b'; vErr = true; } else vs.style.borderColor = '';
     if (!ve.value || _daysBetween(vs.value, ve.value) < 1) { ve.style.borderColor = '#c0392b'; vErr = true; } else ve.style.borderColor = '';
-    if (!va.value.trim() || window.__visite.km == null) { va.style.borderColor = '#c0392b'; vErr = true; } else va.style.borderColor = '';
+    if (!va.value.trim()) { va.style.borderColor = '#c0392b'; vErr = true; } else va.style.borderColor = '';
     if (vErr || err) {
       const msg = document.getElementById('error-msg');
       msg.style.display = 'block';
-      msg.textContent = err ? '⚠️ Merci de choisir un service.' : '⚠️ Indiquez les dates de début/fin et l\'adresse (attendez le calcul du déplacement).';
-      document.getElementById('step-panel-2').appendChild(msg);
+      msg.textContent = err ? '⚠️ Merci de choisir un service.' : '⚠️ Indiquez la date du premier passage, celle du dernier, et l\'adresse où nous passons.';
+      document.getElementById('step-panel-1').appendChild(msg);
       setTimeout(() => msg.style.display = 'none', 4500);
       return false;
     }
@@ -856,7 +916,7 @@ function _validateStep2() {
   if (window.__congeBlocked) {
     dateEl.style.borderColor = '#c0392b';
     const m = document.getElementById('error-msg');
-    if (m) { m.style.display = 'block'; m.textContent = '🏖️ Nous sommes en congés sur cette période. Merci de choisir d\'autres dates.'; document.getElementById('step-panel-2').appendChild(m); setTimeout(()=>m.style.display='none',4500); }
+    if (m) { m.style.display = 'block'; m.textContent = '🏖️ Nous sommes en congés sur cette période. Merci de choisir d\'autres dates.'; document.getElementById('step-panel-1').appendChild(m); setTimeout(()=>m.style.display='none',4500); }
     return false;
   }
   const hH = document.getElementById('heure-debut-h');
@@ -902,9 +962,18 @@ function _validateStep2() {
       else _ve.style.borderColor = '';
     }
     if (_va) {
-      if (!_va.value.trim() || window.__visite.km == null) { _va.style.borderColor = '#c0392b'; err = true; errVisite = true; }
+      if (!_va.value.trim()) { _va.style.borderColor = '#c0392b'; err = true; errVisite = true; }
       else _va.style.borderColor = '';
     }
+  }
+
+  // Transport coché sans adresse : la demande partait sans qu'on sache où aller
+  let errTransport = false;
+  if (window.__pickup && window.__pickup.active) {
+    const _pa = document.getElementById('pickup-addr');
+    errTransport = !_pa.value.trim();
+    _pa.style.borderColor = errTransport ? '#c0392b' : '';
+    if (errTransport) err = true;
   }
 
   // Test prealable : il reste obligatoire, mais ne bloque plus la demande.
@@ -929,12 +998,14 @@ function _validateStep2() {
       ? '⚠️ La date de fin doit être après la date d\'arrivée. Vérifiez le mois et l\'année.'
       : errTest
       ? '⚠️ La date du test doit être avant votre garde (au plus tard la veille). Ou laissez-la vide : on la fixera ensemble.'
+      : errTransport
+      ? '⚠️ Indiquez votre adresse pour le transport, ou décochez cette option.'
       : errVisite
-      ? '⚠️ Pour la visite à domicile : indiquez les dates et l\'adresse (attendez le calcul du déplacement).'
+      ? '⚠️ Pour la visite à domicile : indiquez la date du premier passage, celle du dernier, et l\'adresse.'
       : errFin
       ? '⚠️ Merci d\'indiquer la date et l\'heure de fin de la garde.'
       : '⚠️ Merci de choisir un service, une date et une heure d\'arrivée.';
-    document.getElementById('step-panel-2').appendChild(msg);
+    document.getElementById('step-panel-1').appendChild(msg);
     setTimeout(() => msg.style.display = 'none', 4000);
   }
   return !err;
@@ -1161,9 +1232,9 @@ window.addEventListener('load', function(){
         window.__clientAddr=parts.join(' ');
         // si une case adresse est déjà cochée et vide → on préremplit + calcule
         var pk=document.getElementById('pickup-addr');
-        if(window.__pickup && window.__pickup.active && pk && !pk.value){ pk.value=window.__clientAddr; pickupGeocode(window.__clientAddr); }
+        if(window.__pickup && window.__pickup.active && pk && !pk.value){ pk.value=window.__clientAddr; pickupGeocode(); }
         var va=document.getElementById('visite-addr');
-        if(window.__visite && window.__visite.active && va && !va.value){ va.value=window.__clientAddr; visiteGeocode(window.__clientAddr); }
+        if(window.__visite && window.__visite.active && va && !va.value){ va.value=window.__clientAddr; visiteGeocode(); }
       }).catch(function(){});
     });
   }catch(e){}
@@ -1176,22 +1247,80 @@ function togglePickup(cb){
   if(cb.checked){
     panel.style.display='block';
     var inp=document.getElementById('pickup-addr');
-    if(!inp.value && window.__clientAddr){ inp.value=window.__clientAddr; pickupGeocode(window.__clientAddr); }
+    if(!inp.value && window.__clientAddr) inp.value=window.__clientAddr;
+    pickupGeocode();   // adresse du compte, ou déjà tapée avant de décocher
   }else{
     panel.style.display='none';
-    window.__pickup.price=0; window.__pickup.km=null; window.__pickup.coords=null; window.__pickup.address='';
+    _oublieAdresse(window.__pickup); window.__pickup.price=0; window.__pickup.coords=null;
     document.getElementById('pickup-result').innerHTML='';
   }
   calcPrice();
 }
 
+/* ── Adresses ────────────────────────────────────────────────────────────────
+   Service public de l'IGN (l'ancien, api-adresse.data.gouv.fr, est arrêté depuis
+   le 31 janvier 2026). Les rues proches de Miramas sortent en premier.
+   Règle : une adresse ne bloque JAMAIS une demande. Tapée sans toucher une
+   proposition, on la cherche nous-mêmes ; introuvable, ou service en panne, elle
+   part telle quelle et le déplacement est chiffré avec la réponse. */
+function _urlAdresse(q,n){ return 'https://data.geopf.fr/geocodage/search?limit='+n+'&lat=43.58&lon=5&q='+encodeURIComponent(q); }
+function _oublieAdresse(o){ o.km=null; o.address=''; o.cherche=''; o.aConfirmer=false; _suite=0; _attente(false); }
+function _chercheAdresse(quoi){   // 'visite' ou 'pickup'
+  var o=window['__'+quoi], champ=document.getElementById(quoi+'-addr'), res=document.getElementById(quoi+'-result');
+  var q=champ.value.trim();
+  if(!o.active || q.length<4 || o.km!=null || o.aConfirmer || o.cherche===q) return;
+  o.cherche=q;
+  document.getElementById(quoi+'-suggest').style.display='none';
+  res.innerHTML='⏳ Calcul du déplacement…';
+  var fini=false, garde=setTimeout(function(){ fin(null); },5000);
+  function fin(f){
+    if(fini || champ.value.trim()!==q) return;   // l'adresse a changé entre-temps
+    fini=true; clearTimeout(garde);
+    var p=f&&f.properties, loin=f&&_haversineKm([5,43.58],f.geometry.coordinates)>120;
+    var tapee=q.replace(/[<>|]/g,' ').replace(/\s+/g,' ').slice(0,160);
+    if(!p || p.score<(loin?.9:.5)){
+      o.address=tapee; o.aConfirmer=true;
+      res.innerHTML='📍 Adresse notée. Le prix du déplacement vous est donné avec notre réponse.';
+      _finCalcul(); return;
+    }
+    (quoi==='visite'?_visiteSetFeature:_pickupSetFeature)(f);
+    if(p.score>=.8) champ.value=p.label;         // bien reconnue : on montre l'adresse complète
+    else { o.address=tapee; o.cherche=q; }       // rue inconnue, ville trouvée : on garde ce qui est tapé
+    (quoi==='visite'?visiteDistance:pickupDistance)(f.geometry.coordinates);
+  }
+  fetch(_urlAdresse(q,1)).then(function(r){return r.json();})
+    .then(function(j){ fin(j&&j.features&&j.features[0]); }).catch(function(){ fin(null); });
+}
+// « Étape suivante » touché pendant le calcul : on avance tout seul dès qu'il est fini
+var _suite=0;
+function _calculsEnCours(){
+  return ['visite','pickup'].filter(function(q){
+    var o=window['__'+q]; return o.active && o.km==null && !o.aConfirmer && document.getElementById(q+'-addr').value.trim().length>=4;
+  });
+}
+function _attente(oui){
+  [document.getElementById('btn-etape-1'),document.querySelector('#barre-prix button')].forEach(function(b){ if(b) b.textContent=oui?'⏳ Calcul du déplacement…':'Étape suivante →'; });
+}
+function _finCalcul(){
+  calcPrice();
+  if(!_suite || _calculsEnCours().length) return;
+  var n=_suite; _suite=0; _attente(false); goStep(n);
+}
+window.addEventListener('load',function(){
+  ['visite','pickup'].forEach(function(q){
+    // Toucher une proposition ne doit pas faire « quitter » le champ
+    document.getElementById(q+'-suggest').addEventListener('mousedown',function(e){ e.preventDefault(); });
+    document.getElementById(q+'-addr').addEventListener('blur',function(){ setTimeout(function(){ _chercheAdresse(q); },200); });
+  });
+});
+
 function pickupAddrInput(){
   var q=document.getElementById('pickup-addr').value.trim();
-  window.__pickup.price=0; window.__pickup.km=null; document.getElementById('pickup-result').innerHTML='';
+  _oublieAdresse(window.__pickup); window.__pickup.price=0; document.getElementById('pickup-result').innerHTML='';
   clearTimeout(_pickupTimer);
   if(q.length<4){ document.getElementById('pickup-suggest').style.display='none'; calcPrice(); return; }
   _pickupTimer=setTimeout(function(){
-    fetch('https://api-adresse.data.gouv.fr/search/?limit=5&q='+encodeURIComponent(q))
+    fetch(_urlAdresse(q,5))
      .then(function(r){return r.json();}).then(function(j){
        _pickupFeats=(j&&j.features)||[];
        var box=document.getElementById('pickup-suggest');
@@ -1206,6 +1335,7 @@ function pickupAddrInput(){
 }
 
 function _pickupSetFeature(f){
+  window.__pickup.cherche=f.properties.label; window.__pickup.aConfirmer=false;
   window.__pickup.address=f.properties.label;
   window.__pickup.coords=f.geometry.coordinates;
   window.__pickup.city=f.properties.city||'';
@@ -1220,15 +1350,10 @@ function pickupPick(i){
   pickupDistance(f.geometry.coordinates);
 }
 
-function pickupGeocode(addr){
-  fetch('https://api-adresse.data.gouv.fr/search/?limit=1&q='+encodeURIComponent(addr))
-   .then(function(r){return r.json();}).then(function(j){
-     if(j&&j.features&&j.features[0]){
-       _pickupSetFeature(j.features[0]);
-       pickupDistance(j.features[0].geometry.coordinates);
-     }
-   }).catch(function(){});
-}
+function pickupGeocode(){ _chercheAdresse('pickup'); }
+
+// Un montant à l'écran : « 25 » ou « 97,40 », jamais « 97.4 »
+function _eur(x){ var n=Math.round(x*100)/100; return n===Math.round(n) ? String(n) : n.toFixed(2).replace('.',','); }
 
 function _haversineKm(a,b){ // [lon,lat]
   var R=6371, dLat=(b[1]-a[1])*Math.PI/180, dLon=(b[0]-a[0])*Math.PI/180;
@@ -1248,13 +1373,9 @@ function _metresRoute(j){
 }
 
 function pickupDistance(coords){
-  var res=document.getElementById('pickup-result');
-  res.innerHTML='⏳ Calcul de la distance…';
-  var url='https://router.project-osrm.org/route/v1/driving/'+HOME_COORDS[0]+','+HOME_COORDS[1]+';'+coords[0]+','+coords[1]+'?overview=false&alternatives=3';
-  fetch(url).then(function(r){return r.json();}).then(function(j){
-    var m=_metresRoute(j)||_haversineKm(HOME_COORDS,coords)*1000*1.3;
-    _pickupFinish(m);
-  }).catch(function(){ _pickupFinish(_haversineKm(HOME_COORDS,coords)*1000*1.3); });
+  var champ=document.getElementById('pickup-addr'), pour=champ.value;
+  document.getElementById('pickup-result').innerHTML='⏳ Calcul de la distance…';
+  computeRoadKm(coords, function(km){ if(champ.value!==pour) return; _pickupFinish(km*1000); _finCalcul(); });
 }
 
 // Libellés des 3 modes de transport
@@ -1285,12 +1406,12 @@ function _pickupPrice(km){
   if(isMiramas){
     unit=miramasFlat;
     price=Math.round(unit*n*100)/100;
-    calc='forfait Miramas '+fr(unit)+'€'+(n>1?' × '+n+' trajets':'');
+    calc='forfait Miramas '+_eur(unit)+'€'+(n>1?' × '+n+' trajets':'');
   } else {
     var ar=Math.round(km*2*10)/10;                       // aller + retour d'UN trajet
     unit=Math.round((fixe+ar*perKm)*100)/100;
     price=Math.round(unit*n*100)/100;
-    calc=fr(fixe)+'€ + '+fr(ar)+' km × '+fr(perKm)+'€'+(n>1?' = '+fr(unit)+'€ × '+n+' trajets':'');
+    calc=_eur(fixe)+'€ + '+fr(ar)+' km × '+_eur(perKm)+'€'+(n>1?' = '+_eur(unit)+'€ × '+n+' trajets':'');
   }
   window.__pickup.price=price;
   window.__pickup.unitPrice=unit;
@@ -1300,7 +1421,7 @@ function _pickupPrice(km){
   if(res){
     res.innerHTML='✅ '+cfg.emoji+' <strong>'+cfg.label+'</strong>'
       + (isMiramas?' — <strong>Miramas</strong>':' — distance <strong>'+fr(km)+' km</strong>')
-      + ' → <strong>'+fr(price)+'€</strong>'
+      + ' → <strong>'+_eur(price)+'€</strong>'
       + ' <small style="color:var(--text-muted);">('+calc+')</small>'
       + (!isMiramas && km>65 ? '<br><small>Au-delà de 65 km, nous vous confirmons d’abord si ce trajet est possible.</small>' : '');
   }
@@ -1542,9 +1663,15 @@ async function verifClientConnu(tel){
     }
   }catch(e){ /* hors ligne : on reste sur « nouveau », le test sera propose */ }
   try{ if(localStorage.getItem('mdp_test_fait')==='1') connu=true; }catch(e){}
+  // Le numéro arrive maintenant après le séjour : si un test y était prévu et que
+  // ce client est déjà venu, le prix change. On lui dit pourquoi, à l'étape 3.
+  var test24=document.querySelector('.service-tag[data-kind="test24"]'), bloc=document.getElementById('test-prealable');
+  var testPrevu=!window.__testDejaFait && ((bloc && bloc.style.display!=='none') || (test24 && test24.classList.contains('active')));
   window.__nouveauClient=!connu;
   syncTestPrealable();
   syncTest24Tag();
+  var note=document.getElementById('note-connu');
+  if(note && (!connu || testPrevu)) note.style.display=(connu && _currentStep>1)?'':'none';
 }
 
 /* Le client declare que son chien a deja fait son test (souvent cale par
@@ -1554,6 +1681,7 @@ function testDejaFait(on){
   if(on){ window.__testLoin=false; var tl=document.getElementById('test-loin'); if(tl) tl.checked=false; }
   var d=document.getElementById('test-date'), h=document.getElementById('test-h'), m=document.getElementById('test-m');
   [d,h,m].forEach(function(e){ if(e){ e.disabled=!!on; if(on) e.value=''; } });
+  document.getElementById('tp-dates').style.display=on?'none':'';
   var msg=document.getElementById('test-msg');
   if(on){
     window.__testPrealable={date:'',heure:''};
@@ -1578,6 +1706,7 @@ function testLoin(on){
     var e=document.getElementById(id); if(!e) return;
     e.disabled=!!on; if(on) e.value=(id==='test-m'?'00':'');
   });
+  document.getElementById('tp-dates').style.display=on?'none':'';
   majTestPrealable();
 }
 
@@ -1608,7 +1737,7 @@ function refuseDatePassee(el){
     el.value='';
     el.style.borderColor='#c0392b';
     var m=document.getElementById('error-msg');
-    if(m){ var panel=document.getElementById('step-panel-2')||m.parentElement;
+    if(m){ var panel=document.getElementById('step-panel-1')||m.parentElement;
       panel.appendChild(m); m.style.display='block';
       m.textContent='⚠️ Cette date est déjà passée — choisissez une date à venir.';
       setTimeout(function(){ m.style.display='none'; },4000); }
@@ -1751,7 +1880,7 @@ function syncAnimaux(){
     } else { rec.style.display='none'; }
   }
 
-  // 4. Nom(s) du chien demandé(s) à l'étape 1
+  // 4. Nom(s) demandé(s) à l'étape 2
   var lbl=document.getElementById('chien-label');
   if(lbl) lbl.textContent=total>1?'Noms de vos animaux *':'Nom de votre animal *';
 
@@ -1793,12 +1922,11 @@ function _visiteUpdateDurLabels(prixPassage){
   if(b60) b60.textContent='1 heure — '+(base+supp)+'€';
 }
 
-function computeRoadKm(coords, cb){ // distance routière ALLER (km), fallback vol d'oiseau ×1.3
+function computeRoadKm(coords, cb){ // distance routière ALLER (km) ; service muet ou en panne : vol d'oiseau × 1,3
+  var direct=_haversineKm(HOME_COORDS,coords)*1.3, fini=false, garde=setTimeout(function(){ fin(direct); },5000);
+  function fin(km){ if(fini) return; fini=true; clearTimeout(garde); cb(Math.round(km*10)/10); }
   var url='https://router.project-osrm.org/route/v1/driving/'+HOME_COORDS[0]+','+HOME_COORDS[1]+';'+coords[0]+','+coords[1]+'?overview=false&alternatives=3';
-  fetch(url).then(function(r){return r.json();}).then(function(j){
-    var m=_metresRoute(j)||_haversineKm(HOME_COORDS,coords)*1000*1.3;
-    cb(Math.round(m/1000*10)/10);
-  }).catch(function(){ cb(Math.round(_haversineKm(HOME_COORDS,coords)*1.3*10)/10); });
+  fetch(url).then(function(r){return r.json();}).then(function(j){ var m=_metresRoute(j); fin(m?m/1000:direct); }).catch(function(){ fin(direct); });
 }
 
 function toggleVisitePanel(){
@@ -1818,7 +1946,8 @@ function toggleVisitePanel(){
     if(pk.checked){ pk.checked=false; togglePickup(pk); }
     pk.disabled=true; pkCard.classList.add('disabled');
     var inp=document.getElementById('visite-addr');
-    if(inp && !inp.value && window.__clientAddr){ inp.value=window.__clientAddr; visiteGeocode(window.__clientAddr); }
+    if(inp && !inp.value && window.__clientAddr) inp.value=window.__clientAddr;
+    visiteGeocode();
     // On ne masque les dates globales QUE si la visite est le seul service :
     // s'il y a un chien en pension, ses dates de sejour restent indispensables.
     var visiteSeule=!!(tag && tag.classList.contains('active')) && !document.querySelector('.service-tag.active:not([data-visite])');
@@ -1904,7 +2033,7 @@ var VISITE_KEYMAP={chien:'vChien',chat:'vChat',furet:'vFuret',poules:'vPoules',l
 function visiteSetDur(min){
   window.__visite.dur=min;
   window.__visite.price=(window.__visite.animalBase||15)+(min===60?(window.VISITE_SUPP1H||5):0);
-  [].slice.call(document.querySelectorAll('.vdur-btn')).forEach(function(b){ b.classList.toggle('active', parseInt(b.dataset.min)===min); });
+  [].slice.call(document.querySelectorAll('.vdur-btn[data-min]')).forEach(function(b){ b.classList.toggle('active', parseInt(b.dataset.min)===min); });
   calcPrice();
 }
 function _daysBetween(a,b){ // nb de jours calendaires inclus entre 2 dates YYYY-MM-DD
@@ -1945,25 +2074,27 @@ function visiteRecalc(){
       sum.innerHTML='📅 Du <b>'+_frDate(v.start)+'</b> au <b>'+_frDate(v.end)+'</b> ('+days+' jour'+(days>1?'s':'')+')<br>🔁 '+v.freq+' passage'+(v.freq>1?'s':'')+' '+per+' → <b>'+v.passages+' passage'+(v.passages>1?'s':'')+' au total</b>';
     } else { sum.style.display='none'; }
   }
-  // On aligne les dates globales de la réservation sur la période de visite.
-  // Pack Duo : on pré-remplit les dates de pension du chien depuis la période de
-  // visite (sans écraser si déjà saisies) → plus d'erreur "date d'arrivée manquante".
+  // Visite seule : ses dates sont celles de la demande (administration, e-mails).
+  // Avec un chien en pension, on les propose sans écraser celles déjà choisies.
   if(v.active){
     var dd=document.getElementById('date-debut'), df=document.getElementById('date-fin');
-    if(dd && v.start && !dd.value) dd.value=v.start;
-    if(df && v.end && !df.value) df.value=v.end;
+    var seule=_visiteSeule();
+    if(dd && v.start && (seule || !dd.value)) dd.value=v.start;
+    if(df && v.end && (seule || !df.value)) df.value=v.end;
   }
   _visiteApplyTravel(); calcPrice();
 }
+// Rien qu'une visite chez le client : pas de séjour, donc ni arrivée ni départ
+function _visiteSeule(){ return !!document.querySelector('.service-tag.active') && !document.querySelector('.service-tag.active:not([data-visite])'); }
 function _frDate(s){ if(!s) return '—'; var p=s.split('-'); return p.length===3?(p[2]+'/'+p[1]+'/'+p[0]):s; }
 function visiteAddrInput(){
   var q=document.getElementById('visite-addr').value.trim();
-  window.__visite.km=null; window.__visite.travelTotal=0; document.getElementById('visite-result').innerHTML='';
+  _oublieAdresse(window.__visite); window.__visite.travelTotal=0; document.getElementById('visite-result').innerHTML='';
   clearTimeout(_vTimer);
   var box=document.getElementById('visite-suggest');
   if(q.length<4){ box.style.display='none'; calcPrice(); return; }
   _vTimer=setTimeout(function(){
-    fetch('https://api-adresse.data.gouv.fr/search/?limit=5&q='+encodeURIComponent(q))
+    fetch(_urlAdresse(q,5))
      .then(function(r){return r.json();}).then(function(j){
        _vFeats=(j&&j.features)||[];
        if(!_vFeats.length){ box.style.display='none'; return; }
@@ -1974,6 +2105,7 @@ function visiteAddrInput(){
   calcPrice();
 }
 function _visiteSetFeature(f){
+  window.__visite.cherche=f.properties.label; window.__visite.aConfirmer=false;
   window.__visite.address=f.properties.label; window.__visite.coords=f.geometry.coordinates;
   window.__visite.city=f.properties.city||''; window.__visite.postcode=f.properties.postcode||'';
 }
@@ -1983,13 +2115,11 @@ function visitePick(i){
   document.getElementById('visite-suggest').style.display='none';
   _visiteSetFeature(f); visiteDistance(f.geometry.coordinates);
 }
-function visiteGeocode(addr){
-  fetch('https://api-adresse.data.gouv.fr/search/?limit=1&q='+encodeURIComponent(addr))
-   .then(function(r){return r.json();}).then(function(j){ if(j&&j.features&&j.features[0]){ _visiteSetFeature(j.features[0]); visiteDistance(j.features[0].geometry.coordinates); } }).catch(function(){});
-}
+function visiteGeocode(){ _chercheAdresse('visite'); }
 function visiteDistance(coords){
+  var champ=document.getElementById('visite-addr'), pour=champ.value;
   document.getElementById('visite-result').innerHTML='⏳ Calcul du déplacement…';
-  computeRoadKm(coords, function(km){ window.__visite.km=km; _visiteApplyTravel(); calcPrice(); });
+  computeRoadKm(coords, function(km){ if(champ.value!==pour) return; window.__visite.km=km; _visiteApplyTravel(); _finCalcul(); });
 }
 function _visiteApplyTravel(){
   var v=window.__visite, res=document.getElementById('visite-result');
@@ -2001,12 +2131,75 @@ function _visiteApplyTravel(){
     var fixe=(window.DEPL_FIXE!=null?window.DEPL_FIXE:10), perKm=(window.DEPL_KM!=null?window.DEPL_KM:0.5);
     var ar=Math.round(v.km*2*10)/10;
     v.travelPerDay=Math.round((fixe+ar*perKm)*100)/100;
-    if(res) res.innerHTML='✅ '+(v.city||'Hors Miramas')+' — déplacement <strong>'+v.travelPerDay.toString().replace('.',',')+'€ / jour</strong> <small style="color:var(--text-muted);">('+fixe.toString().replace('.',',')+'€ + '+ar.toString().replace('.',',')+' km aller-retour × '+perKm.toString().replace('.',',')+'€)</small>';
+    if(res) res.innerHTML='✅ '+(v.city||'Hors Miramas')+' — déplacement <strong>'+_eur(v.travelPerDay)+'€ / jour</strong> <small style="color:var(--text-muted);">('+_eur(fixe)+'€ + '+ar.toString().replace('.',',')+' km aller-retour × '+_eur(perKm)+'€)</small>';
   }
   v.travelTotal=Math.round(v.travelPerDay*(v.travelDays||1)*100)/100;
 }
 
-function calcPrice(){
+/* Ce qu'il manque pour que le prix soit le bon. Sans dates, _calculePrix() ne
+   connaît que le tarif d'une nuit : on dit ce qui manque plutôt que d'afficher
+   un faux total. */
+function _manquePourPrix(){
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  const tags=[...document.querySelectorAll('.service-tag.active')], m=[];
+  if(!tags.length) return ['un service'];
+  if(tags.some(t=>t.dataset.visite!=='1')){
+    if(!v('date-debut')) m.push('la date d\'arrivée');
+    if(!v('heure-debut-h')) m.push('l\'heure d\'arrivée');
+    if(tags.some(t=>t.dataset.unit==='nuit')){
+      if(v('date-fin')<=v('date-debut')) m.push('la date de départ');
+      if(!v('heure-fin-h')) m.push('l\'heure de départ');
+    }
+  }
+  if(window.__visite && window.__visite.active){
+    if(!v('visite-start')) m.push('la date du premier passage');
+    if(!v('visite-end')) m.push('la date du dernier passage');
+    if(window.__visite.km==null && !window.__visite.aConfirmer) m.push('l\'adresse où nous passons');
+  }
+  if(window.__pickup && window.__pickup.active && window.__pickup.km==null && !window.__pickup.aConfirmer) m.push('votre adresse pour le transport');
+  return m;
+}
+
+// Les services et le nombre de chiens se choisissent aussi au clavier, et disent
+// s'ils sont choisis (lecteurs d'écran, assistants qui remplissent pour un client)
+function _etatBoutons(){
+  document.querySelectorAll('.service-tag,.vdur-btn,.bdur-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.classList.contains('active')); });
+}
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('service-tag')){ e.preventDefault(); e.target.click(); }
+});
+function _montrePrix(){
+  const zone=document.getElementById('prix-zone'); if(!zone) return;
+  _etatBoutons();
+  const manque=_currentStep===3?[]:_manquePourPrix();
+  const complet=!manque.length && document.getElementById('price-box').style.display!=='none';
+  zone.classList.toggle('incomplet',!complet);
+  if(manque.length) document.getElementById('prix-attente').innerHTML = manque[0]==='un service'
+    ? '💶 Choisissez un service et vos dates : votre prix s\'affichera ici.'
+    : '💶 Votre prix s\'affichera ici. Il manque : <strong>'+manque.join(', ')+'</strong>.';
+  const total=document.querySelector('#price-total .dv-tv'), rappel=document.getElementById('prix-rappel');
+  const plus=[window.__visite,window.__pickup].some(o=>o&&o.active&&o.aConfirmer)?' + déplacement':'';
+  if(rappel) rappel.innerHTML = complet&&total ? '💶 Votre garde : <strong>'+total.textContent+plus+'</strong>, à régler à la fin. Où pouvons-nous vous répondre ?' : 'Où pouvons-nous vous répondre ?';
+  if(complet) _resaEv('resa_prix_vu');
+  // Rappel en bas d'écran, sur téléphone, tant que le vrai bouton n'est pas visible
+  const barre=document.getElementById('barre-prix'), montre=complet && !!total && _currentStep===1 && !_boutonVisible;
+  barre.hidden=!montre;
+  document.body.classList.toggle('barre-prix-on',montre);
+  if(montre) document.getElementById('barre-total').textContent=total.textContent+(plus?' +':'');
+}
+var _boutonVisible=false;
+if('IntersectionObserver' in window) new IntersectionObserver(function(e){
+  _boutonVisible=e[e.length-1].isIntersecting; _montrePrix();
+}).observe(document.getElementById('btn-etape-1'));
+function _barreSuivant(){
+  goStep(2);
+  // Refusé : le message est en bas de l'étape, on y amène
+  if(_currentStep===1) document.getElementById('error-msg').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function calcPrice(){ _calculePrix(); _montrePrix(); }
+
+function _calculePrix(){
   const tags=[...document.querySelectorAll('.service-tag.active')];
   const box=document.getElementById('price-box');
   if(!tags.length){box.style.display='none';return;}
@@ -2072,7 +2265,7 @@ function calcPrice(){
     if(t.dataset.visite==='1') return; // géré séparément (panneau visite)
     const price=parseInt(t.dataset.price);
     const unit=t.dataset.unit;
-    const name=t.textContent.trim();
+    const name=t.textContent.replace('✕','').trim();
 
     if(unit==='nuit'){
       // Sans dates : afficher tarif de base
@@ -2174,13 +2367,14 @@ function calcPrice(){
     const freqTxt=v.freq+'× '+(v.unit==='jour'?'/jour':'/semaine');
     P('🏡', totalVisits+' passage'+(totalVisits>1?'s':'')+' ('+(detailAnimaux.join(', ')||'1 animal')+')',
       _periode(v.start,v.end)||(freqTxt+', '+(v.dur===60?'1h':'30 min')), pxPassage, totalVisits, visitesCost);
+    v.qui=detailAnimaux.join(', ');
     if(detailAnimaux.length>1) NOTE('↳ un seul déplacement, tous vos animaux sont vus à chaque passage');
     total+=visitesCost;
     if(v.km!=null && v.travelTotal>0){
       P('🚗','Déplacement','',v.travelPerDay,(v.travelDays||1),v.travelTotal);
       total=Math.round((total+v.travelTotal)*100)/100;
     } else if(v.km==null){
-      NOTE('🚗 Saisissez l\'adresse pour calculer le déplacement');
+      NOTE(v.aConfirmer?'🚗 Déplacement à ajouter : son prix vous est donné avec notre réponse':'🚗 Saisissez l\'adresse pour calculer le déplacement');
     }
   }
 
@@ -2191,7 +2385,7 @@ function calcPrice(){
     P('🚗','Transport à domicile — '+_pkCfg.label, _pkKm.trim(), null, null, window.__pickup.price);
     total=Math.round((total+window.__pickup.price)*100)/100;
   } else if(window.__pickup && window.__pickup.active){
-    NOTE('🚗 Transport à domicile — saisissez votre adresse pour le calcul');
+    NOTE(window.__pickup.aConfirmer?'🚗 Transport à ajouter : son prix vous est donné avec notre réponse':'🚗 Transport à domicile — saisissez votre adresse pour le calcul');
   }
 
   // ── Balades pendant le séjour (option, prix à part, non couvert par le Carnet Malin) ──
@@ -2266,11 +2460,11 @@ function calcPrice(){
     deduction=Math.min(deduction,_carnetSubtotal); // jamais plus que le sous-total pension
     window.__carnetCovered=covered;
     if(covered>0){
-      lines.push('🎟️ <span style="color:#159067;font-weight:700;">Carnet Malin — '+covered+' jour'+(covered>1?'s':'')+' déduit'+(covered>1?'s':'')+' : −'+deduction+'€</span>');
+      lines.push('🎟️ <span style="color:#0d7350;font-weight:700;">Carnet Malin — '+covered+' jour'+(covered>1?'s':'')+' déduit'+(covered>1?'s':'')+' : −'+deduction+'€</span>');
       total=Math.max(0,Math.round((total-deduction)*100)/100);
       const rem=totalUnits-covered;
       if(rem>0) lines.push('<small style="color:var(--text-muted);">'+rem+' jour'+(rem>1?'s':'')+' au-delà du carnet → à régler</small>');
-      else lines.push('<small style="color:#159067;">✅ Séjour entièrement couvert par votre Carnet Malin (jour de départ compris)</small>');
+      else lines.push('<small style="color:#0d7350;">✅ Séjour entièrement couvert par votre Carnet Malin (jour de départ compris)</small>');
     }
   }
 
@@ -2291,18 +2485,19 @@ function calcPrice(){
   const rec=[
     ['Animal', _animaux],
     ['Service', _svcNom],
-    ['Arrivée', _fr(d1)+_h(document.getElementById('heure-debut-h').value,document.getElementById('heure-debut-m').value)],
   ];
-  if(d2) rec.push(['Départ', _fr(d2)+_h(document.getElementById('heure-fin-h').value,document.getElementById('heure-fin-m').value)]);
+  if(_visiteSeule()) rec.push(['Premier passage', _fr(window.__visite.start)], ['Dernier passage', _fr(window.__visite.end)]);
+  else rec.push(['Arrivée', _fr(d1)+_h(document.getElementById('heure-debut-h').value,document.getElementById('heure-debut-m').value)]);
+  if(d2 && !_visiteSeule()) rec.push(['Départ', _fr(d2)+_h(document.getElementById('heure-fin-h').value,document.getElementById('heure-fin-m').value)]);
 
   let html='<div class="dv-rec">'+rec.map(r=>'<div class="dv-r"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')+'</div>';
   html+='<div class="dv-box">'+postes.map(function(po){
     if(po.note) return '<div class="dv-note">'+po.note+'</div>';
-    const calc=(po.pu!=null&&po.qte!=null&&po.qte!==1)?(po.pu+'€ × '+po.qte+' = ')
-             :(po.pu!=null?(String(po.pu).replace('.',',')+'€ = '):'');
+    const calc=(po.pu!=null&&po.qte!=null&&po.qte!==1)?(_eur(po.pu)+'€ × '+po.qte+' = ')
+             :(po.pu!=null?(_eur(po.pu)+'€ = '):'');
     return '<div class="dv-l"><span class="dv-lib">'+(po.icone?po.icone+' ':'')+po.libelle+
       (po.periode?' <em>· '+po.periode+'</em>':'')+'</span>'+
-      '<span class="dv-mt">'+calc+'<b>'+String(po.montant).replace('.',',')+'€</b></span></div>';
+      '<span class="dv-mt">'+calc+'<b>'+_eur(po.montant)+'€</b></span></div>';
   }).join('')+'</div>';
   if(remise>0){
     html+='<div class="dv-st"><span>Sous-total</span><b>'+sousTotal+'€</b></div>';
@@ -2313,8 +2508,8 @@ function calcPrice(){
   window.__priceLines=lines.slice();   // format historique, lu par _devisLine() puis par l'admin
   if(remise>0) window.__priceLines.push('Remise multi-animaux −'+Math.round(discRate*100)+'% — <strong>−'+remise+'€</strong>');
 
-  let totalLabel='<span class="dv-tl">Total à régler</span><span class="dv-tv">'+total+' €</span>';
-  if(window.__carnetCovered>0) totalLabel+=' <span style="color:#159067;font-size:.8rem;">(Carnet Malin appliqué)</span>';
+  let totalLabel='<span class="dv-tl">Total à régler</span><span class="dv-tv" data-brut="'+total+'">'+_eur(total)+' €</span>';
+  if(window.__carnetCovered>0) totalLabel+=' <span style="color:#0d7350;font-size:.8rem;">(Carnet Malin appliqué)</span>';
   document.getElementById('price-total').innerHTML=totalLabel;
   box.style.display='block';
 }
@@ -2351,7 +2546,8 @@ function choixDepuisLien(){
   var du=p.get('du')||'', au=p.get('au')||'';
   if(d1 && iso.test(du) && du>=_auj()){
     d1.value=du; d1.dispatchEvent(new Event('change'));
-    if(d2 && iso.test(au) && au>du){ d2.value=au; d2.dispatchEvent(new Event('change')); }
+    if(d2 && !d2.disabled && iso.test(au) && au>du){ d2.value=au; d2.dispatchEvent(new Event('change')); }
+    autoDepart();   // test de 24 h : la fin est le lendemain de cette date-la
     calcPrice();
   } else if(d1 && d2 && nb>=1 && nb<=60){
     // Nombre de nuits connu mais pas les dates : la fin se propose des que
@@ -2375,7 +2571,7 @@ function getPriceSummary(){
 
 function prepareSubmit(){
   _resaEv('resa_envoi_clic');
-  // À l'étape 3, les étapes 1 et 2 ont déjà été validées.
+  // À l'étape 3, le séjour et les coordonnées ont déjà été validés.
   // Seule l'acceptation des conditions générales reste à contrôler ici
   // (le bouton d'envoi est un type="button" : l'attribut required ne se déclenche pas).
   const sante=document.getElementById('sante-accept');
@@ -2418,7 +2614,7 @@ function prepareSubmit(){
       } else { _ht.value=''; _ht.disabled=true; }
     }
   }catch(e){}
-  const services=[...document.querySelectorAll('.service-tag.active')].map(t=>t.textContent.trim()).join(', ');
+  const services=[...document.querySelectorAll('.service-tag.active')].map(t=>t.textContent.replace('✕','').trim()).join(', ');
   document.getElementById('hidden-service').value=services||'Non précisé';
   const nb=String(mdpNbChiens());
   document.getElementById('hidden-nbchiens').value=nb+' chien'+(parseInt(nb)>1?'s':'');
@@ -2433,7 +2629,9 @@ function prepareSubmit(){
   })();
   const box=document.getElementById('price-box');
   if(box.style.display!=='none'){
-    const total=document.getElementById('price-total').textContent;
+    // L'administration lit ce total : il garde son point (97.4 €), la virgule n'est qu'à l'écran
+    const _pt=document.getElementById('price-total'), _tv=_pt.querySelector('.dv-tv');
+    const total=_pt.textContent.replace(_tv.textContent,_tv.dataset.brut+' €');
     // Une prestation = une ligne « libellé | montant » (format lu par l'admin :
     // séparateur de lignes <br>, séparateur libellé/montant " | ").
     var devisLines=(window.__priceLines||[]).map(_devisLine).filter(Boolean);
@@ -2444,7 +2642,7 @@ function prepareSubmit(){
     }
     if(window.__visite && window.__visite.active && window.__visite.address){
       var _v=window.__visite;
-      devisLines.push('🏡 Visite ('+(_v.animalLabel||'Chien')+') à : '+_v.address+' — du '+_frDate(_v.start)+' au '+_frDate(_v.end)+', '+_v.freq+'× '+(_v.unit==='jour'?'par jour':'par semaine')+' = '+_v.passages+' passage'+(_v.passages>1?'s':'')+' ('+(_v.dur===60?'1h':'30 min')+')');
+      devisLines.push('🏡 Visite ('+(_v.qui||'animal')+') à : '+_v.address+' — du '+_frDate(_v.start)+' au '+_frDate(_v.end)+', '+_v.freq+'× '+(_v.unit==='jour'?'par jour':'par semaine')+' = '+_v.passages+' passage'+(_v.passages>1?'s':'')+' ('+(_v.dur===60?'1h':'30 min')+')');
     }
     document.getElementById('hidden-devis').value=devisLines.join('<br>');
   }
@@ -2500,7 +2698,15 @@ async function submitReservation() {
   btn.textContent = '⏳ Envoi en cours...';
 
   const form = document.getElementById('reservation-form');
-  const formData = new FormData(form);
+  // L'e-mail à la gérante liste les champs dans l'ordre reçu : le client d'abord
+  // (nom, téléphone…), puis son séjour, alors que l'écran fait l'inverse.
+  const _lignes = [...new FormData(form)];
+  const _client = [...document.querySelectorAll('#client-section [name]')].map(e => e.name);
+  const _visible = [...document.querySelectorAll('.step-panel [name]')].map(e => e.name);
+  const _debut = Math.max(0, _lignes.findIndex(l => _visible.includes(l[0]))), _suite = _lignes.slice(_debut);
+  const formData = new FormData();
+  _lignes.slice(0, _debut).concat(_suite.filter(l => _client.includes(l[0])), _suite.filter(l => !_client.includes(l[0])))
+    .forEach(l => formData.append(l[0], l[1]));
   // Dates au format français (JJ/MM/AAAA) dans l'email au propriétaire
   try {
     formData.set('Date arrivée', _frDate(document.getElementById('date-debut').value));
@@ -2693,6 +2899,7 @@ async function submitReservation() {
       service    : fbData.service,
       dateArrivee: fbData.dateArrivee,
       dateDepart : fbData.dateDepart,
+      visiteSeule: _visiteSeule(),
       // Montant annonce + devis detaille, pour que le client retrouve son prix
       prix       : (document.getElementById('price-total')||{}).innerText
                      ? document.getElementById('price-total').innerText.replace(/\s+/g,' ').trim() : '',
@@ -2728,6 +2935,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(typeof renderAutresAnimaux==='function'){ renderAutresAnimaux(); syncAnimaux(); }
   if(typeof bloqueDatesPassees==='function') bloqueDatesPassees();
   if(typeof grise12h==='function') grise12h();
+  try{ if(localStorage.getItem('mdp_test_fait')==='1') verifClientConnu(''); }catch(e){}
   if(typeof choixDepuisLien==='function') choixDepuisLien();
   ['date-debut','date-fin','test-date','visite-start','visite-end'].forEach(function(id){
     var e=document.getElementById(id); if(!e) return;
@@ -2745,7 +2953,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         f.value='';
         f.style.borderColor='#c0392b';
         var m=document.getElementById('error-msg');
-        if(m){ var panel=document.getElementById('step-panel-2')||m.parentElement;
+        if(m){ var panel=document.getElementById('step-panel-1')||m.parentElement;
           panel.appendChild(m); m.style.display='block';
           m.textContent='⚠️ La date de fin doit être après la date d\'arrivée. Vérifiez le mois et l\'année.';
           setTimeout(function(){ m.style.display='none'; },5000); }
@@ -2771,8 +2979,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const dateFin=document.getElementById('date-fin');
   dateDebut.min=today;
   if(dateFin)dateFin.min=today;
-  // Pré-sélectionne automatiquement le jour présent (modifiable)
-  if(!dateDebut.value){dateDebut.value=today;}
+  // Pas de date par défaut : « aujourd'hui » pré-rempli partait dans les demandes
+  // sans que personne ne l'ait choisi (arrivée le jour même, départ en février).
   // Quand date début change → date fin minimum = lendemain
   dateDebut.addEventListener('change',()=>{
     if(!dateFin)return;
@@ -2885,7 +3093,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
   });
   const paws=['🐾','🐕'];
-  function spawn(){const el=document.createElement('div');el.className='paw-particle';el.textContent=paws[Math.floor(Math.random()*paws.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(5+Math.random()*5)+'s';el.style.fontSize=(.7+Math.random()*.9)+'rem';document.body.appendChild(el);setTimeout(()=>el.remove(),10000);}
+  function spawn(){const el=document.createElement('div');el.className='paw-particle';el.setAttribute('aria-hidden','true');el.textContent=paws[Math.floor(Math.random()*paws.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(5+Math.random()*5)+'s';el.style.fontSize=(.7+Math.random()*.9)+'rem';document.body.appendChild(el);setTimeout(()=>el.remove(),10000);}
   window.matchMedia("(hover:none)").matches?setInterval(spawn,8000):setInterval(spawn,3000);
 });
 </script>
@@ -2937,12 +3145,13 @@ function ejsSendReception(data) {
     //    (template_el176m5) pour apparaitre dans l'e-mail recu.
     prix      : data.prix || '',
     devis     : data.devis || '',
-    adresse   : atob('MzQwIGNoZW1pbiBkZSBsYSBDYWNob2xsZSwgMTMxNDAgTWlyYW1hcw=='),   // confidentielle : jamais en clair dans la page
+    // Visite chez le client : il n'a pas besoin de venir, l'adresse reste confidentielle
+    adresse   : data.visiteSeule ? 'Nous venons chez vous' : atob('MzQwIGNoZW1pbiBkZSBsYSBDYWNob2xsZSwgMTMxNDAgTWlyYW1hcw=='),   // confidentielle : jamais en clair dans la page
     horaires  : 'Ouvert 8h–12h et 13h30–19h',
     telephone : '07 77 23 40 88',
-    rappel_sante : "Avant son arrivee, votre chien doit etre : a jour de ses vaccins (CHPPiL), "
-                 + "identifie (puce ou tatouage), et traite contre les puces, les tiques et les vers. "
-                 + "Merci d'apporter son carnet de sante le jour J.",
+    rappel_sante : data.visiteSeule
+      ? "Avant le premier passage, laissez en évidence ses repas, son carnet de santé, le numéro de son vétérinaire et celui où vous joindre."
+      : "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J.",
   }).catch(function(e){ console.warn('EmailJS erreur:', e); });
 }
 </script>
@@ -3016,8 +3225,11 @@ firebase.auth().onAuthStateChanged(async user => {
     document.getElementById('hidden-userid').value = user.uid;
     document.getElementById('hidden-statut').value = 'en-attente';
 
-    // Masquer section client + afficher bannière
-    document.getElementById('client-section').style.display = 'none';
+    // Profil complet : l'étape 2 est sautée. S'il manque le téléphone ou le nom de
+    // l'animal, elle reste affichée, déjà pré-remplie : sans numéro, personne ne
+    // peut confirmer la garde.
+    if (data.prenom && data.telephone && chien.nom) document.getElementById('client-section').style.display = 'none';
+    document.getElementById('ligne-compte').style.display = 'none';
     const banner = document.getElementById('connected-banner');
     banner.style.display = 'block';
     document.getElementById('banner-client').textContent =
@@ -3025,7 +3237,7 @@ firebase.auth().onAuthStateChanged(async user => {
     document.getElementById('banner-chien').textContent =
       chien.nom
         ? '🐕 ' + chien.nom + (chien.race ? ' · ' + chien.race : '') + (chien.age ? ' · ' + chien.age : '') + (chien.poids ? ' · ' + chien.poids + ' kg' : '')
-        : '🐕 Chien non renseigné — vous pouvez le saisir dans votre espace client';
+        : '🐾 Animal non renseigné : vous l\'indiquerez à l\'étape suivante';
     // ── Carnet Malin : charger le solde de nuits ──
     // Tant que l'offre est désactivée (cf. site-flags.js), on ne lit même pas
     // Firebase : window.__carnet reste undefined, ce qui neutralise d'un coup
@@ -3046,8 +3258,9 @@ firebase.auth().onAuthStateChanged(async user => {
       }
     }catch(e){ console.warn('carnet:',e); }
 
-    // Connecté → sauter directement à l'étape 2
-    goStep(2);
+    _majBarre();
+    // Coordonnées arrivées alors que l'étape 2 était déjà ouverte : on avance
+    if (_currentStep === 2 && _infosConnues()) goStep(3);
 
   } catch(e) { console.warn('Erreur pré-remplissage:', e); }
 });

@@ -837,7 +837,7 @@ function onAdresseInput(input){
   var box = document.getElementById('adresse-suggest');
   if(q.length < 4){ box.style.display='none'; return; }
   _adrTimer = setTimeout(function(){
-    fetch('https://api-adresse.data.gouv.fr/search/?limit=5&q=' + encodeURIComponent(q))
+    fetch('https://data.geopf.fr/geocodage/search?limit=5&lat=43.58&lon=5&q=' + encodeURIComponent(q))
       .then(function(r){return r.json();}).then(function(j){
         _adrFeats = (j && j.features) || [];
         if(!_adrFeats.length){ box.style.display='none'; return; }

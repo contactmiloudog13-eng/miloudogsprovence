@@ -75,6 +75,21 @@ de repli sont codées en dur dans **5 fichiers**. Toute modification de tarif do
   Miramas. `tests/test-prix-articles.js` compare les prix écrits dans les pages à
   ceux du formulaire, `tests/test-prix-app.js` ceux de l'application.
 
+**L'ordre du formulaire** (`reservation.html`, décembre 2026) : étape 1 = le séjour
+et son prix (`_validateStep1()`), étape 2 = les coordonnées (`_validateStep2()`,
+sautée si le profil du client connecté est complet), étape 3 = l'envoi. Le bloc
+`#prix-zone` est unique : `_montreEtape()` le déplace de l'étape 1 à l'étape 3.
+`_manquePourPrix()` dit ce qui manque plutôt que d'afficher un faux total. Aucune
+date n'est pré-remplie. Mesure : `resa_prix_vu` = a vu son prix ; depuis la mise en
+ligne de cet ordre, `resa_etape_2` = arrivé aux coordonnées (avant : aux dates).
+
+**Une adresse ne bloque jamais une demande** (visite, transport ; site et
+application) : tapée sans toucher une proposition, elle est cherchée toute seule ;
+introuvable ou service en panne, elle part telle quelle et le déplacement est
+annoncé « à ajouter ». Service : `data.geopf.fr/geocodage` (IGN) — l'ancien
+`api-adresse.data.gouv.fr` est arrêté depuis le 31 janvier 2026. Une visite seule
+part avec SES dates (`_visiteSeule()`), jamais avec celles d'un séjour.
+
 Paramètres des liens vers la réservation : `?animal=chat|lapin|poules|furet|rongeur|
 oiseau|tortue|poisson`, `?service=pension|garderie-jour|garderie-demi|test24|
 promenade|toilettage|visite`, `&chiens=&nuits=&du=&au=&arr=am|pm&dep=am|pm&loin=1`.
@@ -199,7 +214,7 @@ Une section `#autres-animaux` a été ajoutée à `index.html`.
 
 - **1 chien + 3 chats en visite à domicile était refusé.** Le test portait sur
   « aucun chien », ce qui est faux : un chien peut être visité chez lui plutôt
-  que mis en pension. Corrigé dans `_validateStep2()` en filtrant sur
+  que mis en pension. Corrigé dans la validation du séjour en filtrant sur
   `dataset.visite !== '1'`.
 - **Réservation acceptée sans adresse de visite** quand un chien partait en
   pension et que les chats étaient visités. Corrigé.
@@ -335,7 +350,11 @@ Voir `tests/LISEZMOI.md`. En résumé :
 
 ```bash
 python3 tests/serveur.py &          # sert le dépôt sur :8899, avec gzip
-node tests/matrice.js               # 112 combinaisons de réservation
+node tests/matrice.js               # 112 combinaisons de réservation (0, 1, 2 ou 3 : une partie)
+node tests/test-etapes.js           # ordre des étapes, client connu, client connecté
+node tests/test-adresse.js          # 9 façons de donner son adresse
+node tests/test-envoi.js            # ce que reçoivent l'administration et les e-mails
+node tests/a11y-etapes.js           # accessibilité de chaque étape du formulaire
 node tests/a11y.js index.html …     # accessibilité (axe-core)
 node tests/lh.js index.html …       # vitesse, bridage Lighthouse exact
 python3 tests/similarite.py         # ressemblance entre pages (14 % au plus)

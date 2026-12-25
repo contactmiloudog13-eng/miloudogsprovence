@@ -3,7 +3,8 @@
  *
  * Pour chaque combinaison (nombre de chiens x autres animaux x service) :
  *   1. on remplit tout ce que le formulaire affiche comme requis ;
- *   2. on verifie que l'etape 2 est acceptee ;
+ *   2. on verifie que l'etape 1 (le sejour) est acceptee, et que son prix
+ *      s'affiche des cette etape ;
  *   3. on verifie que le prix est un nombre coherent (ni 0, ni NaN) ;
  *   4. on verifie que les champs transmis a l'admin sont remplis ;
  *   5. on note toute erreur JavaScript survenue en chemin.
@@ -12,7 +13,8 @@ const { chromium } = require('playwright-core');
 const BASE = 'http://localhost:8899/reservation.html';
 const EXE = (process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome');
 
-const CHIENS = [0, 1, 2, 3];
+// « node tests/matrice.js 0 » ne joue qu'une partie : quatre en parallele vont 4 fois plus vite
+const CHIENS = process.argv.length > 2 ? process.argv.slice(2).map(Number) : [0, 1, 2, 3];
 const AUTRES = [
   { nom: 'aucun', esp: {} },
   { nom: '1 chat', esp: { chat: 1 } },
@@ -41,20 +43,15 @@ let total = 0, ok = 0, ignores = 0;
         const nomCas = `${nc} chien(s) · ${au.nom} · ${sv}`;
         erreursJs.length = 0;
 
-        // goStep(1->2) affiche une fois par session la fenetre « creez un
-        // compte » et bloque le passage tant qu'elle est ouverte. C'est le
-        // comportement voulu ; on le neutralise pour tester le formulaire.
-        await p.addInitScript(() => { try { sessionStorage.setItem('mdp_acct', '1'); } catch (e) {} });
         await p.goto(BASE, { waitUntil: 'domcontentloaded' });
         await p.waitForTimeout(500);
 
         const r = await p.evaluate(async ([nc, esp, sv]) => {
           const dort = ms => new Promise(r => setTimeout(r, ms));
-          // Etape 1
+          // Les coordonnees (etape 2) : remplies d'avance, l'etape 1 est le sejour
           document.getElementById('prenom').value = 'Test';
           document.getElementById('tel').value = '0600000000';
           document.getElementById('chien').value = 'Rex';
-          goStep(2);
           await dort(120);
 
           // Nouveau client : c'est le seul cas ou « Test 24 h » est propose
@@ -112,7 +109,9 @@ let total = 0, ok = 0, ignores = 0;
           if (typeof calcPrice === 'function') calcPrice();
           await dort(200);
 
-          const valide = _validateStep2();
+          const valide = _validateStep1();
+          // Un sejour accepte doit toujours montrer son prix des l'etape 1
+          const manque = _manquePourPrix(), cache = document.getElementById('prix-zone').classList.contains('incomplet');
           const msg = (document.getElementById('error-msg').textContent || '').trim();
           const txtTotal = (document.getElementById('price-total') || {}).innerText || '';
           const mt = txtTotal.match(/(\d+)\s*€/);
@@ -121,10 +120,11 @@ let total = 0, ok = 0, ignores = 0;
           // Champs transmis a l'admin
           // Etape 3 : conditions, attestation sante, puis controle de ce qui
           // partirait reellement vers l'admin.
-          let envoi = null, msg3 = '';
+          let envoi = null, msg3 = '', prixFin = prix;
           if (valide) {
             goStep(3);
             await dort(200);
+            prixFin = parseInt((document.getElementById('price-total').innerText.match(/(\d+)\s*€/) || [])[1], 10);
             const cgv = document.getElementById('cgv-accept');
             const sante = document.getElementById('sante-accept');
             if (cgv) cgv.checked = true;
@@ -134,7 +134,7 @@ let total = 0, ok = 0, ignores = 0;
           }
           const hv = id => { const e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; };
           return {
-            valide, msg, prix, txtTotal: txtTotal.replace(/\s+/g, ' ').slice(0, 40),
+            valide, msg, prix, cache, manque, prixFin, txtTotal: txtTotal.replace(/\s+/g, ' ').slice(0, 40),
             actifs, envoi, msg3,
             hService: hv('hidden-service'), hAnimaux: hv('hidden-animaux'), hDevis: hv('hidden-devis'),
             nan: /NaN|undefined|Infinity/.test(txtTotal),
@@ -144,7 +144,9 @@ let total = 0, ok = 0, ignores = 0;
         if (r.ignore) { ignores++; nonProposes.push(nomCas + '  (' + r.ignore + ')'); continue; }
 
         const pbs = [];
-        if (!r.valide) pbs.push('étape 2 refusée : ' + (r.msg || 'sans message'));
+        if (!r.valide) pbs.push('étape 1 refusée : ' + (r.msg || 'sans message'));
+        if (r.valide && (r.cache || r.manque.length)) pbs.push('prix invisible à l\'étape 1 : il manquerait ' + r.manque.join(', '));
+        if (r.valide && r.prixFin !== r.prix) pbs.push('prix étape 1 ' + r.prix + ' €, étape 3 ' + r.prixFin + ' €');
         if (r.nan) pbs.push('prix illisible : ' + r.txtTotal);
         else if (r.prix == null) pbs.push('aucun total affiché');
         else if (r.prix <= 0) pbs.push('total à ' + r.prix + '€');

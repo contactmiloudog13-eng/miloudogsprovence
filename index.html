@@ -1751,7 +1751,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLigh
       if(!t||!p||!so) return;
       if(!choisi){
         t.textContent='Les prochains samedis sont complets 🎉';
-        so.textContent='Rejoignez la liste d\'attente : une place se libère presque chaque semaine.';
+        so.textContent='Rejoignez la liste d\'attente : vous êtes prévenu en premier si une place se libère.';
         return;
       }
       t.innerHTML='Prochaine sortie · <span style="color:#F5C84A;">samedi '+choisi.d.getDate()+' '+MOIS_EV[choisi.d.getMonth()]+'</span>';
@@ -1759,7 +1759,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLigh
       for(var k2=0;k2<choisi.total;k2++){
         h+='<div style="flex:1;height:9px;border-radius:6px;background:'+(k2<choisi.pris?'#F5C84A':'rgba(255,255,255,.18)')+';"></div>';
       }
-      p.innerHTML=h;
+      p.innerHTML=choisi.pris>0?h:'';   // personne d'inscrit : pas de barre vide
       so.innerHTML=(choisi.reste===1?'⚠️ <strong style="color:#F5C84A;">Dernière place disponible !</strong>'
         : choisi.pris>0 ? 'Il reste <strong style="color:#fff;">'+choisi.reste+' places</strong> sur '+choisi.total+'.'
         : choisi.total+' chiens maximum par sortie.')

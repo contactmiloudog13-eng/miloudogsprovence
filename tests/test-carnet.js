@@ -53,7 +53,6 @@ async function pageAvecFlag(ctx, valeur) {
     document.getElementById('prenom').value = 'T';
     document.getElementById('tel').value = '0600000000';
     document.getElementById('chien').value = 'Rex';
-    goStep(2);
     const t = [...document.querySelectorAll('.service-tag')].find((x) => x.dataset.unit === 'nuit');
     if (!t.classList.contains('active')) toggleTag(t);
     document.getElementById('date-debut').value = '2026-07-10';

@@ -1,0 +1,1531 @@
+{
+ "pension 1 chien, test choisi": {
+  "etape": "3",
+  "message": "",
+  "total": "210 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🏠 Pension nuit & journée",
+     "date_arrivee": "06/02/2027",
+     "date_depart": "13/02/2027",
+     "prix": "TOTAL À RÉGLER 210 €",
+     "devis": "🏠 7 nuits · du 06/02 au 12/02 — 25€ × 7 | 175€\n➕ ½ journée départ · 13/02 — 10€ | 10€\n🐣 Test 24 h avant la garde · 20/01 — 25€ | 25€\nTotal | Total à régler210 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🏠 Pension nuit & journée",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-02-06",
+     "heureArrivee": "09:00",
+     "dateDepart": "2027-02-13",
+     "heureDepart": "10:00",
+     "prix": "🏠 7 nuits · du 06/02 au 12/02 — 25€ × 7 | 175€<br>➕ ½ journée départ · 13/02 — 10€ | 10€<br>🐣 Test 24 h avant la garde · 20/01 — 25€ | 25€<br>Total | Total à régler210 €",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": {
+      "heure": "09:00"
+     },
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": true,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🏠 Pension nuit & journée",
+     "name=\"Devis\" = 🏠 7 nuits · du 06/02 au 12/02 — 25€ × 7 | 175€<br>➕ ½ journée départ · 13/02 — 10€ | 10€<br>🐣 Test 24 h avant la garde · 20/01 — 25€ | 25€<br>Total | Total à régler210 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Test 24 h\" = Le mercredi 20 janvier à 09:00",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 06/02/2027",
+     "name=\"Heure arrivée H\" = 09",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = 13/02/2027",
+     "name=\"Heure départ H\" = 10",
+     "name=\"Heure départ M\" = 00",
+     "name=\"Date du test\" = 2027-01-20",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "pension 2 chiens, balades, toilettage, message": {
+  "etape": "3",
+  "message": "",
+  "total": "223 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🏠 Pension nuit & journée",
+     "date_arrivee": "05/03/2027",
+     "date_depart": "08/03/2027",
+     "prix": "TOTAL À RÉGLER 223 €",
+     "devis": "🏠 1ʳᵉ nuit (arrivée tardive) · 05/03 — 10€ × 2 | 20€\n🏠 2 nuits × 2 chiens · du 06/03 au 07/03 — 25€ × 4 | 100€\n➕ Journée départ × 2 chiens · 08/03 — 25€ × 2 | 50€\n🦮 3 balades (30 min) · du 05/03 au 08/03 — 6€ × 3 | 18€\n🐣 Test 24 h avant la première garde : date à fixer ensemble, en plus de ce total (25€ par chien)\n🛁 Toilettage pendant le séjour × 2 chiens — 30€ × 2 | 60€\nRemise multi-animaux −10% | −25€\nTotal | Total à régler223 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🏠 Pension nuit & journée",
+     "nbChiens": "2 chiens",
+     "dateArrivee": "2027-03-05",
+     "heureArrivee": "15:00",
+     "dateDepart": "2027-03-08",
+     "heureDepart": "16:00",
+     "prix": "🏠 1ʳᵉ nuit (arrivée tardive) · 05/03 — 10€ × 2 | 20€<br>🏠 2 nuits × 2 chiens · du 06/03 au 07/03 — 25€ × 4 | 100€<br>➕ Journée départ × 2 chiens · 08/03 — 25€ × 2 | 50€<br>🦮 3 balades (30 min) · du 05/03 au 08/03 — 6€ × 3 | 18€<br>🐣 Test 24 h avant la première garde : date à fixer ensemble, en plus de ce total (25€ par chien)<br>🛁 Toilettage pendant le séjour × 2 chiens — 30€ × 2 | 60€<br>Remise multi-animaux −10% | −25€<br>Total | Total à régler223 €",
+     "message": "Peur des orages",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 2
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": {
+       "duree": 30,
+       "nombre": 3,
+       "total": 18
+      },
+      "toilettage": true,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": null,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🏠 Pension nuit & journée",
+     "name=\"Devis\" = 🏠 1ʳᵉ nuit (arrivée tardive) · 05/03 — 10€ × 2 | 20€<br>🏠 2 nuits × 2 chiens · du 06/03 au 07/03 — 25€ × 4 | 100€<br>➕ Journée départ × 2 chiens · 08/03 — 25€ × 2 | 50€<br>🦮 3 balades (30 min) · du 05/03 au 08/03 — 6€ × 3 | 18€<br>🐣 Test 24 h avant la première garde : date à fixer ensemble, en plus de ce total (25€ par chien)<br>🛁 Toilettage pendant le séjour × 2 chiens — 30€ × 2 | 60€<br>Remise multi-animaux −10% | −25€<br>Total | Total à régler223 €",
+     "name=\"Nombre de chiens\" = 2 chiens",
+     "name=\"Animaux\" = 2 chiens",
+     "name=\"Test 24 h\" = À FIXER — le client n’a pas choisi de date, à rappeler",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 05/03/2027",
+     "name=\"Heure arrivée H\" = 15",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = 08/03/2027",
+     "name=\"Heure départ H\" = 16",
+     "name=\"Heure départ M\" = 00",
+     "name=\"Date du test\"",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\" = Peur des orages",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "pension de loin": {
+  "etape": "3",
+  "message": "",
+  "total": "235 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🏠 Pension nuit & journée",
+     "date_arrivee": "10/04/2027",
+     "date_depart": "20/04/2027",
+     "prix": "TOTAL À RÉGLER 235 €",
+     "devis": "🏠 1ʳᵉ nuit (arrivée tardive) · 10/04 — 10€ | 10€\n🏠 9 nuits · du 11/04 au 19/04 — 25€ × 9 | 225€\nTotal | Total à régler235 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🏠 Pension nuit & journée",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-04-10",
+     "heureArrivee": "14:00",
+     "dateDepart": "2027-04-20",
+     "heureDepart": "08:00",
+     "prix": "🏠 1ʳᵉ nuit (arrivée tardive) · 10/04 — 10€ | 10€<br>🏠 9 nuits · du 11/04 au 19/04 — 25€ × 9 | 225€<br>Total | Total à régler235 €",
+     "message": "🚗 J'habite loin (plus de 100 km) : visio, puis les 24 premières heures du séjour servent de test.\n",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": null,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🏠 Pension nuit & journée",
+     "name=\"Devis\" = 🏠 1ʳᵉ nuit (arrivée tardive) · 10/04 — 10€ | 10€<br>🏠 9 nuits · du 11/04 au 19/04 — 25€ × 9 | 225€<br>Total | Total à régler235 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Test 24 h\" = CLIENT ÉLOIGNÉ — visio à prévoir, puis les 24 premières heures du séjour servent de test",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 10/04/2027",
+     "name=\"Heure arrivée H\" = 14",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = 20/04/2027",
+     "name=\"Heure départ H\" = 08",
+     "name=\"Heure départ M\" = 00",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "pension, test déjà fait, Noël": {
+  "etape": "3",
+  "message": "",
+  "total": "120 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🏠 Pension nuit & journée",
+     "date_arrivee": "23/12/2027",
+     "date_depart": "27/12/2027",
+     "prix": "TOTAL À RÉGLER 120 €",
+     "devis": "🏠 2 nuits · du 23/12 au 26/12 — 25€ × 2 | 50€\n🏠 2 nuits · du 24/12 au 25/12 — 30€ × 2 | 60€\n➕ ½ journée départ · 27/12 — 10€ | 10€\n🎄 Tarif Vacances de Noël — majoration appliquée uniquement les 24, 25, 31 décembre et 1ᵉʳ janvier. Le reste de l'année, la nuit reste à 25€.\nTotal | Total à régler120 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🏠 Pension nuit & journée",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-12-23",
+     "heureArrivee": "09:00",
+     "dateDepart": "2027-12-27",
+     "heureDepart": "09:00",
+     "prix": "🏠 2 nuits · du 23/12 au 26/12 — 25€ × 2 | 50€<br>🏠 2 nuits · du 24/12 au 25/12 — 30€ × 2 | 60€<br>➕ ½ journée départ · 27/12 — 10€ | 10€<br>🎄 Tarif Vacances de Noël — majoration appliquée uniquement les 24, 25, 31 décembre et 1ᵉʳ janvier. Le reste de l'année, la nuit reste à 25€.<br>Total | Total à régler120 €",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": true,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🏠 Pension nuit & journée",
+     "name=\"Devis\" = 🏠 2 nuits · du 23/12 au 26/12 — 25€ × 2 | 50€<br>🏠 2 nuits · du 24/12 au 25/12 — 30€ × 2 | 60€<br>➕ ½ journée départ · 27/12 — 10€ | 10€<br>🎄 Tarif Vacances de Noël — majoration appliquée uniquement les 24, 25, 31 décembre et 1ᵉʳ janvier. Le reste de l'année, la nuit reste à 25€.<br>Total | Total à régler120 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Test 24 h\" = Déjà fait (déclaré par le client)",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 23/12/2027",
+     "name=\"Heure arrivée H\" = 09",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = 27/12/2027",
+     "name=\"Heure départ H\" = 09",
+     "name=\"Heure départ M\" = 00",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "garderie journée": {
+  "etape": "3",
+  "message": "",
+  "total": "20 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "☀️ Garderie journée",
+     "date_arrivee": "09/02/2027",
+     "date_depart": "—",
+     "prix": "TOTAL À RÉGLER 20 €",
+     "devis": "☀️ Garderie journée · 09/02 — 20€ | 20€\nTotal | Total à régler20 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "☀️ Garderie journée",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-02-09",
+     "heureArrivee": "08:00",
+     "dateDepart": "",
+     "heureDepart": "18:00",
+     "prix": "☀️ Garderie journée · 09/02 — 20€ | 20€<br>Total | Total à régler20 €",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": true,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = ☀️ Garderie journée",
+     "name=\"Devis\" = ☀️ Garderie journée · 09/02 — 20€ | 20€<br>Total | Total à régler20 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Test 24 h\" = Déjà fait (déclaré par le client)",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 09/02/2027",
+     "name=\"Heure arrivée H\" = 08",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = —",
+     "name=\"Heure départ H\" = 18",
+     "name=\"Heure départ M\" = 00",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "demi-journée": {
+  "etape": "3",
+  "message": "",
+  "total": "10 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🌤️ Garderie demi-journée",
+     "date_arrivee": "09/02/2027",
+     "date_depart": "—",
+     "prix": "TOTAL À RÉGLER 10 €",
+     "devis": "🌤️ Garderie demi-journée · 09/02 — 10€ | 10€\nTotal | Total à régler10 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🌤️ Garderie demi-journée",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-02-09",
+     "heureArrivee": "08:00",
+     "dateDepart": "",
+     "heureDepart": "13:30",
+     "prix": "🌤️ Garderie demi-journée · 09/02 — 10€ | 10€<br>Total | Total à régler10 €",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": true,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🌤️ Garderie demi-journée",
+     "name=\"Devis\" = 🌤️ Garderie demi-journée · 09/02 — 10€ | 10€<br>Total | Total à régler10 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Test 24 h\" = Déjà fait (déclaré par le client)",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 09/02/2027",
+     "name=\"Heure arrivée H\" = 08",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = —",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "test 24 h": {
+  "etape": "3",
+  "message": "",
+  "total": "25 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🐣 Test 24 h",
+     "date_arrivee": "09/02/2027",
+     "date_depart": "10/02/2027",
+     "prix": "TOTAL À RÉGLER 25 €",
+     "devis": "🏠 1 nuit · 09/02 — 25€ | 25€\nTotal | Total à régler25 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🐣 Test 24 h",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-02-09",
+     "heureArrivee": "10:00",
+     "dateDepart": "2027-02-10",
+     "heureDepart": "10:00",
+     "prix": "🏠 1 nuit · 09/02 — 25€ | 25€<br>Total | Total à régler25 €",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": null,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🐣 Test 24 h",
+     "name=\"Devis\" = 🏠 1 nuit · 09/02 — 25€ | 25€<br>Total | Total à régler25 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 09/02/2027",
+     "name=\"Heure arrivée H\" = 10",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date du test\"",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "name=\"Date départ\" = 10/02/2027",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "promenade": {
+  "etape": "3",
+  "message": "",
+  "total": "15 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🦮 Promenade seule",
+     "date_arrivee": "09/02/2027",
+     "date_depart": "—",
+     "prix": "TOTAL À RÉGLER 15 €",
+     "devis": "🦮 Promenade seule · 09/02 — 15€ | 15€\nTotal | Total à régler15 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🦮 Promenade seule",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-02-09",
+     "heureArrivee": "10:00",
+     "dateDepart": "",
+     "heureDepart": "11:00",
+     "prix": "🦮 Promenade seule · 09/02 — 15€ | 15€<br>Total | Total à régler15 €",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": null,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🦮 Promenade seule",
+     "name=\"Devis\" = 🦮 Promenade seule · 09/02 — 15€ | 15€<br>Total | Total à régler15 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 09/02/2027",
+     "name=\"Heure arrivée H\" = 10",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = —",
+     "name=\"Date du test\"",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "visite 2 chats": {
+  "etape": "3",
+  "message": "",
+  "total": "65 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🏡 Visite à domicile",
+     "date_arrivee": "06/02/2027",
+     "date_depart": "08/02/2027",
+     "prix": "TOTAL À RÉGLER 65 €",
+     "devis": "🏡 3 passages (Chat ×2) · du 06/02 au 08/02 — 24€ × 3 | 72€\nRemise multi-animaux −10% | −7€\nTotal | Total à régler65 €\n🏡 Visite (Chat ×2) à : 1 place de la Mairie, Miramas — du 06/02/2027 au 08/02/2027, 1× par jour = 3 passages (30 min)",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant le premier passage, laissez en évidence ses repas, son carnet de santé, le numéro de son vétérinaire et celui où vous joindre."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🏡 Visite à domicile",
+     "nbChiens": "0 chien",
+     "dateArrivee": "2027-02-06",
+     "heureArrivee": "",
+     "dateDepart": "2027-02-08",
+     "heureDepart": "",
+     "prix": "🏡 3 passages (Chat ×2) · du 06/02 au 08/02 — 24€ × 3 | 72€<br>Remise multi-animaux −10% | −7€<br>Total | Total à régler65 €<br>🏡 Visite (Chat ×2) à : 1 place de la Mairie, Miramas — du 06/02/2027 au 08/02/2027, 1× par jour = 3 passages (30 min)",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chat",
+       "qte": 2
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": null,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🏡 Visite à domicile",
+     "name=\"Devis\" = 🏡 3 passages (Chat ×2) · du 06/02 au 08/02 — 24€ × 3 | 72€<br>Remise multi-animaux −10% | −7€<br>Total | Total à régler65 €<br>🏡 Visite (Chat ×2) à : 1 place de la Mairie, Miramas — du 06/02/2027 au 08/02/2027, 1× par jour = 3 passages (30 min)",
+     "name=\"Nombre de chiens\" = 0 chien",
+     "name=\"Animaux\" = 2 chats",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 06/02/2027",
+     "name=\"Heure arrivée H\"",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = 08/02/2027",
+     "name=\"Heure départ H\"",
+     "name=\"Heure départ M\" = 00",
+     "name=\"Date du test\"",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "pension 1 chien + visite 1 chat": {
+  "etape": "3",
+  "message": "",
+  "total": "86 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "essai@exemple.fr",
+     "to_name": "Essai",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🏠 Pension nuit & journée",
+     "date_arrivee": "06/02/2027",
+     "date_depart": "08/02/2027",
+     "prix": "TOTAL À RÉGLER 86 €",
+     "devis": "🏠 2 nuits · du 06/02 au 07/02 — 25€ × 2 | 50€\n➕ ½ journée départ · 08/02 — 10€ | 10€\n🏡 3 passages (Chat) · du 06/02 au 08/02 — 12€ × 3 | 36€\nRemise multi-animaux −10% | −10€\nTotal | Total à régler86 €\n🏡 Visite (Chat) à : 1 place de la Mairie, Miramas — du 06/02/2027 au 08/02/2027, 1× par jour = 3 passages (30 min)",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0600000000/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": null,
+     "statut": "invité",
+     "email": "essai@exemple.fr",
+     "client": {
+      "prenom": "Essai",
+      "nom": "Dupont",
+      "telephone": "0600000000",
+      "email": "essai@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🏠 Pension nuit & journée",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-02-06",
+     "heureArrivee": "09:00",
+     "dateDepart": "2027-02-08",
+     "heureDepart": "09:00",
+     "prix": "🏠 2 nuits · du 06/02 au 07/02 — 25€ × 2 | 50€<br>➕ ½ journée départ · 08/02 — 10€ | 10€<br>🏡 3 passages (Chat) · du 06/02 au 08/02 — 12€ × 3 | 36€<br>Remise multi-animaux −10% | −10€<br>Total | Total à régler86 €<br>🏡 Visite (Chat) à : 1 place de la Mairie, Miramas — du 06/02/2027 au 08/02/2027, 1× par jour = 3 passages (30 min)",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      },
+      {
+       "type": "chat",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0600000000",
+    {
+     "prenom": "Essai",
+     "nom": "Dupont",
+     "email": "essai@exemple.fr",
+     "telephone": "0600000000",
+     "nbResas": 1,
+     "testFait": true,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🏠 Pension nuit & journée",
+     "name=\"Devis\" = 🏠 2 nuits · du 06/02 au 07/02 — 25€ × 2 | 50€<br>➕ ½ journée départ · 08/02 — 10€ | 10€<br>🏡 3 passages (Chat) · du 06/02 au 08/02 — 12€ × 3 | 36€<br>Remise multi-animaux −10% | −10€<br>Total | Total à régler86 €<br>🏡 Visite (Chat) à : 1 place de la Mairie, Miramas — du 06/02/2027 au 08/02/2027, 1× par jour = 3 passages (30 min)",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien, 1 chat",
+     "name=\"Test 24 h\" = Déjà fait (déclaré par le client)",
+     "name=\"Prénom\" = Essai",
+     "name=\"Nom\" = Dupont",
+     "name=\"Téléphone\" = 0600000000",
+     "name=\"Email\" = essai@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 06/02/2027",
+     "name=\"Heure arrivée H\" = 09",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = 08/02/2027",
+     "name=\"Heure départ H\" = 09",
+     "name=\"Heure départ M\" = 00",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ },
+ "client connecté": {
+  "etape": "3",
+  "message": "",
+  "total": "60 €",
+  "arrivee": "merci.html",
+  "erreurs": [],
+  "envois": [
+   [
+    "emailjs",
+    "template_el176m5",
+    {
+     "to_email": "client@exemple.fr",
+     "to_name": "Lou",
+     "from_name": "Milou Dogs Provence",
+     "reply_to": "contact.miloudog13@gmail.com",
+     "chien_nom": "Rex",
+     "service": "🏠 Pension nuit & journée",
+     "date_arrivee": "06/02/2027",
+     "date_depart": "08/02/2027",
+     "prix": "TOTAL À RÉGLER 60 €",
+     "devis": "🏠 2 nuits · du 06/02 au 07/02 — 25€ × 2 | 50€\n➕ ½ journée départ · 08/02 — 10€ | 10€\nTotal | Total à régler60 €",
+     "adresse": "(confidentielle)",
+     "horaires": "Ouvert 8h–12h et 13h30–19h",
+     "telephone": "07 77 23 40 88",
+     "rappel_sante": "Avant son arrivée, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé le jour J."
+    }
+   ],
+   [
+    "push",
+    "clients/0611111111/chiens",
+    {
+     "nom": "Rex",
+     "race": "Beagle",
+     "age": "",
+     "poids": ""
+    }
+   ],
+   [
+    "push",
+    "reservations",
+    {
+     "userId": "u1",
+     "statut": "en-attente",
+     "email": "client@exemple.fr",
+     "client": {
+      "prenom": "Lou",
+      "nom": "Essai",
+      "telephone": "0611111111",
+      "email": "client@exemple.fr"
+     },
+     "chien": {
+      "nom": "Rex",
+      "race": "Beagle",
+      "age": "",
+      "poids": ""
+     },
+     "service": "🏠 Pension nuit & journée",
+     "nbChiens": "1 chien",
+     "dateArrivee": "2027-02-06",
+     "heureArrivee": "09:00",
+     "dateDepart": "2027-02-08",
+     "heureDepart": "09:00",
+     "prix": "🏠 2 nuits · du 06/02 au 07/02 — 25€ × 2 | 50€<br>➕ ½ journée départ · 08/02 — 10€ | 10€<br>Total | Total à régler60 €",
+     "message": "",
+     "parrainage": "",
+     "cgvAcceptees": true,
+     "santeAttestee": true,
+     "cgvDate": "(instant)",
+     "cgvVersion": "v3-2026",
+     "animaux": [
+      {
+       "type": "chien",
+       "qte": 1
+      }
+     ],
+     "testPrealable": null,
+     "options": {
+      "balades": null,
+      "toilettage": false,
+      "transport": null,
+      "evasion": []
+     }
+    }
+   ],
+   [
+    "set",
+    "clients/0611111111",
+    {
+     "prenom": "Lou",
+     "nom": "Essai",
+     "email": "client@exemple.fr",
+     "telephone": "0611111111",
+     "nbResas": 1,
+     "testFait": null,
+     "cgv": {
+      "acceptees": true,
+      "version": "v3-2026",
+      "premiereFois": "(instant)",
+      "nbAcceptations": 1
+     }
+    }
+   ],
+   [
+    "set",
+    "users/u1/nbResas",
+    3
+   ],
+   [
+    "web3forms",
+    "",
+    [
+     "name=\"access_key\" = (clé)",
+     "name=\"redirect\" = merci.html",
+     "name=\"subject\" = 🐾 Nouvelle réservation – Milou Dogs Provence",
+     "name=\"Service\" = 🏠 Pension nuit & journée",
+     "name=\"Devis\" = 🏠 2 nuits · du 06/02 au 07/02 — 25€ × 2 | 50€<br>➕ ½ journée départ · 08/02 — 10€ | 10€<br>Total | Total à régler60 €",
+     "name=\"Nombre de chiens\" = 1 chien",
+     "name=\"Animaux\" = 1 chien",
+     "name=\"Prénom\" = Lou",
+     "name=\"Nom\" = Essai",
+     "name=\"Téléphone\" = 0611111111",
+     "name=\"Email\" = client@exemple.fr",
+     "name=\"Chien\" = Rex",
+     "name=\"Race\" = Beagle",
+     "name=\"Âge chien\"",
+     "name=\"Poids chien\"",
+     "name=\"Date arrivée\" = 06/02/2027",
+     "name=\"Heure arrivée H\" = 09",
+     "name=\"Heure arrivée M\" = 00",
+     "name=\"Date départ\" = 08/02/2027",
+     "name=\"Heure départ H\" = 09",
+     "name=\"Heure départ M\" = 00",
+     "name=\"Date du test\"",
+     "name=\"pickup-mode\" = both",
+     "name=\"Message\"",
+     "name=\"Parrainage\"",
+     "name=\"Santé attestée\" = Oui",
+     "name=\"CGV acceptées\" = Oui",
+     "--"
+    ]
+   ]
+  ]
+ }
+}

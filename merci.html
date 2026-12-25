@@ -127,7 +127,7 @@
     </div>
 
     <!-- Forfait Évasion : la suite logique après une première réservation -->
-    <a href="forfait-evasion.html" data-capacite-fixe data-ev="clic_evasion_merci" style="display:flex;gap:16px;align-items:center;text-decoration:none;
+    <a href="forfait-evasion.html" id="merci-evasion" data-capacite-fixe data-ev="clic_evasion_merci" style="display:flex;gap:16px;align-items:center;text-decoration:none;
        background:linear-gradient(118deg,#241B45,#4A3F72 68%,#5B4E86);border:1px solid rgba(245,200,74,.32);border-radius:18px;padding:20px 22px;margin:22px 0;text-align:left;">
       <div style="font-size:2.2rem;flex-shrink:0;">🏔️</div>
       <div style="flex:1;min-width:0;">
@@ -183,7 +183,8 @@ document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
   try { habitue = sessionStorage.getItem('mdp_returning') || '0'; } catch(e){}
   try { dem = JSON.parse(sessionStorage.getItem('mdp_demande') || '{}') || {}; } catch(e){}
   var el = function(id){ return document.getElementById(id); };
-  var visiteSeule = dem.chiens === 0;                 // chats, lapins, poules… gardés chez eux
+  // Gardés chez eux : chats, lapins, poules… et le chien quand on a choisi la visite
+  var visiteSeule = dem.visite === true || dem.chiens === 0;
   if (habitue === '1' || visiteSeule || dem.test === false) {
     if (el('merci-step-visite')) el('merci-step-visite').remove();
     if (el('merci-step-sejour-num')) el('merci-step-sejour-num').textContent = '2';
@@ -195,6 +196,7 @@ document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
     if (el('merci-sejour-t')) el('merci-sejour-t').textContent = 'Passages & photos à chaque visite';
     if (el('merci-sac-pension')) el('merci-sac-pension').style.display = 'none';
     if (el('merci-sac-visite')) el('merci-sac-visite').style.display = '';
+    if (dem.chiens === 0 && el('merci-evasion')) el('merci-evasion').style.display = 'none';   // randonnée : pour les chiens
   }
   if (habitue === '1') {
     if (el('merci-avis')) el('merci-avis').style.display = '';

@@ -34,6 +34,9 @@ python3 tests/serveur.py /autre/dossier 8898 &   # une autre version, pour compa
 |---|---|
 | `test.js` | Page d'accueil, tarifs, FAQ, liens, contenu éditorial |
 | `test-resa.js` | Formulaire de réservation : étapes, calculs, validation |
+| `test-etapes.js` | L'ordre du formulaire : séjour et prix, coordonnées, envoi ; client déjà venu, client connecté |
+| `test-adresse.js` | Neuf façons de donner son adresse (visite, transport), services en panne compris |
+| `test-envoi.js` | Ce qu'une demande envoie, comparé à `envoi-reference.json` ; `--ecrire` enregistre une nouvelle référence |
 | `test-visite.js` | Visite à domicile, seule ou combinée avec une pension |
 | `test-mobile.js` | Affichage mobile, débordements, zones tactiles |
 | `test-carnet.js` | Espace client et carnet |
@@ -55,13 +58,18 @@ python3 tests/serveur.py /autre/dossier 8898 &   # une autre version, pour compa
 `matrice.js` est le plus utile après toute modification de `reservation.html` :
 il croise 4 nombres de chiens × 4 compositions d'espèces × 7 services, remplit
 tout ce que le formulaire affiche, et contrôle la validation, le prix, et les
-champs transmis à l'administration.
+champs transmis à l'administration. `node tests/matrice.js 0`, `1`, `2` et `3`
+lancés en parallèle vont quatre fois plus vite.
+
+`envoi-reference.json` ne doit jamais contenir l'adresse exacte : le dépôt est
+public. `test-envoi.js` la remplace par « (confidentielle) ».
 
 ### Qualité mesurée comme Lighthouse
 
 | Script | Ce qu'il mesure |
 |---|---|
 | `a11y.js` | Accessibilité avec **axe-core**, le moteur exact de Lighthouse |
+| `a11y-etapes.js` | La même chose à chaque étape du formulaire, options ouvertes, à 3 largeurs |
 | `seo-bp.js` | Les contrôles SEO et « bonnes pratiques » de Lighthouse |
 | `lh.js` | FCP / LCP / CLS avec le bridage réseau **exact** de Lighthouse |
 | `mobile-vs-bureau.js` | Le même code sous les deux profils, chiffres à l'appui |

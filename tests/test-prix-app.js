@@ -45,6 +45,21 @@ const FAUX = () => {
       if (t !== prixApp[i] || !t) { ko++; console.log('KO', CAS[i].join(' '), '→ site', t, '€, application', prixApp[i], '€'); }
     }
   }));
+  // Adresse d'une visite et d'un transport : connue, introuvable, service en panne. Elle ne bloque jamais la demande.
+  const lieu = (label, score) => ({ features: [{ properties: { label, city: 'Istres', postcode: '13800', score }, geometry: { coordinates: [4.987, 43.513] } }] });
+  for (const [nom, rep, attendu] of [['connue', lieu('12 Rue des Lilas 13800 Istres', 0.95), /déplacement|récupération/], ['introuvable', { features: [] }, /Adresse notée/], ['en panne', null, /Adresse notée/]]) {
+    const J = (r, x) => x ? r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(x) }) : r.abort();
+    await app.unroute(/geopf|osrm/).catch(() => {}); await app.route(/geopf/, r => J(r, rep)); await app.route(/osrm/, r => J(r, { routes: [{ distance: 12000, duration: 700 }] }));
+    for (const [svc, champ, res] of [['visite', 'v-addr', 'v-addr-res'], ['pension', 'r-pickup-addr', 'r-pickup-res']]) {
+      await app.evaluate(([svc, champ]) => { App.renderReservation(); App.resaSvc(svc); if (svc === 'pension') { document.getElementById('r-pickup').checked = true; App.resaPickup(); }
+        const e = document.getElementById(champ); e.value = '12 rue des lilas <b>istres</b>'; e.dispatchEvent(new Event('change')); }, [svc, champ]);
+      await app.waitForTimeout(350);
+      const t = await app.evaluate(([svc, res]) => { if (svc === 'visite') { document.getElementById('v-start').value = '2027-02-06'; document.getElementById('v-end').value = '2027-02-08'; App.resaCalc(); } else { document.getElementById('r-chien').value = 'Rex'; document.getElementById('r-arr').value = '2027-02-06'; document.getElementById('r-dep').value = '2027-02-08'; App.resaCalc(); }
+        App.resaSubmit().catch(() => {}); return document.getElementById(res).textContent + ' | ' + document.getElementById('r-msg-out').textContent; }, [svc, res]);
+      const bon = attendu.test(t) && !/Indiquez|se calcule/.test(t); if (!bon) ko++;
+      console.log((bon ? '  ✅ ' : '  ❌ ') + 'application, ' + svc + ', adresse ' + nom + '  → ' + t.slice(0, 120));
+    }
+  }
   if (err.length) { ko++; console.log('erreurs', err.slice(0, 3)); }
   console.log(ko ? ko + ' écart(s)' : CAS.length + ' gardes comparées : application et site identiques');
   await nav.close(); process.exit(ko ? 1 : 0);

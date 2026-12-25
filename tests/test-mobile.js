@@ -28,13 +28,12 @@ function check(nom, ok, detail) {
   check('le navigateur est bien vu comme tactile',
     await page.evaluate(() => matchMedia('(hover:none), (pointer:coarse)').matches));
 
-  // Remplit et va à l'étape 2
+  // Remplit les coordonnées (étape 2) d'avance ; l'étape 1 est le séjour
   await page.evaluate(() => {
     document.getElementById('prenom').value = 'Marie';
     document.getElementById('tel').value = '0612345678';
     window.__acctOk = true;
     document.getElementById('chien').value = 'Nala';
-    goStep(2);
     const t = [...document.querySelectorAll('.service-tag')].find((x) => x.dataset.unit === 'nuit');
     if (!t.classList.contains('active')) toggleTag(t);
     const m = document.getElementById('acct-modal'); if (m) m.remove();

@@ -57,19 +57,29 @@
     const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[1] * Math.PI / 180) * Math.cos(b[1] * Math.PI / 180) * Math.sin(dLo / 2) ** 2;
     return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
   }
+  // Service d'adresses de l'IGN (l'ancien, api-adresse.data.gouv.fr, est arrêté depuis
+  // le 31 janvier 2026). cb(null) : adresse introuvable ou service en panne ; la
+  // demande part quand même, le déplacement est chiffré avec la réponse.
   function geocode(q, cb) {
-    fetch('https://api-adresse.data.gouv.fr/search/?limit=1&q=' + encodeURIComponent(q))
+    let fini = false; const rends = (g) => { if (!fini) { fini = true; clearTimeout(garde); cb(g); } };
+    const garde = setTimeout(() => rends(null), 8000);
+    fetch('https://data.geopf.fr/geocodage/search?limit=1&lat=43.58&lon=5&q=' + encodeURIComponent(q))
       .then((r) => r.json()).then((j) => {
         const f = j && j.features && j.features[0];
-        if (!f) return cb(null);
+        const loin = f && havKm([5, 43.58], f.geometry.coordinates) > 120;
+        if (!f || f.properties.score < (loin ? 0.9 : 0.5)) return rends(null);
         const c = f.geometry.coordinates;
-        const fin = (km) => cb({ km: Math.round(km * 10) / 10, city: f.properties.city || '', label: f.properties.label });
+        // Rue mal reconnue mais ville trouvée : on garde l'adresse telle qu'elle est tapée
+        const fin = (km) => rends({ km: Math.round(km * 10) / 10, city: f.properties.city || '', label: f.properties.score >= 0.8 ? f.properties.label : propre(q) });
         // Vraie distance par la route, comme sur le site ; à défaut, une estimation
         fetch('https://router.project-osrm.org/route/v1/driving/' + HOME.join(',') + ';' + c.join(',') + '?overview=false&alternatives=3')
           .then((x) => x.json()).then((x) => { const m = metresRoute(x); fin(m ? m / 1000 : havKm(HOME, c) * 1.3); })
           .catch(() => fin(havKm(HOME, c) * 1.3));
-      }).catch(() => cb(null));
+      }).catch(() => rends(null));
   }
+  // Une adresse tapée part vers l'administration : ni balise ni séparateur de devis
+  function propre(q) { return String(q).replace(/[<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160); }
+  const NOTEE = '📍 Adresse notée. Le prix du déplacement vous est donné avec notre réponse.';
   /* La plus courte des routes rapides (même choix que reservation.html) */
   function metresRoute(j) {
     const R = (j && j.routes) || []; if (!R.length) return null;
@@ -166,7 +176,7 @@
       '<div class="section-label">🧾 Mes factures</div>' +
       '<div id="factures-list"></div>';
 
-    _svc = null; PK.on = false; PK.km = null; V.km = null;
+    _svc = null; PK.on = false; PK.km = null; V.km = null; PK.aConfirmer = false; V.aConfirmer = false;
     ['r-arr', 'r-dep', 'r-arrh', 'r-deph'].forEach((id) => { const e = document.getElementById(id); if (e) e.addEventListener('change', updateEstimate); });
     App.renderReservationList();
     loadDispo();
@@ -198,17 +208,20 @@
     if (PK.on) {
       const p = App.getProfile();
       const inp = document.getElementById('r-pickup-addr');
-      if (!inp.value && p.adresse) { inp.value = p.adresse + ' ' + (p.codePostal || '') + ' ' + (p.ville || ''); App.resaPickupAddr(); }
-    } else { PK.km = null; }
+      if (!inp.value && p.adresse) inp.value = p.adresse + ' ' + (p.codePostal || '') + ' ' + (p.ville || '');
+      if (inp.value) App.resaPickupAddr();
+    } else { PK.km = null; PK.aConfirmer = false; }
     updateEstimate();
   };
   App.resaPickupAddr = function () {
     const q = document.getElementById('r-pickup-addr').value.trim();
     const res = document.getElementById('r-pickup-res');
-    if (q.length < 5) return;
+    PK.km = null; PK.aConfirmer = false;
+    if (q.length < 4) return;
     res.textContent = '⏳ Calcul…';
     geocode(q, (g) => {
-      if (!g) { res.textContent = 'Adresse introuvable — vérifiez.'; PK.km = null; updateEstimate(); return; }
+      if (q !== document.getElementById('r-pickup-addr').value.trim()) return;
+      if (!g) { res.textContent = NOTEE; PK.km = null; PK.address = propre(q); PK.aConfirmer = true; updateEstimate(); return; }
       PK.km = g.km; PK.city = g.city; PK.address = g.label;
       PK.price = travelPrice(g.km, g.city);
       res.innerHTML = '✅ ' + esc(g.city || g.label) + ' → récupération <b>' + String(PK.price).replace('.', ',') + '€</b>';
@@ -218,13 +231,15 @@
   App.resaVisiteAddr = function () {
     const q = document.getElementById('v-addr').value.trim();
     const res = document.getElementById('v-addr-res');
-    if (q.length < 5) return;
+    V.km = null; V.aConfirmer = false;
+    if (q.length < 4) return;
     res.textContent = '⏳ Calcul du déplacement…';
     geocode(q, (g) => {
-      if (!g) { res.textContent = 'Adresse introuvable — vérifiez.'; V.km = null; updateEstimate(); return; }
+      if (q !== document.getElementById('v-addr').value.trim()) return;
+      if (!g) { res.textContent = NOTEE; V.km = null; V.address = propre(q); V.aConfirmer = true; updateEstimate(); return; }
       V.km = g.km; V.city = g.city; V.address = g.label;
       const per = travelPrice(g.km, g.city);
-      res.innerHTML = '✅ ' + esc(g.city || g.label) + ' — déplacement <b>' + String(per).replace('.', ',') + '€ / déplacement</b>';
+      res.innerHTML = '✅ ' + esc(g.city || g.label) + ' — déplacement <b>' + String(per).replace('.', ',') + '€</b> par jour de passage';
       updateEstimate();
     });
   };
@@ -278,6 +293,10 @@
   function visiteCalc() {
     V.freq = parseInt((document.getElementById('v-freq') || {}).value) || 1;
     V.unit = (document.getElementById('v-unit') || {}).value || 'jour';
+    // Trois passages par jour au plus, comme sur le site ; quatre n'a de sens que « par semaine »
+    const f4 = document.querySelector('#v-freq option[value="4"]');
+    if (f4) f4.disabled = f4.hidden = V.unit === 'jour';
+    if (V.unit === 'jour' && V.freq > 3) { V.freq = 3; document.getElementById('v-freq').value = '3'; }
     const start = (document.getElementById('v-start') || {}).value || '';
     const end = (document.getElementById('v-end') || {}).value || '';
     const days = daysBetween(start, end);
@@ -310,7 +329,7 @@
       lines.push('🏡 ' + v.ani.n + ' — ' + v.unitPrice + '€ × ' + v.passages + ' passage' + (v.passages > 1 ? 's' : '') + ' = <b>' + v.visites + '€</b>');
       total += v.visites;
       if (V.km != null && v.travel > 0) { lines.push('🚗 Déplacement — <b>' + String(v.travel).replace('.', ',') + '€</b> (' + String(v.travelPer).replace('.', ',') + '€ × ' + v.travelDays + ')'); total += v.travel; }
-      else if (V.km == null) lines.push('🚗 <small>Saisissez l\'adresse pour le déplacement</small>');
+      else if (V.km == null) lines.push(V.aConfirmer ? '🚗 <small>Déplacement à ajouter : son prix vous est donné avec notre réponse</small>' : '🚗 <small>Saisissez l\'adresse pour le déplacement</small>');
     } else if (_svc.id === 'garderie') {
       // En garderie, chaque jour compte, du premier au dernier
       const n = daysBetween((document.getElementById('r-arr') || {}).value, (document.getElementById('r-dep') || {}).value) || 1, sub = _svc.price * n * nb;
@@ -392,7 +411,7 @@
     if (isVisite) {
       const v = visiteCalc();
       if (!v.start || !v.end || v.days < 1) { out.classList.add('err'); out.textContent = 'Indiquez les dates de début et de fin.'; return; }
-      if (V.km == null) { out.classList.add('err'); out.textContent = 'Indiquez l\'adresse de la visite.'; return; }
+      if (V.km == null && !V.aConfirmer) { out.classList.add('err'); out.textContent = document.getElementById('v-addr').value.trim().length >= 4 ? 'Le déplacement se calcule. Réessayez dans deux secondes.' : 'Indiquez l\'adresse de la visite.'; return; }
       chienNom = v.ani.n; arr = v.start; dep = v.end;
     } else {
       const chienEl = document.getElementById('r-chien');
@@ -408,6 +427,10 @@
       }
     }
 
+    if (PK.on && !isVisite && PK.km == null && !PK.aConfirmer) {
+      out.classList.add('err'); out.textContent = document.getElementById('r-pickup-addr').value.trim().length >= 4 ? 'Le trajet se calcule. Réessayez dans deux secondes.' : 'Indiquez votre adresse pour la récupération, ou décochez cette option.'; return;
+    }
+
     const btn = document.getElementById('r-btn'); btn.disabled = true;
     const p = App.getProfile(); const user = App.getUser();
     const ds = App.getChiens();
@@ -420,7 +443,7 @@
       const v = visiteCalc();
       extra = ' | 🏡 Visite (' + v.ani.n + ') à : ' + V.address + ' — ' + V.freq + '× ' + (V.unit === 'jour' ? 'par jour' : 'par semaine') + ' = ' + v.passages + ' passages (' + (V.dur === 60 ? '1h' : '30 min') + ')';
     }
-    if (PK.on && PK.km != null) extra += ' | 🚗 Récupération à : ' + PK.address;
+    if (PK.on && (PK.km != null || PK.aConfirmer)) extra += ' | 🚗 Récupération à : ' + PK.address + (PK.aConfirmer ? ' (prix du trajet à donner)' : '');
 
     const fbData = {
       userId: user.uid,
