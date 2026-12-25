@@ -1334,7 +1334,7 @@ function vidFull(btn){
       </button>
     </form>
     <p id="nl-msg" style="margin-top:16px;font-size:.85rem;color:rgba(255,255,255,.65);min-height:20px;"></p>
-    <p style="margin-top:12px;font-size:.72rem;color:rgba(255,255,255,.3);">Désinscription possible à tout moment · Vos données restent privées</p>
+    <p style="margin-top:12px;font-size:.75rem;color:rgba(255,255,255,.72);">Désinscription possible à tout moment · Vos données restent privées</p>
   </div>
 </section>
 <script>
@@ -1345,12 +1345,14 @@ function nlSubmit(e){
   if(!email)return;
   try{
     const db=firebase.database();
-    const key=email.replace(/[.#$\[\]]/g,'_');
-    db.ref('newsletter/'+key).set({email:email,date:new Date().toISOString()})
-      .then(function(){msg.style.color='#a8e6a3';msg.textContent='✓ Merci ! Vous serez parmi les premiers informés.';document.getElementById('nl-form').reset();})
-      .catch(rate);
+    const key=email.toLowerCase().replace(/[.#$\[\]\/]/g,'_');
+    const envoi=db.ref('newsletter/'+key).set({email:email,date:new Date().toISOString()});
+    msg.textContent='Un instant…';
+    (window.mdpBorne?mdpBorne(envoi):envoi).then(merci)
+      .catch(function(err){/permission/i.test(err&&err.message)?rate("Cette adresse est sans doute déjà inscrite. Un doute ? Écrivez-nous sur WhatsApp au 07 77 23 40 88."):rate();});
   }catch(err){rate();}
-  function rate(){msg.style.color='#ffd28a';msg.textContent="L'inscription n'est pas passée. Réessayez, ou écrivez-nous sur WhatsApp au 07 77 23 40 88.";}
+  function merci(){msg.style.color='#a8e6a3';msg.textContent="✓ C'est noté : cette adresse recevra nos prochaines disponibilités.";document.getElementById('nl-form').reset();}
+  function rate(m){msg.style.color='#ffd28a';msg.textContent=m||"L'inscription n'est pas passée. Réessayez, ou écrivez-nous sur WhatsApp au 07 77 23 40 88.";}
 }
 </script>
 

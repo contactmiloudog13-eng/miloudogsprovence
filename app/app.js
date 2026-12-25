@@ -320,7 +320,7 @@ const App = (function () {
     // Prochaine réservation à venir
     const now = Date.now();
     const upcoming = _resaList
-      .filter((r) => { const d = new Date(r.dateArrivee || r["Date d'arrivée"] || 0).getTime(); return d && d >= now - 86400000; })
+      .filter((r) => { const d = new Date(r.dateArrivee || r["Date d'arrivée"] || 0).getTime(); return d && d >= now - 86400000 && !/refus|annul/i.test(r.statut || r._statut || ''); })
       .sort((a, b) => new Date(a.dateArrivee || a["Date d'arrivée"]) - new Date(b.dateArrivee || b["Date d'arrivée"]))[0];
 
     // Cartes anniversaire (chiens dont le rappel est activé)
@@ -367,9 +367,8 @@ const App = (function () {
       const dep = upcoming.dateDepart || upcoming['Date de départ'];
       const dog = upcoming.chien && upcoming.chien.nom ? upcoming.chien.nom : (upcoming['Nom du chien'] || '');
       const st = (upcoming.statut || upcoming._statut || '').toLowerCase();
-      const stPill = st.includes('confirm') || st === 'confirmed' ? '<span class="pill ok">✅ Confirmée</span>'
-        : st.includes('refus') ? '<span class="pill refus">❌ Refusée</span>'
-          : '<span class="pill attente">⏳ En attente</span>';
+      const stPill = st.includes('confirm') ? '<span class="pill ok">✅ Confirmée</span>'
+        : '<span class="pill attente">⏳ En attente</span>';
       host.innerHTML +=
         '<div class="section-label">Prochain séjour</div>' +
         '<div class="card"><div class="card-title">📅 ' + esc(svc) + ' ' + stPill + '</div>' +

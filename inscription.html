@@ -650,7 +650,8 @@ async function mergeGuestReservations(uid, email) {
       // Correspond si même email ET pas encore de userId
       if (!r.userId) {
         updates['reservations/' + child.key + '/userId'] = uid;
-        updates['reservations/' + child.key + '/statut'] = 'en-attente';
+        // Une réservation déjà confirmée ou refusée garde son statut
+        if (!r.statut || r.statut === 'invité') updates['reservations/' + child.key + '/statut'] = 'en-attente';
       }
     });
     if (Object.keys(updates).length > 0) {
@@ -694,6 +695,21 @@ async function _reservePhone(tel, uid) {
 }
 
 // Inscription / connexion via Google (1 clic)
+// La fiche client peut déjà exister : séjours faits avant d'ouvrir un compte. On la
+// complète, on ne la remplace jamais. Avant, elle repartait de zéro : le nombre de
+// séjours revenait à 0, le test 24 h était redemandé, ses chiens et les notes partaient.
+async function _completeFiche(tel, uid, infos) {
+  const ref = firebase.database().ref('clients/' + ((window.mdpTelKey ? mdpTelKey(tel) : tel.replace(/\D/g,'')) || uid));
+  let deja = null;
+  try { const s = await ref.get(); deja = s.val() || {}; } catch (e) {}
+  const base = deja ? { createdAt: deja.createdAt || Date.now(), nbResas: deja.nbResas || 0 } : {};
+  // Champs laissés vides : on garde ce que la fiche contenait
+  Object.keys(infos).forEach(k => { if (infos[k] || !deja) base[k] = infos[k]; });
+  await ref.update(Object.assign(base, { updatedAt: Date.now() }));
+}
+// Au-delà de ms sans réponse, on rend la main au client (voir firebase-auth.js)
+function _borne(p, ms) { return window.mdpBorne ? mdpBorne(p, ms) : p; }
+
 async function registerGoogle() {
   document.getElementById('alert-error').classList.remove('show');
   setLoading(true);
@@ -706,7 +722,7 @@ async function registerGoogle() {
     // Compte Google DÉJÀ existant → on suppose le profil rempli, on redirige
     const isNew = res.additionalUserInfo && res.additionalUserInfo.isNewUser;
     if (!isNew) {
-      if (u && u.email) await mergeGuestReservations(u.uid, u.email);
+      if (u && u.email) await _borne(mergeGuestReservations(u.uid, u.email), 6000).catch(function(){});
       window.location.href = (typeof _NEXT!=='undefined'?_NEXT:'espace-client.html');
       return;
     }
@@ -718,12 +734,14 @@ async function registerGoogle() {
     document.getElementById('nom').value = parts.join(' ');
     document.getElementById('email').value = u.email || '';
     // Trace minimale pour que le compte existe même si abandon en cours de route
-    await firebase.database().ref('users/' + u.uid).update({
-      prenom: document.getElementById('prenom').value,
-      nom: document.getElementById('nom').value,
-      email: u.email || '', createdAt: Date.now()
-    });
-    if (u && u.email) await mergeGuestReservations(u.uid, u.email);
+    try {
+      await _borne(firebase.database().ref('users/' + u.uid).update({
+        prenom: document.getElementById('prenom').value,
+        nom: document.getElementById('nom').value,
+        email: u.email || '', createdAt: Date.now()
+      }), 6000);
+      if (u && u.email) await _borne(mergeGuestReservations(u.uid, u.email), 6000);
+    } catch (e) { console.warn('Profil Google :', e); }   // l'étape suivante réécrit tout
     enterGoogleProfileMode();
     setLoading(false);
     return;
@@ -788,28 +806,28 @@ document.getElementById('register-form').addEventListener('submit', async e => {
   try {
     window.__suppressAuthRedirect = true; // empêche la redirection auto avant l'écriture du profil
     const cred = await firebase.auth().createUserWithEmailAndPassword(email, password);
+    window._newUid = cred.user.uid;
     await cred.user.updateProfile({ displayName: prenom });
     // ── Numéro déjà utilisé par un autre compte ? → on annule ce compte ──
-    if (await _phoneTaken(telephone, cred.user.uid)) {
+    if (await _borne(_phoneTaken(telephone, cred.user.uid))) {
       await cred.user.delete().catch(function(){});
+      window._newUid = null;
       showError('Ce numéro de téléphone est déjà associé à un compte. <a href="connexion.html" style="color:#c0392b;font-weight:700;">Se connecter →</a>');
       setLoading(false);
       return;
     }
-    await _reservePhone(telephone, cred.user.uid);
+    await _borne(_reservePhone(telephone, cred.user.uid));
     const adresse    = document.getElementById('adresse').value.trim();
     const codePostal = document.getElementById('codepostal').value.trim();
     const ville      = document.getElementById('ville').value.trim();
-    await firebase.database().ref('users/' + cred.user.uid).set({
+    await _borne(firebase.database().ref('users/' + cred.user.uid).set({
       prenom, nom, email, telephone, adresse, codePostal, ville,
       photoUrl: _regPhoto || '', createdAt: Date.now()
-    });
-    // Fiche client indépendante (persiste même si réservation supprimée)
-    const telKey = (telephone||'').replace(/\s/g,'') || cred.user.uid;
-    await firebase.database().ref('clients/' + telKey).set({
-      prenom, nom, email, telephone, adresse, codePostal, ville,
-      createdAt: Date.now(), updatedAt: Date.now(), nbResas: 0,
-    });
+    }));
+    // Fiche client indépendante (persiste même si réservation supprimée). Le profil est
+    // déjà enregistré : un refus ici ne doit pas faire croire que l'inscription a échoué.
+    await _borne(_completeFiche(telephone, cred.user.uid, { prenom, nom, email, telephone, adresse, codePostal, ville }))
+      .catch(e => console.warn('Fiche client :', e));
     // ── Email de vérification ────────────────────────────────────────────
     // Indispensable depuis le 04/08 : les règles n'autorisent la lecture et le
     // rattachement des réservations faites EN INVITÉ qu'à un email VÉRIFIÉ.
@@ -819,12 +837,16 @@ document.getElementById('register-form').addEventListener('submit', async e => {
     // Non bloquant : le compte reste utilisable, seul l'historique invité
     // attend la vérification (espace-client.html affiche un rappel).
     try { await cred.user.sendEmailVerification(); } catch (e) { console.warn('Email de vérification non envoyé :', e); }
-    await mergeGuestReservations(cred.user.uid, email);
+    await _borne(mergeGuestReservations(cred.user.uid, email), 6000).catch(function(){});
     // Passer à l'étape 2
-    window._newUid = cred.user.uid;
     showStep2(prenom);
   } catch (err) {
-    showError(firebaseError(err.code));
+    if (window._newUid) {
+      // Le compte existe déjà : recommencer du début dirait « adresse déjà utilisée ».
+      // Le même bouton ne fait plus que réenregistrer les informations.
+      window._googleMode = true;
+      showError('Votre compte est créé, mais vos informations ne sont pas enregistrées : ' + (err.message || 'erreur') + ' Appuyez encore une fois sur le bouton.');
+    } else showError(firebaseError(err.code));
     setLoading(false);
   }
 });
@@ -961,19 +983,16 @@ async function submitGoogleProfile() {
   try {
     var uid = window._newUid;
     // Numéro déjà pris par un autre compte ?
-    if (await _phoneTaken(telephone, uid)) {
+    if (await _borne(_phoneTaken(telephone, uid))) {
       showError('Ce numéro de téléphone est déjà associé à un autre compte.');
       setLoading(false); return;
     }
-    await _reservePhone(telephone, uid);
+    await _borne(_reservePhone(telephone, uid));
     var prof = { prenom:prenom, nom:nom, email:email, telephone:telephone, adresse:adresse, codePostal:codePostal, ville:ville, updatedAt: Date.now() };
     if (_regPhoto) prof.photoUrl = _regPhoto;
-    await firebase.database().ref('users/' + uid).update(prof);
-    var telKey = (telephone||'').replace(/\s/g,'') || uid;
-    await firebase.database().ref('clients/' + telKey).set({
-      prenom:prenom, nom:nom, email:email, telephone:telephone, adresse:adresse, codePostal:codePostal, ville:ville,
-      createdAt: Date.now(), updatedAt: Date.now(), nbResas: 0
-    });
+    await _borne(firebase.database().ref('users/' + uid).update(prof));
+    await _borne(_completeFiche(telephone, uid, { prenom:prenom, nom:nom, email:email, telephone:telephone, adresse:adresse, codePostal:codePostal, ville:ville }))
+      .catch(function(e){ console.warn('Fiche client :', e); });
     showStep2(prenom);
   } catch (err) {
     showError('Erreur : ' + err.message); setLoading(false);
@@ -1039,7 +1058,9 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
       createdAt       : Date.now(),
     };
     if (_carnet.length) chienData.carnetUrls = _carnet;
-    await firebase.database().ref('users/' + window._newUid + '/chiens').push(chienData);
+    // Une seconde tentative réécrit la même fiche : elle n'en crée pas une autre
+    const _r = window._refAnimal || (window._refAnimal = firebase.database().ref('users/' + window._newUid + '/chiens').push());
+    await _borne(_r.set(chienData), 15000);
     window.location.href = (typeof _NEXT!=='undefined'?_NEXT:'espace-client.html');
   } catch(err) {
     alert('Erreur : ' + err.message);

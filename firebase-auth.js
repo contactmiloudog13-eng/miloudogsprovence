@@ -12,6 +12,37 @@ const _firebaseConfig = {
   appId: "1:574605669289:web:af278e11680c9ed1138ab8"
 };
 
+// ── Outils des formulaires ──────────────────────────────────────────────────
+// Définis avant tout le reste : ils servent justement quand Firebase manque.
+
+// Clé d'une fiche client : dix chiffres, quelle que soit l'écriture du numéro
+// (06 12…, 06.12…, +33 6…). Un point dans une clé fait planter Firebase : une
+// inscription au numéro 06.12.34.56.78 échouait une fois le compte créé.
+window.mdpTelKey = function(t){
+  var d = String(t || '').replace(/\D/g, '');
+  if (d.indexOf('33') === 0 && d.length === 11) d = '0' + d.slice(2);
+  return d.slice(-10);
+};
+// Firebase ne répond jamais quand le réseau est coupé : au-delà de ms, on rend la main.
+window.mdpBorne = function(p, ms){
+  return Promise.race([p, new Promise(function(ok, non){
+    setTimeout(function(){ non(new Error('la connexion ne répond pas. Vérifiez votre réseau, puis réessayez.')); }, ms || 12000);
+  })]);
+};
+// E-mail à la gérance (même service que le formulaire de réservation).
+// Rend true s'il est parti, false sinon ; ne lève jamais d'erreur.
+window.mdpMail = function(sujet, champs){
+  try {
+    var f = new FormData();
+    f.append('access_key', '5a89e49c-e26e-4e6f-8c5a-5d80a63551d5');
+    f.append('subject', sujet);
+    Object.keys(champs).forEach(function(k){ if (champs[k] != null && champs[k] !== '') f.append(k, champs[k]); });
+    return window.mdpBorne(fetch('https://api.web3forms.com/submit', { method: 'POST', body: f, keepalive: true }), 10000)
+      .then(function(r){ return r.json(); }).then(function(d){ return !!(d && d.success); })
+      .catch(function(){ return false; });
+  } catch (e) { return Promise.resolve(false); }
+};
+
 // Si le CDN Firebase n'a pas pu etre charge (reseau coupe, anti-pub, proxy
 // d'entreprise), tout ce fichier plantait a la premiere ligne et entrainait
 // une cascade d'erreurs sur la page. On sort proprement : le site reste

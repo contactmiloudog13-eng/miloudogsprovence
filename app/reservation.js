@@ -401,6 +401,41 @@
   }
 
   /* ── Envoi ── */
+  // Clé d'une fiche client : dix chiffres, quelle que soit l'écriture du numéro (comme sur le site)
+  function telKey(t) {
+    let d = String(t || '').replace(/\D/g, '');
+    if (d.indexOf('33') === 0 && d.length === 11) d = '0' + d.slice(2);
+    return d.slice(-10);
+  }
+  // true si la promesse aboutit avant ms, false sinon. Firebase ne répond jamais sans réseau.
+  function aboutit(p, ms) {
+    return Promise.race([Promise.resolve(p).then(() => true, (e) => { console.warn('Envoi :', e); return false; }), new Promise((r) => setTimeout(() => r(false), ms))]);
+  }
+  // Prévient la gérance par e-mail, comme le formulaire du site. true si le message est parti.
+  function previens(d) {
+    const f = new FormData(), c = d.client;
+    const champs = { access_key: '5a89e49c-e26e-4e6f-8c5a-5d80a63551d5', subject: '🐾 Nouvelle réservation (application) – Milou Dogs Provence',
+      'Prénom': c.prenom, 'Nom': c.nom, 'Téléphone': c.telephone, 'Email': c.email, 'Animal': d.chien.nom, 'Race': d.chien.race, 'Service': d.service, 'Nombre de chiens': d.nbChiens,
+      'Date arrivée': App.fmtDate(d.dateArrivee), 'Heure arrivée': d.heureArrivee, 'Date départ': d.dateDepart ? App.fmtDate(d.dateDepart) : '', 'Heure départ': d.heureDepart,
+      'Devis': d.devis, 'Total': d.prix ? d.prix + ' €' : '', 'Message': d.message, 'Code parrainage': d.parrainage };
+    Object.keys(champs).forEach((k) => { if (champs[k]) f.append(k, champs[k]); });
+    return aboutit(fetch('https://api.web3forms.com/submit', { method: 'POST', body: f }).then((r) => r.json()).then((j) => { if (!j || !j.success) throw new Error('e-mail refusé'); }), 10000);
+  }
+  // Ni la base ni l'e-mail n'ont répondu : la demande part par WhatsApp, déjà écrite
+  function pasPartie(out, d) {
+    const c = d.client;
+    const texte = ['Bonjour, voici ma demande de garde. L\'application n\'a pas réussi à l\'envoyer.', '',
+      (c.prenom + ' ' + c.nom).trim() + (c.telephone ? ', ' + c.telephone : ''), (d.chien.nom || '') + ' : ' + d.service,
+      (d.dateDepart ? 'Du ' : 'Le ') + App.fmtDate(d.dateArrivee) + (d.heureArrivee ? ' à ' + d.heureArrivee : '') + (d.dateDepart ? ' au ' + App.fmtDate(d.dateDepart) + (d.heureDepart ? ' à ' + d.heureDepart : '') : ''),
+      d.devis, d.prix ? 'Total estimé : ' + String(d.prix).replace('.', ',') + ' €' : '', d.message ? 'Message : ' + d.message : ''].filter((l, i) => l || i === 1).join('\n');
+    out.classList.add('err');
+    out.innerHTML = 'Votre demande n\'est pas partie : la connexion a coupé. Rien n\'est perdu, le message est déjà écrit :' +
+      '<a id="r-secours" target="_blank" rel="noopener" style="display:block;margin:10px 0;padding:12px;border-radius:40px;background:#1b6b43;color:#fff;font-weight:800;text-align:center;text-decoration:none;">💬 Envoyer par WhatsApp</a>' +
+      'ou appelez le <a href="tel:0777234088" style="color:inherit;font-weight:700;">07 77 23 40 88</a>.';
+    document.getElementById('r-secours').href = 'https://wa.me/33777234088?text=' + encodeURIComponent(texte);
+  }
+  let _refResa = null, _resaEnBase = false;   // une seconde tentative réécrit la même demande
+
   App.resaSubmit = async function () {
     const out = document.getElementById('r-msg-out');
     out.className = 'auth-msg';
@@ -452,11 +487,12 @@
       client: { prenom: p.prenom || '', nom: p.nom || '', telephone: p.telephone || '', email: p.email || user.email || '' },
       chien: chien,
       service: _svc.label,
-      nbChiens: (document.getElementById('r-nb') || { value: '1' }).value + ' chien(s)',
+      // Un chat gardé chez lui ne prend pas une place de chien à la pension
+      nbChiens: isVisite && visiteCalc().ani.id !== 'chien' ? '0 chien' : (isVisite ? '1' : (document.getElementById('r-nb') || { value: '1' }).value) + ' chien(s)',
       dateArrivee: arr,
-      heureArrivee: (document.getElementById('r-arrh') || {}).value || '',
+      heureArrivee: isVisite ? '' : (document.getElementById('r-arrh') || {}).value || '',
       dateDepart: dep,
-      heureDepart: (document.getElementById('r-deph') || {}).value || '',
+      heureDepart: isVisite ? '' : (document.getElementById('r-deph') || {}).value || '',
       prix: est.dataset.total || '',
       devis: (est.dataset.detail || '') + extra,
       message: document.getElementById('r-msg').value.trim(),
@@ -466,10 +502,17 @@
     };
 
     try {
-      await db.ref('reservations').push(fbData);
-      try {
-        const tel = (p.telephone || '').replace(/\s/g, '');
-        const key = tel || ((p.prenom || '') + '_' + (p.nom || '')).toLowerCase().replace(/\s/g, '_');
+      // Deux chemins à la fois, la base de données et l'e-mail : un seul suffit
+      const mail = previens(fbData);
+      const lent = setTimeout(() => { out.textContent = '⏳ Connexion lente, encore quelques secondes…'; }, 5000);
+      if (!_refResa) _refResa = db.ref('reservations').push();
+      await aboutit(_refResa.set(fbData).then(() => { _resaEnBase = true; }), 12000);
+      const parti = _resaEnBase || await mail;
+      clearTimeout(lent); out.textContent = '';
+      if (!parti) { pasPartie(out, fbData); btn.disabled = false; return; }
+      if (_resaEnBase) await aboutit((async () => {
+        const tel = p.telephone || '';
+        const key = telKey(tel) || ((p.prenom || '') + '_' + (p.nom || '')).toLowerCase().replace(/[\s.#$\[\]\/]/g, '_');
         const ref = db.ref('clients/' + key);
         const snap = await ref.get(); const ex = snap.val() || {};
         await ref.update({
@@ -477,7 +520,8 @@
           telephone: tel, adresse: p.adresse || '', codePostal: p.codePostal || '', ville: p.ville || '',
           createdAt: ex.createdAt || Date.now(), updatedAt: Date.now(), nbResas: (ex.nbResas || 0) + 1
         });
-      } catch (e) {}
+      })(), 8000);
+      _refResa = null; _resaEnBase = false;
       out.classList.add('ok'); out.textContent = '✓ Demande envoyée ! Nous revenons vers vous sous 24h.';
       App.toast('Réservation envoyée 🎉');
       setTimeout(() => App.renderReservation(), 1500);
@@ -488,6 +532,16 @@
   };
 
   /* ── Liste des réservations + journal de séjour ── */
+  // Une demande faite sur le site enregistre son devis entier (« libellé | montant<br>…
+  // Total | … ») : on n'affiche que le total. Une demande de l'application, un nombre.
+  function montant(r) {
+    const p = String(r.prix || r.montant || r.total || '');
+    const l = p.includes('|') ? p.split(/<br\s*\/?>/).find((x) => /^\s*Total\s*\|/.test(x)) || '' : p;
+    const m = l.match(/\d+(?:[.,]\d+)?/); if (!m) return '—';
+    const n = parseFloat(m[0].replace(',', '.'));
+    return (n % 1 ? n.toFixed(2).replace('.', ',') : n) + ' €';
+  }
+
   App.renderReservationList = function () {
     const host = document.getElementById('resa-list'); if (!host) return;
     const list = App.getResaList();
@@ -500,7 +554,8 @@
       const st = (r.statut || r._statut || '').toLowerCase();
       const pill = st.includes('confirm') ? '<span class="pill ok">✅ Confirmée</span>'
         : st.includes('refus') ? '<span class="pill refus">❌ Refusée</span>'
-          : '<span class="pill attente">⏳ En attente</span>';
+          : st.includes('annul') ? '<span class="pill refus">✕ Annulée</span>'
+            : '<span class="pill attente">⏳ En attente</span>';
       return '<div class="card"><div class="card-title" style="justify-content:space-between;">' +
         '<span>' + esc(svc) + '</span>' + pill + '</div>' +
         (dog ? '<div style="font-size:.85rem;margin-bottom:4px;">🐾 ' + esc(dog) + '</div>' : '') +
@@ -542,7 +597,6 @@
       const arr = r.dateArrivee || r["Date d'arrivée"];
       const dep = r.dateDepart || r['Date de départ'];
       const dog = (r.chien && r.chien.nom) || r['Nom du chien'] || '';
-      const prix = r.prix || r.montant || r.total || '';
       const num = 'MDP-' + String(r.createdAt || r.key || Date.now()).replace(/[^0-9]/g, '').slice(-6);
       return '<div class="card">' +
         '<div class="card-title" style="justify-content:space-between;"><span>🧾 ' + esc(svc) + '</span>' +
@@ -553,7 +607,7 @@
         (dep ? ' au <b style="color:var(--text)">' + App.fmtDate(dep) + '</b>' : '') + '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:8px;">' +
         '<span style="font-size:.78rem;color:var(--text-muted);">Montant</span>' +
-        '<span style="font-size:1.1rem;font-weight:800;color:var(--lavande-dark);">' + (prix ? esc(String(prix).replace(/€?$/, '')) + ' €' : '—') + '</span>' +
+        '<span style="font-size:1.1rem;font-weight:800;color:var(--lavande-dark);">' + montant(r) + '</span>' +
         '</div></div>';
     }).join('');
   };

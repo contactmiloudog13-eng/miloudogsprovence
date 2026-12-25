@@ -343,9 +343,12 @@ async function _afterGoogleLogin(res) {
     const u = res.user;
     const parts = (u.displayName || '').trim().split(' ');
     const prenom = parts.shift() || '';
-    await firebase.database().ref('users/' + u.uid).update({
-      prenom: prenom, nom: parts.join(' '), email: u.email || '', createdAt: Date.now()
-    });
+    // 6 s au plus : la page d'inscription redemande de toute façon ces informations
+    try {
+      await (window.mdpBorne || Promise.resolve.bind(Promise))(firebase.database().ref('users/' + u.uid).update({
+        prenom: prenom, nom: parts.join(' '), email: u.email || '', createdAt: Date.now()
+      }), 6000);
+    } catch (e) { console.warn('Profil Google :', e); }
     var nx = (typeof _NEXT!=='undefined' ? _NEXT : 'espace-client.html');
     window.location.href = 'inscription.html?complete=1&next=' + encodeURIComponent(nx);
     return;

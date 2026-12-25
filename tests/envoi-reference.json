@@ -86,7 +86,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -229,7 +229,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -368,7 +368,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -506,7 +506,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -644,7 +644,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -782,7 +782,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -918,7 +918,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -1054,7 +1054,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -1190,7 +1190,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -1332,7 +1332,7 @@
     }
    ],
    [
-    "set",
+    "update",
     "clients/0600000000",
     {
      "prenom": "Essai",
@@ -1471,6 +1471,11 @@
    ],
    [
     "set",
+    "users/u1/nbResas",
+    3
+   ],
+   [
+    "update",
     "clients/0611111111",
     {
      "prenom": "Lou",
@@ -1486,11 +1491,6 @@
       "nbAcceptations": 1
      }
     }
-   ],
-   [
-    "set",
-    "users/u1/nbResas",
-    3
    ],
    [
     "web3forms",

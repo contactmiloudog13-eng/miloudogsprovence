@@ -666,6 +666,10 @@
                 <div class="form-group"><label for="tel">Téléphone *</label><input id="tel" autocomplete="tel" name="Téléphone" type="tel" placeholder="07 00 00 00 00" oninput="validTel(this);verifClientConnu(this.value)"><small id="tel-msg" style="font-size:.78rem;margin-top:4px;display:none;"></small></div>
                 <div class="form-group"><label for="email">Email <span style="font-weight:400;text-transform:none;letter-spacing:0;">(pour recevoir le récapitulatif)</span></label><input id="email" autocomplete="email" name="Email" type="email" placeholder="votre@email.fr"></div>
               </div>
+              <div id="mes-animaux" style="display:none;margin-bottom:14px;">
+                <span id="mes-animaux-t" style="display:block;font-size:.82rem;font-weight:700;color:var(--lavande-dark);margin-bottom:7px;">Quel animal vient ?</span>
+                <div id="mes-animaux-l" role="group" aria-labelledby="mes-animaux-t" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+              </div>
               <div class="form-row">
                 <div class="form-group"><label id="chien-label" for="chien">Nom de votre animal *</label><input id="chien" name="Chien" type="text" placeholder="Ex : Rex, Minette…"></div>
                 <div class="form-group"><label for="race">Race</label><input id="race" name="Race" type="text" placeholder="Ex : labrador, chat européen…"></div>
@@ -782,8 +786,43 @@ function _resaEv(nom){
 // et ceux qui arrivent du simulateur retrouvent leurs dates tout de suite.
 let _currentStep = 1;
 
-// Client connecté, profil complet : l'étape 2 n'a rien à demander, on la saute.
-function _infosConnues() { return document.getElementById('client-section').style.display === 'none'; }
+// Client connecté dont on a les coordonnées, et dont on sait quel animal vient :
+// l'étape 2 n'a rien à demander, on la saute.
+function _infosConnues() { return !!window.__coordonneesOk && !!_animauxDeviennes(); }
+
+/* Les animaux enregistrés dans le compte (users/{uid}/chiens). Rend ceux qui viennent
+   quand il n'y a pas de doute : autant d'animaux demandés que d'enregistrés, pour
+   chaque espèce. Sinon null, et le client choisit à l'étape 2. */
+function _espece(a){ return a.espece || 'chien'; }
+function _animauxDeviennes(){
+  var tous=window.__mesAnimaux||[], bons=[];
+  var ok=Object.keys(window.__animaux).every(function(k){
+    var r=tous.filter(function(a){ return _espece(a)===k; }); bons=bons.concat(r);
+    return r.length===window.__animaux[k];
+  });
+  return ok && bons.length ? bons : null;
+}
+function _poseAnimaux(l){
+  var joint=function(k){ return l.map(function(a){ return a[k]||''; }).filter(function(x,i,t){ return x && t.indexOf(x)===i; }).join(', '); };
+  document.getElementById('chien').value=joint('nom'); document.getElementById('race').value=joint('race');
+  document.getElementById('age-chien').value=joint('age'); document.getElementById('poids-chien').value=joint('poids');
+}
+// Étape 2 : un bouton par animal du compte, plutôt que de retaper son nom
+function _choixAnimaux(){
+  var tous=window.__mesAnimaux||[], bloc=document.getElementById('mes-animaux'), liste=document.getElementById('mes-animaux-l');
+  bloc.style.display=tous.length?'':'none'; if(!tous.length) return;
+  var cle=JSON.stringify(window.__animaux); if(bloc.dataset.pour===cle) return;   // rien n'a changé : on garde son choix
+  bloc.dataset.pour=cle; liste.innerHTML='';
+  tous.forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.className='vdur-btn'; b.textContent=(a.espece&&VISITE_ANIMALS[a.espece]?VISITE_ANIMALS[a.espece].n.split(' ')[0]:'🐶')+' '+a.nom;
+    var nb=tous.filter(function(x){ return _espece(x)===_espece(a); }).length;
+    b.classList.toggle('active', nb<=(window.__animaux[_espece(a)]||0));
+    b.setAttribute('aria-pressed', b.classList.contains('active'));
+    b.onclick=function(){ b.classList.toggle('active'); b.setAttribute('aria-pressed', b.classList.contains('active')); _poseAnimaux(tous.filter(function(x,i){ return liste.children[i].classList.contains('active'); })); };
+    liste.appendChild(b);
+  });
+  _poseAnimaux(tous.filter(function(x,i){ return liste.children[i].classList.contains('active'); }));
+}
 
 function goStep(n) {
   if (_currentStep === 1 && n > 1) {
@@ -803,6 +842,7 @@ function goStep(n) {
 
 function _montreEtape(n) {
   _currentStep = n;
+  if (_infosConnues()) _poseAnimaux(_animauxDeviennes()); else if (n === 2) _choixAnimaux();
   [1, 2, 3].forEach(i => { document.getElementById('step-panel-' + i).style.display = i === n ? '' : 'none'; });
   _majBarre();
   // Le bloc de prix suit : au bas de l'étape 1, en tête de l'étape 3
@@ -848,7 +888,7 @@ function memoriseCoordonnees(){
 }
 
 function _validateStep2() {   // les coordonnées
-  if (document.getElementById('client-section').style.display === 'none') return true;
+  if (_infosConnues()) return true;
   let err = false;
   ['prenom','tel','chien'].forEach(id => {
     const el = document.getElementById(id);
@@ -1654,6 +1694,9 @@ async function verifClientConnu(tel){
       if(u){
         var su=await firebase.database().ref('users/'+u.uid+'/nbResas').get();
         if(su.exists() && Number(su.val())>=1) connu=true;
+        // Réservations faites sans compte, rattachées depuis : ce n'est plus un nouveau
+        if(!connu) (await firebase.database().ref('reservations').orderByChild('userId').equalTo(u.uid).get())
+          .forEach(function(c){ if(!/annul|refus/i.test((c.val()||{}).statut||'')) connu=true; });
       }
     }
     // Un test deja passe suffit : inutile d'en redemander un
@@ -2665,28 +2708,12 @@ function _devisLine(html){
 }
 
 // ===== VALIDATION CODE PARRAIN =====
-var _parrainTimer = null;
+// La base refuse qu'un visiteur cherche un code dans les comptes des autres clients
+// (et c'est très bien) : le client lisait « Vérification… », puis plus rien. Le code
+// part avec la demande, la gérance le vérifie.
 function validateParrainCode(val) {
-  var fb = document.getElementById('parrain-feedback');
-  val = val.trim();
-  if (!val) { fb.innerHTML = ''; return; }
-  fb.innerHTML = '<span style="color:#aaa;">🔍 Vérification…</span>';
-  clearTimeout(_parrainTimer);
-  _parrainTimer = setTimeout(function() {
-    firebase.database().ref('users').orderByChild('codeParrain').equalTo(val).once('value').then(function(snap) {
-      if (snap.exists()) {
-        var prenom = '';
-        snap.forEach(function(c){ prenom = c.val().prenom || ''; });
-        // ⚠️ Ce prénom est celui du PARRAIN, donc la donnée d'un TIERS : il est
-        // lu depuis sa fiche via le code de parrainage saisi. Sans échappement,
-        // quiconque met une charge dans son propre prénom l'exécute chez tous
-        // ceux qui saisissent son code (banc XSS du 04/08).
-        fb.innerHTML = '<span style="color:#276749;font-weight:700;">✅ Code valide' + (prenom ? ' — parrain : ' + (window.mdEsc ? window.mdEsc(prenom) : '') : '') + ' · -10€ sur sa prochaine garde 🎉</span>';
-      } else {
-        fb.innerHTML = '<span style="color:#c0392b;">❌ Code introuvable — vérifiez avec votre ami</span>';
-      }
-    }).catch(function(){ fb.innerHTML = ''; });
-  }, 600);
+  document.getElementById('parrain-feedback').textContent = val.trim()
+    ? '🎁 C\'est noté. Nous vérifions le code en confirmant votre garde, et votre ami y gagne 10 €.' : '';
 }
 
 async function submitReservation() {
@@ -2739,6 +2766,24 @@ async function submitReservation() {
     'Devis': document.getElementById('hidden-devis').value,
   };
 
+  // --- Accusé de réception au client, une seule fois : après l'enregistrement, ou,
+  // si la base ne répond pas, dès que l'e-mail à la gérance est parti. On l'attend
+  // 8 s au plus : la redirection vers merci.html le coupait en plein vol.
+  let _recuEnvoi = null;
+  const _recu = (chien) => _recuEnvoi || (_recuEnvoi = Promise.race([ejsSendReception({
+      email      : _userEmail || document.getElementById('email').value,
+      prenom     : document.getElementById('prenom').value,
+      chien      : chien || document.getElementById('chien').value,
+      service    : document.getElementById('hidden-service').value,
+      dateArrivee: document.getElementById('date-debut').value,
+      dateDepart : document.getElementById('date-fin')?.value || '',
+      visiteSeule: _visiteSeule(),
+      // Montant annonce + devis detaille, pour que le client retrouve son prix
+      prix       : (document.getElementById('price-total')||{}).innerText
+                     ? document.getElementById('price-total').innerText.replace(/\s+/g,' ').trim() : '',
+      devis      : (document.getElementById('hidden-devis').value||'').replace(/<br>/g,'\n').replace(/<[^>]+>/g,''),
+    }), new Promise(function(res){ setTimeout(res, 8000); })]));
+
   // --- E-mail a la gerante (Web3Forms), lance TOUT DE SUITE ---
   // Avant, il ne partait qu'apres l'enregistrement Firebase : si Firebase ne
   // repondait pas (reseau mobile, bloqueur, base injoignable), la promesse
@@ -2763,6 +2808,7 @@ async function submitReservation() {
         email     : document.getElementById('email').value,
       },
       chien    : await (async () => {
+        const nomEgal = (a, b) => (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
         const base = {
           nom   : document.getElementById('chien').value,
           race  : document.getElementById('race').value,
@@ -2777,14 +2823,16 @@ async function submitReservation() {
             // nom correspond à celui saisi, sinon le premier chien du compte.
             const snap = await firebase.database().ref('users/' + uid + '/chiens').get();
             if (snap.exists()) {
-              const dogs = Object.values(snap.val() || {});
-              const saisi = (base.nom || '').trim().toLowerCase();
-              const match = dogs.find(d => (d.nom || '').trim().toLowerCase() === saisi) || dogs[0];
-              if (match) return Object.assign(base, match);
+              // Le nom choisi ou tapé l'emporte : un nouvel animal partait sous le nom du
+              // premier chien du compte, avec sa fiche. Plusieurs animaux : « Rex, Luna ».
+              const dogs = Object.values(snap.val() || {}), nom = d => (d.nom || '').trim().toLowerCase();
+              const saisis = (base.nom || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
+              const match = saisis.length ? dogs.find(d => saisis.includes(nom(d))) : dogs[0];
+              if (match) return Object.assign(base, match, { nom: base.nom || match.nom });
             }
             // Compatibilité ancien format (objet unique users/{uid}/chien)
-            const old = await firebase.database().ref('users/' + uid + '/chien').get();
-            if (old.exists()) return Object.assign(base, old.val());
+            const old = (await firebase.database().ref('users/' + uid + '/chien').get()).val();
+            if (old && (!base.nom || nomEgal(base.nom, old.nom))) return Object.assign(base, old);
           } catch(e) {}
         }
         return base;
@@ -2825,7 +2873,10 @@ async function submitReservation() {
     if(window.__carnet && window.__carnetApply && _cov>0 && _cuid){
       fbData.carnetMalin={ nuitsDeduites:_cov, uid:_cuid, date:document.getElementById('date-debut').value, applied:false };
     }
-    await firebase.database().ref('reservations').push(fbData);
+    // Une seconde tentative réécrit la même demande : elle n'en crée pas une autre
+    if (window.__refDemande && window.__refDemande.set) await window.__refDemande.set(fbData).catch(function(e){ if (!window.__demandeOk) throw e; });
+    else await (window.__refDemande = firebase.database().ref('reservations').push(fbData));
+    window.__demandeOk = true;
 
     // Sauvegarde profil client indépendamment de la réservation
     try {
@@ -2836,8 +2887,9 @@ async function submitReservation() {
       const existing = snap.val() || {};
       // Client déjà venu ? (au moins 1 réservation antérieure) → pas de visite de présentation
       try { sessionStorage.setItem('mdp_returning', ((existing.nbResas || 0) >= 1) ? '1' : '0'); } catch(e){}
-      // Mise à jour ou création de la fiche client
-      await clientRef.set({
+      // Mise à jour ou création de la fiche client. update() et jamais set() : ses
+      // autres chiens, son adresse et les notes de la gérance doivent rester.
+      await clientRef.update({
         prenom    : fbData.client.prenom,
         nom       : fbData.client.nom,
         email     : fbData.client.email || fbData.email,
@@ -2879,48 +2931,69 @@ async function submitReservation() {
       if (fbData.chien && fbData.chien.nom) {
         const chiensSnap = await clientRef.child('chiens').get();
         const chiens = chiensSnap.val() || {};
-        const existingEntry = Object.entries(chiens).find(([k,c]) => c.nom === fbData.chien.nom);
-        if (existingEntry) {
-          // Mettre à jour la fiche chien existante avec les nouvelles données
-          await clientRef.child('chiens/' + existingEntry[0]).update(Object.assign({}, fbData.chien, { updatedAt: Date.now() }));
-        } else {
-          // Nouveau chien — sauvegarder toutes les données
-          await clientRef.child('chiens').push(Object.assign({}, fbData.chien, { createdAt: Date.now() }));
+        // « Rex, Luna » : une fiche par animal du compte, pas une fiche à deux noms
+        const noms = fbData.chien.nom.toLowerCase().split(',').map(x => x.trim());
+        const connus = (window.__mesAnimaux || []).filter(a => noms.includes(a.nom.trim().toLowerCase()));
+        for (const a of (connus.length > 1 ? connus : [fbData.chien])) {
+          const existingEntry = Object.entries(chiens).find(([k,c]) => c.nom === a.nom);
+          if (existingEntry) {
+            // Mettre à jour la fiche chien existante avec les nouvelles données
+            await clientRef.child('chiens/' + existingEntry[0]).update(Object.assign({}, a, { updatedAt: Date.now() }));
+          } else {
+            // Nouveau chien — sauvegarder toutes les données
+            await clientRef.child('chiens').push(Object.assign({}, a, { createdAt: Date.now() }));
+          }
         }
       }
     } catch(ce) { console.warn('Client profile save error:', ce); }
 
-    // On ATTEND l'accuse de reception (8 s max) : sans cela la redirection
-    // vers merci.html coupait l'envoi EmailJS en plein vol.
-    await Promise.race([ejsSendReception({
-      email      : fbData.email,
-      prenom     : fbData.client.prenom,
-      chien      : fbData.chien.nom,
-      service    : fbData.service,
-      dateArrivee: fbData.dateArrivee,
-      dateDepart : fbData.dateDepart,
-      visiteSeule: _visiteSeule(),
-      // Montant annonce + devis detaille, pour que le client retrouve son prix
-      prix       : (document.getElementById('price-total')||{}).innerText
-                     ? document.getElementById('price-total').innerText.replace(/\s+/g,' ').trim() : '',
-      devis      : (fbData.prix||'').replace(/<br>/g,'\n').replace(/<[^>]+>/g,''),
-    }), new Promise(function(res){ setTimeout(res, 8000); })]);
+    await _recu(fbData.chien.nom);
   } catch(e) { console.warn('Firebase save error:', e); }
   })();
+  const _lent = setTimeout(function(){ btn.textContent = '⏳ Connexion lente, encore quelques secondes…'; }, 6000);
   // Firebase a 15 s pour enregistrer : au-dela, on n'immobilise plus le client.
   await Promise.race([_fb, new Promise(function(res){ setTimeout(res, 15000); })]);
 
   // Google Sheets supprimé — tout passe par Firebase
 
-  try { if (window.MDPtrack) window.MDPtrack('demande_envoyee'); } catch(e){}
-
   // --- 2. Web3Forms (lance plus haut) : on attend sa reponse, 10 s maximum ---
   const w3data = await Promise.race([_w3, new Promise(function(res){ setTimeout(function(){ res(null); }, 10000); })]);
   if (!w3data || !w3data.success) console.warn('Web3Forms : e-mail non confirme', w3data);
+  clearTimeout(_lent);
+
+  // Un des deux chemins au moins doit avoir confirmé. Sinon la page de remerciement
+  // mentirait : la demande reste à l'écran, prête à partir par WhatsApp.
+  if (!window.__demandeOk && !(w3data && w3data.success)) { _demandePasPartie(btn); return; }
+  try { if (window.MDPtrack) window.MDPtrack('demande_envoyee'); } catch(e){}
+  await _recu();   // déjà parti si la base a répondu ; sinon il part maintenant
 
   memoriseCoordonnees();
-  // Redirection dans tous les cas : la demande est au moins dans Firebase.
   window.location.href = 'merci.html';
+}
+
+/* La demande écrite en toutes lettres, pour WhatsApp */
+function _texteDemande(){
+  var v=function(i){ var e=document.getElementById(i); return e&&!e.disabled ? String(e.value||'').trim() : ''; };
+  var h=function(x){ return !_visiteSeule()&&v('heure-'+x+'-h') ? ' à '+v('heure-'+x+'-h')+'h'+(v('heure-'+x+'-m')||'00') : ''; };
+  var tot=document.querySelector('#price-total .dv-tv'), fin=v('date-fin');
+  return ['Bonjour, voici ma demande de garde. Le site n\'a pas réussi à l\'envoyer.','',
+    (v('prenom')+' '+v('nom')).trim()+(v('tel')?', '+v('tel'):''),
+    v('hidden-animaux')+(v('chien')?' : '+v('chien'):'')+(v('race')?' ('+v('race')+')':''),
+    v('hidden-service'),
+    (fin?'Du ':'Le ')+_frDate(v('date-debut'))+h('debut')+(fin?' au '+_frDate(fin)+h('fin'):'')]
+    .concat(v('hidden-devis').split('<br>').filter(function(l){ return l&&l.indexOf('Total |')!==0; }).map(function(l){ return '- '+l.replace(/ *\| */g,' : '); }))
+    .concat([tot?'Prix annoncé : '+tot.textContent.trim():'', v('message')?'Message : '+v('message'):'']).filter(function(l,i){ return l||i===1; }).join('\n');
+}
+/* Ni la base ni l'e-mail n'ont répondu */
+function _demandePasPartie(btn){
+  btn.disabled=false; btn.textContent='🔁 Réessayer l\'envoi';
+  var m=document.getElementById('error-msg'); document.getElementById('step-panel-3').appendChild(m);
+  m.innerHTML='⚠️ Votre demande n\'est pas partie : la connexion a coupé.<br><span style="font-weight:400;">Rien n\'est perdu. Le message est déjà écrit, il n\'y a plus qu\'à l\'envoyer :</span>'
+    +'<a id="envoi-secours" target="_blank" rel="noopener" style="display:block;margin:12px 0;padding:13px;border-radius:40px;background:#1b6b43;color:#fff;font-weight:800;text-decoration:none;">💬 Envoyer par WhatsApp</a>'
+    +'<span style="font-weight:400;">ou appelez le <a href="tel:0777234088" style="color:inherit;font-weight:700;">07 77 23 40 88</a></span>';
+  document.getElementById('envoi-secours').href='https://wa.me/33777234088?text='+encodeURIComponent(_texteDemande());
+  m.style.display='block'; m.scrollIntoView({block:'center'});
+  _resaEv('resa_echec_envoi');
 }
 
 
@@ -3214,29 +3287,31 @@ firebase.auth().onAuthStateChanged(async user => {
     // sinon un habitue connecte serait pris pour un nouveau client.
     try{ verifClientConnu(data.telephone||''); }catch(e){}
 
-    // Pré-remplir champs chien depuis /users/{uid}/chien
-    const chien = data.chien || {};
-    if (chien.nom)   document.getElementById('chien').value      = chien.nom;
-    if (chien.race)  document.getElementById('race').value       = chien.race;
-    if (chien.age)   document.getElementById('age-chien').value  = chien.age;
-    if (chien.poids) document.getElementById('poids-chien').value= chien.poids;
+    // Ses animaux : users/{uid}/chiens, ou l'ancien users/{uid}/chien que l'espace
+    // client déplace à la première visite. Seul l'ancien était lu : un client qui
+    // avait rempli la fiche de son chien devait tout retaper ici.
+    const animaux = (data.chiens ? Object.values(data.chiens) : [data.chien]).filter(a => a && a.nom);
+    window.__mesAnimaux = animaux;
 
     // Champs cachés pour Firebase save
     document.getElementById('hidden-userid').value = user.uid;
     document.getElementById('hidden-statut').value = 'en-attente';
 
-    // Profil complet : l'étape 2 est sautée. S'il manque le téléphone ou le nom de
-    // l'animal, elle reste affichée, déjà pré-remplie : sans numéro, personne ne
-    // peut confirmer la garde.
-    if (data.prenom && data.telephone && chien.nom) document.getElementById('client-section').style.display = 'none';
+    // Profil complet : l'étape 2 est sautée. S'il manque le téléphone ou s'il faut
+    // choisir l'animal, elle reste affichée, déjà pré-remplie : sans numéro, personne
+    // ne peut confirmer la garde.
+    window.__coordonneesOk = !!(data.prenom && data.telephone);
+    if (_infosConnues()) _poseAnimaux(_animauxDeviennes());
     document.getElementById('ligne-compte').style.display = 'none';
     const banner = document.getElementById('connected-banner');
     banner.style.display = 'block';
     document.getElementById('banner-client').textContent =
       '👤 ' + (data.prenom || '') + ' ' + (data.nom || '') + ' · ' + user.email;
+    const chien = animaux[0] || {};
     document.getElementById('banner-chien').textContent =
-      chien.nom
-        ? '🐕 ' + chien.nom + (chien.race ? ' · ' + chien.race : '') + (chien.age ? ' · ' + chien.age : '') + (chien.poids ? ' · ' + chien.poids + ' kg' : '')
+      animaux.length > 1 ? '🐾 ' + animaux.map(a => a.nom).join(', ')
+      : chien.nom
+        ? '🐾 ' + chien.nom + (chien.race ? ' · ' + chien.race : '') + (chien.age ? ' · ' + chien.age : '') + (chien.poids ? ' · ' + chien.poids + ' kg' : '')
         : '🐾 Animal non renseigné : vous l\'indiquerez à l\'étape suivante';
     // ── Carnet Malin : charger le solde de nuits ──
     // Tant que l'offre est désactivée (cf. site-flags.js), on ne lit même pas

@@ -131,7 +131,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
   padding:36px 40px;margin-bottom:20px;
 }
 @media(max-width:600px){.panel-card{padding:24px 20px;}}
-.panel-card h3{
+.panel-card h2{
   font-size:1.15rem;color:var(--lavande-dark);
   margin-bottom:24px;padding-bottom:14px;
   border-bottom:1.5px solid var(--border);
@@ -201,7 +201,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 
 /* ── SECTION MDP ── */
 .pwd-section{margin-top:28px;padding-top:24px;border-top:1.5px solid var(--border);}
-.pwd-section h4{font-size:.95rem;color:var(--lavande-dark);margin-bottom:18px;font-family:'Playfair Display','Playfair secours','Playfair Android',serif;}
+.pwd-section h3{font-size:.95rem;color:var(--lavande-dark);margin-bottom:18px;font-family:'Playfair Display','Playfair secours','Playfair Android',serif;}
 .password-wrapper{position:relative;}
 .password-wrapper input{padding-right:44px;}
 .toggle-pwd{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text-muted);padding:4px;}
@@ -239,7 +239,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 .status-confirme{background:var(--vert-light);color:var(--vert);}
 .status-refuse{background:#fdecea;color:#c0392b;}
 .status-annulee{background:#f0f0f0;color:#6b6760;}
-.status-invite{background:#f5f5f5;color:#999;}
+.status-invite{background:#f0f0f0;color:#6b6760;}
 .resa-card-body{
   display:flex;flex-wrap:wrap;gap:8px 20px;
   font-size:.85rem;color:var(--text-muted);margin-bottom:10px;
@@ -259,7 +259,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 /* ── MINI CALENDRIER ── */
 .mini-cal{background:var(--cream);border-radius:16px;padding:16px;margin-bottom:20px;}
 .mini-cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.mini-cal-header h4{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:var(--lavande-dark);font-size:1rem;margin:0;}
+.mini-cal-header h3{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:var(--lavande-dark);font-size:1rem;margin:0;}
 .mini-cal-nav{background:none;border:1.5px solid var(--border);border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.85rem;color:var(--lavande-dark);font-weight:700;transition:all .2s;}
 .mini-cal-nav:hover{background:var(--lavande-light);}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;}
@@ -268,6 +268,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 .cal-day.empty{opacity:0;}
 .cal-day.today{background:var(--lavande-light);color:var(--lavande-dark);font-weight:700;}
 .cal-day.resa{background:linear-gradient(135deg,var(--lavande),var(--lavande-dark));color:white;font-weight:700;border-radius:8px;}
+.cal-day.resa-start,.cal-day.resa-end{background:var(--lavande);color:#fff;font-weight:700;}
 .cal-day.resa-start{border-radius:8px 0 0 8px;}
 .cal-day.resa-end{border-radius:0 8px 8px 0;}
 .cal-day.resa-mid{border-radius:0;background:var(--lavande-light);color:var(--lavande-dark);}
@@ -277,7 +278,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 
 /* ── PARRAINAGE ── */
 .parrain-box{background:linear-gradient(135deg,var(--lavande-light),#f0edf8);border:1.5px solid var(--lavande);border-radius:16px;padding:20px;margin-top:20px;}
-.parrain-box h4{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:var(--lavande-dark);margin-bottom:8px;}
+.parrain-box h3{font-size:1em;font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:var(--lavande-dark);margin-bottom:8px;}
 .parrain-code{display:flex;align-items:center;gap:10px;background:white;border:2px dashed var(--lavande);border-radius:12px;padding:12px 16px;margin:12px 0;}
 .parrain-code strong{font-size:1.3rem;font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:var(--lavande-dark);letter-spacing:.1em;}
 .btn-copy{background:var(--lavande);color:white;border:none;padding:7px 16px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;}
@@ -293,7 +294,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
   .mini-cal{padding:12px 8px;}
   .cal-day{font-size:.7rem;padding:5px 1px;}
   .cal-day-label{font-size:.58rem;}
-  .mini-cal-header h4{font-size:.9rem;}
+  .mini-cal-header h3{font-size:.9rem;}
 
   /* Radio buttons */
   .radio-group{gap:5px;}
@@ -419,6 +420,14 @@ body:not(.auth-ready) footer{visibility:hidden;}
 }
 .btn-avis:hover{background:var(--soleil);color:white;}
 .btn-avis:disabled{opacity:.5;cursor:default;}
+a.btn-avis{text-decoration:none;display:inline-block;}
+.resa-suite{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.resa-suite p{font-size:.84rem;color:var(--text-muted);margin:0;flex:1 1 200px;line-height:1.6;}
+@media(max-width:600px){.resa-suite p{flex:none;}}
+.resa-devis{font-size:.84rem;color:var(--text-muted);margin-top:4px;}
+.resa-devis summary{cursor:pointer;font-weight:700;color:var(--lavande-dark);padding:6px 0;}
+.resa-devis div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-top:1px dashed var(--border);line-height:1.5;}
+.resa-devis b{white-space:nowrap;color:var(--text);}
 .star-rating{display:flex;gap:6px;justify-content:center;margin:12px 0;}
 .star-rating span{font-size:2rem;cursor:pointer;transition:transform .15s;user-select:none;}
 .star-rating span:hover,.star-rating span.active{transform:scale(1.2);}
@@ -426,7 +435,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 .modal-box{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
   z-index:301;background:white;border-radius:20px;padding:28px;width:100%;max-width:420px;
   box-shadow:0 8px 40px rgba(123,111,160,.3);}
-.modal-box h4{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:var(--lavande-dark);margin-bottom:4px;}
+.modal-box h3{font-size:1em;font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:var(--lavande-dark);margin-bottom:4px;}
 .modal-box textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--border);
   font-family:'Lato','Lato secours','Lato Android',sans-serif;font-size:.9rem;resize:vertical;outline:none;margin-top:8px;}
 .modal-box textarea:focus{border-color:var(--lavande);}
@@ -550,7 +559,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
     <!-- ══ PANNEAU : MON PROFIL ══ -->
     <div class="dash-panel active" id="panel-profil">
       <div class="panel-card">
-        <h3>👤 Mes informations personnelles</h3>
+        <h2>👤 Mes informations personnelles</h2>
 
         <div id="profile-alert" class="save-feedback" style="margin-bottom:16px;"></div>
 
@@ -608,7 +617,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 
         <!-- Changer le mot de passe -->
         <div class="pwd-section">
-          <h4>🔒 Changer le mot de passe</h4>
+          <h3>🔒 Changer le mot de passe</h3>
           <div id="pwd-alert" class="save-feedback" style="margin-bottom:14px;"></div>
           <div class="form-row-2">
             <div class="form-group">
@@ -635,14 +644,14 @@ body:not(.auth-ready) footer{visibility:hidden;}
 
       <!-- Parrainage -->
       <div class="panel-card" style="margin-top:16px;">
-        <h3>🎁 Mon parrainage</h3>
+        <h2>🎁 Mon parrainage</h2>
         <div class="parrain-box">
-          <h4>Parrainez un ami, gagnez 10€ !</h4>
+          <h3>Parrainez un ami, gagnez 10€ !</h3>
           <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:4px;">Partagez votre code à un ami propriétaire de chien. Quand il réserve avec votre code, <strong>vous gagnez 10€ de réduction</strong> sur votre prochaine garde. Pour avoir une remise, votre ami devra à son tour parrainer quelqu'un 😊</p>
           <div class="parrain-code">
             <strong id="parrain-code-val">—</strong>
             <button class="btn-copy" onclick="copyParrainCode()">📋 Copier</button>
-            <button class="btn-copy" style="background:#25D366;" onclick="shareParrainWhatsApp()">💬 Partager</button>
+            <button class="btn-copy" style="background:#0B7A5E;" onclick="shareParrainWhatsApp()">💬 Partager</button>
           </div>
           <div class="parrain-stats">
             <div class="parrain-stat"><div class="parrain-stat-val" id="parrain-count">0</div><div class="parrain-stat-label">Amis parrainés</div></div>
@@ -666,7 +675,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
       </div>
 
       <div class="panel-card" id="chien-card">
-        <h3><span id="chien-head-emoji">🐕</span> <span id="chien-card-title">Profil de l'animal</span></h3>
+        <h2><span id="chien-head-emoji">🐕</span> <span id="chien-card-title">Profil de l'animal</span></h2>
 
         <div class="save-feedback" id="chien-alert" style="margin-bottom:16px;"></div>
 
@@ -871,12 +880,12 @@ body:not(.auth-ready) footer{visibility:hidden;}
     <!-- ══ PANNEAU : MES RÉSERVATIONS ══ -->
     <div class="dash-panel" id="panel-reservations">
       <div class="panel-card">
-        <h3>📅 Mes réservations</h3>
+        <h2>📅 Mes réservations</h2>
         <!-- Mini calendrier -->
         <div class="mini-cal" id="mini-cal">
           <div class="mini-cal-header">
             <button class="mini-cal-nav" onclick="calNav(-1)">◀</button>
-            <h4 id="cal-title"></h4>
+            <h3 id="cal-title"></h3>
             <button class="mini-cal-nav" onclick="calNav(1)">▶</button>
           </div>
           <div class="cal-grid" id="cal-grid"></div>
@@ -898,7 +907,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
     <!-- ══ PANNEAU : CARNET MALIN ══ -->
     <div class="dash-panel" id="panel-carnet">
       <div class="panel-card">
-        <h3>🎟️ Mon Carnet Malin</h3>
+        <h2>🎟️ Mon Carnet Malin</h2>
         <div id="carnet-body"><p style="text-align:center;color:var(--text-muted);padding:20px;">Chargement…</p></div>
       </div>
     </div>
@@ -906,7 +915,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
     <!-- ══ PANNEAU ADMIN ══ -->
     <div class="dash-panel" id="panel-admin">
       <div class="panel-card">
-        <h3>⭐ Ajouter un avis Google</h3>
+        <h2>⭐ Ajouter un avis Google</h2>
         <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:20px;">Copie-colle tes vrais avis Google ici — ils seront affichés sur la page Avis.</p>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;" id="admin-avis-form">
@@ -941,7 +950,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 
       <!-- Liste des avis publiés -->
       <div class="panel-card" style="margin-top:16px;">
-        <h3>📋 Avis publiés (<span id="adm-count">0</span>)</h3>
+        <h2>📋 Avis publiés (<span id="adm-count">0</span>)</h2>
         <div id="adm-avis-list" style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
           <p style="font-size:.85rem;color:var(--text-muted);">Chargement…</p>
         </div>
@@ -954,7 +963,7 @@ body:not(.auth-ready) footer{visibility:hidden;}
 <!-- Modal avis -->
 <div class="modal-overlay" id="avis-overlay" onclick="closeAvisModal()"></div>
 <div class="modal-box" id="avis-modal">
-  <h4>⭐ Laisser un avis</h4>
+  <h3>⭐ Laisser un avis</h3>
   <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:4px;" id="avis-modal-sub"></p>
   <div class="star-rating" id="star-rating">
     <span onclick="setNote(1)">★</span>
@@ -990,29 +999,27 @@ body:not(.auth-ready) footer{visibility:hidden;}
 </footer>
 
 <!-- Firebase SDKs -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js">
-// ── Échappement HTML (ajouté le 04/08 après le banc XSS test_xss_dogs.js) ──
-// Aucun échappeur n'existait dans ce projet : les données affichées ici
-// (nom du chien, libellé de service, note du journal de séjour, prénom)
-// devenaient du balisage. Le banc a prouvé l'injection sur cette page.
+<script>
+// ── Échappement HTML ──
+// Les données affichées ici (nom du chien, service, note du journal de séjour, prénom)
+// sont tapées par des clients : sans échappement, elles deviendraient du balisage.
+// ⚠️ Ce bloc doit garder sa propre balise : il avait été écrit dans une balise
+// <script src="…">, dont le contenu est ignoré. Du 5 août à décembre 2026, _esc
+// n'existait donc pas et « Mes réservations » restait sur « Chargement… ».
 function _esc(v) {
   return String(v == null ? '' : v)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-// Pour une valeur placée dans une CHAÎNE JS à l'intérieur d'un attribut
-// (onclick="f('…')") : l'échappement HTML seul ne suffit pas, car le
-// navigateur décode les entités AVANT d'interpréter le JS — un &#39;
-// redeviendrait une apostrophe et refermerait la chaîne. On neutralise donc
-// les caractères de structure JS, puis on interdit tout chevron.
+// Pour une valeur placée dans une chaîne JS à l'intérieur d'un attribut
+// (onclick="f('…')") : le navigateur décode les entités avant de lire le JS, un
+// &#39; redeviendrait une apostrophe. On retire donc les caractères de structure ;
+// l'apostrophe devient typographique (« L’As »).
 function _escJs(v) {
-  return String(v == null ? '' : v)
-    .replace(/\/g, '\\').replace(/'/g, '').replace(/"/g, '')
-    .replace(/[<>]/g, '').replace(/[
-]/g, ' ');
+  return String(v == null ? '' : v).replace(/'/g, '’').replace(/[\\<>"&`\r\n]/g, ' ');
 }
-
 </script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="db-rest.js"></script>
@@ -1141,7 +1148,7 @@ function renderCarnetOffre(){
     '<div style="color:#fff;font-weight:700;font-size:.9rem;margin-top:6px;">💸 '+econ+'€ d\'économie · '+unit+'€ le jour</div>'+
     '</div>'+
     // — Avantages —
-    '<h4 style="font-size:1rem;color:var(--lavande-dark);margin:0 0 12px;text-align:center;">Pourquoi c\'est le bon plan 🐾</h4>'+
+    '<h3 style="font-size:1rem;color:var(--lavande-dark);margin:0 0 12px;text-align:center;">Pourquoi c\'est le bon plan 🐾</h3>'+
     '<div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px;">'+avHtml+'</div>'+
     // — Paiement —
     '<div style="background:linear-gradient(135deg,#F4F0FA,#FAF6F0);border-radius:16px;padding:18px;margin-bottom:18px;">'+
@@ -1214,7 +1221,7 @@ function renderCarnetActif(c){
   } else if(left<=2){
     html+='<div style="background:linear-gradient(135deg,#FFF6E0,#FAF0F5);border:1px solid var(--soleil);border-radius:12px;padding:14px;font-size:.86rem;color:#5a4a1e;margin-bottom:14px;text-align:center;">⏳ Plus que <b>'+left+' jour'+(left>1?'s':'')+'</b> sur votre carnet. Pensez à le <b>renouveler</b> dès maintenant pour ne pas perdre votre priorité sur les places 🐾<br><button class="btn-save" style="font-size:.85rem;margin-top:10px;" onclick="renderCarnetOffre()">🎟️ Renouveler mon Carnet Malin</button></div>';
   }
-  html+='<h4 style="font-size:.95rem;color:var(--lavande-dark);margin:6px 0 10px;">📖 Historique de mes nuits</h4>';
+  html+='<h3 style="font-size:.95rem;color:var(--lavande-dark);margin:6px 0 10px;">📖 Historique de mes nuits</h3>';
   if(usages.length){
     html+='<div style="display:flex;flex-direction:column;gap:8px;">'+usages.map(function(u,i){
       return '<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;">'+
@@ -1591,9 +1598,9 @@ document.getElementById('profile-form').addEventListener('submit', async e => {
   fb.style.display = 'none';
 
   try {
-    await firebase.database().ref('users/' + _currentUser.uid).update({
+    await _borne(firebase.database().ref('users/' + _currentUser.uid).update({
       prenom, nom, telephone, adresse, codePostal, ville
-    });
+    }));
     await _currentUser.updateProfile({ displayName: prenom });
 
     // Mise à jour de l'avatar et du header
@@ -1774,14 +1781,19 @@ function selectChien(id) {
 // ── Formulaire vide (aucun chien) ────────────────────────────────────────────
 function showEmptyChienForm() {
   _selectedChienId = null;
+  window._refAnimal = null;
+  document.getElementById('c-espece').value = 'chien'; especeChange();
+  document.getElementById('c-identification').value = '';
+  toggleChienField('c-traitement-detail', false); toggleChienField('c-allergies-detail', false);
   _chienInputIds.forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
   _chienRadios.forEach(name => { document.querySelectorAll('input[name="'+name+'"]').forEach(r => r.checked = false); });
-  document.getElementById('chien-card-title').textContent = 'Nouveau chien';
+  document.getElementById('chien-card-title').textContent = 'Nouvel animal';
   document.getElementById('dog-photo-emoji').style.display = '';
   const img = document.getElementById('dog-photo-circle').querySelector('img'); if(img) img.remove();
   showCarnetPreview(null);
   enableChienEdit();
   document.getElementById('btn-delete-chien').style.display = 'none';
+  renderChienSelector();   // plus aucune fiche n'est « active »
 }
 
 // ── Ajouter un nouveau chien ─────────────────────────────────────────────────
@@ -2060,10 +2072,12 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
   try {
     let savedId = _selectedChienId;
     if (savedId) {
-      await firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + savedId).set(chienData);
+      await _borne(firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + savedId).set(chienData));
     } else {
-      const ref = firebase.database().ref('users/' + _currentUser.uid + '/chiens').push();
-      await ref.set(chienData);
+      // Une seconde tentative réécrit la même fiche : elle n'en crée pas une autre
+      const ref = window._refAnimal || (window._refAnimal = firebase.database().ref('users/' + _currentUser.uid + '/chiens').push());
+      await _borne(ref.set(chienData));
+      window._refAnimal = null;
       savedId = ref.key;
     }
     _chiens[savedId] = chienData;
@@ -2238,7 +2252,7 @@ function loadJournals(list) {
         if (r.chien && r.chien.nom) _jrDog = r.chien.nom;
       }
       if (_jrDone >= _jrPending) _renderJrAlert();
-      const box = document.getElementById('jr-' + r.id);
+      const box = document.getElementById('jr-' + _escJs(r.id));
       if (!box || !entries.length) return;
       entries.reverse();
       box.style.display = 'block';
@@ -2269,6 +2283,23 @@ function openJournalPhoto(url) {
   document.body.style.overflow = 'hidden';
 }
 
+// Le devis est enregistré « libellé | montant<br>… | Total » pour l'administration.
+// Ici : le total d'un côté, une ligne par poste de l'autre, en euros français.
+function _devisLisible(r) {
+  const fr = s => s.replace(/(\d+)\.(\d{1,2})(?=\s*€)/g, (m, a, b) => a + ',' + b.padEnd(2, '0')).replace(/(\d)\.(\d)/g, '$1,$2').trim();
+  const prix = String(r.prix == null ? '' : r.prix), lignes = [];
+  let total = '';
+  if (prix.indexOf('|') < 0) {
+    total = /^[\d.,]+$/.test(prix.trim()) ? prix.trim() + ' €' : prix;
+    String(r.devis || '').split(' | ').filter(Boolean).forEach(l => lignes.push([l, '']));
+  } else prix.split(/<br\s*\/?>/).filter(Boolean).forEach(l => {
+    const i = l.lastIndexOf('|');
+    if (/^\s*Total\s*\|/.test(l)) total = l.slice(i + 1).replace(/^\s*Total à régler\s*/, '');
+    else lignes.push(i < 0 ? [l, ''] : [l.slice(0, i), l.slice(i + 1)]);
+  });
+  return { total: fr(total), lignes: lignes.map(l => l.map(fr)) };
+}
+
 function renderReservations(list) {
   const el = document.getElementById('resa-list');
   if (!list.length) {
@@ -2295,13 +2326,18 @@ function renderReservations(list) {
       ? fmtDate(r.dateArrivee) + (r.dateDepart ? ' → ' + fmtDate(r.dateDepart) : '')
       : null;
 
+    // Tout est échappé, clé comprise : une demande faite sans compte avec l'adresse
+    // d'un client s'affiche chez lui une fois son adresse vérifiée.
+    const devis = _devisLisible(r), rid = _escJs(r.id);
     const details = [
-      r.chien?.nom  ? '🐕 ' + _esc(r.chien.nom) + (r.chien.race ? ' · ' + _esc(r.chien.race) : '') : null,
-      periode       ? '📅 ' + periode : null,
-      r.heureArrivee? '⏰ Arrivée : ' + r.heureArrivee : null,
-      r.nbChiens    ? '🐶 ' + r.nbChiens : null,
-      r.prix        ? '💶 ' + r.prix : null,
+      r.chien?.nom  ? '🐾 ' + _esc(r.chien.nom) + (r.chien.race ? ' · ' + _esc(r.chien.race) : '') : null,
+      periode       ? '📅 ' + _esc(periode) : null,
+      r.heureArrivee? '⏰ Arrivée : ' + _esc(r.heureArrivee) : null,
+      r.nbChiens && !/^\s*[01]\b/.test(r.nbChiens) ? '🐶 ' + _esc(r.nbChiens) : null,
+      devis.total   ? '💶 ' + _esc(devis.total) : null,
     ].filter(Boolean);
+    const auj = new Date(), jour = auj.getFullYear() + '-' + String(auj.getMonth() + 1).padStart(2, '0') + '-' + String(auj.getDate()).padStart(2, '0');
+    const finie = String(r.dateDepart || r.dateArrivee || '9999') <= jour;
 
     return `<div class="resa-card">
       <div class="resa-card-header">
@@ -2309,19 +2345,25 @@ function renderReservations(list) {
           <div class="resa-card-service">${_esc(r.service) || 'Service non précisé'}</div>
           <div class="resa-card-date">Demande du ${dateCreation}</div>
         </div>
-        <span class="resa-status ${s.cls}">${s.label}</span>
+        <span class="resa-status ${s.cls}">${_esc(s.label)}</span>
       </div>
       ${details.length ? `<div class="resa-card-body">${details.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
-      ${statut === 'confirmé' ? `<div class="resa-journal" id="jr-${r.id}" style="display:none;"></div>` : ''}
+      ${devis.lignes.length ? `<details class="resa-devis"><summary>Le détail du prix</summary>${devis.lignes.map(l => `<div><span>${_esc(l[0])}</span><b>${_esc(l[1])}</b></div>`).join('')}</details>` : ''}
+      ${statut === 'confirmé' ? `<div class="resa-journal" id="jr-${rid}" style="display:none;"></div>` : ''}
       ${r.messageRefus ? `<div class="resa-card-footer" style="background:#fdecea;border-radius:0 0 14px 14px;padding:10px 16px;">
-        <span style="font-size:.82rem;color:#c0392b;font-weight:700;">💬 Message : </span><span style="font-size:.82rem;color:#c0392b;">${r.messageRefus}</span>
+        <span style="font-size:.82rem;color:#c0392b;font-weight:700;">💬 Message : </span><span style="font-size:.82rem;color:#c0392b;">${_esc(r.messageRefus)}</span>
       </div>` : ''}
-      ${statut === 'en-attente' ? `<div class="resa-card-footer">
-        <button class="btn-cancel" onclick="cancelReservation('${r.id}')">✕ Annuler cette réservation</button>
+      ${statut === 'en-attente' || (statut === 'invité' && r.userId) ? `<div class="resa-card-footer">
+        <button class="btn-cancel" onclick="cancelReservation('${rid}')">✕ Annuler cette réservation</button>
       </div>` : ''}
-      ${statut === 'confirmé' ? `<div class="resa-card-footer" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span style="font-size:.8rem;color:var(--text-muted);">Vous avez profité de nos services ?</span>
-        <button class="btn-avis" id="btn-avis-${r.id}" onclick="openAvisModal('${_escJs(r.id)}','${_escJs(r.service)}','${_escJs(r.chien?.nom)}')">⭐ Laisser un avis</button>
+      ${statut === 'confirmé' && finie ? `<div class="resa-card-footer resa-suite">
+        <p>Racontez cette garde : votre avis aide d'autres maîtres à choisir.</p>
+        <a class="btn-avis" href="https://g.page/r/CdAXjNRBp4_VEBM/review" target="_blank" rel="noopener" data-ev="avis_google">⭐ Avis Google</a>
+        <button class="btn-avis" id="btn-avis-${rid}" onclick="openAvisModal('${rid}','${_escJs(r.service)}','${_escJs(r.chien?.nom)}')">💬 Avis sur le site</button>
+      </div>` : ''}
+      ${statut === 'confirmé' && !finie ? `<div class="resa-card-footer resa-suite">
+        <p>Un changement de dates, une question avant la garde ?</p>
+        <a class="btn-avis" href="https://wa.me/33777234088?text=${encodeURIComponent('Bonjour, au sujet de ma réservation du ' + fmtDate(r.dateArrivee) + ' : ')}" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>` : ''}
     </div>`;
   }).join('');
@@ -2455,6 +2497,9 @@ function setNote(n) {
   });
 }
 
+// Firebase ne répond jamais sans réseau : au bout de 12 s, on rend la main (voir firebase-auth.js)
+function _borne(p) { return window.mdpBorne ? mdpBorne(p) : p; }
+
 async function submitAvis() {
   if (!_avisResaId || !_currentUser) return;
   const texte = document.getElementById('avis-texte').value.trim();
@@ -2464,7 +2509,7 @@ async function submitAvis() {
   try {
     const snap = await firebase.database().ref('users/' + _currentUser.uid).once('value');
     const u = snap.val() || {};
-    await firebase.database().ref('avis').push({
+    await _borne(firebase.database().ref('avis').push({
       reservationId : _avisResaId,
       userId        : _currentUser.uid,
       prenom        : u.prenom || _currentUser.displayName || '',
@@ -2473,24 +2518,32 @@ async function submitAvis() {
       texte         : texte,
       visible       : true,
       createdAt     : Date.now(),
-    });
+    }));
     document.getElementById('avis-feedback').style.color = 'var(--vert)';
     document.getElementById('avis-feedback').textContent = '✓ Avis publié, merci !';
     setTimeout(closeAvisModal, 1500);
   } catch(e) {
     document.getElementById('avis-feedback').style.color = '#c0392b';
-    document.getElementById('avis-feedback').textContent = 'Erreur : ' + e.message;
-    btn.classList.remove('loading'); btn.disabled = false;
-  }
+    document.getElementById('avis-feedback').textContent = 'Votre avis n\'est pas parti. Réessayez dans un instant.';
+    btn.disabled = false;
+  } finally { btn.classList.remove('loading'); }
 }
 
 async function cancelReservation(id) {
   if (!confirm('Annuler cette réservation ? Cette action est définitive.')) return;
   try {
-    await firebase.database().ref('reservations/' + id).update({ statut: 'annulée' });
+    await _borne(firebase.database().ref('reservations/' + id).update({ statut: 'annulée' }));
   } catch(e) {
-    alert('Erreur lors de l\'annulation. Veuillez réessayer.');
+    alert('L\'annulation n\'est pas passée. Réessayez, ou appelez le 07 77 23 40 88.');
+    return;
   }
+  if (!window.mdpMail) return;
+  // La gérance est prévenue par e-mail : une place se libère
+  const r = (window._resaList || []).find(x => x.id === id) || {}, c = r.client || {};
+  mdpMail('❌ Annulation par un client – Milou Dogs Provence', {
+    'Prénom': c.prenom, 'Nom': c.nom, 'Téléphone': c.telephone, 'Email': r.email, 'Nom du chien': (r.chien || {}).nom,
+    'Service': r.service, 'Date arrivée': r.dateArrivee, 'Date départ': r.dateDepart, 'Devis': r.prix
+  });
 }
 
 // ── Helper feedback ─────────────────────────────────────────────────────────

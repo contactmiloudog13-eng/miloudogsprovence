@@ -1174,103 +1174,159 @@ function evEnvoyer(ev){
   btn.disabled = true;
   btn.textContent = '⏳ Envoi en cours…';
 
-  var db = firebase.database();
-  var ref = db.ref((attente ? 'evasion/attente/' : 'evasion/inscriptions/') + EV_CHOIX).push();
+  var retour = new Date(EV_CHOIX + 'T12:00:00'); if (nuit) retour.setDate(retour.getDate() + 1);
+  var lignes = attente ? ['Liste d\'attente : rien à payer'] : ['🏔️ Balade et journée : ' + EV.prix + ' €']
+    .concat(nb > 1 ? ['2ᵉ chien du foyer : ' + EV.prixDuo + ' €'] : [], nuit ? ['🌙 Nuit à la pension : ' + (EV.prixNuit * nb) + ' €'] : []);
 
-  ref.set(fiche).then(function(){
-    if (attente) return;
+  // L'inscription part par deux chemins à la fois : la base de données et un e-mail
+  // à la gérance. Un seul suffit. Si aucun ne répond, on ne dit surtout pas « réservé ».
+  var mail = window.mdpMail ? mdpMail((attente ? '⏳ Liste d\'attente' : '🏔️ Nouvelle inscription') + ' Forfait Évasion – Milou Dogs Provence', {
+    'Samedi': evLisible(EV_CHOIX), 'Prénom': fiche.prenom, 'Nom': fiche.nom, 'Téléphone': fiche.tel, 'Email': fiche.email, 'Ville': fiche.ville,
+    'Nom du chien': fiche.chien, 'Race': fiche.race, 'Âge': fiche.age, 'Gabarit': fiche.taille, 'Nombre de chiens': nb,
+    'Dort à la pension': nuit ? 'Oui' : 'Non', 'Peut être détaché': fiche.detachable ? 'Oui' : 'Non, en laisse ou en longe',
+    'Photos autorisées': fiche.droitImage ? 'Oui' : 'Non', 'Message': fiche.message, 'Prix': lignes.join(', '), 'Total': total + ' €'
+  }) : Promise.resolve(false);
+
+  evEnregistre(fiche, attente, nb, nuit, total).then(function(enBase){
+    return enBase ? true : mail;
+  }).then(function(parti){
+    if (!parti) { evPasPartie(fiche, attente, nb, nuit, total); return; }
     try {
-      return db.ref('evasion/sorties/' + EV_CHOIX + '/pris')
-               .set(firebase.database.ServerValue.increment(nb));
-    } catch(e){}
-  }).then(function(){
-    if (attente) return;
-    // Miroir dans les réservations : la sortie apparaît dans l'admin, le planning,
-    // le chiffre d'affaires et la fiche client comme n'importe quelle prestation.
-    var lendemain = (function(){
-      var p = EV_CHOIX.split('-'), d = new Date(+p[0], +p[1]-1, +p[2]);
-      d.setDate(d.getDate() + 1);
-      return evCle(d);
-    })();
-    return db.ref('reservations').push({
-      userId : EV_UID || null,
-      statut : EV_UID ? 'en-attente' : 'invité',
-      email  : fiche.email,
-      client : { prenom:fiche.prenom, nom:fiche.nom, telephone:fiche.tel, email:fiche.email },
-      chien  : { nom:fiche.chien, race:fiche.race, age:fiche.age, taille:fiche.taille },
-      service: '🏔️ Forfait Évasion (samedi)' + (nuit ? ' + nuit' : ''),
-      nbChiens: String(nb),
-      dateArrivee : EV_CHOIX,
-      heureArrivee: EV.depotDebut,
-      dateDepart  : nuit ? lendemain : EV_CHOIX,
-      heureDepart : nuit ? '10:00' : EV.retourFin,
-      prix   : total + '€',
-      message: [
-        'FORFAIT ÉVASION — ' + evLisible(EV_CHOIX),
-        'Dépôt du chien à la pension entre ' + EV.depotDebut + ' et ' + EV.depotFin,
-        nuit ? '🌙 DORT SUR PLACE — récupération le lendemain' : 'Récupération le soir entre ' + EV.retourDebut + ' et ' + EV.retourFin,
-        'Gabarit : ' + fiche.taille + ' · ' + nb + ' chien(s)' + (fiche.ville ? ' · ' + fiche.ville : ''),
-        fiche.detachable ? 'Détachement AUTORISÉ sur zones sécurisées' : 'Reste en laisse/longe (pas d\'autorisation de détachement)',
-        fiche.droitImage ? 'Droit à l\'image accordé' : 'Droit à l\'image REFUSÉ',
-        fiche.message ? ('Note du client : ' + fiche.message) : ''
-      ].filter(Boolean).join('\n'),
-      evasion   : { date:EV_CHOIX, places:nb, nuit:nuit, inscriptionId:ref.key },
-      parrainage: '',
-      createdAt : Date.now()
-    });
-  }).then(function(){
-    // Fiche client : update() et jamais set(), pour ne pas écraser les chiens,
-    // notes et historique déjà enregistrés pour ce client.
-    try {
-      var tel = fiche.tel.replace(/\s/g, '');
-      var key = tel || (fiche.prenom + '_' + fiche.nom).toLowerCase().replace(/\s/g, '_');
-      var cref = db.ref('clients/' + key);
-      return cref.get().then(function(snap){
-        var ex = snap.val() || {};
-        return cref.update({
-          prenom:fiche.prenom, nom:fiche.nom, email:fiche.email, telephone:fiche.tel,
-          createdAt: ex.createdAt || Date.now(), updatedAt: Date.now(),
-          nbResas: (ex.nbResas || 0) + (attente ? 0 : 1)
-        });
-      });
-    } catch(e){}
-  }).catch(function(e){
-    console.warn('Évasion — enregistrement:', e);
-  }).then(function(){
-    try {
-      if (typeof emailjs === 'undefined') return;   // CDN indisponible : on n'envoie pas l'accuse
-      emailjs.init({ publicKey:'9aJnH_zz72kllicJB' });
-      emailjs.send('service_i6phwqu', 'template_el176m5', {
-        to_email:fiche.email, to_name:fiche.prenom, from_name:'Milou Dogs Provence',
-        reply_to:'contact.miloudog13@gmail.com', chien_nom:fiche.chien,
-        service: attente ? 'Forfait Évasion — liste d\'attente' : 'Forfait Évasion (randonnée du samedi)',
-        date_arrivee: evLisible(EV_CHOIX), date_depart:''
-      }).catch(function(){});
+      if (typeof emailjs !== 'undefined') {   // CDN indisponible : on n'envoie pas l'accusé
+        emailjs.init({ publicKey:'9aJnH_zz72kllicJB' });
+        emailjs.send('service_i6phwqu', 'template_el176m5', {
+          to_email:fiche.email, to_name:fiche.prenom, from_name:'Milou Dogs Provence',
+          reply_to:'contact.miloudog13@gmail.com', chien_nom:fiche.chien,
+          service: attente ? 'Forfait Évasion — liste d\'attente' : 'Forfait Évasion (randonnée du samedi)',
+          date_arrivee: evLisible(EV_CHOIX), date_depart: retour.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' }),
+          prix: total + ' €', devis: lignes.join('\n'), adresse: 'Donnée au téléphone, à la confirmation',
+          horaires: 'Dépôt entre ' + evH(EV.depotDebut) + ' et ' + evH(EV.depotFin), telephone: '07 77 23 40 88',
+          rappel_sante: "Avant la sortie, votre chien doit être à jour de ses vaccins (CHPPiL), identifié (puce ou tatouage) et traité contre les puces, les tiques et les vers. Merci d'apporter son carnet de santé."
+        }).catch(function(){});
+      }
     } catch(e){}
 
     try { if (window.MDPtrack) window.MDPtrack(attente ? 'evasion_attente' : 'evasion_reserve'); } catch(e){}
 
+    var txt = function(v){ var d = document.createElement('div'); d.textContent = v; return d.innerHTML; };
     document.getElementById('ev-form-box').style.display = 'none';
     var suc = document.getElementById('ev-succes');
     document.getElementById('ev-succes-txt').innerHTML = attente
       ? 'Vous êtes sur la <strong>liste d\'attente du ' + evLisible(EV_CHOIX) + '</strong>.<br>'
         + 'On vous appelle en priorité dès qu\'une place se libère — et on vous propose le samedi suivant si rien ne bouge.'
-      : '<strong>' + fiche.chien + '</strong> a sa place pour le <strong>' + evLisible(EV_CHOIX) + '</strong>.<br><br>'
+      : '<strong>' + txt(fiche.chien) + '</strong> a sa place pour le <strong>' + evLisible(EV_CHOIX) + '</strong>.<br><br>'
         + 'Vous le déposez à la pension entre <strong>' + evH(EV.depotDebut) + ' et ' + evH(EV.depotFin) + '</strong>'
         + (nuit
             ? ', et vous le récupérez <strong>le lendemain</strong> — il dort sur place.'
             : ', et vous venez le chercher entre <strong>' + evH(EV.retourDebut) + ' et ' + evH(EV.retourFin) + '</strong>.')
-        + '<br><br>On vous rappelle au <strong>' + fiche.tel + '</strong> pour confirmer et vous donner l\'adresse exacte. '
+        + '<br><br>On vous rappelle au <strong>' + txt(fiche.tel) + '</strong> pour confirmer et vous donner l\'adresse exacte. '
         + 'Le règlement de <strong>' + total + ' €</strong> se fait le jour de la sortie.<br>'
         + '<span style="font-size:.86rem;">Pensez à préparer le carnet de vaccination pour la première sortie.</span>';
+    document.querySelector('#ev-succes h3').textContent = attente ? 'Vous êtes sur la liste !' : 'C\'est réservé !';
     suc.style.display = 'block';
     suc.scrollIntoView({behavior:'smooth', block:'center'});
 
-    firebase.database().ref('evasion/sorties').once('value').then(function(s){
-      EV_SORTIES = s.val() || {};
-      evRendreCarte(); evRendreDates();
-    }).catch(function(){});
+    try {
+      firebase.database().ref('evasion/sorties').once('value').then(function(s){
+        EV_SORTIES = s.val() || {};
+        evRendreCarte(); evRendreDates();
+      }).catch(function(){});
+    } catch(e){}
   });
+}
+
+/* Enregistre l'inscription. Rend true quand la base a confirmé, false après 15 s. */
+var EV_ENVOI = null;
+function evEnregistre(fiche, attente, nb, nuit, total){
+  return new Promise(function(fin){
+    var db, date = fiche.date, cle = (attente ? 'attente/' : 'inscriptions/') + date;
+    try {
+      db = firebase.database();
+      // Une seconde tentative réécrit la même inscription : elle n'en crée pas une autre
+      if (!EV_ENVOI || EV_ENVOI.cle !== cle) EV_ENVOI = { cle:cle, ref:db.ref('evasion/' + cle).push(), fait:false };
+    } catch(e) { fin(false); return; }
+    var envoi = EV_ENVOI;
+    if (envoi.fait) { fin(true); return; }
+    setTimeout(function(){ fin(envoi.fait); }, 15000);
+    envoi.ref.set(fiche).then(function(){
+      envoi.fait = true;
+      // Chaque suite vit sa vie : l'une refusée n'empêche pas les autres
+      var suites = [ evFicheClient(db, fiche, attente) ];
+      if (!attente) suites.push(
+        db.ref('evasion/sorties/' + date + '/pris').set(firebase.database.ServerValue.increment(nb)),
+        db.ref('reservations').push(evReservation(fiche, envoi.ref.key, nb, nuit, total)));
+      return Promise.all(suites.map(function(s){
+        return Promise.resolve(s).catch(function(e){ console.warn('Évasion — suite :', e); });
+      }));
+    }).catch(function(e){ console.warn('Évasion — enregistrement :', e); }).then(function(){ fin(envoi.fait); });
+  });
+}
+
+// Miroir dans les réservations : la sortie apparaît dans l'admin, le planning,
+// le chiffre d'affaires et la fiche client comme n'importe quelle prestation.
+function evReservation(fiche, inscriptionId, nb, nuit, total){
+  var p = fiche.date.split('-'), d = new Date(+p[0], +p[1]-1, +p[2]);
+  d.setDate(d.getDate() + 1);
+  return {
+    userId : EV_UID || null,
+    statut : EV_UID ? 'en-attente' : 'invité',
+    email  : fiche.email,
+    client : { prenom:fiche.prenom, nom:fiche.nom, telephone:fiche.tel, email:fiche.email },
+    chien  : { nom:fiche.chien, race:fiche.race, age:fiche.age, taille:fiche.taille },
+    service: '🏔️ Forfait Évasion (samedi)' + (nuit ? ' + nuit' : ''),
+    nbChiens: String(nb),
+    dateArrivee : fiche.date,
+    heureArrivee: EV.depotDebut,
+    dateDepart  : nuit ? evCle(d) : fiche.date,
+    heureDepart : nuit ? '10:00' : EV.retourFin,
+    prix   : total + '€',
+    message: [
+      'FORFAIT ÉVASION — ' + evLisible(fiche.date),
+      'Dépôt du chien à la pension entre ' + EV.depotDebut + ' et ' + EV.depotFin,
+      nuit ? '🌙 DORT SUR PLACE — récupération le lendemain' : 'Récupération le soir entre ' + EV.retourDebut + ' et ' + EV.retourFin,
+      'Gabarit : ' + fiche.taille + ' · ' + nb + ' chien(s)' + (fiche.ville ? ' · ' + fiche.ville : ''),
+      fiche.detachable ? 'Détachement AUTORISÉ sur zones sécurisées' : 'Reste en laisse/longe (pas d\'autorisation de détachement)',
+      fiche.droitImage ? 'Droit à l\'image accordé' : 'Droit à l\'image REFUSÉ',
+      fiche.message ? ('Note du client : ' + fiche.message) : ''
+    ].filter(Boolean).join('\n'),
+    evasion   : { date:fiche.date, places:nb, nuit:nuit, inscriptionId:inscriptionId },
+    parrainage: '',
+    createdAt : Date.now()
+  };
+}
+
+// Fiche client : update() et jamais set(), pour ne pas écraser les chiens,
+// notes et historique déjà enregistrés pour ce client.
+function evFicheClient(db, fiche, attente){
+  var key = (window.mdpTelKey ? mdpTelKey(fiche.tel) : fiche.tel.replace(/\D/g, ''))
+    || (fiche.prenom + '_' + fiche.nom).toLowerCase().replace(/[\s.#$\[\]\/]/g, '_');
+  var cref = db.ref('clients/' + key);
+  return cref.get().then(function(snap){
+    var ex = snap.val() || {};
+    return cref.update({
+      prenom:fiche.prenom, nom:fiche.nom, email:fiche.email, telephone:fiche.tel,
+      createdAt: ex.createdAt || Date.now(), updatedAt: Date.now(),
+      nbResas: (ex.nbResas || 0) + (attente ? 0 : 1)
+    });
+  });
+}
+
+/* Ni la base ni l'e-mail n'ont répondu : la demande part par WhatsApp, déjà écrite */
+function evPasPartie(fiche, attente, nb, nuit, total){
+  var btn = document.getElementById('ev-submit'), err = document.getElementById('ev-erreur');
+  btn.disabled = false; btn.textContent = '🔁 Réessayer';
+  var texte = ['Bonjour, voici ma demande pour le Forfait Évasion. Le site n\'a pas réussi à l\'envoyer.', '',
+    'Samedi ' + evLisible(fiche.date).replace(/^samedi /i, '') + (attente ? ' (liste d\'attente)' : ''),
+    fiche.prenom + ' ' + fiche.nom + ', ' + fiche.tel,
+    fiche.chien + (fiche.race ? ' (' + fiche.race + ')' : '') + ', gabarit ' + fiche.taille + (nb > 1 ? ', ' + nb + ' chiens' : ''),
+    nuit ? 'Il dort à la pension après la sortie' : '', attente ? '' : 'Prix annoncé : ' + total + ' €',
+    fiche.message ? 'Message : ' + fiche.message : ''].filter(function(l, i){ return l || i === 1; }).join('\n');
+  err.innerHTML = '⚠️ Votre demande n\'est pas partie : la connexion a coupé. Rien n\'est perdu, le message est déjà écrit :'
+    + '<a id="ev-secours" target="_blank" rel="noopener" style="display:block;margin:12px 0;padding:13px;border-radius:40px;background:#1b6b43;color:#fff;text-align:center;text-decoration:none;">💬 Envoyer par WhatsApp</a>'
+    + 'ou appelez le <a href="tel:0777234088" style="color:inherit;">07 77 23 40 88</a>.';
+  document.getElementById('ev-secours').href = 'https://wa.me/33777234088?text=' + encodeURIComponent(texte);
+  err.style.display = 'block';
+  try { if (window.MDPtrack) window.MDPtrack('evasion_echec_envoi'); } catch(e){}
 }
 </script>
 <script src="site-flags.js"></script>
