@@ -338,15 +338,17 @@ def page(d, i, toutes):
   <ul>{''.join(puces)}</ul>
 </div></div>
 </main>
-{PIED}''' + FIN.replace('</body>', '''<script>
+{PIED}''' + FIN.replace('</body>', VIVANT + '\n</body>')
+
+
+VIVANT = r'''<script>
 /* Déplacement : si le tarif change dans l'administration, les prix de cette page suivent. */
 document.addEventListener('DOMContentLoaded',function(){try{MDPdb.lire('site_config/tarifs').then(function(t){
   if(!t||t.deplFixe==null) return;
   var f=Number(t.deplFixe),k=Number(t.deplKm==null?.5:t.deplKm);
-  document.querySelectorAll('[data-km]').forEach(function(e){var s=(f+2*e.dataset.km*k+Number(e.dataset.base))*(e.dataset.n||1)+Number(e.dataset.p||0),p=Math.round((s-Math.round(s*(e.dataset.r||0)/100))*100)/100;e.textContent=String(p%1?p.toFixed(2):p).replace('.',',')+'\\u00a0€';});
+  document.querySelectorAll('[data-km]').forEach(function(e){var s=(f+2*e.dataset.km*k+Number(e.dataset.base))*(e.dataset.n||1)+Number(e.dataset.p||0),p=Math.round((s-Math.round(s*(e.dataset.r||0)/100))*100)/100;e.textContent=String(p%1?p.toFixed(2):p).replace('.',',')+'\u00a0€';});
 }).catch(function(){});}catch(e){}});
-</script>
-</body>''')
+</script>'''
 
 
 def ordre(D): return sorted(D, key=lambda d: (C[d['ville']]['km'], d['genre'] == 'chat'))
@@ -371,6 +373,34 @@ def ecrire_accueil(D):
     open(p, 'w', encoding='utf8').write(entre(t, '<!-- villes:debut -->', '<!-- villes:fin -->', neuf))
 
 
+def ecrire_services(D):
+    """Communes citées sur les pages de services, entre <!-- communes:cle --> et <!-- /communes -->."""
+    ici = [d for d in D if d.get('visites') != 'non']                        # celles où nous nous déplaçons
+    chat = [d for d in ici if d['genre'] == 'chat']; mixte = [d for d in ici if d['genre'] == 'mixte']; chien = [d for d in ici if d['genre'] == 'chien']
+    km = lambda d: C[d['ville']]['km']; a = lambda d, x: f'<li><a href="{d["slug"]}.html">{x}</a></li>'
+    tri = lambda *L: sorted(sum(L, []), key=km)
+    prix_de = lambda base: (lambda d: a(d, f'{d["ville"]} <b>{vivant(None if d["ville"] == "Miramas" else km(d), base)}</b>'))
+    deux = lambda: ''.join(f'<li>{c["ville"]} : <a href="{c["slug"]}.html">chat</a>, <a href="{h["slug"]}.html">chien</a></li>' for c in chat for h in chien if h['ville'] == c['ville'])
+    listes = {
+        'chat': ''.join(map(prix_de(CHAT), tri(chat, mixte))),
+        'chien': ''.join(map(prix_de(CHIEN), tri(chien, mixte))),
+        'tous': deux() + ''.join(a(d, d['ville']) for d in mixte),
+        'promenade': ''.join(a(d, d['ville']) for d in tri(chien, mixte)),
+        'garderie': ''.join(a(d, f'{d["ville"]} <b>{C[d["ville"]]["min"]} min</b>' if d['ville'] != 'Miramas' else 'Miramas') for d in sorted((x for x in D if x['genre'] != 'chat' and not x.get('zone') and C[x['ville']]['min'] <= 31), key=lambda d: C[d['ville']]['min']))}
+    css = ('<style>.svc-villes{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 14px;padding:0;font-size:.9rem;}'
+           '.svc-villes li{background:#fff;border:1px solid var(--border);border-radius:22px;padding:8px 15px;color:var(--text);}.svc-villes a{color:var(--lavande-dark);font-weight:700;text-decoration:none;}'
+           '.svc-villes a:hover{text-decoration:underline;}.svc-villes b{font-weight:400;color:var(--text-muted);margin-left:3px;}</style>')
+    for f in ('garde-chat-domicile', 'garde-animaux-domicile-miramas', 'garde-chien-domicile', 'promenade-chien', 'garderie-chien'):
+        p = os.path.join(R, f + '.html'); t = open(p, encoding='utf8').read()
+        m = re.search(r'<!-- communes:(\w+) -->', t)
+        neuf = f'{css}<ul class="svc-villes">{typo(listes[m.group(1)])}</ul><p style="font-size:.92rem;margin:0;"><a href="zone-desservie.html" style="color:var(--lavande);font-weight:700;">Toutes les communes, jusqu\'à 40&nbsp;km</a></p>' + (VIVANT if 'data-km' in listes[m.group(1)] else '')
+        t = entre(t, m.group(0), '<!-- /communes -->', neuf)
+        # les mêmes communes dans les données lues par Google et les IA
+        noms = [d['ville'] for d in (tri(chat, mixte) if m.group(1) == 'chat' else tri(chien, mixte))]
+        t = re.sub(r'("@type": ?"Service".*?"areaServed": ?)(\[.*?\]|\{.*?\})', lambda x: x.group(1) + json.dumps([{"@type": "City", "name": n} for n in noms], ensure_ascii=False, separators=(',', ':')), t, count=1, flags=re.S)
+        open(p, 'w', encoding='utf8').write(t)
+
+
 def ecrire_zone(D):
     """zone-desservie.html : toutes les communes, avec la route et les prix."""
     p = os.path.join(R, 'zone-desservie.html')
@@ -393,6 +423,14 @@ def ecrire_zone(D):
         out.append(typo(f'<h2>{titre}</h2><div class="v-defile"><table class="v-table z"><thead><tr><th>Commune</th><th>Route</th><th>Chat</th><th>Chien</th><th>Transport</th></tr></thead><tbody>{lignes}</tbody></table></div>'))
     t = entre(t, '<!-- communes:debut -->', '<!-- communes:fin -->', '\n' + '\n'.join(out) + '\n')
     open(p, 'w', encoding='utf8').write(t)
+
+
+def ecrire_llms(D):
+    """llms.txt : les faits et les liens utiles, en texte simple, pour les assistants IA qui le lisent."""
+    lien = lambda d: f'- [{d["titre"]}]({SITE}{d["slug"]}.html)' + (f' : {C[d["ville"]]["km"]} km, {C[d["ville"]]["min"]} min de la pension' if d['ville'] != 'Miramas' and not d.get('zone') else '')
+    t = open(os.path.join(ICI, 'llms.txt'), encoding='utf8').read()
+    t = t.replace('{chien}', '\n'.join(lien(d) for d in D if d['genre'] != 'chat')).replace('{chat}', '\n'.join(lien(d) for d in D if d['genre'] == 'chat')).replace('{jour}', JOUR)
+    open(os.path.join(R, 'llms.txt'), 'w', encoding='utf8').write(t)
 
 
 def ecrire_sitemap(D):
@@ -420,5 +458,5 @@ if __name__ == '__main__':
     for i, d in enumerate(D):
         if filtre and filtre not in d['slug']: continue
         n += ecrire(os.path.join(R, d['slug'] + '.html'), page(d, i, D))
-    ecrire_accueil(D); ecrire_zone(D); ecrire_sitemap(D)
+    ecrire_accueil(D); ecrire_services(D); ecrire_zone(D); ecrire_llms(D); ecrire_sitemap(D)
     print(n, 'pages écrites')

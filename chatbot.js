@@ -7,22 +7,23 @@ const CARNET_ON = !!(window.MDP_FLAGS && window.MDP_FLAGS.carnetMalin);
 const REPONSES = [
   // ── NOMBRE DE CHIENS ─────────────────────────────────────
   {
-    mots: ['chien','max','maximum','nombre','limite','place','simultane','gardez','capacite'],
+    mots: ['chien','max','maximum','nombre','limite','simultane','capacite','combien de chiens'],
     rep: `🐕 Nous accueillons maximum {MAX} chiens en même temps.\n\nPas de box, pas de cage : ils vivent dans la maison, avec un terrain clôturé de 2 000 m².`
   },
   // ── TARIFS ───────────────────────────────────────────────
   {
-    mots: ['tarif','prix','cout','coute','cher','combien','nuit','journee','demi','promenade','toilettage','pension','euro','25','20','15','10','30','semaine','seance'],
-    rep: `🐾 Nos tarifs :\n\n🏠 Pension (nuit + journée) : 25€/nuit\n☀️ Garderie journée : 20€\n🌤️ Garderie demi-journée : 10€\n🐣 Test 24 h (avant la 1re garde) : 25€\n🦮 Promenade : 15€\n🛁 Toilettage : 30€\n🏡 Visite à domicile : dès 8€/passage (selon l'animal)\n\n💡 Réductions : 2 animaux −10%, 3 animaux et + −15% (chiens, chats, lapins… tout compte)${CARNET_ON ? '\n🎟️ Carnet Malin : 10 nuits prépayées à prix réduit' : ''}\n\n🎄 Fêtes de fin d'année : la pension reste à 25€/nuit pendant les vacances de Noël, seules les nuits des 24, 25, 31 déc et 1er janv sont à 30€.\n\nUn devis instantané est calculé sur la page Réservation !`
+    mots: ['tarif','prix','cout','coute','cher','combien','nuit','journee','demi','pension','euro','garderie','semaine','seance','devis'],
+    rep: `🐾 Nos tarifs :\n\n🏠 Pension (nuit + journée) : 25€/nuit, et 10€ la première nuit si vous arrivez après 13h30\n☀️ Garderie journée : 20€\n🌤️ Garderie demi-journée : 10€\n🐣 Test 24 h (avant la 1re garde) : 25€\n🦮 Promenade : 15€\n🛁 Toilettage : 30€\n🏡 Visite à domicile : dès 8€/passage (selon l'animal)\n\n💡 Réductions : 2 animaux −10%, 3 animaux et + −15% (chiens, chats, lapins… tout compte)${CARNET_ON ? '\n🎟️ Carnet Malin : 10 nuits prépayées à prix réduit' : ''}\n\n🎄 Fêtes de fin d'année : la pension reste à 25€/nuit pendant les vacances de Noël, seules les nuits des 24, 25, 31 déc et 1er janv sont à 30€.\n\nUn devis instantané est calculé sur la page Réservation !`
   },
   // ── FÊTES DE FIN D'ANNÉE (majoration) ────────────────────
   {
+    poids: 2, // « tarif Noël » demande les fêtes, pas la grille
     mots: ['noel','noël','fete','fetes','fêtes','reveillon','réveillon','jour de l an','nouvel an','decembre','décembre','janvier','24','25','31','majoration','vacances de noel'],
     rep: `🎄 Fêtes de fin d'année :\n\n✅ Pendant les vacances de Noël, la pension garde son tarif habituel de 25€/nuit.\n\nSeules 4 nuits passent à 30€ : celles des 24, 25, 31 décembre et 1er janvier — les jours les plus demandés de l'année.\n\nChaque nuit est facturée au tarif de son jour d'arrivée : un séjour qui contient un jour de fête est calculé jour par jour, sans majoration sur les autres nuits. La garderie, les promenades, les visites et le toilettage ne sont pas concernés.\n\nLes places partent vite sur ces dates — mieux vaut réserver tôt !`
   },
   // ── PROPRETÉ / DÉGÂTS ────────────────────────────────────
   {
-    mots: ['propre','proprete','propreté','pipi','crotte','besoin','accident','sale','salit','degat','dégât','degats','dégâts','casse','cassé','abime','abîme','detruit','détruit','ronge','abimer','responsabilite','responsabilité'],
+    mots: ['propre','proprete','propreté','pipi','caca','crotte','accident','sale','salit','degat','dégât','degats','dégâts','casse','cassé','abime','abîme','detruit','détruit','ronge','abimer','responsabilite','responsabilité'],
     rep: `🧼 Propreté :\n\nChaque déjection — pipi ou caca — faite à l'intérieur est facturée 5€ pour la remise en état. Le décompte se fait par déjection, dès la première heure du séjour : il n'y a plus de délai d'adaptation. On vous prévient le jour même, photos à l'appui, et on arrête le total ensemble à la restitution.\n\n🔨 Dégâts :\n\nSi le chien casse ou abîme quelque chose, c'est à la charge de son propriétaire : coût réel de la réparation ou du remplacement, avec justificatif à l'appui.\n\n💡 Et si ça arrive, aucune gêne à avoir : un chien parfaitement propre et sage chez lui peut ne pas l'être en pension — lieu inconnu, autres chiens, absence de ses maîtres. C'est très fréquent et ça n'a rien d'anormal. C'est simplement pour ça que ça se base sur ce qui se passe pendant le séjour, et vous êtes prévenu tout de suite.\n\nPensez à vérifier que votre assurance responsabilité civile couvre votre animal. Tout est détaillé dans nos conditions générales (articles 12 et 13).`
   },
   // ── CARNET MALIN (prépayé) — retirée du tableau si l'offre est désactivée.
@@ -34,18 +35,18 @@ const REPONSES = [
   }] : []),
   // ── VISITE À DOMICILE (tous animaux) ─────────────────────
   {
-    mots: ['domicile','maison','chez moi','passage','passer','chat','lapin','furet','poule','rongeur','oiseau','tortue','poisson','nourrir','garder mon chat','visite chat','animaux'],
-    rep: `🏡 La visite à domicile :\n\nVotre animal reste chez lui, je passe m'en occuper (repas, eau, soins, câlins). Chiens, chats, lapins, poules, furets, rongeurs, oiseaux, tortues, poissons — pas de serpents 🙂\n\nSur la page Réservation, vous choisissez : l'animal, les dates (du… au…), et la fréquence (ex : 2 passages par semaine, ou 2 par jour). Le total et le déplacement se calculent tout seuls. Dès 8€/passage.`
+    mots: ['domicile','maison','chez moi','passage','passer','visite','lapin','furet','poule','rongeur','hamster','oiseau','tortue','poisson','nac','animaux'],
+    rep: `🏡 La visite à domicile :\n\nVotre animal reste chez lui, nous passons nous en occuper (repas, eau, soins, câlins). Chiens, chats, lapins, poules, furets, rongeurs, oiseaux, tortues, poissons — pas de serpents 🙂\n\nSur la page Réservation, vous choisissez : l'animal, les dates (du… au…), et la fréquence (ex : 2 passages par semaine, ou 2 par jour). Le total et le déplacement se calculent tout seuls. Dès 8€/passage.`
   },
   // ── CHAT ─────────────────────────────────────────────────
   {
     mots: ['chat','chats','chaton','minou','felin','litiere','cat sitter','garder mon chat','garde chat','pension chat'],
-    rep: `🐱 La garde de chat :\n\nOn ne fait pas de pension pour chat, et c'est volontaire : un chat est attaché à son territoire bien plus qu'aux personnes. Le déplacer le stresse, souvent au point qu'il cesse de manger.\n\nDonc il reste chez lui et c'est moi qui viens : repas, eau, litière nettoyée, traitements si besoin, un vrai moment de présence, et des photos après chaque passage.\n\n💰 12€ la visite de 30 min, 17€ pour 1 heure. Jusqu'à 3 passages par jour.\n\n👉 Tout est détaillé sur la page « Garde de chat à domicile ».`
+    rep: `🐱 La garde de chat :\n\nOn ne fait pas de pension pour chat, et c'est volontaire : un chat tient à son territoire bien plus qu'aux voyages.\n\nIl reste donc chez lui et c'est nous qui venons : repas, eau, litière nettoyée, traitements si besoin, un vrai moment de présence, et des photos après chaque passage.\n\n💰 12€ la visite de 30 min, 17€ pour 1 heure. Jusqu'à 3 passages par jour.\n\n👉 Tout est détaillé sur la page « Garde de chat à domicile ».`
   },
   // ── RÉCUPÉRATION À DOMICILE ──────────────────────────────
   {
     mots: ['recuperation','recuperer','chercher','venir chercher','deplacement','kilometre','transport','ramener','emmener','conduire'],
-    rep: `🚗 Transport à domicile :\n\nJe peux venir chercher votre chien, et le ramener. À Miramas, c'est offert. Ailleurs, le prix dépend de la distance : il s'affiche tout seul dans le devis de la page Réservation dès que vous tapez votre adresse.`
+    rep: `🚗 Transport à domicile :\n\nNous pouvons venir chercher votre chien et le ramener, jusqu'à une soixantaine de kilomètres. À Miramas, c'est offert, gare comprise. Ailleurs, le prix dépend de la distance : il s'affiche tout seul dans le devis de la page Réservation dès que vous tapez votre adresse.`
   },
   // ── PLUSIEURS ANIMAUX ────────────────────────────────────
   {
@@ -59,7 +60,7 @@ const REPONSES = [
   },
   // ── DISPONIBILITÉS ───────────────────────────────────────
   {
-    mots: ['dispo','disponible','disponibilite','place','libre','occupe','complet','plein','juillet','aout','vacances','ete','noel','paques','ferie'],
+    mots: ['dispo','disponible','disponibilite','place','libre','occupe','complet','plein','juillet','aout','vacances','ete','paques','ferie'],
     rep: `📅 Les places libres sont en direct sur la page Réservation : ouvrez « Voir les disponibilités en direct » à l'étape des dates.\n\nUne date serrée ? Appelez ou écrivez sur WhatsApp : 07 77 23 40 88. On vous répond sous 24 h.`
   },
   // ── TEST 24 H AVANT LA PREMIÈRE GARDE ────────────────────
@@ -75,27 +76,27 @@ const REPONSES = [
   // ── PHOTOS / NOUVELLES ───────────────────────────────────
   {
     mots: ['photo','nouvelle','suivi','whatsapp','sms','message','video','info','rassurer','nouvelles','quotidien'],
-    rep: `📸 Oui, j'envoie des photos et un message chaque jour !\n\nVia WhatsApp, Facebook ou SMS selon votre préférence. Vous partez l'esprit tranquille 😊`
+    rep: `📸 Oui, vous recevez des photos et un message chaque jour !\n\nVia WhatsApp, Facebook ou SMS selon votre préférence. Vous partez l'esprit tranquille 😊`
   },
   // ── NOURRITURE / ALIMENTATION ────────────────────────────
   {
     mots: ['nourriture','croquette','alimentation','repas','manger','nourrir','gamelle','regime','allergie','kibble'],
-    rep: `🍖 Vous apportez la nourriture habituelle de votre chien !\n\nCela évite tout changement alimentaire et les problèmes digestifs. Je suis les habitudes de chaque pensionnaire à la lettre.`
+    rep: `🍖 Vous apportez la nourriture habituelle de votre chien !\n\nCela évite tout changement alimentaire et les problèmes digestifs. Nous gardons ses horaires et ses quantités.`
   },
   // ── MÉDICAMENTS ──────────────────────────────────────────
   {
     mots: ['medicament','traitement','comprime','pilule','soin','medical','ordonnance'],
-    rep: `💊 Oui, je peux administrer des médicaments si nécessaire.\n\nDites-le dans votre demande et laissez-nous l'ordonnance avec des instructions claires. La santé de votre chien est ma priorité !`
+    rep: `💊 Oui, pour les comprimés, les gouttes et les pommades. Pas les piqûres.\n\nDites-le dans votre demande et laissez-nous l'ordonnance avec des instructions claires. `
   },
   // ── RACES / TAILLES ──────────────────────────────────────
   {
     mots: ['race','taille','grand','petit','gros','labrador','berger','bouledogue','chihuahua','epagneul','golden','husky','categorie','dangereux','1ere','2eme','agressif','mechant'],
-    rep: `🐕 J'accueille la grande majorité des chiens, toutes races et toutes tailles !\n\nSeuls les chiens avec une agressivité avérée envers d'autres animaux ou humains ne peuvent pas être acceptés. Le Test 24 h permet de voir ça ensemble, sereinement.`
+    rep: `🐕 Nous accueillons presque tous les chiens, toutes races et toutes tailles !\n\nSeuls les chiens avec une agressivité avérée envers d'autres animaux ou humains ne peuvent pas être acceptés. Le Test 24 h permet de voir ça ensemble, sereinement.`
   },
   // ── CHIOT / VIEUX CHIEN ──────────────────────────────────
   {
     mots: ['chiot','bebe','jeune','vieux','vieille','age','senior','fragile','handicap'],
-    rep: `🐶 J'accueille les chiots comme les seniors !\n\nChaque chien reçoit une attention adaptée à son âge et ses besoins. On en parle avec vous avant le Test 24 h.`
+    rep: `🐶 Les chiots comme les seniors sont les bienvenus !\n\nChaque chien reçoit une attention adaptée à son âge et ses besoins. On en parle avec vous avant le Test 24 h.`
   },
   // ── PARRAINAGE ───────────────────────────────────────────
   {
@@ -115,7 +116,7 @@ const REPONSES = [
   // ── URGENCE VÉTÉRINAIRE ──────────────────────────────────
   {
     mots: ['urgence','veterinaire','accident','blesse','blessure','malade','maladie','probleme','sante','clinique','frais'],
-    rep: `🚨 En cas d'urgence, je vous contacte immédiatement.\n\nSi vous n'êtes pas joignable, votre chien est emmené chez le vétérinaire de votre choix (indiqué à la réservation) ou le plus proche.\n\nLes frais vétérinaires restent à votre charge.`
+    rep: `🚨 En cas d'urgence, nous vous appelons immédiatement.\n\nSi vous n'êtes pas joignable, votre chien est emmené chez le vétérinaire de votre choix (indiqué à la réservation) ou le plus proche.\n\nLes frais vétérinaires restent à votre charge.`
   },
   // ── TERRAIN / ESPACE ─────────────────────────────────────
   {
@@ -130,7 +131,7 @@ const REPONSES = [
   // ── PLUSIEURS CHIENS MÊME FAMILLE ───────────────────────
   {
     mots: ['deux','2','plusieurs','frere','soeur','ensemble','meme famille','meme maison'],
-    rep: `🐕🐕 Oui, j'accepte plusieurs chiens de la même famille !\n\nIls restent ensemble, et la réduction se calcule toute seule dans le devis : −10% à 2, −15% à partir de 3.`
+    rep: `🐕🐕 Oui, plusieurs chiens de la même famille peuvent venir !\n\nIls restent ensemble, et la réduction se calcule toute seule dans le devis : −10% à 2, −15% à partir de 3.`
   },
   // ── CONTACT / TÉLÉPHONE ──────────────────────────────────
   {
@@ -150,7 +151,7 @@ const REPONSES = [
   // ── PROMENADE ────────────────────────────────────────────
   {
     mots: ['promen','balade','sortie','marche','randon','foret','nature','dehors'],
-    rep: `🦮 Promenades en pleine nature provençale : 15€\n\n30 à 60 minutes, seul ou en petit groupe, dans les environs de Miramas 🌿\n\nJe peux aussi venir le promener dans votre quartier : 15€ les 30 min, 20€ l'heure (déplacement offert à Miramas).`
+    rep: `🦮 Promenades en pleine nature provençale : 15€\n\n30 à 60 minutes, seul ou en petit groupe, dans les environs de Miramas 🌿\n\nNous pouvons aussi venir le promener dans votre quartier : 15€ les 30 min, 20€ l'heure (déplacement offert à Miramas).`
   },
   // ── TOILETTAGE ───────────────────────────────────────────
   {
@@ -162,10 +163,15 @@ const REPONSES = [
     mots: ['avis','note','google','commentaire','reputation','etoile','stars','confiance','serieux','fiable'],
     rep: `⭐ Nous avons 5,0/5 sur Google avec {AVIS} avis.\n\nVous pouvez les lire sur notre page Avis 😊`
   },
+  // ── VOUS VENEZ DE LOIN ───────────────────────────────────
+  {
+    mots: ['loin','lyon','geneve','suisse','paris','grenoble','toulouse','montpellier','nimes','visio','aeroport','avion','marignane','vitrolles','gare','train','croisiere','en vacances dans le sud','route des vacances','autoroute'],
+    rep: `🧳 Vous venez de loin ? Pas besoin de faire la route deux fois.\n\nNous faisons connaissance en visio, et les 24 premières heures du séjour servent de test.\n\n📍 Miramas : 15 à 20 min de l'A7, 34 km de l'aéroport de Marseille. À la gare de Miramas, nous venons chercher votre chien gratuitement.\n\nTout est expliqué ici : miloudogsprovence.fr/pension-chien-sud-de-la-france.html`
+  },
   // ── ASSURANCE ────────────────────────────────────────────
   {
-    mots: ['assurance','assure','responsabilite','garantie','couvert'],
-    rep: `🛡️ Pour toute question sur la responsabilité ou les garanties, contactez-nous directement au 07 77 23 40 88.\n\nNous ferons le point ensemble avant la réservation.`
+    mots: ['assurance','assure','responsabilite','garantie','couvert','declare','siret','acaced','diplome'],
+    rep: `🛡️ Oui : micro-entreprise déclarée, assurance responsabilité civile professionnelle et attestation ACACED pour les chiens.\n\nNos papiers, un par un : miloudogsprovence.fr/a-propos.html\nLes documents sont envoyés sur demande au 07 77 23 40 88.`
   },
 ];
 
@@ -175,10 +181,14 @@ function normalise(t){
   return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ');
 }
 function repondre(msg){
-  const m = normalise(msg);
+  const m = normalise(msg), L = m.split(' ').filter(Boolean);
   let bestScore=0, bestRep=null;
   for(const r of REPONSES){
-    const score=r.mots.filter(mot=>m.includes(normalise(mot))).length;
+    // Un mot-clé compte s'il commence un mot du message (« ete » ne doit pas reconnaître « êtes »),
+    // et il pèse sa longueur : « médicament » l'emporte sur « chien ».
+    const vus=[...new Set(r.mots.map(x=>normalise(x).trim()))].filter(k=>
+      k.includes(' ') ? m.includes(k) : k.length<4 ? L.includes(k) : L.some(x=>x.startsWith(k)));
+    const score=vus.reduce((s,k)=>s+(k==='chien'?1:k.length),0)*(r.poids||1);
     if(score>bestScore){bestScore=score;bestRep=r.rep;}
   }
   // {MAX} et {AVIS} : valeurs de l'admin (posées par firebase-auth.js), sinon repli

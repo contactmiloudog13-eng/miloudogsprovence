@@ -7,7 +7,7 @@
      haute priorite volaient de la bande passante a la feuille de style
      et retardaient l'affichage du texte. -->
 <link rel="preconnect" href="https://www.gstatic.com">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Milou Dogs Provence","telephone":"+33777234088","url":"https://miloudogsprovence.fr/","address":{"@type":"PostalAddress","addressLocality":"Miramas","addressRegion":"Bouches-du-Rhône","addressCountry":"FR"},"@id":"https://miloudogsprovence.fr/#entreprise","hasMap":"https://www.google.com/maps?cid=15388702352928937936","sameAs":["https://www.google.com/maps?cid=15388702352928937936"],"description":"Pension familiale pour chiens à Miramas, garderie, promenades et toilettage simple, et garde d'animaux à domicile : visites pour chats, chiens, lapins, poules et NAC (repas, litière, soins, câlins et photos à chaque passage)."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Milou Dogs Provence","telephone":"+33777234088","url":"https://miloudogsprovence.fr/","address":{"@type":"PostalAddress","addressLocality":"Miramas","addressRegion":"Bouches-du-Rhône","addressCountry":"FR"},"@id":"https://miloudogsprovence.fr/#entreprise","hasMap":"https://www.google.com/maps?cid=15388702352928937936","sameAs":["https://www.google.com/maps?cid=15388702352928937936"],"description":"Pension familiale pour chiens à Miramas, garderie, promenades et toilettage simple, et garde d'animaux à domicile : visites pour chats, chiens, lapins, poules et NAC, avec des photos à chaque passage."}</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://miloudogsprovence.fr/parrainage.html">
@@ -15,8 +15,8 @@
 <meta property="og:description" content="Parrainez un ami propriétaire de chien et gagnez 10€ sur votre prochaine garde.">
 <meta property="og:image" content="https://miloudogsprovence.fr/hero-banner.png">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Parrainage – 10€ offerts | Milou Dogs Provence Miramas</title>
-<meta name="description" content="Parrainez un ami propriétaire de chien et gagnez 10€ sur votre prochaine garde chez Milou Dogs Provence à Miramas.">
+<title>Parrainage : 10 € pour chaque ami | Milou Dogs Provence</title>
+<meta name="description" content="Donnez votre code à un ami qui cherche une garde pour son chien ou son chat : 10 € de moins sur votre prochaine garde, sans limite. Miramas et alentours.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://miloudogsprovence.fr/parrainage.html">
@@ -78,6 +78,7 @@
 .parr-login-prompt a{color:var(--soleil);font-weight:700;text-decoration:none;}
 
 /* Vague de transition */
+.parr-hero{padding-left:0!important;padding-right:0!important;}.parr-hero>div{padding-left:5%;padding-right:5%;}
 .parr-wave{display:block;margin-bottom:-2px;width:100%;}
 
 /* ── COMMENT ÇA MARCHE ── */
@@ -102,7 +103,8 @@
 @media(max-width:640px){.parr-faq-grid{grid-template-columns:1fr;}}
 .faq-mini{background:white;border:1.5px solid var(--border);border-radius:16px;padding:20px 22px;}
 .faq-mini h3,.faq-mini h3,h4{font-size:.88rem;font-weight:800;color:var(--lavande-dark);margin-bottom:6px;}
-.faq-mini p{font-size:.82rem;color:var(--text-muted);line-height:1.6;}
+.faq-mini p{font-size:.92rem;color:var(--text);line-height:1.65;margin:0;}
+.faq-mini a{color:var(--lavande);font-weight:700;}
 
 /* ── FOOTER ── */
 #footer-pro{background:#0d0820;color:white;padding:72px 5% 0;}
@@ -150,17 +152,17 @@
 <section class="parr-hero">
   <div style="position:relative;z-index:1;max-width:700px;margin:0 auto;">
     <div class="parr-hero-label">🎁 Parrainage</div>
-    <h1>Parrainez un ami,<br>gagnez <span style="color:var(--soleil);">10€</span> !</h1>
-    <p>Vous adorez nos services ? Partagez votre code unique — chaque parrainage réussi vous rapporte 10€ sur votre prochaine garde.</p>
+    <h1>Parrainez un ami,<br>gagnez <span style="color:var(--soleil);">10&nbsp;€</span></h1>
+    <p>Une voisine cherche quelqu'un pour son chat ? Un collègue part en août et ne sait pas quoi faire du chien ? Donnez-leur votre code, votre prochaine garde coûtera 10&nbsp;€ de moins.</p>
 
     <!-- Carte code si connecté -->
     <div id="parr-logged-in" class="parr-code-card" style="display:none;margin-bottom:48px;">
-      <div class="parr-code-label">🔑 Votre code parrain personnel</div>
+      <div class="parr-code-label">Votre code</div>
       <div class="parr-code-box">
         <div class="parr-code-value" id="parr-code-display">—</div>
-        <div style="font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;">Partagez ce code à vos amis</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;">À donner à vos amis</div>
       </div>
-      <div style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:18px;">Votre ami le mentionne lors de sa réservation → vous gagnez 10€ 🎉</div>
+      <div style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:18px;">Votre ami l'écrit en réservant, et vous gagnez 10&nbsp;€.</div>
       <div class="parr-share-btns">
         <a id="btn-share-wa" href="https://wa.me/" class="parr-share-btn share-wa" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
@@ -177,7 +179,7 @@
 
     <!-- Prompt si non connecté -->
     <div id="parr-logged-out" class="parr-login-prompt" style="margin-bottom:48px;">
-      <p>🔑 <strong style="color:white;">Connectez-vous</strong> pour voir votre code parrain personnel et le partager directement.</p>
+      <p><strong style="color:white;">Connectez-vous</strong> pour voir votre code et l'envoyer en un clic.</p>
       <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
         <a href="connexion.html" class="btn-primary" style="background:var(--soleil);color:#1a0e00;font-size:.88rem;">👤 Me connecter</a>
         <a href="inscription.html" class="btn-primary" style="background:rgba(255,255,255,.15);font-size:.88rem;">✨ Créer un compte</a>
@@ -195,33 +197,31 @@
 <section class="parr-steps-section">
   <div class="container">
     <div class="section-header fade-in">
-      <p class="section-label">🗺️ Comment ça marche ?</p>
-      <h2 class="section-title">3 étapes, 10€ dans la poche</h2>
+      <h2 class="section-title">Comment ça marche ?</h2>
     </div>
     <div class="parr-steps fade-in">
       <div class="parr-step">
         <div class="parr-step-num">1</div>
-        <h3>Partagez votre code</h3>
-        <p>Envoyez votre code parrain personnel à un ami propriétaire de chien via WhatsApp, SMS ou en le copiant.</p>
+        <h3>Vous donnez votre code</h3>
+        <p>Il est dans votre espace client. Un bouton l'envoie par WhatsApp ou par SMS, avec l'adresse du site.</p>
       </div>
       <div class="parr-step">
         <div class="parr-step-num">2</div>
         <h3>Votre ami réserve</h3>
-        <p>Il mentionne votre code lors de sa 1ère réservation chez Milou Dogs Provence.</p>
+        <p>Il l'écrit dans la case « Code parrain » du formulaire, qui lui dit aussitôt si le code est bon.</p>
       </div>
       <div class="parr-step">
         <div class="parr-step-num">3</div>
-        <h3>Vous gagnez 10€</h3>
-        <p>10€ sont déduits de votre prochaine garde. Sans limite — chaque parrainage compte !</p>
+        <h3>Nous retirons 10&nbsp;€</h3>
+        <p>Sur votre prochaine garde, dès que sa première réservation est confirmée.</p>
       </div>
     </div>
 
-    <!-- Reward banner -->
     <div class="reward-banner fade-in" style="margin-top:48px;">
-      <div class="rb-icon">🎉</div>
+      <div class="rb-icon" aria-hidden="true">🎁</div>
       <div class="rb-text">
-        <strong>10€ offerts à chaque parrainage réussi</strong>
-        <span>Offre cumulable sans limite · Valable sur tous les services · Votre filleul peut aussi parrainer à son tour !</span>
+        <strong>Trois amis, 30&nbsp;€. Il n'y a pas de limite.</strong>
+        <span>La remise s'utilise sur la pension, la garderie, les visites chez vous, les promenades ou le toilettage.</span>
       </div>
     </div>
   </div>
@@ -231,29 +231,36 @@
 <section class="parr-faq">
   <div class="container">
     <div class="section-header fade-in">
-      <p class="section-label">❓ Questions fréquentes</p>
-      <h2 class="section-title">Tout savoir sur le parrainage</h2>
+      <h2 class="section-title">Ce qu'on nous demande</h2>
     </div>
     <div class="parr-faq-grid fade-in">
       <div class="faq-mini">
-        <h3>💰 Quand est-ce que je reçois mes 10€ ?</h3>
-        <p>Dès que votre filleul effectue sa 1ère réservation confirmée. Les 10€ sont déduits automatiquement de votre prochaine garde.</p>
+        <h3>Et mon ami, qu'est-ce qu'il y gagne ?</h3>
+        <p>Pas de remise sur sa première garde, autant le dire. Il y gagne une adresse que vous avez essayée avant lui. Il reçoit aussi son propre code et peut parrainer à son tour.</p>
       </div>
       <div class="faq-mini">
-        <h3>🔢 Y a-t-il une limite de parrainages ?</h3>
-        <p>Aucune limite ! Vous pouvez parrainer autant d'amis que vous voulez. Chaque parrainage réussi = 10€ de plus.</p>
+        <h3>Il a un chat, pas un chien. Ça compte ?</h3>
+        <p>Oui. Une <a href="garde-chat-domicile.html">visite pour un chat</a>, des lapins ou des poules compte comme une garde.</p>
       </div>
       <div class="faq-mini">
-        <h3>📋 Comment mon ami mentionne mon code ?</h3>
-        <p>Il l'indique dans le champ "Code parrain" du formulaire de réservation en ligne, ou directement par WhatsApp lors de sa prise de contact.</p>
+        <h3>Il habite loin de Miramas, c'est utile ?</h3>
+        <p>Oui, s'il passe dans le Sud. Il peut nous laisser son chien <a href="pension-chien-sud-de-la-france.html">sur la route des vacances</a>, ou <a href="pension-chien-aeroport-marseille.html">avant un avion à Marignane</a>.</p>
       </div>
       <div class="faq-mini">
-        <h3>🤝 Mon ami a-t-il un avantage aussi ?</h3>
-        <p>Oui ! Il bénéficie de nos services habituels et s'il parraine quelqu'un à son tour, il gagne également 10€ sur sa prochaine garde.</p>
+        <h3>Quand mes 10 € arrivent-ils ?</h3>
+        <p>Quand la première réservation de votre ami est confirmée. Nous les retirons nous-mêmes de votre prochaine garde, vous n'avez rien à réclamer.</p>
+      </div>
+      <div class="faq-mini">
+        <h3>Il a oublié d'écrire le code, c'est perdu ?</h3>
+        <p>Non. Qu'il nous l'envoie sur WhatsApp avant son séjour, nous l'ajouterons à sa demande.</p>
+      </div>
+      <div class="faq-mini">
+        <h3>Je n'ai pas encore de compte.</h3>
+        <p><a href="inscription.html">Créez-le</a> en une minute, avec votre adresse e-mail ou votre compte Google. Le code est prêt tout de suite.</p>
       </div>
     </div>
     <div style="text-align:center;margin-top:36px;">
-      <a class="btn-primary" href="reservation.html">📅 Réserver maintenant</a>
+      <a class="btn-primary" href="espace-client.html">Voir mon code</a>
       &nbsp;
       <a class="btn-outline" href="tel:0777234088">📞 07 77 23 40 88</a>
     </div>

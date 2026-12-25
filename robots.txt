@@ -10,5 +10,6 @@ Disallow: /merci.html
 # Notes de travail et tests — sans intérêt pour les moteurs
 Disallow: /CLAUDE.md
 Disallow: /tests/
+Disallow: /outils/
 
 Sitemap: https://miloudogsprovence.fr/sitemap.xml
