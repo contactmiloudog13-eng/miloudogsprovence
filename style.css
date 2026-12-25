@@ -84,18 +84,37 @@ nav[aria-label="Fil d'ariane"]{
 .hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
 .hamburger.open span:nth-child(2){opacity:0;}
 .hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
-@media(max-width:760px){
+@media(max-width:1023px){
   .nav-links{display:none;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(250,246,240,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:8px 0 16px;gap:0;}
   .nav-links.open{display:flex;}
   .nav-links li{border:none;padding:0;}
   .nav-links a{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);}
   .nav-links li:not(.nav-mobile-cta) a::before{content:attr(data-icon);width:32px;height:32px;border-radius:10px;background:var(--lavande-light);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-  .nav-mobile-cta a{display:block;text-align:center;border-bottom:none;padding:0;}
+  .nav-links .nav-mobile-cta a,.nav-links .nav-mobile-cta a:hover{display:block;text-align:center;border-bottom:none;padding:13px 20px;color:#fff;}
   .nav-links a:hover,.nav-links a.active{color:var(--lavande-dark);}
-  .nav-cta{display:none;}
   .nav-cta-mobile{display:inline-block!important;}
-  .hamburger{display:flex;}
+  .hamburger{display:flex;order:3;}
+  .nav-cta{margin-left:auto;margin-right:14px;}
 }
+@media(max-width:760px){.nav-cta{display:none;}}
+
+/* Menu d'ordinateur : une seule ligne à toutes les largeurs, « Réserver » jamais coupé, même avec
+   « Mon espace » ou le prénom du client. Quand la place manque, les pages secondaires s'effacent
+   (elles restent dans le pied de page) ; jusqu'à 1023 px, c'est le menu à bouton. */
+.nav-logo,.nav-cta{flex-shrink:0;}
+.nav-logo span,.nav-links a,.nav-cta,#nav-desktop-auth a{white-space:nowrap;}
+#nav-desktop-auth a{max-width:180px;overflow:hidden;text-overflow:ellipsis;}
+@media(min-width:1024px) and (max-width:1899px){
+  nav:not([aria-label]){padding:0 3%;}
+  .nav-links{gap:1.15rem;}
+  .nav-links a{font-size:.8rem;letter-spacing:.03em;}
+  .nav-links li:has(>a[href="index.html"]),#nav-desktop-auth button{display:none;}
+}
+@media(min-width:1024px) and (max-width:1399px){
+  .nav-links li:has(>a[href="galerie.html"]),.nav-links li:has(>a[href="blog.html"]){display:none;}
+}
+@media(min-width:1024px) and (max-width:1219px){.nav-links li:has(>a[href="a-propos.html"]){display:none;}}
+@media(min-width:1024px) and (max-width:1129px){.nav-links li:has(>a[href="forfait-evasion.html"]){display:none;}}
 
 /* LAYOUT */
 section{padding:80px 5%;}
@@ -165,11 +184,11 @@ footer p{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.8;}
 @keyframes wapulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.5);}50%{box-shadow:0 6px 36px rgba(37,211,102,0.85),0 0 0 10px rgba(37,211,102,0.08);}}
 
 .nav-links .nav-mobile-cta{display:none;}
-@media(max-width:760px){.nav-links .nav-mobile-cta{display:block;}}
+@media(max-width:1023px){.nav-links .nav-mobile-cta{display:block;}}
 /* auth item : mobile only (desktop handled by #nav-desktop-auth) */
 #nav-auth-item{display:none;}
 #nav-desktop-auth{display:inline-flex;align-items:center;}
-@media(max-width:760px){
+@media(max-width:1023px){
   #nav-auth-item{display:block;}
   /* le badge MILAN + Déconnexion sont gérés dans le menu mobile → on masque
      la version desktop sinon elle chevauche le logo et le hamburger */
