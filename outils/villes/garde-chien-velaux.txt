@@ -4,6 +4,7 @@ titre: Garde de chien et chat à Velaux : le chien qui a peur
 desc: Orages, coups de fusil, inconnus : à Velaux, faire garder un chien peureux demande de la méthode. Pension en maison à {min}, visites pour chat {chat}.
 h1: Garde de chien et de chat à Velaux
 chapo: Un chien timide ne se confie pas comme un chien jovial. À {min} de Velaux, la maison est calme et le groupe est petit. C'est ce qu'il faut à un animal qui sursaute au moindre bruit, à condition de suivre quelques étapes.
+bref: Un chien peureux préfère parfois rester chez lui : nous venons alors à Velaux pour une visite à domicile et une courte [promenade](promenade-chien.html), à {chien}. Sinon, il vient chez nous, en pension ou en [garderie](garderie-chien.html). La garde de chat, elle, se fait toujours sur place, à {chat}.
 service: Pension et visites à domicile
 avis: luigi
 ---

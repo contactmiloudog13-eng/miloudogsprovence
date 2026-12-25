@@ -4,6 +4,7 @@ titre: Garde de chien et chat à Saint-Martin-de-Crau
 desc: Berger, patou, chien de garde : à Saint-Martin-de-Crau, les grands gabarits aussi ont droit aux vacances. Pension à {min} par la D113, chat à domicile {chat}.
 h1: Garde de chien et de chat à Saint-Martin-de-Crau
 chapo: La Crau, c'est du foin, du vent et des troupeaux. Les chiens d'ici sont souvent grands, costauds, et habitués à dehors. Ils ont leur place chez nous, à {min} par la D113, puis la route d'Istres.
+bref: Nous gardons les chiens de Saint-Martin chez nous, en pension ou en [garderie](garderie-chien.html), et les chats chez eux, à {chat} la visite à domicile. Besoin d'une simple [promenade](promenade-chien.html), ou d'un pet-sitter qui passe à la maison ? C'est {chien}, kilomètres compris.
 service: Pension et visites à domicile
 avis: dryd
 ---

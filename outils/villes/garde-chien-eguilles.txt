@@ -4,6 +4,7 @@ titre: Pension pour chien près d'Éguilles : 9 questions à poser
 desc: Comment choisir une pension ou un pet-sitter quand on habite Éguilles ? Neuf questions à poser, nos réponses, et une maison sans box à {min}. 25 € la nuit.
 h1: Pension pour chien près d'Éguilles : comment bien choisir
 chapo: Entre Aix et la campagne, Éguilles ne manque ni de pensions ni de pet-sitters. Voici neuf questions à poser à chacun, nous compris, avant de confier votre chien à qui que ce soit.
+bref: En résumé, pour un chien d'Éguilles : pension canine à 25 € la nuit ou [garderie](garderie-chien.html) à 20 € la journée, dans une maison habitée. Les promenades, les visites à domicile et la garde de chat, en revanche, se trouvent plus près de chez vous.
 service: Pension pour chien
 visites: non
 note: Pour une promenade quotidienne, cherchez au village. Pour vos congés, la distance se fait une fois.

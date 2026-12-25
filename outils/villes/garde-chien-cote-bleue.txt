@@ -7,6 +7,7 @@ titre: Garde de chien sur la Côte Bleue : Carry, Sausset, Ensuès
 desc: Plages fermées aux chiens l'été, criques, plongée, train : sur la Côte Bleue, quand faire garder son chien et combien cela coûte. Pension sans box, 25 € la nuit.
 h1: Garde de chien sur la Côte Bleue
 chapo: Carry, Sausset, La Redonne, Niolon : la mer est à deux minutes, et le chien n'y a pas droit au moment où il en aurait le plus envie. Quarante minutes plus au nord, il a le droit de tout faire, ou presque.
+bref: Pour Carry-le-Rouet, Sausset-les-Pins, Ensuès et Le Rove, nous assurons la pension pour chien et la [garderie](garderie-chien.html), chez nous, à Miramas. S'il vous faut une simple promenade ou une visite à domicile, un dog-sitter de la côte conviendra mieux.
 service: Pension et garderie pour chien
 visites: non
 note: Distance prise depuis Sausset-les-Pins, par Martigues et Istres.

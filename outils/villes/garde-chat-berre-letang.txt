@@ -4,6 +4,7 @@ titre: Garde de chat à Berre-l'Étang, avec les poules et le lapin
 desc: Un chat, trois poules, un lapin : à Berre, une seule visite pour tout le monde. {chat} pour le chat, trajet compris, et 10 % de moins dès deux animaux.
 h1: Garde de chat à Berre-l'Étang, et de toute la basse-cour
 chapo: À Berre, le chat vit rarement seul. Il partage le jardin avec des poules, un lapin, parfois une tortue. Nous faisons la tournée complète en un passage, chacun à son tour.
+bref: Vous cherchez un cat-sitter qui s'occupe aussi des poules ? À Berre, nous assurons la garde du chat à domicile et, dans la même visite, celle du [poulailler](garde-poules-basse-cour-domicile.html), du [lapin](garde-lapin-rongeur-domicile.html) ou de la [tortue](garde-nac-furet-oiseau-tortue.html).
 service: Garde de chat à domicile
 avis: kenza
 ---

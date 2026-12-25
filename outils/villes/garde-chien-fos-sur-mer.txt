@@ -4,6 +4,7 @@ titre: Garde de chien à Fos-sur-Mer, même en horaires décalés
 desc: Vous travaillez en poste à Fos ? Votre chien dort en maison à {min} de là. Ce que coûte une nuit, un poste du matin ou un week-end, calculé pour vous.
 h1: Garde de chien à Fos-sur-Mer quand on travaille en poste
 chapo: Trois-huit, astreintes, arrêts d'usine : à Fos, les journées ne ressemblent pas à celles d'un bureau, et le chien paie l'addition. Voici comment caler sa garde sur votre planning.
+bref: Dog-sitter à Fos-sur-Mer ou pension canine à {min} : nous faisons les deux. Chez nous, la nuit est à 25 € et la journée de [garderie](garderie-chien.html) à 20 €. Chez vous, une visite avec [promenade](promenade-chien.html) coûte {chien}, route comprise. Vous avez aussi un chat ? Sa [garde à domicile à Fos](garde-chat-fos-sur-mer.html) a sa propre page.
 service: Pension et garde de chien
 avis: rebecca
 ---

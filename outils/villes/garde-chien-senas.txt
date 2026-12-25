@@ -4,6 +4,7 @@ titre: Garde de chien et chat à Sénas, pendant la récolte aussi
 desc: Récolte, marchés, départ par l'A7 : à Sénas, votre chien peut attendre au frais. Pension en maison à {min}, 25 € la nuit, visite pour le chat à {chat}.
 h1: Garde de chien et de chat à Sénas
 chapo: D'août à octobre, à Sénas, la journée commence avant le soleil et finit dans un verger. Le chien suit, ou il attend au camion. Il existe une troisième possibilité, à {min} au sud.
+bref: À Sénas, nous pouvons prendre votre chien en pension ou en [garderie](garderie-chien.html), assurer la garde du chat à domicile ({chat} la visite), ou emmener le chien en [promenade](promenade-chien.html) pendant que vous êtes au verger ({chien}).
 service: Pension et visites à domicile
 avis: rebecca
 ---

@@ -4,6 +4,7 @@ titre: Garde de chien près d'Aix-en-Provence, en maison familiale
 desc: Votre chien aixois à la campagne pendant vos vacances : maison sans box, 2 000 m² d'herbe, 25 € la nuit. À {min} d'Aix par l'autoroute, avec prise en charge possible.
 h1: Garde de chien près d'Aix-en-Provence, à la campagne
 chapo: Le cours Mirabeau, les escaliers d'un deuxième étage et le parc entre deux cours : un chien d'Aix voit surtout du bitume. Pendant votre absence, il peut avoir de l'herbe, des copains et une porte ouverte sur le jardin.
+bref: Vous cherchez une pension canine ou une [garderie](garderie-chien.html) près d'Aix ? La nôtre est une vraie maison, à {min} : 25 € la nuit, 20 € la journée. Dans Aix même, nous ne faisons ni promenade ni visite à domicile. La route serait trop longue, un pet-sitter du quartier fera mieux.
 service: Pension pour chien
 visites: non
 note: Pour une visite de quelques minutes, mieux vaut quelqu'un d'Aix. Pour plusieurs nuits, la route se fait une seule fois.

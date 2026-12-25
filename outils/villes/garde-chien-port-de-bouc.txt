@@ -4,6 +4,7 @@ titre: Garde de chien à Port-de-Bouc : pension à 25 € la nuit
 desc: Ce que coûte vraiment la garde d'un chien quand on habite Port-de-Bouc : la nuit, la semaine, la route, les suppléments possibles. Pension en maison, sans cage.
 h1: Garde de chien à Port-de-Bouc : le vrai prix, sans surprise
 chapo: Un tarif de pension ne veut rien dire tant qu'on ne sait pas ce qu'il contient. Nous sommes à {min} de Port-de-Bouc, et voici le détail, y compris ce qui peut s'ajouter.
+bref: Tous les prix en une phrase : pension 25 € la nuit, [garderie](garderie-chien.html) 20 € la journée, [promenade](promenade-chien.html) ou visite à domicile à Port-de-Bouc {chien}, route comprise. Pour votre chat, voyez la [garde de chat à Port-de-Bouc](garde-chat-port-de-bouc.html).
 service: Pension et garde de chien
 avis: greeno
 ---

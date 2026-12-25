@@ -4,6 +4,7 @@ titre: Garde de chat à Miramas, à domicile : 12 € la visite
 desc: Votre chat reste chez lui, à Miramas, et nous passons le voir : repas, litière, jeux, photos. 12 € les 30 minutes, déplacement offert dans toute la commune.
 h1: Garde de chat à Miramas, chez vous
 chapo: Un chat déteste les valises, surtout quand il est dedans. Vous partez, il garde son canapé, et nous sonnons à votre porte une à trois fois par jour. Comme nous habitons Miramas, la route est gratuite.
+bref: Cat-sitter à Miramas, visite à domicile, garde de chat pendant les vacances : trois noms pour le même service. Nous passons chez vous, une à trois fois par jour, pour 12 € la demi-heure. Vous avez un chien ? Voyez la [garde de chien à Miramas](garde-chien-miramas.html).
 service: Garde de chat à domicile
 avis: klara
 ---

@@ -48,6 +48,9 @@ Le texte est dans `outils/`, la commande réécrit seulement ce qui a changé.
 - Format des textes : `## titre`, `### sous-titre`, `- liste`, `1. liste`,
   `| tableau |`, `! IMAGE | alt | légende`, `?? question` puis la réponse,
   `[lien](page.html)`, `**gras**`.
+- Page de commune : la ligne `bref:` de l'en-tête est le résumé affiché en haut. Il nomme les
+  services avec les mots que les gens tapent (pension canine, garderie, promenade, visite à
+  domicile, garde de chat, cat-sitter, dog-sitter), dans une phrase différente à chaque fois.
 - Les pages de services gardent leur HTML écrit à la main, mais leurs listes de
   communes vivent entre `<!-- communes:chat -->` et `<!-- /communes -->`.
 - `publie:` dans un article est la date affichée : jamais dans le futur.

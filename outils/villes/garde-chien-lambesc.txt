@@ -4,6 +4,7 @@ titre: Garde de chien et chat à Lambesc pour voyageurs réguliers
 desc: Quatre voyages par an, une seule adresse : à {min} de Lambesc, votre chien retrouve la même maison à chaque départ. Pension 25 € la nuit, chat à domicile {chat}.
 h1: Garde de chien et de chat à Lambesc, voyage après voyage
 chapo: La première garde est un essai. La troisième, une habitude. À la cinquième, le chien connaît le portail et vous oublie avant que vous ayez redémarré. C'est cette relation que nous proposons aux Lambescains qui voyagent souvent.
+bref: Ce que nous faisons pour Lambesc : la pension pour chien, toute l'année ; la [garderie](garderie-chien.html), si votre route passe par Miramas ; les visites à domicile, pour la garde d'un chat ({chat}) ou pour un chien ({chien}, [promenade](promenade-chien.html) comprise).
 service: Pension et visites à domicile
 avis: snoopy3
 ---

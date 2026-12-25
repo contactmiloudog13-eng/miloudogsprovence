@@ -4,6 +4,7 @@ titre: Garde de chat à Fos-sur-Mer : postes, week-ends, étés
 desc: À Fos, canicule, mistral et horaires en poste compliquent la vie du chat. Visites chez vous : fraîcheur, eau, litière, photos. {chat} le passage, route comprise.
 h1: Garde de chat à Fos-sur-Mer, l'été surtout
 chapo: Volets clos, 34 degrés dans le salon et personne avant dix jours : c'est la pire semaine de l'année pour un chat. Nous passons chez vous, à Fos, vérifier qu'il boit, qu'il respire et qu'il s'amuse un peu.
+bref: Un cat-sitter l'été, une visite à domicile pendant un arrêt d'usine, une garde de chat pour un long week-end : à Fos, la formule est la même. Trente minutes sur place, des photos, et aucun kilomètre pour votre chat.
 service: Garde de chat à domicile
 avis: luna
 ---

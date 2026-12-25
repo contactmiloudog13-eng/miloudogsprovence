@@ -4,6 +4,7 @@ titre: Garde de chien et de chat à Lançon-Provence et Sibourg
 desc: Un chien ne garde pas une maison vide, il attend. Pension à {min} de Lançon-Provence, visites pour le chat à {chat}, piscine, chaleur et épillets : nos conseils.
 h1: Garde de chien et de chat à Lançon-Provence
 chapo: « Il garde la maison. » On l'entend souvent, à Lançon comme à Sibourg. En vérité, un chien laissé seul dans un jardin pendant vos vacances ne garde rien : il attend, il aboie, et il a soif.
+bref: À Lançon et à Sibourg, nous proposons trois services : la pension pour chien, la garde de chat à domicile à {chat} le passage, et la [promenade](promenade-chien.html) du midi quand la journée de travail est longue, à {chien}. La [garderie](garderie-chien.html), à 20 €, remplace souvent cette dernière.
 service: Pension et visites à domicile
 avis: kenza
 ---

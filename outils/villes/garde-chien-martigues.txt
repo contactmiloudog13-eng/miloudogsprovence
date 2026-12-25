@@ -4,6 +4,7 @@ titre: Garde de chien à Martigues : pension et visites à domicile
 desc: Plage interdite, bateau trop petit, week-end sans lui : à {min} de Martigues, votre chien passe ses journées dehors et ses nuits dans la maison. 25 € la nuit.
 h1: Garde de chien à Martigues, de l'Île à Carro
 chapo: À Martigues, le chien suit partout… sauf à la plage en août, sur le bateau d'un ami ou au restaurant du port. Ces jours-là, il peut courir sur 2 000 m² avec une petite bande, à {km} au nord.
+bref: À Martigues, la garde de votre chien peut prendre quatre formes : pension canine, [garderie](garderie-chien.html) à 20 € la journée, [promenade](promenade-chien.html) dans votre quartier ou [visite à domicile](garde-chien-domicile.html), à {chien} avec le trajet. Le chat a sa page à lui : [garde de chat à Martigues](garde-chat-martigues.html).
 service: Pension et garde de chien
 avis: avane
 ---

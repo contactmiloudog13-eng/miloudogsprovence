@@ -4,6 +4,7 @@ titre: Garde de chien à Port-Saint-Louis-du-Rhône : plage, bateau
 desc: Plages ouvertes aux chiens, sable, moustiques, départs en mer : à Port-Saint-Louis-du-Rhône, ce qu'il faut savoir, et une pension à {min} pour 25 € la nuit.
 h1: Garde de chien à Port-Saint-Louis-du-Rhône
 chapo: C'est l'une des rares communes de la côte où un chien peut courir sur le sable presque toute l'année. Il ne lui manque qu'un point de chute quand vous prenez la mer sans lui.
+bref: Vous prenez la mer ? Nous prenons le chien en pension, et nous venons à Port-Saint-Louis pour la garde du chat à domicile ({chat} la visite). Une [promenade](promenade-chien.html) sur place est possible aussi, à {chien}. Avec {min} de route, la [garderie](garderie-chien.html) ou la pension restent presque toujours le meilleur choix.
 service: Pension et visites à domicile
 avis: rebecca
 ---

@@ -4,6 +4,7 @@ titre: Cornillon-Confoux : garde de chien, chat, poules, lapin
 desc: Une propriété à Cornillon-Confoux, plusieurs animaux, une seule personne à appeler. Le chien vient en pension, les autres restent chez vous. Exemple chiffré.
 h1: Faire garder tous ses animaux à Cornillon-Confoux
 chapo: Quand on vit sur la colline, on a rarement un seul animal. Le chien, deux chats, des poules, et la question revient avant chaque départ : qui s'occupe de tout le monde ? Nous, à {min} de là.
+bref: Pension et [garderie](garderie-chien.html) pour le chien, garde de chat à domicile, poules nourries, lapin soigné, [promenade](promenade-chien.html) autour du village : à Cornillon-Confoux, nous faisons tout cela. Une visite revient à {chat} pour un chat et à {chien} pour un chien, trajet compris.
 service: Garde de tous les animaux
 avis: snoopy
 ---

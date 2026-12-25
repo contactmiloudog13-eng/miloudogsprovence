@@ -4,6 +4,7 @@ titre: Garde de chat à Saint-Chamas, même s'il vit dehors
 desc: Votre chat court les ruelles de Saint-Chamas ? Nous passons le nourrir, noter s'il est rentré, et vous prévenir s'il manque. {chat} la visite, {min} de route.
 h1: Garde de chat à Saint-Chamas : le cas du chat qui sort
 chapo: Ici, beaucoup de chats ont deux adresses et trois gamelles. Garder un chat libre demande plus que des croquettes : il faut savoir s'il est passé, à quelle heure, et quand s'inquiéter.
+bref: Un cat-sitter à cinq minutes de chez vous : nous faisons la garde de chat à domicile à Saint-Chamas, une à trois visites par jour, même s'il vit dehors. Le chien de la famille, lui, peut venir en [pension ou en garderie](garde-chien-saint-chamas.html).
 service: Garde de chat à domicile
 avis: lea
 ---

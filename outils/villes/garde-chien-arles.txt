@@ -4,6 +4,7 @@ titre: Garde de chien près d'Arles : pension familiale sans box
 desc: Féria, Rencontres de la photo, moustiques de Camargue : quand Arles déborde, votre chien est mieux au calme. Pension en maison à {min}, 25 € la nuit.
 h1: Garde de chien près d'Arles, loin du bruit de la féria
 chapo: À Pâques et en septembre, la ville vit dehors jusque tard dans la nuit. Fanfares, pétards, foule, verres cassés : très bien pour nous, beaucoup moins pour lui. À {min} par la N113, il dort dans une maison calme.
+bref: Une nuit de féria, une journée de [garderie](garderie-chien.html), un séjour de plusieurs semaines : la pension pour chien est à {km} d'Arles, à 25 € la nuit et 20 € la journée. Pour promener un chien ou faire garder un chat à Arles même, prenez plutôt un pet-sitter arlésien, il sera à deux rues.
 service: Pension pour chien
 visites: non
 note: La N113 est gratuite et directe. Partez avant 8 h ou après 9 h 30.

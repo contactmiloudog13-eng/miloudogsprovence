@@ -4,6 +4,7 @@ titre: Garde de chat à Port-de-Bouc : litière, fenêtres, clés
 desc: Appartement fermé, litière qui sature, fenêtre basculante : ce que nous vérifions chez vous à Port-de-Bouc pendant vos vacances. {chat} la visite, photos envoyées.
 h1: Garde de chat à Port-de-Bouc : un appartement bien préparé
 chapo: La plupart des soucis de chat en vacances viennent de l'appartement, pas du chat. Dix minutes de préparation, une visite par jour, et vous pouvez éteindre votre téléphone l'esprit tranquille.
+bref: Avant de choisir un cat-sitter à Port-de-Bouc, demandez ce qu'il fait vraiment pendant une visite à domicile. Chez nous : repas, eau, litière, un tour des fenêtres, du jeu et des photos, en 30 minutes.
 service: Garde de chat à domicile
 avis: luigi2
 ---

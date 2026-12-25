@@ -4,6 +4,7 @@ titre: Garde de chien et chat à Pélissanne : vacances en famille
 desc: Enfants, bagages, chien : à Pélissanne, faites garder votre animal à {min}. Pension en maison 25 € la nuit, visite pour chat {chat}, calendrier et conseils.
 h1: Garde de chien et de chat à Pélissanne
 chapo: Deux enfants, trois valises, et un chien qui a compris que quelque chose se prépare. Pour les familles de Pélissanne, voici comment organiser sa garde sans que le départ tourne au drame.
+bref: En deux mots : le chien vient en pension (25 € la nuit) ou en [garderie](garderie-chien.html) pour la journée (20 €), et la garde du chat se fait à domicile, à Pélissanne ({chat} la visite). S'il faut seulement sortir le chien à midi, une [promenade](promenade-chien.html) depuis chez vous revient à {chien}.
 service: Pension et visites à domicile
 avis: sam
 ---

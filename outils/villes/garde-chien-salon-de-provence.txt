@@ -4,6 +4,7 @@ titre: Pension et garde de chien à Salon-de-Provence, sans cage
 desc: À {min} de Salon-de-Provence : pension en maison à 25 € la nuit, garderie à 20 € la journée. Horaires, trajet, prix réels et balades du côté du Val de Cuech.
 h1: Pension et garde de chien pour Salon-de-Provence
 chapo: La plupart des Salonais nous confient leur chien pour deux raisons : un appartement trop petit pour l'y laisser dix heures, ou des vacances où il ne peut pas suivre. Voici ce que nous proposons à {min} de chez vous.
+bref: Une pension canine, une garderie, un dog-sitter à domicile ou une simple [promenade de chien à Salon](promenade-chien.html) : nous faisons les quatre. La nuit est à 25 €, la journée à 20 €, une [visite ou une sortie chez vous](garde-chien-domicile.html) à {chien}, trajet compris. Vous avez un chat ? Lisez la page [garde de chat à Salon-de-Provence](garde-chat-salon-de-provence.html).
 service: Pension et garde de chien
 avis: elianeope
 ---

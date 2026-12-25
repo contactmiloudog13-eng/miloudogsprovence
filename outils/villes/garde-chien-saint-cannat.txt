@@ -4,6 +4,7 @@ titre: Garde de chien à Saint-Cannat : s'il ne supporte pas l'absence
 desc: Il hurle quand vous partez ? À Saint-Cannat, évitez la solitude : pension en maison à {min}, garderie à la journée, chat visité chez vous pour {chat}.
 h1: Garde de chien et de chat à Saint-Cannat
 chapo: Porte griffée, voisins excédés, coussin en miettes : l'anxiété de séparation touche beaucoup de chiens, et elle n'a rien d'une vengeance. Pour un chien de Saint-Cannat qui ne supporte pas d'être seul, une visite par jour ne résout rien. Une maison habitée, si.
+bref: S'il ne supporte pas d'être seul, commencez par la [garderie](garderie-chien.html) (20 € la journée) ou la pension (25 € la nuit). S'il va bien, une visite à domicile avec [promenade](promenade-chien.html) suffit, à {chien}. La garde de chat, à Saint-Cannat, se fait toujours chez lui.
 service: Pension et visites à domicile
 avis: david
 ---

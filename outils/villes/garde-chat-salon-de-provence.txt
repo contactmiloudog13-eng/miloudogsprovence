@@ -4,6 +4,7 @@ titre: Garde de chat à Salon-de-Provence, en appartement ou maison
 desc: Clés, digicode, balcon, litière : comment se passe la garde d'un chat chez vous à Salon-de-Provence. {chat} la visite et {chat2} pour deux le même jour.
 h1: Garde de chat à Salon-de-Provence, sans le déplacer
 chapo: Confier ses clés à quelqu'un, c'est la vraie question. Le chat, lui, s'en accommodera. Voici comment nous procédons à Salon, de la première poignée de main jusqu'au retour des clés.
+bref: Faire venir un cat-sitter à Salon-de-Provence, c'est éviter à votre chat le transport et les odeurs des autres. La visite à domicile dure 30 minutes : repas, eau, litière, jeu et photos.
 service: Garde de chat à domicile
 avis: mathieu
 ---

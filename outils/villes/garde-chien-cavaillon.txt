@@ -4,6 +4,7 @@ titre: Pension pour chien près de Cavaillon, au sud du Luberon
 desc: Pension familiale à {min} de Cavaillon par l'A7 : maison sans box, 2 000 m² clos, 25 € la nuit. Venir en voiture ou en train, horaires, prix d'une semaine.
 h1: Pension pour chien près de Cavaillon
 chapo: Le Luberon a ses propres pensions, et certaines sont très bien. La nôtre s'adresse à ceux qui descendent vers la mer, prennent un avion à Marignane, ou cherchent une vraie maison plutôt qu'un box.
+bref: Ce que nous proposons aux chiens de Cavaillon : une pension en famille, ou une journée de [garderie](garderie-chien.html) à 20 € quand vous passez dans le coin. Ce que nous ne proposons pas : des visites à domicile, des promenades ou la garde d'un chat sur place. Nous serions trop loin pour venir tous les jours.
 service: Pension pour chien
 visites: non
 note: Par l'A7 et l'A54, avec péage. Le train direct depuis Cavaillon arrive en gare de Miramas.

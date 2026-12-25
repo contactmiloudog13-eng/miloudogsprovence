@@ -4,6 +4,7 @@ titre: Garde de chien et chat à Châteauneuf-les-Martigues
 desc: Feu de colline, canicule, vacances : à Châteauneuf-les-Martigues et La Mède, anticipez pour votre chien et votre chat. Pension à {min}, visite {chat}.
 h1: Garde de chien et de chat à Châteauneuf-les-Martigues
 chapo: Entre l'étang et la colline, Châteauneuf a deux visages, et un même ennemi l'été : le feu. Avant même de parler vacances, voici comment mettre vos animaux à l'abri, puis comment nous pouvons aider.
+bref: Nos services pour Châteauneuf : la pension pour chien ou la [garderie](garderie-chien.html) dans notre maison, la garde de chat à domicile à {chat} la visite, la [promenade](promenade-chien.html) ou la visite pour un chien à {chien}. La route est comprise dans les deux derniers prix, et elle pèse lourd. Pour un chien, la pension à 25 € revient donc bien moins cher.
 service: Pension et visites à domicile
 avis: bouaga
 ---

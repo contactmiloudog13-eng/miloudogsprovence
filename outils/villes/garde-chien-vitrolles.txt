@@ -4,6 +4,7 @@ titre: Pension pour chien près de Vitrolles : maison, sans box
 desc: Dog-sitter du quartier ou pension à {min} de Vitrolles ? Quand choisir l'un ou l'autre, le prix d'un séjour, les parcs où le sortir. Pension à 25 € la nuit.
 h1: Pension pour chien près de Vitrolles
 chapo: Il y a des gardiens plus proches de chez vous que nous. Alors pourquoi des Vitrollais font-ils {min} de route ? Pour une maison, un grand terrain et un petit groupe. Et quand ce n'est pas le bon choix, nous le disons.
+bref: Pour Vitrolles, nous nous limitons à la pension canine et à la [garderie](garderie-chien.html), dans notre maison de Miramas. Une promenade à midi, une visite à domicile, la garde d'un chat ? Un voisin ou un pet-sitter de Vitrolles fera mieux que nous.
 service: Pension pour chien
 visites: non
 note: À cette distance, nous ne proposons pas de visite quotidienne. La pension se rentabilise en un aller-retour.

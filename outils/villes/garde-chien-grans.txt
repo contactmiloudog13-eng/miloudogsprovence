@@ -4,6 +4,7 @@ titre: Garde de chien et de chat à Grans, à 12 minutes
 desc: Grans touche presque Miramas : garderie sur la route de Clésud, pension en maison à 25 € la nuit, et visites chez vous pour le chat ou les poules dès {chat}.
 h1: Garde de chien et de chat à Grans
 chapo: Entre Grans et la pension, il y a {min} de voiture et la zone de Clésud. Si vous y travaillez, votre chien peut passer la journée chez nous sans que vous fassiez de détour.
+bref: Pour Grans, nous faisons tout : pension familiale, [garderie pour chien](garderie-chien.html), [promenade](promenade-chien.html) au départ de votre porte, garde de chat à domicile. Un passage revient à {chat} pour un chat et à {chien} pour un chien, nos kilomètres inclus.
 service: Pension, garderie et visites à domicile
 avis: ferit
 ---

@@ -4,6 +4,7 @@ titre: Garde de chien à Berre-l'Étang : pension, garderie, visites
 desc: Il n'a connu que son jardin de Berre ? Première nuit ailleurs, clôture, moustiques, trajet : nos réponses, et une pension en maison à {min} pour 25 € la nuit.
 h1: Garde de chien à Berre-l'Étang : sa première nuit ailleurs
 chapo: Un chien qui a grandi dans un jardin de Mauran ou au bord des serres n'a parfois jamais dormi hors de chez lui. Ce n'est pas un obstacle : il faut seulement s'y prendre dans le bon ordre.
+bref: À Berre, nous gardons votre chien de trois manières : en pension dans notre maison, en [garderie](garderie-chien.html) pour la journée (20 €), ou chez vous, avec une visite et une [promenade](promenade-chien.html) dans le quartier ({chien}, route comprise). Il a un copain qui miaule ? Voyez la [garde de chat à Berre-l'Étang](garde-chat-berre-letang.html).
 service: Pension et garde de chien
 avis: laya
 ---

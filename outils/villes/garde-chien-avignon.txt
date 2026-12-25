@@ -4,6 +4,7 @@ titre: Pension pour chien entre Avignon et la mer, sans cage
 desc: Juillet à Avignon, ou une descente vers le sud : déposez votre chien à {km}, sur la route. Maison, terrain clos, 25 € la nuit, 345 € les quinze jours.
 h1: Pension pour chien au sud d'Avignon
 chapo: Une heure de route pour faire garder son chien, cela se réfléchit. Ça vaut la peine dans trois cas : le festival, les départs vers la Méditerranée et les longues vacances. Pour le reste, trouvez plus près.
+bref: Depuis Avignon, nous ne faisons qu'une chose : la pension canine en famille, sans cage. Les visites à domicile, les promenades et la garde de chat restent réservées aux communes proches de Miramas.
 service: Pension pour chien
 visites: non
 note: Prenez l'A7 jusqu'à Salon, puis l'A54. Comptez davantage un samedi de juillet.

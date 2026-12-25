@@ -4,6 +4,7 @@ titre: La Fare-les-Oliviers : garde de chien âgé, de chat, visites
 desc: Votre vieux chien supporterait-il la pension ? À La Fare-les-Oliviers, nous comparons avec vous : visite à domicile {chien}, pension 25 €, chat {chat}.
 h1: Garde de chien et de chat à La Fare-les-Oliviers
 chapo: Il a douze ans, il entend moins bien, il dort sous l'olivier. Faut-il l'emmener quelque part ou faire venir quelqu'un ? Tous les maîtres de vieux chiens se posent la question. Voici comment y répondre.
+bref: Nous venons à La Fare, ou il vient chez nous. Chez vous : garde de chat à domicile ({chat} la visite), repas et petite [promenade](promenade-chien.html) pour un chien ({chien}). Chez nous : pension à 25 € la nuit, [garderie](garderie-chien.html) à 20 € la journée.
 service: Pension et visites à domicile
 avis: lachaud
 ---

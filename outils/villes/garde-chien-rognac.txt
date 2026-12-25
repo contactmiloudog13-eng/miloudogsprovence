@@ -4,6 +4,7 @@ titre: Garde de chien à Rognac, avec ou sans voiture
 desc: De Rognac à la pension, {min} par la route, ou le TER jusqu'à Miramas. Chien 25 € la nuit, chat à domicile {chat}. Comment organiser une garde sans voiture.
 h1: Garde de chien et de chat à Rognac
 chapo: Pas de voiture, ou une seule pour deux ? À Rognac, la ligne de train qui longe l'étang s'arrête aussi à Miramas. C'est une façon simple d'amener votre chien, et peu de gens y pensent.
+bref: Depuis Rognac, vous pouvez tout nous demander : pension, [garderie](garderie-chien.html), garde de chat à domicile, [promenade](promenade-chien.html) de votre chien autour de chez vous. Un passage pour un chat revient à {chat}, une sortie pour un chien à {chien}, déplacement compris.
 service: Pension et visites à domicile
 avis: elianeope
 ---

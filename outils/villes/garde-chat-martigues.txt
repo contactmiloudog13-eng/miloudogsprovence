@@ -4,6 +4,7 @@ titre: Garde de chat à Martigues : âgé, malade ou très attaché
 desc: Un chat âgé ou sous traitement supporte mal d'être déplacé. Nous venons chez vous à Martigues : comprimés, repas, litière, photos. {chat} la visite, trajet inclus.
 h1: Garde de chat à Martigues, avec ses soins et ses manies
 chapo: Treize ans, un comprimé matin et soir, une gamelle surélevée et un coussin attitré : certains chats ne se confient pas à n'importe qui. Nous prenons le temps d'apprendre le mode d'emploi du vôtre.
+bref: Garde de chat à domicile, visites quotidiennes, soins simples : voilà ce que fait un cat-sitter, et voilà ce que nous faisons à Martigues, de Jonquières à Carro. Nous nous occupons au même passage des [autres animaux de la maison](garde-animaux-domicile-miramas.html).
 service: Garde de chat à domicile
 avis: snoopy2
 ---

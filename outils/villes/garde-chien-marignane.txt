@@ -4,6 +4,7 @@ titre: Garde de chien à Marignane : horaires d'avion, vols, équipes
 desc: Équipages, équipes de nuit, vol à 6 h : à Marignane, Saint-Victoret et Gignac, comment caler la garde de votre chien. Pension à {min}, 25 € la nuit.
 h1: Garde de chien à Marignane, au rythme de l'aéroport
 chapo: À Marignane, on vit avec les avions, qu'on les prenne, qu'on les répare ou qu'on les fasse voler. Les départs à 5 heures du matin ne facilitent pas la vie du chien. Voici des solutions, y compris pour Saint-Victoret et Gignac-la-Nerthe.
+bref: Trois formules suivent vos horaires : la pension canine à la nuit, la [garderie](garderie-chien.html) à la journée, et la visite à domicile à Marignane, pour la garde d'un chat ({chat}) ou la [promenade](promenade-chien.html) d'un chien ({chien}).
 service: Pension et visites à domicile
 avis: greeno
 ---

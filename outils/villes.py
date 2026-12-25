@@ -12,6 +12,9 @@ Le menu, le pied de page et les polices sont repris de promenade-chien.html.
 Écriture des textes : « ## » titre, « - » liste, « ?? » question (réponse dessous),
 « ! IMG_1075 | description | légende » photo, « a | b | c » tableau (chaque ligne
 commence par « | »), [texte](lien), **gras**.
+En-tête : « bref: » est le résumé des services affiché en haut de la page. Il nomme ce que les
+gens tapent (pension, garderie, promenade, visite à domicile, garde de chat, cat-sitter), avec
+des mots différents d'une commune à l'autre. Là où l'on ne se déplace pas, il le dit.
 Prix calculés, qui suivent l'administration quand le tarif du déplacement change :
   {km} {min} {depl}                distance, durée, déplacement d'une journée
   {chat} {chien} {chat2} {chien2}  un ou deux passages le même jour, trajet compris
@@ -46,6 +49,8 @@ CSS = '''<style>
 .v-corps{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:56px;max-width:1080px;margin:0 auto;padding:54px 5% 60px;box-sizing:content-box;align-items:start;}
 .v-texte h2{font-size:1.58rem;line-height:1.28;color:var(--lavande-dark);margin:40px 0 12px;text-wrap:balance;}
 .v-texte h2:first-child{margin-top:0;}
+.v-texte .v-bref{background:var(--lavande-light);border-radius:16px;padding:18px 20px;margin:0 0 34px;max-width:none;}
+.v-bref + h2{margin-top:0;}
 .v-texte p,.v-texte li{font-size:1.01rem;line-height:1.75;color:var(--text);max-width:66ch;}
 .v-texte p{margin:0 0 14px;}
 .v-texte ul,.v-texte ol{margin:0 0 16px;padding-left:20px;}
@@ -88,11 +93,11 @@ CSS = '''<style>
 
 # Les mots des blocs communs changent d'une page à l'autre
 CARTE = [
- dict(t='Depuis {v}', route='Route', chat='Visite, un chat', chat2='Deux visites le même jour', chien='Visite, un chien', cherche='Venir le chercher', note='Déplacement compris. Il ne compte qu\'une fois par jour.'),
- dict(t='{v} en chiffres', route='Trajet', chat='Un passage pour un chat', chat2='Matin et soir', chien='Un passage pour un chien', cherche='On passe le prendre', note='Prix d\'une journée, trajet inclus, pour une adresse au centre.'),
- dict(t='Ce que ça coûte à {v}', route='Jusqu\'à la pension', chat='Chat : une visite', chat2='Chat : deux visites', chien='Chien : une visite', cherche='Transport aller', note='Notre route est comprise dans ces montants. L\'adresse exacte affine le calcul.'),
- dict(t='Prix et trajet, {v}', route='En voiture', chat='Chat, 30 minutes sur place', chat2='Chat, 2 × 30 minutes', chien='Chien, 30 minutes sur place', cherche='Prise en charge chez vous', note='Tout est inclus, y compris nos kilomètres, comptés pour la journée.'),
- dict(t='Repères pour {v}', route='Distance', chat='Nourrir un chat', chat2='Nourrir un chat, 2 fois', chien='Sortir un chien', cherche='Aller le chercher', note='Estimation depuis le centre-ville, frais de route ajoutés.'),
+ dict(t='Depuis {v}', route='Route', chat='Garde de chat, une visite', chat2='Deux visites le même jour', chien='Visite ou promenade, un chien', cherche='Venir le chercher', note='Déplacement compris. Il ne compte qu\'une fois par jour.'),
+ dict(t='{v} en chiffres', route='Trajet', chat='Un passage pour un chat', chat2='Matin et soir', chien='Promener un chien, 30 min', cherche='On passe le prendre', note='Prix d\'une journée, trajet inclus, pour une adresse au centre.'),
+ dict(t='Ce que ça coûte à {v}', route='Jusqu\'à la pension', chat='Chat : une visite', chat2='Chat : deux visites', chien='Chien : visite ou promenade', cherche='Transport aller', note='Notre route est comprise dans ces montants. L\'adresse exacte affine le calcul.'),
+ dict(t='Prix et trajet, {v}', route='En voiture', chat='Chat, 30 minutes sur place', chat2='Chat, 2 × 30 minutes', chien='Chien, visite ou balade', cherche='Prise en charge chez vous', note='Tout est inclus, y compris nos kilomètres, comptés pour la journée.'),
+ dict(t='Repères pour {v}', route='Distance', chat='Nourrir un chat', chat2='Nourrir un chat, 2 fois', chien='Promener un chien', cherche='Aller le chercher', note='Estimation depuis le centre-ville, frais de route ajoutés.'),
 ]
 PENSION = ['Pension, la nuit', 'Une nuit de pension', 'Pension : la nuit', 'Nuit en pension', 'Dormir chez nous']
 BTN1 = ['Voir les dates et le prix', 'Réserver sa place', 'Demander une garde', 'Choisir mes dates', 'Réserver en ligne']
@@ -272,6 +277,7 @@ def page(d, i, toutes):
     lien = 'reservation.html?animal=chat' if genre == 'chat' else 'reservation.html?service=pension'
     carte = (f'<aside class="v-carte"><h2>{typo((k["t"] if not zone else "Depuis {v}").format(v=nom))}</h2><dl>' + ''.join(f'<div><dt>{typo(a)}</dt><dd>{typo(b)}</dd></div>' for a, b in L) + '</dl>'
              + (f'<p>{typo(note)}</p>' if note else '') + f'<a class="btn-primary" href="{lien}">{BTN1[(i + 2) % 5]}</a></aside>')
+    bref = f'<p class="v-bref">{en_ligne(d["bref"], vif)}</p>\n' if d.get('bref') else ''
     faits = [typo(x.format(r=route if v != 'Miramas' else 'À Miramas')) for x in (FAITS_CHAT if genre == 'chat' else FAITS)[i % 5]]
     btns = f'<a class="v-or" href="{lien}">{BTN1[i % 5]}</a>'
     if genre == 'mixte': btns += '<a href="reservation.html?animal=chat">Faire garder un chat</a>'
@@ -294,7 +300,7 @@ def page(d, i, toutes):
     def offre(n, p, u=None): return {"@type": "Offer", "name": n, "price": p, "priceCurrency": "EUR", "url": SITE + (u or d['slug'] + '.html')}
     offres = ([offre('Pension pour chien, la nuit', '25'), offre('Garderie pour chien, la journée', '20', 'garderie-chien.html')] if genre != 'chat' else [])
     if visites and genre != 'chien': offres.append(offre('Visite à domicile pour un chat, 30 minutes, hors déplacement', '12'))
-    if visites and genre != 'chat': offres.append(offre('Visite à domicile pour un chien, 30 minutes, hors déplacement', '15'))
+    if visites and genre != 'chat': offres += [offre('Visite à domicile pour un chien, 30 minutes, hors déplacement', '15'), offre('Promenade de chien depuis chez vous, 30 minutes, hors déplacement', '15', 'promenade-chien.html')]
     fil = [('Accueil', '')] + ([('Garde de chat à domicile', 'garde-chat-domicile.html')] if genre == 'chat' else [('Communes desservies', 'zone-desservie.html')]) + [(Nom, d['slug'] + '.html')]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": d['titre'], "description": nu(d['desc'], brut), "inLanguage": "fr-FR", "dateModified": JOUR, "about": {"@id": SITE + "#entreprise"}},
@@ -336,7 +342,7 @@ def page(d, i, toutes):
 </div></div>
 <div class="v-corps">
 <div class="v-texte">
-{chr(10).join(out)}
+{bref}{chr(10).join(out)}
 </div>
 {carte}
 </div>

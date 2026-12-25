@@ -4,6 +4,7 @@ titre: Garde de chiens à Ventabren et Coudoux : deux chiens ou plus
 desc: Deux chiens à faire garder à Ventabren ou à Coudoux ? 10 % de moins, ensemble dans la maison, à {min}. Repas séparés, jeux, prix détaillés, chat à domicile.
 h1: Faire garder deux chiens à Ventabren ou à Coudoux
 chapo: Un chien, la famille se dévoue. Deux chiens, plus personne ne répond. À {min} de Ventabren et un peu moins de Coudoux, nous les prenons ensemble, sans les séparer et sans doubler la facture.
+bref: Pour deux chiens de Ventabren ou de Coudoux : pension ensemble, [garderie](garderie-chien.html) à la journée, ou [promenade](promenade-chien.html) à deux au départ de chez vous. Pour le chat de la maison : garde à domicile, à {chat} la visite.
 service: Pension et visites à domicile
 avis: chauvet
 ---

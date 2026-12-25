@@ -4,6 +4,7 @@ titre: Garde de chien et chat à Saint-Mitre-les-Remparts
 desc: Chien qui nage à Varage, chat du village fortifié : à Saint-Mitre-les-Remparts, pension à {min}, visites à domicile dès {chat}, et nos conseils pour l'eau.
 h1: Garde d'animaux à Saint-Mitre-les-Remparts
 chapo: Des étangs, deux plages, un village dans ses remparts : Saint-Mitre est une commune de chiens mouillés et de chats perchés. Nous gardons les uns à la maison et les autres chez vous.
+bref: Nos services à Saint-Mitre : pension pour chien sans cage, [garderie](garderie-chien.html) d'une journée, [promenade](promenade-chien.html) près de chez vous ({chien}), garde de chat à domicile ({chat}). Vous pouvez en combiner plusieurs : la route n'est comptée qu'une fois par jour.
 service: Pension et visites à domicile
 avis: ranii
 ---

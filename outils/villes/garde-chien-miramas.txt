@@ -4,6 +4,7 @@ titre: Garde de chien à Miramas : pension, garderie, promenade
 desc: Vous habitez Miramas ? Pension sans cage à 25 € la nuit, garderie à 20 €, promenade à 15 € et visite chez vous sans frais de déplacement. Noté 5/5 sur Google.
 h1: Faire garder son chien à Miramas
 chapo: Nous habitons la même ville que vous. Votre chien dort dans notre maison, sort sur un terrain clos de 2 000 m² et, s'il est mieux chez lui, nous passons le voir sans compter la route.
+bref: Une pension canine, un dog-sitter ou un promeneur à Miramas ? C'est nous, pour les trois. La nuit est à 25 €, la [garderie](garderie-chien.html) à 20 € la journée, la [promenade](promenade-chien.html) et la [visite à domicile](garde-chien-domicile.html) à 15 €, sans frais de route. Nous faisons aussi la [garde de chat à Miramas](garde-chat-miramas.html).
 service: Pension et garde de chien
 avis: bouaga
 ---

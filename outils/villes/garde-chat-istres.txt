@@ -4,6 +4,7 @@ titre: Garde de chat à Istres : visites à domicile, absences longues
 desc: Trois semaines de mission, une mutation, des vacances ? Votre chat reste chez lui à Istres. Repas, litière, présence et photos, {chat} la visite trajet compris.
 h1: Garde de chat à Istres pendant vos longues absences
 chapo: Quatre jours, tout le monde connaît quelqu'un pour dépanner. Vingt jours, c'est une autre affaire. Nous assurons des visites régulières chez vous, à Istres, pendant toute votre absence.
+bref: Vous cherchez un cat-sitter à Istres pour plusieurs semaines ? Nous gardons votre chat à domicile, avec une ou deux visites par jour. Le même service existe pour les [lapins et rongeurs](garde-lapin-rongeur-domicile.html) et pour les [poules](garde-poules-basse-cour-domicile.html).
 service: Garde de chat à domicile
 avis: joana
 ---

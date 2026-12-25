@@ -4,6 +4,7 @@ titre: Garde de chien à Istres : pension sans cage à 11 minutes
 desc: Pension familiale à {km} d'Istres : votre chien dort dans la maison, 25 € la nuit, photos chaque jour. Garderie, promenades et visites à Istres et Entressen.
 h1: Garde de chien à Istres, départs longs compris
 chapo: Onze minutes séparent le centre d'Istres de la pension, par la route de Miramas. Une journée quand il y a trop de travail, trois semaines quand il y a une mission : la garde suit votre calendrier.
+bref: Pension canine, garderie, [promenade de chien à Istres](promenade-chien.html), [visite à domicile](garde-chien-domicile.html) : vous choisissez, et vous pouvez mélanger. Une sortie de 30 minutes depuis chez vous revient à {chien}, trajet compris. Pour un chat, tout est expliqué sur la page [garde de chat à Istres](garde-chat-istres.html).
 service: Pension et garde de chien
 avis: chauvet
 ---

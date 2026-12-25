@@ -7,6 +7,7 @@ titre: Garde de chien dans les Alpilles : gîte, hôtel, visite des Baux
 desc: Vacances dans les Alpilles avec un chien ? Confiez-le pour une journée (20 €) ou quelques nuits (25 €) près de Miramas. Temps de route depuis chaque village.
 h1: Garde de chien dans les Alpilles
 chapo: Les Carrières des Lumières, un déjeuner étoilé, un mariage dans un mas, la piscine du gîte : les Alpilles ont beaucoup de portes où l'on lit « nos amis les chiens… ». Pendant ce temps, le vôtre peut passer une bonne journée.
+bref: Pour les Alpilles, nous proposons deux choses : la [garderie pour chien](garderie-chien.html), 20 € la journée, et la pension familiale, 25 € la nuit. Les deux se passent chez nous, à Miramas. Pas de promenade au village ni de garde de chat au mas : nous serions trop loin pour bien le faire.
 service: Pension et garderie pour chien
 visites: non
 note: Distance prise depuis Maussane-les-Alpilles. Le tableau donne les autres villages.

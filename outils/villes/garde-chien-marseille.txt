@@ -4,6 +4,7 @@ titre: Pension pour chien près de Marseille, avec 2 000 m² clos
 desc: Sortir votre chien de Marseille le temps de vos vacances : maison sans cage, grand terrain, 8 chiens au plus, 25 € la nuit. À {km}, par l'A55 ou l'A7.
 h1: Pension pour chien près de Marseille
 chapo: Dans le 13e comme dans le 6e, un chien marche surtout entre des voitures. À {min} au nord-ouest, il trouve de l'herbe, un petit groupe, et quelqu'un à la maison jour et nuit.
+bref: Depuis Marseille, nous vous proposons une pension canine sans cage et, pour une seule journée, une [garderie](garderie-chien.html) en famille. Pas de promenade ni de visite à domicile en ville : les dog-sitters marseillais font cela très bien, et ils n'ont pas une heure de route.
 service: Pension pour chien
 visites: non
 note: Par l'A55 depuis le centre et les quartiers nord, par l'A7 depuis l'est.

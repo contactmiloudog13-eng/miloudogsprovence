@@ -4,6 +4,7 @@ titre: Garde de chien à Mallemort et Pont-Royal, à la journée
 desc: Golf, résidence de vacances, festival : autour de Mallemort et Pont-Royal, confiez votre chien pour 20 € la journée ou 25 € la nuit. Chat sur place {chat}.
 h1: Garde de chien à Mallemort et Pont-Royal
 chapo: On vient à Pont-Royal pour le golf, à La Roque-d'Anthéron pour le piano, à Mallemort pour le calme. Le chien, lui, n'a droit ni au green, ni au concert. Il peut avoir mieux à {min} de là.
+bref: Vacanciers ou habitants, vous avez le choix : [garderie pour chien](garderie-chien.html) à la journée, pension à la nuit, garde de chat à domicile ({chat} la visite) et [promenade](promenade-chien.html) de votre chien à Mallemort ou à Pont-Royal ({chien}). Ces deux derniers prix comprennent notre route depuis Miramas.
 service: Pension, garderie et visites à domicile
 avis: avane
 ---

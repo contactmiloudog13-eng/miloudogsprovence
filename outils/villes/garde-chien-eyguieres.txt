@@ -4,6 +4,7 @@ titre: Garde de chien à Eyguières : pension pour chien sportif
 desc: Canicross, rando aux Opies, jeune chien infatigable : à {min} d'Eyguières, une pension où il se dépense vraiment. 25 € la nuit, visites pour chat dès {chat}.
 h1: Garde de chien à Eyguières pour ceux qui ne tiennent pas en place
 chapo: Un chien qui monte aux Opies le dimanche ne se contente pas d'un tour de pâté de maisons quand vous partez. Chez nous, à {min} au sud, il court en liberté le matin et récupère l'après-midi.
+bref: À Eyguières, vous avez trois solutions : la pension pour chien (25 € la nuit), la journée de [garderie](garderie-chien.html) (20 €) et les visites à domicile. Pour la garde d'un chat, comptez {chat} par passage ; pour sortir un chien, {chien}. Vous cherchez un promeneur régulier ? Tout est sur la page [promenade de chien](promenade-chien.html).
 service: Pension et visites à domicile
 avis: dryd
 ---

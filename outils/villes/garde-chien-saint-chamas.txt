@@ -4,6 +4,7 @@ titre: Garde de chien à Saint-Chamas, à 5 minutes de la pension
 desc: Saint-Chamas est la commune la plus proche de la pension : {min} de route. Votre chien y dort en maison pour 25 € la nuit, ou nous passons le sortir chez vous.
 h1: Garde de chien à Saint-Chamas : presque voisins
 chapo: Cinq minutes par la D10, et votre chien change déjà d'air. La proximité ouvre des possibilités : le déposer deux heures, passer le voir, ou nous demander de venir quand la journée s'allonge.
+bref: Entre voisins, tout est possible : une nuit en pension, une journée de [garderie](garderie-chien.html) à 20 €, une [promenade de chien](promenade-chien.html) au départ de votre porte ou une visite à domicile, à {chien}. La [garde de chat à Saint-Chamas](garde-chat-saint-chamas.html) a sa propre page.
 service: Pension et garde de chien
 avis: loki
 ---
