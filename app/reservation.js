@@ -104,56 +104,56 @@
     body.innerHTML =
       '<div class="card">' +
       '<div class="card-title">📅 Nouvelle réservation</div>' +
-      '<div class="field"><label>Prestation</label><div id="svc-chips" class="dog-chips" style="flex-wrap:wrap;">' +
+      '<div class="field"><label id="svc-l">Prestation</label><div id="svc-chips" class="dog-chips" role="group" aria-labelledby="svc-l" style="flex-wrap:wrap;">' +
       SERVICES().map((s) => '<button type="button" class="dog-chip" data-svc="' + s.id + '" onclick="App.resaSvc(\'' + s.id + '\')">' + esc(s.label) + '</button>').join('') +
       '</div></div>' +
 
       // ── Bloc garde classique ──
       '<div id="r-classic">' +
-      '<div class="field"><label>Pour quel animal ?</label>' +
+      '<div class="field"><label for="r-chien">Pour quel animal ?</label>' +
       (dogOpts ? '<select id="r-chien">' + dogOpts + '</select>'
         : '<input type="text" id="r-chien" placeholder="Nom de votre animal"><div style="font-size:.74rem;color:var(--text-muted);margin-top:6px;">💡 Ajoutez son profil dans « Mes animaux » pour transmettre carnet & vaccins.</div>') +
       '</div>' +
-      '<div class="field"><label>Nombre de chiens</label><select id="r-nb" onchange="App.resaCalc()">' +
+      '<div class="field"><label for="r-nb">Nombre de chiens</label><select id="r-nb" onchange="App.resaCalc()">' +
       '<option value="1">1 chien</option><option value="2">2 chiens (−' + (T.remise2 || 10) + '%)</option><option value="3">3 chiens (−' + (T.remise3 || 15) + '%)</option></select></div>' +
       '<div class="row-2">' +
-      '<div class="field"><label>Date d\'arrivée</label><input type="date" id="r-arr" min="' + today + '"></div>' +
-      '<div class="field"><label>Heure</label><input type="time" id="r-arrh"></div>' +
+      '<div class="field"><label for="r-arr">Date d\'arrivée</label><input type="date" id="r-arr" min="' + today + '"></div>' +
+      '<div class="field"><label for="r-arrh">Heure</label><input type="time" id="r-arrh"></div>' +
       '</div>' +
       '<div class="row-2" id="r-dep-field">' +
-      '<div class="field"><label>Date de fin</label><input type="date" id="r-dep" min="' + today + '"></div>' +
-      '<div class="field"><label>Heure de départ</label><input type="time" id="r-deph"></div>' +
+      '<div class="field"><label for="r-dep">Date de fin</label><input type="date" id="r-dep" min="' + today + '"></div>' +
+      '<div class="field"><label for="r-deph">Heure de départ</label><input type="time" id="r-deph"></div>' +
       '</div>' +
       // Récupération à domicile
       '<div class="field" id="r-pickup-wrap"><label style="display:flex;align-items:center;gap:8px;">' +
       '<input type="checkbox" id="r-pickup" style="width:18px;height:18px;" onchange="App.resaPickup()"> 🚗 Récupération à domicile</label>' +
       '<div id="r-pickup-panel" style="display:none;margin-top:8px;">' +
-      '<input type="text" id="r-pickup-addr" placeholder="Votre adresse (ex : 5 rue des Écoles, Istres)" onchange="App.resaPickupAddr()">' +
+      '<input type="text" id="r-pickup-addr" aria-label="Votre adresse" placeholder="Votre adresse (ex : 5 rue des Écoles, Istres)" onchange="App.resaPickupAddr()">' +
       '<div id="r-pickup-res" style="font-size:.78rem;color:var(--text-muted);margin-top:6px;"></div></div></div>' +
       '</div>' +
 
       // ── Bloc visite à domicile ──
       '<div id="r-visite" style="display:none;">' +
-      '<div class="field"><label>Quel animal dois-je garder ?</label><select id="v-animal" onchange="App.resaCalc()">' + aniOpts + '</select></div>' +
-      '<div class="field"><label>Durée par passage</label><div class="dog-chips">' +
+      '<div class="field"><label for="v-animal">Quel animal dois-je garder ?</label><select id="v-animal" onchange="App.resaCalc()">' + aniOpts + '</select></div>' +
+      '<div class="field"><label id="dur-l">Durée par passage</label><div class="dog-chips" role="group" aria-labelledby="dur-l">' +
       '<button type="button" class="dog-chip active" id="v-d30" onclick="App.resaDur(30)">30 min</button>' +
       '<button type="button" class="dog-chip" id="v-d60" onclick="App.resaDur(60)">1 heure (+' + T.vSupp1h + '€)</button></div></div>' +
       '<div class="row-2">' +
-      '<div class="field"><label>Du (1ᵉʳ passage)</label><input type="date" id="v-start" min="' + today + '" onchange="App.resaCalc()"></div>' +
-      '<div class="field"><label>Au (dernier)</label><input type="date" id="v-end" min="' + today + '" onchange="App.resaCalc()"></div>' +
+      '<div class="field"><label for="v-start">Du (1ᵉʳ passage)</label><input type="date" id="v-start" min="' + today + '" onchange="App.resaCalc()"></div>' +
+      '<div class="field"><label for="v-end">Au (dernier)</label><input type="date" id="v-end" min="' + today + '" onchange="App.resaCalc()"></div>' +
       '</div>' +
       '<div class="row-2">' +
-      '<div class="field"><label>Passages</label><select id="v-freq" onchange="App.resaCalc()"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>' +
-      '<div class="field"><label>Fréquence</label><select id="v-unit" onchange="App.resaCalc()"><option value="jour">par jour</option><option value="semaine">par semaine</option></select></div>' +
+      '<div class="field"><label for="v-freq">Passages</label><select id="v-freq" onchange="App.resaCalc()"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>' +
+      '<div class="field"><label for="v-unit">Fréquence</label><select id="v-unit" onchange="App.resaCalc()"><option value="jour">par jour</option><option value="semaine">par semaine</option></select></div>' +
       '</div>' +
-      '<div class="field"><label>Adresse où je dois passer</label><input type="text" id="v-addr" placeholder="Adresse complète" onchange="App.resaVisiteAddr()">' +
+      '<div class="field"><label for="v-addr">Adresse où je dois passer</label><input type="text" id="v-addr" placeholder="Adresse complète" onchange="App.resaVisiteAddr()">' +
       '<div id="v-addr-res" style="font-size:.78rem;color:var(--text-muted);margin-top:6px;"></div></div>' +
       '<div id="v-summary" style="display:none;background:var(--lavande-light);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:.8rem;color:var(--lavande-dark);font-weight:700;line-height:1.5;"></div>' +
       '</div>' +
 
 
-      '<div class="field"><label>Message (facultatif)</label><textarea id="r-msg" rows="2" placeholder="Précisions, habitudes, besoins…"></textarea></div>' +
-      '<div class="field"><label>Code parrainage (facultatif)</label><input type="text" id="r-parrain" placeholder="Code de votre ami"></div>' +
+      '<div class="field"><label for="r-msg">Message (facultatif)</label><textarea id="r-msg" rows="2" placeholder="Précisions, habitudes, besoins…"></textarea></div>' +
+      '<div class="field"><label for="r-parrain">Code parrainage (facultatif)</label><input type="text" id="r-parrain" placeholder="Code de votre ami"></div>' +
 
       '<div id="r-estimate" style="font-size:.85rem;color:var(--lavande-dark);font-weight:700;margin-bottom:12px;line-height:1.7;"></div>' +
       '<button class="btn btn-soleil" id="r-btn" onclick="App.resaSubmit()">📩 Envoyer la demande</button>' +
@@ -380,7 +380,7 @@
     Promise.all([db.ref('availability').get(), db.ref('closures').get()]).then(([a, c]) => {
       const av = a.val() || {}, cl = c.val() || {};
       const cap = av.capacity || 8, days = av.days || {};
-      let html = '<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;">';
+      let html = '<div tabindex="0" role="group" aria-label="Places libres, les quatorze prochains jours" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;">';
       const now = new Date();
       for (let i = 0; i < 14; i++) {
         const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
@@ -574,7 +574,7 @@
           '<div style="font-size:.76rem;font-weight:800;color:#8a6d1f;margin-bottom:6px;">📔 Journal de séjour</div>' +
           items.map((it) => '<div style="font-size:.8rem;margin-bottom:6px;">' +
             (it.note ? esc(it.note) + '<br>' : '') +
-            (it.url ? '<img src="' + esc(it.url) + '" style="width:100%;max-width:220px;border-radius:10px;margin-top:4px;" onclick="App.openLightbox(this.src)">' : '') +
+            (it.url ? '<img src="' + esc(it.url) + '" alt="Photo du séjour" style="width:100%;max-width:220px;border-radius:10px;margin-top:4px;" onclick="App.openLightbox(this.src)">' : '') +
             '</div>').join('') + '</div>';
       }).catch(() => {});
     });

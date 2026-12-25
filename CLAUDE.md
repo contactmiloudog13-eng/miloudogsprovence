@@ -240,14 +240,18 @@ avec un compte. Depuis :
 - **Une fiche `clients/<téléphone>` ne s'écrit jamais avec `set()`, toujours avec
   `update()`** : `set()` effaçait les chiens, les notes et la preuve des CGV. La clé
   vient de `mdpTelKey()` (06.12…, +33 6 12… → la même).
-- Les animaux d'un compte sont dans `users/{uid}/chiens/{id}`. L'ancien
-  `users/{uid}/chien` n'est plus lu qu'en secours.
+- Les animaux d'un compte sont dans `users/{uid}/chiens/{id}`, écrits avec `update()`,
+  jamais `set()` : le site et l'application n'ont pas les mêmes champs et s'effaçaient
+  l'un l'autre. L'ancien `users/{uid}/chien` n'est plus lu qu'en secours.
 - **Jamais « demande envoyée » sans confirmation** de la base ou de l'e-mail. Sinon :
   message WhatsApp déjà écrit, téléphone, bouton pour réessayer (`_demandePasPartie`,
   `evPasPartie`, `pasPartie`). Firebase ne répond jamais sans réseau : toute attente
   passe par `mdpBorne()` (12 s).
 - La gérance n'est prévenue que par **Web3Forms** (`mdpMail()`), EmailJS n'écrit qu'au
   client. Site, Forfait Évasion, application et annulations passent tous par là.
+- Une attente réseau de l'application passe par `App.borne()`. Une date d'avis s'écrit
+  avec `mdpDateAvis()` (« juin 2026 »), jamais « il y a 5 semaines », qui ne bouge plus.
+  Deux avis écrits par des proches ne sont affichés ni sur le site ni dans l'application.
 - Un visiteur ne peut lire ni les comptes ni les fiches : pas de contrôle du code
   parrain à l'écran, la gérance le vérifie.
 
@@ -305,9 +309,17 @@ Audit complet, puis correction de tout ce qu'il avait trouvé.
   comparaison avec « le chenil » retirés ; CGV `v3-2026` ; mentions légales
   complétées ; pas de bandeau cookies (mesure d'audience exemptée, carte Google
   au clic seulement).
+- **Un `<nav>` sans `aria-label` est le menu, fixe en haut** ; tout autre `<nav>` doit en
+  avoir un, sinon il recouvre le logo et le menu (c'est arrivé à la page en anglais).
+- **Barre du bas** (`#mdp-cta-bar`, `chatbot.js`) : absente si la page a la sienne
+  (`.ev-barre` du Forfait Évasion), en anglais sur une page `lang="en"`.
+- **Couleurs des textes** : à vérifier avec `tests/contraste-pixels.py`, axe ne voit rien
+  sur un dégradé. Blanc sur fond foncé : 0,7 d'opacité au moins.
 - **Menu** : bouton jusqu'à 1023 px, une seule ligne au-delà (`tests/menu.js`).
 - **Robot** (`chatbot.js`) : un mot-clé compte s'il commence un mot, et il pèse sa
-  longueur. Toute nouvelle réponse se teste avec `tests/test-robot.js`.
+  longueur. Toute nouvelle réponse se teste avec `tests/test-robot.js`. Ses liens sont
+  posés tout seuls (`miloudogsprovence.fr/page.html`, le numéro, « page Réservation »),
+  et chaque réponse finit par « Voir mon prix » et « Demander sur WhatsApp ».
 - `firebase-auth.js` réécrit à l'exécution les « N avis » écrits **en chiffres**
   avec le nombre de l'administration : écrire les autres nombres en lettres.
 - Photos venues de Wikimedia Commons : garder le crédit `.v-credit` (licence).
@@ -385,6 +397,8 @@ node tests/test-espace.js           # espace client et application, avec un comp
 node tests/test-pannes.js           # base ou e-mail en panne (envois | fiches : une partie)
 node tests/a11y-etapes.js           # accessibilité de chaque étape du formulaire
 node tests/a11y.js index.html …     # accessibilité (axe-core)
+node tests/a11y-ouvert.js           # menu, robot, questions, barre du bas : une fois ouverts
+python3 tests/contraste-pixels.py index.html …   # textes trop pâles, mesurés sur l'écran
 node tests/lh.js index.html …       # vitesse, bridage Lighthouse exact
 python3 tests/similarite.py         # ressemblance entre pages (14 % au plus)
 node tests/test-prix-articles.js    # prix des pages = prix du formulaire

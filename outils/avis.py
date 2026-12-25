@@ -16,6 +16,8 @@ ajouté après le relevé s'affiche en tête : la page reste juste entre deux g�
 Attention : firebase-auth.js remplace tout « N avis » écrit en chiffres par le nombre
 d'avis Google de l'administration. Un autre compte d'avis s'écrit donc en lettres."""
 import datetime, html, json, os, re, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from villes import typo_html
 
 ICI = os.path.dirname(os.path.abspath(__file__)); PAGE = os.path.join(os.path.dirname(ICI), 'avis.html'); DATA = os.path.join(ICI, 'avis-clients.json')
 BASE = 'https://milou-dogs-default-rtdb.europe-west1.firebasedatabase.app/google_avis.json'
@@ -156,7 +158,7 @@ def principal(J):
 J = json.load(open(DATA, encoding='utf8'))
 if '--relire' in sys.argv: relire(J)
 t = open(PAGE, encoding='utf8').read()
-neuf = re.sub(r'<main id="contenu">.*?</main>', lambda m: principal(J), t, count=1, flags=re.S)
+neuf = re.sub(r'<main id="contenu">.*?</main>', lambda m: typo_html(principal(J)), t, count=1, flags=re.S)
 neuf = re.sub(r'var AVIS_RELEVE = \d+;', f"var AVIS_RELEVE = {J['releve']};", neuf)
 if neuf != t: open(PAGE, 'w', encoding='utf8').write(neuf); print('avis.html écrit,', len(J['avis']), 'avis')
 else: print('avis.html déjà à jour')

@@ -7,7 +7,8 @@
  * qu'en disent les commentaires du 4 août 2026) : un visiteur ne lit ni les comptes ni les
  * fiches, un client ne lit que les siennes. Les refus sont notés dans __refus. Si les
  * règles changent dans Firebase, les changer ici.
- *   ouvre(navigateur, page, { …, absente: SDK bloqué, mail: false }) ouvre une page avec
+ *   ouvre(navigateur, page, { …, absente: SDK bloqué, mail: false, rest: { google_avis: … } })
+ * (rest = ce que rend la lecture simple de db-rest.js) ouvre une page avec
  * cette base ; la page rendue porte .base, .mails, .recus (accusés) et .err. */
 const faux = ({ base = {}, compte = null, google = null, mode = 'ok' } = {}) => `window.firebase=(function(){
   var B=window.__B=${JSON.stringify(base)}, n=0; window.__mode=window.__mode||${JSON.stringify(mode)};
@@ -76,7 +77,7 @@ async function ouvre(b, page, o = {}) {
     if (/firebasejs/.test(u)) { const x = un ? sdk : ''; un = false; return r.fulfill({ contentType: 'application/javascript', body: x }); }
     if (/web3forms/.test(u)) { if (!p.mail) return r.abort(); p.mails.push(r.request().postData() || ''); return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"success":true}' }); }
     if (/emailjs/.test(u) && r.request().method() === 'GET') return r.fulfill({ contentType: 'application/javascript', body: 'window.emailjs={init(){},send(s,t,v){window.__recu&&window.__recu(JSON.stringify(v));return Promise.resolve({status:200});}};' });
-    if (/firebasedatabase|firebaseio/.test(u)) return r.request().method() === 'GET' ? r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: 'null' }) : r.abort();
+    if (/firebasedatabase|firebaseio/.test(u)) return r.request().method() === 'GET' ? r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify((o.rest || {})[new URL(u).pathname.slice(1).replace('.json', '')] || null) }) : r.abort();
     return u.startsWith(B) || u.startsWith('data:') || u.startsWith('blob:') ? r.continue() : r.abort(); });
   await p.exposeFunction('__recu', x => { p.recus.push(JSON.parse(x)); });
   await p.goto(B + page, { waitUntil: 'load' }); await p.waitForTimeout(400); return p;

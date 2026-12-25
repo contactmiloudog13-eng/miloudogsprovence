@@ -21,7 +21,7 @@
       f('Prénom', '<input type="text" id="p-prenom" value="' + esc(p.prenom || '') + '"' + lock + '>') +
       f('Nom', '<input type="text" id="p-nom" value="' + esc(p.nom || '') + '"' + lock + '>') +
       '</div>' +
-      f('E-mail', '<input type="email" value="' + esc(p.email || user.email || '') + '" readonly>') +
+      f('E-mail', '<input type="email" id="p-email" value="' + esc(p.email || user.email || '') + '" readonly>') +
       f('Téléphone', '<input type="tel" id="p-tel" inputmode="tel" value="' + esc(p.telephone || '') + '" placeholder="06 12 34 56 78"' + lock + '>') +
       f('Adresse', '<input type="text" id="p-adresse" value="' + esc(p.adresse || '') + '" placeholder="12 rue des Mimosas"' + lock + '>') +
       '<div class="row-2">' +
@@ -47,7 +47,10 @@
   App.profilEdit = function () { _edit = true; App.renderProfil(); };
   App.profilCancel = function () { _edit = false; App.renderProfil(); };
 
-  function f(label, control) { return '<div class="field"><label>' + esc(label) + '</label>' + control + '</div>'; }
+  function f(label, control) {
+    const id = (control.match(/<(?:input|select|textarea)[^>]* id="([\w-]+)"/) || [])[1];   // le libellé désigne son champ
+    return '<div class="field"><label' + (id ? ' for="' + id + '"' : '') + '>' + esc(label) + '</label>' + control + '</div>';
+  }
 
   App.cpLookup = function (input) {
     const cp = (input.value || '').replace(/\D/g, '').slice(0, 5);
@@ -80,7 +83,7 @@
     };
     const btn = document.getElementById('p-save'); btn.disabled = true;
     try {
-      await db.ref('users/' + App.getUser().uid).update(data);
+      await App.borne(db.ref('users/' + App.getUser().uid).update(data));
       try { await App.getUser().updateProfile({ displayName: prenom }); } catch (e) {}
       App.setProfile(Object.assign({}, App.getProfile(), data));
       App.updateAvatar(); App.renderHome();

@@ -24,7 +24,7 @@ const REPONSES = [
   // ── PROPRETÉ / DÉGÂTS ────────────────────────────────────
   {
     mots: ['propre','proprete','propreté','pipi','caca','crotte','accident','sale','salit','degat','dégât','degats','dégâts','casse','cassé','abime','abîme','detruit','détruit','ronge','abimer','responsabilite','responsabilité'],
-    rep: `🧼 Propreté :\n\nChaque déjection — pipi ou caca — faite à l'intérieur est facturée 5€ pour la remise en état. Le décompte se fait par déjection, dès la première heure du séjour : il n'y a plus de délai d'adaptation. On vous prévient le jour même, photos à l'appui, et on arrête le total ensemble à la restitution.\n\n🔨 Dégâts :\n\nSi le chien casse ou abîme quelque chose, c'est à la charge de son propriétaire : coût réel de la réparation ou du remplacement, avec justificatif à l'appui.\n\n💡 Et si ça arrive, aucune gêne à avoir : un chien parfaitement propre et sage chez lui peut ne pas l'être en pension — lieu inconnu, autres chiens, absence de ses maîtres. C'est très fréquent et ça n'a rien d'anormal. C'est simplement pour ça que ça se base sur ce qui se passe pendant le séjour, et vous êtes prévenu tout de suite.\n\nPensez à vérifier que votre assurance responsabilité civile couvre votre animal. Tout est détaillé dans nos conditions générales (articles 12 et 13).`
+    rep: `🧼 Propreté :\n\nChaque déjection — pipi ou caca — faite à l'intérieur est facturée 5€ pour la remise en état. Le décompte se fait par déjection, dès la première heure du séjour. On vous prévient le jour même, photos à l'appui, et on arrête le total ensemble à la restitution.\n\n🔨 Dégâts :\n\nSi le chien casse ou abîme quelque chose, c'est à la charge de son propriétaire : coût réel de la réparation ou du remplacement, avec justificatif à l'appui.\n\n💡 Et si ça arrive, aucune gêne à avoir : un chien parfaitement propre et sage chez lui peut ne pas l'être en pension — lieu inconnu, autres chiens, absence de ses maîtres. C'est très fréquent et ça n'a rien d'anormal. C'est simplement pour ça que ça se base sur ce qui se passe pendant le séjour, et vous êtes prévenu tout de suite.\n\nPensez à vérifier que votre assurance responsabilité civile couvre votre animal. Tout est détaillé dans nos conditions générales (articles 12 et 13).`
   },
   // ── CARNET MALIN (prépayé) — retirée du tableau si l'offre est désactivée.
   // Une question sur « le carnet » bascule alors sur la réponse vaccins,
@@ -175,7 +175,7 @@ const REPONSES = [
   },
 ];
 
-const DEFAUT = `Hmm, je n'ai pas bien compris 😊\n\nVous pouvez me demander par exemple :\n• Les tarifs${CARNET_ON ? '\n• Le Carnet Malin (nuits prépayées)' : ''}\n• La garde de chat à domicile\n• La visite à domicile (lapin, poules, furet…)\n• La récupération à domicile\n• Comment réserver\n• Les vaccins requis\n• Le parrainage\n\nOu appelez-nous directement 📞 07 77 23 40 88 !`;
+const DEFAUT = `Je n'ai pas bien compris 😊\n\nEnvoyez-nous la question sur WhatsApp avec le bouton juste dessous : une vraie personne vous répond.\n\nMoi, je sais parler des tarifs${CARNET_ON ? ', du Carnet Malin' : ''}, des chats, des visites à domicile, du transport, des vaccins et du parrainage.\n\n📞 07 77 23 40 88`;
 
 function normalise(t){
   return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ');
@@ -214,6 +214,12 @@ const css=`
 #mdp-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:340px;min-height:80px;scroll-behavior:smooth;}
 .mdp-msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:.87rem;line-height:1.6;word-break:break-word;white-space:pre-wrap;}
 .mdp-msg.bot{background:#F0EDF8;color:#2C2A26;border-radius:4px 16px 16px 16px;align-self:flex-start;}
+.mdp-msg.bot a{color:#4A3F72;font-weight:700;text-decoration:underline;}
+.mdp-msg.bot a[href^="tel:"]{white-space:nowrap;}
+.mdp-acts{display:flex;flex-wrap:wrap;gap:8px;}
+.mdp-acts a{padding:10px 14px;border-radius:20px;font-size:.84rem;font-weight:800;text-decoration:none;}
+.mdp-acts .ma-resa{background:linear-gradient(135deg,#F5C84A,#E8A030);color:#1a0e00;}
+.mdp-acts .ma-wa{background:#0F7A40;color:#fff;}
 .mdp-msg.user{background:linear-gradient(135deg,#7B6FA0,#4A3F72);color:white;border-radius:16px 4px 16px 16px;align-self:flex-end;}
 #mdp-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;}
 .mdp-sug{background:#F0EDF8;border:1px solid #D8D2EE;color:#4A3F72;border-radius:20px;padding:6px 12px;font-size:.78rem;cursor:pointer;font-family:'Lato','Lato secours','Lato Android',sans-serif;transition:background .2s;white-space:nowrap;}
@@ -239,23 +245,27 @@ document.head.appendChild(st);
 // ── HTML ─────────────────────────────────────────────────────
 const notif=document.createElement('div');
 notif.id='mdp-notif';
-notif.innerHTML=`<button id="mdp-notif-close">✕</button><strong>🐾 Besoin d'aide ?</strong><br>Notre assistant répond à vos questions !`;
+notif.innerHTML=`<button id="mdp-notif-close" aria-label="Fermer">✕</button><strong>🐾 Besoin d'aide ?</strong><br>Notre assistant répond à vos questions !`;
 document.body.appendChild(notif);
 
+// Page en anglais : le robot ne parle que français, WhatsApp le remplace
+const EN=/^en/.test(document.documentElement.lang);
 const btn=document.createElement('button');
+if(EN) btn.style.display='none';
 btn.id='mdp-btn';btn.title='Assistant Milou Dogs';btn.textContent='🤖';
+btn.setAttribute('aria-label','Assistant Milou Dogs');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','mdp-box');
 document.body.appendChild(btn);
 
 
 const box=document.createElement('div');
-box.id='mdp-box';
+box.id='mdp-box';box.setAttribute('role','dialog');box.setAttribute('aria-label','Assistant Milou Dogs');
 box.innerHTML=`
 <div id="mdp-head">
   <span style="font-size:1.4rem">🐾</span>
   <div id="mdp-head-txt"><span>Assistant Milou Dogs</span><small>Répond instantanément</small></div>
-  <button id="mdp-close">✕</button>
+  <button id="mdp-close" aria-label="Fermer">✕</button>
 </div>
-<div id="mdp-msgs"></div>
+<div id="mdp-msgs" role="log" aria-label="Conversation" tabindex="0"></div>
 <div id="mdp-suggestions">
   <button class="mdp-sug">💰 Tarifs</button>
   <button class="mdp-sug">📅 Réserver</button>
@@ -265,8 +275,8 @@ box.innerHTML=`
   <button class="mdp-sug">📞 Contact</button>
 </div>
 <div id="mdp-form">
-  <input id="mdp-input" type="text" placeholder="Posez votre question…" autocomplete="off">
-  <button id="mdp-send">➤</button>
+  <input id="mdp-input" type="text" placeholder="Posez votre question…" aria-label="Votre question" autocomplete="off">
+  <button id="mdp-send" aria-label="Envoyer">➤</button>
 </div>`;
 document.body.appendChild(box);
 
@@ -275,9 +285,38 @@ const msgs=document.getElementById('mdp-msgs');
 const input=document.getElementById('mdp-input');
 let open=false,notifDone=false,started=false;
 
+// Pages, numéro : tout se touche. Un client sur téléphone ne recopie pas une adresse.
+// Le texte est posé tel quel, sans HTML ; sur la page de réservation, pas de lien vers
+// elle-même : il viderait le formulaire en cours.
+const PAGE_ICI=location.pathname.split('/').pop()||'index.html';
+function avecLiens(d,text){
+  const re=/miloudogsprovence\.fr\/([a-z0-9-]+\.html)|07 77 23 40 88|page Réservation|page Avis|« Garde de chat à domicile »/g;
+  let i=0,m;
+  while((m=re.exec(text))){
+    const cible=m[1]||{'07 77 23 40 88':'tel:0777234088','page Réservation':'reservation.html','page Avis':'avis.html'}[m[0]]||'garde-chat-domicile.html';
+    if(cible===PAGE_ICI&&!m[1]) continue;
+    d.append(text.slice(i,m.index));
+    const a=document.createElement('a');
+    a.href=cible.indexOf('tel:')===0?cible:'/'+cible;a.textContent=m[1]?'voir la page':m[0];
+    d.append(a);i=m.index+m[0].length;
+  }
+  d.append(text.slice(i));
+}
+// Sous la dernière réponse : réserver, ou poser la même question à une vraie personne
+function boutons(question){
+  const vieux=msgs.querySelector('.mdp-acts');if(vieux)vieux.remove();
+  const z=document.createElement('div');z.className='mdp-acts';
+  const lien=(c,href,txt)=>{const a=document.createElement('a');a.className=c;a.href=href;a.textContent=txt;if(/^https/.test(href)){a.target='_blank';a.rel='noopener';}z.append(a);};
+  if(PAGE_ICI!=='reservation.html') lien('ma-resa','/reservation.html','📅 Voir mon prix');
+  lien('ma-wa','https://wa.me/33777234088?text='+encodeURIComponent('Bonjour, une question : '+question),'💬 Demander sur WhatsApp');
+  // On montre le début de la réponse, pas sa fin
+  const rep=msgs.lastElementChild;
+  msgs.appendChild(z);if(rep)msgs.scrollTop=rep.offsetTop-msgs.offsetTop-10;
+}
 function addMsg(text,role){
   const d=document.createElement('div');
-  d.className='mdp-msg '+role;d.textContent=text;
+  d.className='mdp-msg '+role;
+  if(role==='bot') avecLiens(d,text); else d.textContent=text;
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
 }
 function send(text){
@@ -285,19 +324,20 @@ function send(text){
   input.value='';
   if(!started){document.getElementById('mdp-suggestions').style.display='none';started=true;}
   addMsg(text,'user');
-  setTimeout(()=>addMsg(repondre(text),'bot'),350);
+  setTimeout(()=>{addMsg(repondre(text),'bot');boutons(text);},350);
 }
 function openChat(){
-  open=true;box.style.display='flex';notif.style.display='none';notifDone=true;btn.textContent='✕';
+  open=true;box.style.display='flex';notif.style.display='none';notifDone=true;btn.textContent='✕';btn.setAttribute('aria-expanded','true');
   if(!started)addMsg("Bonjour ! 🐾 Comment puis-je vous aider ?",'bot');
   setTimeout(()=>input.focus(),100);
 }
-function closeChat(){open=false;box.style.display='none';btn.textContent='🤖';}
+function closeChat(){open=false;box.style.display='none';btn.textContent='🤖';btn.setAttribute('aria-expanded','false');}
 
 btn.addEventListener('click',()=>open?closeChat():openChat());
 document.getElementById('mdp-close').addEventListener('click',closeChat);
 document.getElementById('mdp-send').addEventListener('click',()=>send(input.value));
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send(input.value);});
+box.addEventListener('keydown',e=>{if(e.key==='Escape'){closeChat();btn.focus();}});
 notif.addEventListener('click',openChat);
 document.getElementById('mdp-notif-close').addEventListener('click',e=>{e.stopPropagation();notif.style.display='none';notifDone=true;});
 document.querySelectorAll('.mdp-sug').forEach(b=>b.addEventListener('click',()=>{openChat();send(b.textContent);}));
@@ -324,15 +364,17 @@ document.addEventListener('focusout', function(){
 (function(){
   const page=(location.pathname.split('/').pop()||'index.html');
   const skip=['reservation.html','espace-client.html','connexion.html','inscription.html','merci.html'];
-  if(skip.indexOf(page)!==-1) return;
+  // Le Forfait Évasion a sa propre barre, avec son prix et son formulaire : la nôtre la cachait
+  if(skip.indexOf(page)!==-1||document.querySelector('.ev-barre')) return;
   const css=`
   #mdp-cta-bar{position:fixed;bottom:0;left:0;right:0;z-index:9990;display:none;gap:0;background:rgba(26,22,37,.97);backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.28);}
   #mdp-cta-bar a{flex:1;text-align:center;padding:13px 4px;border-radius:12px;font-family:'Lato','Lato secours','Lato Android',sans-serif;font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap;}
   #mdp-cta-bar .cta-resa{background:linear-gradient(135deg,#F5C84A,#E8A030);color:#1a0e00;margin-right:8px;}
-  #mdp-cta-bar .cta-wa{background:#128C4A;color:#fff;margin-right:8px;}
+  #mdp-cta-bar .cta-wa{background:#0F7A40;color:#fff;margin-right:8px;}
   #mdp-cta-bar .cta-tel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
   @media(max-width:760px){
     #mdp-cta-bar.show{display:flex;}
+    body{padding-bottom:calc(66px + env(safe-area-inset-bottom));}
     body.mdp-cta-on #mdp-btn{bottom:86px;}
     body.mdp-cta-on #mdp-top{bottom:158px;}
     body.mdp-cta-on #mdp-notif,body.mdp-cta-on #mdp-box{bottom:156px;}
@@ -340,11 +382,13 @@ document.addEventListener('focusout', function(){
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const bar=document.createElement('div');
   bar.id='mdp-cta-bar';
-  bar.innerHTML='<a class="cta-resa" href="reservation.html">📅 Réserver</a>'+
-    '<a class="cta-wa" href="https://wa.me/33777234088?text='+encodeURIComponent('Bonjour, je voudrais faire garder mon animal. Mes dates : ')+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
-    '<a class="cta-tel" href="tel:0777234088">📞 Appeler</a>';
+  const T=EN?['📅 Book','Hello, I would like to book a stay for my dog. My dates: ','📞 Call','Book or contact us','+33777234088']
+    :['📅 Réserver','Bonjour, je voudrais faire garder mon animal. Mes dates : ','📞 Appeler','Réserver ou nous joindre','0777234088'];
+  bar.innerHTML='<a class="cta-resa" href="reservation.html">'+T[0]+'</a>'+
+    '<a class="cta-wa" href="https://wa.me/33777234088?text='+encodeURIComponent(T[1])+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
+    '<a class="cta-tel" href="tel:'+T[4]+'">'+T[2]+'</a>';
   bar.setAttribute('role','region');
-  bar.setAttribute('aria-label','Réserver ou nous joindre');
+  bar.setAttribute('aria-label',T[3]);
   document.body.appendChild(bar);
   let shown=false;
   window.addEventListener('scroll',function(){

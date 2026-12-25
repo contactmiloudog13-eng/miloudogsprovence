@@ -924,7 +924,7 @@ a.btn-avis{text-decoration:none;display:inline-block;}
             <input id="adm-nom" type="text" placeholder="ex : Chrystelle Debray" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-family:'Lato','Lato secours','Lato Android',sans-serif;font-size:.88rem;outline:none;box-sizing:border-box;">
           </div>
           <div>
-            <label style="font-size:.78rem;font-weight:700;color:var(--lavande-dark);display:block;margin-bottom:4px;">Date (ex : il y a 3 jours)</label>
+            <label style="font-size:.78rem;font-weight:700;color:var(--lavande-dark);display:block;margin-bottom:4px;">Date écrite sur Google (le site la change en mois et année)</label>
             <input id="adm-date" type="text" placeholder="il y a 2 semaines" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-family:'Lato','Lato secours','Lato Android',sans-serif;font-size:.88rem;outline:none;box-sizing:border-box;">
           </div>
           <div style="grid-column:1/-1;">
@@ -984,7 +984,7 @@ a.btn-avis{text-decoration:none;display:inline-block;}
   <div style="max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);">
     <div>
       <div style="font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:1.1rem;display:flex;align-items:center;gap:8px;margin-bottom:6px;">🐾 Milou Dogs Provence</div>
-      <p style="font-size:.8rem;color:rgba(255,255,255,.62);margin:0;">Pension familiale 5★ à Miramas · Terrain 2 000 m² · Sans cage</p>
+      <p style="font-size:.8rem;color:rgba(255,255,255,.62);margin:0;">Pension familiale 5★ à Miramas · Terrain 2 000 m² · Sans cage</p>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a href="https://facebook.com/miloudogsprovence" target="_blank" rel="noopener" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:white;text-decoration:none;">📘</a>
@@ -1565,10 +1565,10 @@ function showBirthdayOverlay(id) {
       + 'px;animation-delay:' + (Math.random() * 1.2).toFixed(2) + 's;animation-duration:' + (2.4 + Math.random() * 1.6).toFixed(2) + 's;"></span>';
   }
   const ans = info.turning ? info.turning + ' an' + (info.turning > 1 ? 's' : '') : '';
-  const photo = d.photoUrl ? '<div class="bday-photo"><img src="' + d.photoUrl + '"></div>' : '<div class="bday-photo">🐶</div>';
+  const photo = d.photoUrl ? '<div class="bday-photo"><img src="' + _esc(d.photoUrl) + '" alt="Photo de ' + _esc(d.nom || 'votre animal') + '"></div>' : '<div class="bday-photo">🐶</div>';
   ov.innerHTML = confetti + '<div class="bday-pop">' + photo
     + '<div class="bday-pop-title">🎉 Joyeux anniversaire</div>'
-    + '<div class="bday-pop-name">' + (d.nom || 'votre chien') + '</div>'
+    + '<div class="bday-pop-name">' + _esc(d.nom || 'votre animal') + '</div>'
     + (ans ? '<div class="bday-pop-sub">' + ans + ' aujourd\'hui 🎂</div>' : '')
     + '<div class="bday-pop-brand">🐾 De la part de toute l\'équipe Milou Dogs Provence</div>'
     + '<button onclick="document.getElementById(\'bday-overlay\').remove()">Fermer 🎈</button>'
@@ -1729,7 +1729,7 @@ function renderChienSelector() {
 
 // ── Sélectionner un chien ────────────────────────────────────────────────────
 function selectChien(id) {
-  _selectedChienId = id;
+  _selectedChienId = id; _photoNouvelAnimal = '';
   const d = _chiens[id] || {};
   document.getElementById('chien-card-title').textContent = d.nom || 'Profil de l\'animal';
   document.getElementById('c-espece').value          = d.espece        || 'chien';
@@ -1763,7 +1763,7 @@ function selectChien(id) {
     emoji.style.display = 'none';
     let img = circle.querySelector('img');
     if (!img) { img = document.createElement('img'); circle.insertBefore(img, circle.firstChild); }
-    img.src = d.photoUrl;
+    img.src = d.photoUrl; img.alt = 'Photo de ' + (d.nom || 'votre animal');
   } else {
     emoji.style.display = '';
     const img = circle.querySelector('img'); if (img) img.remove();
@@ -1779,8 +1779,9 @@ function selectChien(id) {
 }
 
 // ── Formulaire vide (aucun chien) ────────────────────────────────────────────
+var _photoNouvelAnimal = '';   // photo choisie avant que la fiche existe
 function showEmptyChienForm() {
-  _selectedChienId = null;
+  _selectedChienId = null; _photoNouvelAnimal = '';
   window._refAnimal = null;
   document.getElementById('c-espece').value = 'chien'; especeChange();
   document.getElementById('c-identification').value = '';
@@ -1854,8 +1855,8 @@ async function uploadClientPhoto(input){
   catch(err){ alert('Impossible de traiter cette image. Réessayez.'); input.value=''; return; }
   setClientAvatar(base64);
   if(_currentUser){
-    try { await firebase.database().ref('users/'+_currentUser.uid).update({ photoUrl: base64 }); }
-    catch(err){ console.error('Photo profil', err); alert('Erreur lors de l\'enregistrement de la photo.'); }
+    try { await _borne(firebase.database().ref('users/'+_currentUser.uid).update({ photoUrl: base64 }), 60000); }
+    catch(err){ console.error('Photo profil', err); alert('La photo n\'est pas enregistrée : ' + err.message); }
   }
   input.value='';
 }
@@ -1878,14 +1879,15 @@ async function uploadDogPhoto(input) {
   emoji.style.display = 'none';
   let img = circle.querySelector('img');
   if (!img) { img = document.createElement('img'); circle.insertBefore(img, circle.firstChild); }
-  img.src = base64;
-  // Sauvegarder immédiatement si un chien est sélectionné
-  if (_selectedChienId && _currentUser) {
+  img.src = base64; img.alt = 'Photo de votre animal';
+  // Fiche existante : photo enregistrée tout de suite. Nouvelle fiche : avec le reste.
+  if (!_selectedChienId) _photoNouvelAnimal = base64;
+  else if (_currentUser) {
     try {
-      await firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId).update({ photoUrl: base64 });
+      await _borne(firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId).update({ photoUrl: base64 }), 60000);
       _chiens[_selectedChienId].photoUrl = base64;
       renderChienSelector();
-    } catch(err) { console.error('Photo save error', err); alert('Erreur lors de l\'enregistrement de la photo.'); }
+    } catch(err) { console.error('Photo save error', err); alert('La photo n\'est pas enregistrée : ' + err.message); }
   }
   input.value = '';
 }
@@ -1979,8 +1981,10 @@ async function deleteCarnet(index) {
   const d = _chiens[_selectedChienId] || {};
   const list = getCarnetList(d);
   list.splice(index, 1);
-  await firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId)
-    .update({ carnetUrls: list, carnetUrl: null });
+  try {
+    await _borne(firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId)
+      .update({ carnetUrls: list, carnetUrl: null }), 60000);
+  } catch(err) { alert('Erreur : ' + err.message); return; }
   d.carnetUrls = list; d.carnetUrl = null;
   _chiens[_selectedChienId] = d;
   showCarnetPreview(list);
@@ -2012,8 +2016,8 @@ async function uploadCarnet(input) {
       list.push(base64);
       bar.style.width = Math.round(10 + ((k+1)/files.length)*80) + '%';
     }
-    await firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId)
-      .update({ carnetUrls: list, carnetUrl: null });
+    await _borne(firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId)
+      .update({ carnetUrls: list, carnetUrl: null }), 90000);     // toutes les pages du carnet repartent : c'est long
     d.carnetUrls = list; d.carnetUrl = null;
     _chiens[_selectedChienId] = d;
     bar.style.width = '100%';
@@ -2035,7 +2039,6 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
   const nom = document.getElementById('c-nom').value.trim();
   if (!nom) { showFeedback(fb, 'Le nom du chien est obligatoire.', false); return; }
 
-  // Préserver la photo et le carnet existants
   const existing = _selectedChienId ? (_chiens[_selectedChienId] || {}) : {};
 
   const chienData = {
@@ -2062,9 +2065,9 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
     infos           : document.getElementById('c-infos').value.trim(),
     updatedAt       : Date.now(),
   };
-  if (existing.photoUrl)  chienData.photoUrl  = existing.photoUrl;
-  const _carnetList = getCarnetList(existing);
-  if (_carnetList.length) chienData.carnetUrls = _carnetList;
+  // Photo et carnet d'une fiche existante sont déjà enregistrés, chacun de leur côté.
+  // La photo choisie avant le premier enregistrement attendait ici : elle était perdue.
+  if (!_selectedChienId && _photoNouvelAnimal) chienData.photoUrl = _photoNouvelAnimal;
 
   btn.classList.add('loading'); btn.disabled = true;
   fb.style.display = 'none';
@@ -2072,15 +2075,16 @@ document.getElementById('chien-form').addEventListener('submit', async e => {
   try {
     let savedId = _selectedChienId;
     if (savedId) {
-      await _borne(firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + savedId).set(chienData));
+      // update() et non set() : set() effaçait ce que l'application écrit de son côté (rappel d'anniversaire)
+      await _borne(firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + savedId).update(chienData));
     } else {
       // Une seconde tentative réécrit la même fiche : elle n'en crée pas une autre
       const ref = window._refAnimal || (window._refAnimal = firebase.database().ref('users/' + _currentUser.uid + '/chiens').push());
-      await _borne(ref.set(chienData));
-      window._refAnimal = null;
+      await _borne(ref.set(chienData), _photoNouvelAnimal ? 60000 : undefined);
+      window._refAnimal = null; _photoNouvelAnimal = '';
       savedId = ref.key;
     }
-    _chiens[savedId] = chienData;
+    _chiens[savedId] = Object.assign({}, existing, chienData);
     _selectedChienId = savedId;
     document.getElementById('chien-card-title').textContent = nom;
     showFeedback(fb, '✓ Profil de ' + nom + ' enregistré !', true);
@@ -2099,7 +2103,7 @@ async function deleteChien() {
   const nom = (_chiens[_selectedChienId] || {}).nom || 'ce chien';
   if (!confirm('Supprimer le profil de ' + nom + ' ? Cette action est irréversible.')) return;
   try {
-    await firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId).remove();
+    await _borne(firebase.database().ref('users/' + _currentUser.uid + '/chiens/' + _selectedChienId).remove());
     delete _chiens[_selectedChienId];
     const ids = Object.keys(_chiens);
     if (ids.length > 0) selectChien(ids[0]);
@@ -2275,7 +2279,7 @@ function openJournalPhoto(url) {
     lb.id = 'jr-lightbox';
     lb.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;cursor:zoom-out;';
     lb.onclick = () => { lb.style.display = 'none'; document.body.style.overflow=''; };
-    lb.innerHTML = '<img style="max-width:94vw;max-height:92vh;border-radius:12px;">';
+    lb.innerHTML = '<img alt="Photo du séjour, en grand" style="max-width:94vw;max-height:92vh;border-radius:12px;">';
     document.body.appendChild(lb);
   }
   lb.querySelector('img').src = url;
@@ -2498,7 +2502,7 @@ function setNote(n) {
 }
 
 // Firebase ne répond jamais sans réseau : au bout de 12 s, on rend la main (voir firebase-auth.js)
-function _borne(p) { return window.mdpBorne ? mdpBorne(p) : p; }
+function _borne(p, ms) { return window.mdpBorne ? mdpBorne(p, ms) : p; }
 
 async function submitAvis() {
   if (!_avisResaId || !_currentUser) return;
@@ -2571,7 +2575,8 @@ document.addEventListener('DOMContentLoaded', () => setAdmStar(5));
 function submitAdmAvis() {
   const nom   = document.getElementById('adm-nom').value.trim();
   const texte = document.getElementById('adm-texte').value.trim();
-  const date  = document.getElementById('adm-date').value.trim() || 'récemment';
+  // « il y a 2 semaines » → « décembre 2026 » : la date reste juste avec le temps
+  const date  = mdpDateAvis(document.getElementById('adm-date').value, Date.now());
   const fb    = document.getElementById('adm-feedback');
 
   if (!nom || !texte) {
@@ -2626,15 +2631,16 @@ function loadAdminAvis() {
     snap.forEach(c => { items.push({ key: c.key, ...c.val() }); });
     items.reverse(); // plus récents en premier
     count.textContent = items.length;
+    // ⚠️ Tout est échappé : ces avis s'affichent chez la gérance, avec ses droits.
     list.innerHTML = items.map(a => `
       <div style="display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:12px;padding:12px 16px;border:1px solid var(--border);">
         <div style="flex:1;min-width:0;">
-          <strong style="font-size:.88rem;color:var(--lavande-dark);">${a.nom}</strong>
-          <span style="color:var(--soleil);font-size:.85rem;margin-left:8px;">${'★'.repeat(a.note||5)}</span>
-          <span style="font-size:.75rem;color:var(--text-muted);margin-left:6px;">${a.date||''}</span>
-          <p style="font-size:.8rem;color:var(--text-muted);margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${a.texte}</p>
+          <strong style="font-size:.88rem;color:var(--lavande-dark);">${_esc(a.nom)}</strong>
+          <span style="color:var(--soleil);font-size:.85rem;margin-left:8px;">${'★'.repeat(Math.max(1, Math.min(5, parseInt(a.note, 10) || 5)))}</span>
+          <span style="font-size:.75rem;color:var(--text-muted);margin-left:6px;">${_esc(mdpDateAvis(a.date, a.ts))}</span>
+          <p style="font-size:.8rem;color:var(--text-muted);margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${_esc(a.texte)}</p>
         </div>
-        <button onclick="deleteAdmAvis('${a.key}')" style="background:none;border:1.5px solid #e0c0c0;color:#c0392b;border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.78rem;font-weight:700;white-space:nowrap;flex-shrink:0;">🗑 Supprimer</button>
+        <button data-cle="${_esc(a.key)}" onclick="deleteAdmAvis(this.dataset.cle)" style="background:none;border:1.5px solid #e0c0c0;color:#c0392b;border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.78rem;font-weight:700;white-space:nowrap;flex-shrink:0;">🗑 Supprimer</button>
       </div>
     `).join('');
   });

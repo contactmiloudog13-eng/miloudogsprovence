@@ -96,6 +96,17 @@
     suivre(chemin, function (v) { cb(commeSnapshot(v, cle)); });
   }
 
+  // Date d'un avis recopié de Google. « il y a 2 semaines » ne veut plus rien dire trois mois
+  // plus tard : on écrit le mois et l'année, comptés depuis le jour où l'avis a été ajouté (ts).
+  window.mdpDateAvis = function (texte, ts) {
+    var t = String(texte || '').trim().toLowerCase(), j = new Date(ts || Date.now());
+    var fixe = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/), recul = t.match(/(\d+|une?)\s+(jour|semaine|mois|an)/);
+    if (fixe) j = new Date(+fixe[3], fixe[2] - 1, +fixe[1]);
+    else if (recul) j = new Date(j.getTime() - (parseInt(recul[1], 10) || 1) * { jour: 1, semaine: 7, mois: 30, an: 365 }[recul[2]] * 864e5);
+    else if (/\d{4}/.test(t)) return String(texte).trim();      // « décembre 2026 » : déjà clair
+    return ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][j.getMonth()] + ' ' + j.getFullYear();
+  };
+
   window.MDPdb = {
     lire: lire, suivre: suivre, trierParDesc: trierParDesc,
     lireSnapshot: lireSnapshot, suivreSnapshot: suivreSnapshot

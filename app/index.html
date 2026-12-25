@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Milou Dogs</title>
 <meta name="description" content="Application Milou Dogs Provence — réservations, profils et carnet de santé de vos chiens.">
 <meta name="theme-color" content="#4A3F72">
@@ -27,7 +27,7 @@
 <body>
 
 <!-- SPLASH -->
-<div id="splash">
+<div id="splash" aria-hidden="true">
   <img class="logo" src="icons/icon.svg" alt="Milou Dogs">
   <div class="name">Milou Dogs</div>
   <div class="sub">Provence</div>
@@ -35,7 +35,7 @@
 </div>
 
 <!-- AUTH -->
-<div id="auth-screen" class="hidden">
+<div id="auth-screen" class="hidden" role="main">
   <div class="auth-brand">
     <img src="icons/icon.svg" alt="Milou Dogs">
     <h1>Milou Dogs Provence</h1>
@@ -86,8 +86,8 @@
 <!-- APP -->
 <div id="app" class="hidden">
   <header class="app-topbar">
-    <div class="tb-title" id="tb-title">Accueil</div>
-    <div class="tb-avatar" id="tb-avatar" onclick="App.go('profil')">🐾</div>
+    <h1 class="tb-title" id="tb-title">Accueil</h1>
+    <button type="button" class="tb-avatar" id="tb-avatar" aria-label="Mon profil" onclick="App.go('profil')">🐾</button>
   </header>
 
   <main id="view-container">
@@ -142,13 +142,13 @@
     <div id="install-sub" style="font-size:.74rem;color:var(--text-muted);">Accès rapide depuis votre écran d'accueil.</div>
   </div>
   <button id="install-go" class="btn btn-sm btn-soleil" style="width:auto;">📲 Installer</button>
-  <button onclick="document.getElementById('install-banner').style.display='none'" style="font-size:1.2rem;color:var(--text-muted);padding:4px;">✕</button>
+  <button onclick="document.getElementById('install-banner').style.display='none'" aria-label="Fermer" style="font-size:1.2rem;color:var(--text-muted);padding:4px;">✕</button>
 </div>
 
 <!-- Guide d'installation iPhone (illustré, ultra-simple) -->
 <div id="ios-install" style="display:none;">
   <div class="iim-card">
-    <button class="iim-x" onclick="document.getElementById('ios-install').style.display='none'">✕</button>
+    <button class="iim-x" aria-label="Fermer" onclick="document.getElementById('ios-install').style.display='none'">✕</button>
     <img src="icons/icon.svg" class="iim-logo" alt="">
     <div class="iim-title">Installer l'application</div>
     <div class="iim-intro">C'est gratuit et ça prend 5 secondes 🐾</div>

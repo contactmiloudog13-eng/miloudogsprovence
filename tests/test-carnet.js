@@ -125,7 +125,7 @@ async function pageAvecFlag(ctx, valeur) {
   check('CARNET_ON = false si site-flags.js manque', lire(undefined) === false);
   check('réponse tarifs conditionnée', /\$\{CARNET_ON \? '\\n🎟️ Carnet Malin/.test(src));
   check('entrée dédiée conditionnée', /\.\.\.\(CARNET_ON \? \[\{/.test(src));
-  check('suggestion conditionnée', /\$\{CARNET_ON \? '\\n• Le Carnet Malin/.test(src));
+  check('suggestion conditionnée', /\$\{CARNET_ON \? ', du Carnet Malin'/.test(src));
 
   await browser.close();
   console.log('\n══════════════════════════════════');

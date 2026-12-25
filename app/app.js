@@ -36,6 +36,10 @@ const App = (function () {
     const t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2600);
   }
+  // Firebase ne répond jamais sans réseau : au-delà de ms, on rend la main avec un message.
+  function borne(p, ms) {
+    return Promise.race([p, new Promise((_, non) => setTimeout(() => non(new Error('la connexion ne répond pas. Vérifiez votre réseau.')), ms || 12000))]);
+  }
   function openLightbox(src) { if (!src) return; $('lightbox-img').src = src; $('lightbox').classList.add('show'); }
   function closeLightbox() { $('lightbox').classList.remove('show'); $('lightbox-img').src = ''; }
 
@@ -245,7 +249,7 @@ const App = (function () {
   function updateAvatar() {
     const av = $('tb-avatar');
     const dog = Object.values(_chiens)[0];
-    if (dog && dog.photoUrl) { av.innerHTML = '<img src="' + dog.photoUrl + '" alt="">'; }
+    if (dog && dog.photoUrl) { av.innerHTML = '<img src="' + esc(dog.photoUrl) + '" alt="">'; }
     else { av.textContent = initials(_profile.prenom, _profile.nom); }
   }
 
@@ -402,7 +406,7 @@ const App = (function () {
     const ans = turning ? turning + ' an' + (turning > 1 ? 's' : '') : '';
     ov.innerHTML = confetti +
       '<div class="bday-pop">' +
-      (photoUrl ? '<div class="bday-photo"><img src="' + photoUrl + '"></div>' : '<div class="bday-photo">🐶</div>') +
+      (photoUrl ? '<div class="bday-photo"><img src="' + esc(photoUrl) + '" alt="Photo de ' + esc(nom) + '"></div>' : '<div class="bday-photo">🐶</div>') +
       '<div class="bday-pop-title">🎉 Joyeux anniversaire</div>' +
       '<div class="bday-pop-name">' + esc(nom) + '</div>' +
       (ans ? '<div class="bday-pop-sub">' + ans + ' aujourd\'hui 🎂</div>' : '') +
@@ -425,7 +429,7 @@ const App = (function () {
     // utils exposés pour les phases suivantes
     _state: () => ({ user: _user, profile: _profile, chiens: _chiens, resaList: _resaList, get selectedChienId() { return _selectedChienId; }, set selectedChienId(v) { _selectedChienId = v; } }),
     _db: () => db, _auth: () => auth,
-    esc, fmtDate, computeAge, initials, serviceClass, fileToDataURL, compressImage,
+    esc, borne, fmtDate, computeAge, initials, serviceClass, fileToDataURL, compressImage,
     setProfile: (p) => { _profile = p; }, getProfile: () => _profile,
     getUser: () => _user, getChiens: () => _chiens, getResaList: () => _resaList,
     setSelectedChien: (id) => { _selectedChienId = id; }, getSelectedChien: () => _selectedChienId,

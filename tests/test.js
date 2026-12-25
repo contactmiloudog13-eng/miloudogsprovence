@@ -184,7 +184,8 @@ function check(nom, ok, detail) {
   check('article 14 = Visites à domicile', /^14\. Visites/.test(arts[13]), arts[13]);
   check('article 15 = Droit applicable (reste le dernier)', /^15\. Droit applicable/.test(arts[14]), arts[14]);
 
-  const corps = await page.innerText('.ml-box');
+  // Les espaces insécables évitent un « ? » ou un « € » seul en début de ligne : même texte
+  const corps = (await page.innerText('.ml-box')).replace(/\u00a0/g, ' ');
   check('date de mise à jour à jour', /Dernière mise à jour : décembre 2026/.test(corps));
   check('aucune date d\'entrée en vigueur sur les nouvelles clauses',
     !/(applicable|en vigueur|à compter du|à partir du)\s+(le\s+)?\d{1,2}\s+\w+\s+20\d\d/i.test(corps));

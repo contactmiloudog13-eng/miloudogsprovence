@@ -38,7 +38,7 @@
 /* ── HERO PARRAINAGE ── */
 .parr-hero{background:linear-gradient(135deg,#2d1f4e 0%,#4A3F72 100%);padding:80px 5% 0;text-align:center;position:relative;overflow:hidden;}
 .parr-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
-.parr-hero-label{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:var(--soleil);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;padding:6px 18px;border-radius:30px;margin-bottom:20px;}
+.parr-hero-label{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#F5C84A;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;padding:6px 18px;border-radius:30px;margin-bottom:20px;}
 .parr-hero h1{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:clamp(2rem,5vw,3.2rem);color:white;line-height:1.15;margin-bottom:16px;}
 .parr-hero p{color:rgba(255,255,255,.7);font-size:1rem;max-width:520px;margin:0 auto 40px;}
 
@@ -111,18 +111,18 @@
 .footer-pro-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;max-width:1100px;margin:0 auto;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.08);}
 @media(max-width:760px){.footer-pro-grid{grid-template-columns:1fr;gap:36px;}}
 .fp-logo{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:1.3rem;display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-.fp-brand p{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.75;max-width:300px;margin-bottom:22px;}
+.fp-brand p{font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.75;max-width:300px;margin-bottom:22px;}
 .fp-social{display:flex;gap:10px;}
 .fp-soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:white;text-decoration:none;transition:background .2s;}
 .fp-soc-btn:hover{background:var(--lavande);}
-.fp-col h2,.fp-col h3,.fp-col h3,.fp-col h3,h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px;}
+.fp-col h2,.fp-col h3,.fp-col h3,.fp-col h3,h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:18px;}
 .fp-col ul{list-style:none;}
 .fp-col ul li{margin-bottom:10px;}
-.fp-col ul li a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s;}
+.fp-col ul li a,.fp-col ul li span{color:rgba(255,255,255,.78);text-decoration:none;font-size:.88rem;transition:color .2s;}
 .fp-col ul li a:hover{color:#F5C84A;}
 .footer-pro-bottom{max-width:1100px;margin:0 auto;padding:22px 0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
-.footer-pro-bottom p{font-size:.73rem;color:rgba(255,255,255,.25);}
-.footer-pro-bottom a{color:rgba(255,255,255,.3);text-decoration:underline;}
+.footer-pro-bottom p{font-size:.73rem;color:rgba(255,255,255,.7);}
+.footer-pro-bottom a{color:rgba(255,255,255,.8);text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -153,7 +153,7 @@
   <div style="position:relative;z-index:1;max-width:700px;margin:0 auto;">
     <div class="parr-hero-label">🎁 Parrainage</div>
     <h1>Parrainez un ami,<br>gagnez <span style="color:var(--soleil);">10&nbsp;€</span></h1>
-    <p>Une voisine cherche quelqu'un pour son chat ? Un collègue part en août et ne sait pas quoi faire du chien ? Donnez-leur votre code, votre prochaine garde coûtera 10&nbsp;€ de moins.</p>
+    <p>Une voisine cherche quelqu'un pour son chat ? Un collègue part en août et ne sait pas quoi faire du chien ? Donnez-leur votre code, votre prochaine garde coûtera 10&nbsp;€ de moins.</p>
 
     <!-- Carte code si connecté -->
     <div id="parr-logged-in" class="parr-code-card" style="display:none;margin-bottom:48px;">
@@ -182,7 +182,7 @@
       <p><strong style="color:white;">Connectez-vous</strong> pour voir votre code et l'envoyer en un clic.</p>
       <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
         <a href="connexion.html" class="btn-primary" style="background:var(--soleil);color:#1a0e00;font-size:.88rem;">👤 Me connecter</a>
-        <a href="inscription.html" class="btn-primary" style="background:rgba(255,255,255,.15);font-size:.88rem;">✨ Créer un compte</a>
+        <a href="inscription.html" class="btn-primary" style="background:rgba(36,27,69,.34);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:.88rem;">✨ Créer un compte</a>
       </div>
     </div>
   </div>
@@ -197,7 +197,7 @@
 <section class="parr-steps-section">
   <div class="container">
     <div class="section-header fade-in">
-      <h2 class="section-title">Comment ça marche ?</h2>
+      <h2 class="section-title">Comment ça marche ?</h2>
     </div>
     <div class="parr-steps fade-in">
       <div class="parr-step">
@@ -208,7 +208,7 @@
       <div class="parr-step">
         <div class="parr-step-num">2</div>
         <h3>Votre ami réserve</h3>
-        <p>Il l'écrit dans la case « Code parrain » du formulaire. Nous le vérifions en confirmant sa garde.</p>
+        <p>Il l'écrit dans la case « Code parrain » du formulaire. Nous le vérifions en confirmant sa garde.</p>
       </div>
       <div class="parr-step">
         <div class="parr-step-num">3</div>
@@ -235,23 +235,23 @@
     </div>
     <div class="parr-faq-grid fade-in">
       <div class="faq-mini">
-        <h3>Et mon ami, qu'est-ce qu'il y gagne ?</h3>
+        <h3>Et mon ami, qu'est-ce qu'il y gagne ?</h3>
         <p>Pas de remise sur sa première garde, autant le dire. Il y gagne une adresse que vous avez essayée avant lui. Il reçoit aussi son propre code et peut parrainer à son tour.</p>
       </div>
       <div class="faq-mini">
-        <h3>Il a un chat, pas un chien. Ça compte ?</h3>
+        <h3>Il a un chat, pas un chien. Ça compte ?</h3>
         <p>Oui. Une <a href="garde-chat-domicile.html">visite pour un chat</a>, des lapins ou des poules compte comme une garde.</p>
       </div>
       <div class="faq-mini">
-        <h3>Il habite loin de Miramas, c'est utile ?</h3>
+        <h3>Il habite loin de Miramas, c'est utile ?</h3>
         <p>Oui, s'il passe dans le Sud. Il peut nous laisser son chien <a href="pension-chien-sud-de-la-france.html">sur la route des vacances</a>, ou <a href="pension-chien-aeroport-marseille.html">avant un avion à Marignane</a>.</p>
       </div>
       <div class="faq-mini">
-        <h3>Quand mes 10 € arrivent-ils ?</h3>
+        <h3>Quand mes 10 € arrivent-ils ?</h3>
         <p>Quand la première réservation de votre ami est confirmée. Nous les retirons nous-mêmes de votre prochaine garde, vous n'avez rien à réclamer.</p>
       </div>
       <div class="faq-mini">
-        <h3>Il a oublié d'écrire le code, c'est perdu ?</h3>
+        <h3>Il a oublié d'écrire le code, c'est perdu ?</h3>
         <p>Non. Qu'il nous l'envoie sur WhatsApp avant son séjour, nous l'ajouterons à sa demande.</p>
       </div>
       <div class="faq-mini">
@@ -272,7 +272,7 @@
   <div class="footer-pro-grid">
     <div class="fp-brand">
       <div class="fp-logo">🐾 Milou Dogs Provence</div>
-      <p>Pension familiale 5★ à Miramas. Terrain 2 000 m², pas de cage, photos quotidiennes. Maximum 8 chiens pour un accueil vraiment personnalisé.</p>
+      <p>Pension familiale 5★ à Miramas. Terrain 2 000 m², pas de cage, photos quotidiennes. Maximum 8 chiens pour un accueil vraiment personnalisé.</p>
       <div class="fp-social">
         <a class="fp-soc-btn" href="https://facebook.com/miloudogsprovence" target="_blank" rel="noopener">📘</a>
         <a class="fp-soc-btn" href="https://tiktok.com/@miloudogs_provence" target="_blank" rel="noopener">🎵</a>

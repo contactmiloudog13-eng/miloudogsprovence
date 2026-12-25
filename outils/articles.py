@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import villes as V
 
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+MOIS_EN = 'January February March April May June July August September October November December'.split()
 
 
 def date_fr(j):
@@ -48,8 +49,10 @@ def page(d, ancien):
         m = re.search(r'"dateModified":"([^"]+)"', ancien)
         if m: maj = m.group(1)
     def fabrique(maj):
-        rayon = [] if d.get('rayon') == '-' else [tuple(x.strip() for x in (d.get('rayon') or 'Conseils = blog.html').split('='))]
-        fil = [('Accueil', '')] + rayon + [(d.get('court') or d['h1'], d['slug'] + '.html')]
+        en = d.get('langue', 'fr').startswith('en')
+        maj = max(maj, d.get('publie') or maj)  # jamais « modifié » avant d'être publié
+        rayon = [] if d.get('rayon') == '-' else [tuple(x.strip() for x in (d.get('rayon') or ('Advice' if en else 'Conseils') + ' = blog.html').split('='))]
+        fil = [('Home' if en else 'Accueil', '')] + rayon + [(d.get('court') or d['h1'], d['slug'] + '.html')]
         G = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": a + 1, "name": n, "item": V.SITE + u} for a, (n, u) in enumerate(fil)]}]
         art = {"@type": "Article" if service else "BlogPosting", "@id": url + "#article", "headline": nu(d['h1']), "description": d['desc'], "inLanguage": d.get('langue', 'fr-FR'),
                "datePublished": d.get('publie'), "dateModified": maj, "author": {"@type": "Person", "name": "Lilou Houssard", "url": V.SITE + "a-propos.html"},
@@ -68,6 +71,9 @@ def page(d, ancien):
         ld = json.dumps({"@context": "https://schema.org", "@graph": G}, ensure_ascii=False, separators=(',', ':'))
         ariane = ' › '.join([f'<a href="{u or "index.html"}">{n}</a>' for n, u in fil[:-1]] + [f'<span>{V.typo(html.escape(fil[-1][0], quote=False))}</span>'])
         quand = '' if d.get('signature') else f"Publié le {date_fr(d['publie'])}" + (f", mis à jour le {date_fr(maj)}" if maj > d['publie'] else '')
+        # « {publie} » dans une signature écrite à la main : la date de publication, en anglais
+        J = datetime.date.fromisoformat(d['publie']) if d.get('publie') else None
+        signature = (d.get('signature') or '').replace('{publie}', f'{J.day} {MOIS_EN[J.month - 1]} {J.year}' if J else '')
         return f'''<!DOCTYPE html>
 <html lang="{d.get('langue', 'fr-FR')[:2]}">
 <head>
@@ -92,10 +98,10 @@ def page(d, ancien):
 {V.MENU}
 <main id="contenu">
 <div class="v-hero"><div class="v-in">
-  <nav aria-label="{'Breadcrumb' if d.get('langue', 'fr').startswith('en') else "Fil d'ariane"}" class="v-fil">{ariane}</nav>
+  <nav aria-label="{'Breadcrumb' if en else "Fil d'ariane"}" class="v-fil">{ariane}</nav>
   <h1>{V.en_ligne(d['h1'], {})}</h1>
   <p class="v-chapo">{V.en_ligne(d['chapo'], {})}</p>
-{'' if d.get('signature') == '-' else '  <p class="v-date">' + (d.get('signature') or 'Par Lilou Houssard. ' + quand + '.') + '</p>' + chr(10)}</div></div>
+{'' if d.get('signature') == '-' else '  <p class="v-date">' + (signature or 'Par Lilou Houssard. ' + quand + '.') + '</p>' + chr(10)}</div></div>
 <div class="v-corps">
 <div class="v-texte">
 {chr(10).join(out)}

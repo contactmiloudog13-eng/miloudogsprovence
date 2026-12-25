@@ -33,7 +33,7 @@
 /* ── HERO ── */
 .faq-hero{background:linear-gradient(135deg,#2d1f4e 0%,#4A3F72 100%);padding:104px 5% 56px;text-align:center;position:relative;overflow:hidden;}
 .faq-hero::after{content:'?';position:absolute;right:-40px;top:-20px;font-size:280px;font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;}
-.faq-hero-label{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:var(--soleil);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;padding:6px 18px;border-radius:30px;margin-bottom:18px;}
+.faq-hero-label{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#F5C84A;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;padding:6px 18px;border-radius:30px;margin-bottom:18px;}
 .faq-hero h1{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:clamp(1.9rem,4.5vw,2.8rem);color:white;margin-bottom:14px;}
 .faq-hero p{color:rgba(255,255,255,.65);font-size:.95rem;max-width:480px;margin:0 auto 36px;}
 /* Barre de recherche */
@@ -87,7 +87,7 @@
 /* ── CTA BOTTOM ── */
 .faq-cta{background:linear-gradient(135deg,var(--lavande-dark),var(--lavande));padding:64px 5%;text-align:center;}
 .faq-cta h2{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;color:white;font-size:1.8rem;margin-bottom:12px;}
-.faq-cta p{color:rgba(255,255,255,.72);max-width:480px;margin:0 auto 32px;font-size:.95rem;}
+.faq-cta p{color:rgba(255,255,255,.92);max-width:480px;margin:0 auto 32px;font-size:.95rem;}
 .faq-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
 
 /* ── FOOTER ── */
@@ -95,18 +95,18 @@
 .footer-pro-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;max-width:1100px;margin:0 auto;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.08);}
 @media(max-width:760px){.footer-pro-grid{grid-template-columns:1fr;gap:36px;}}
 .fp-logo{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:1.3rem;display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-.fp-brand p{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.75;max-width:300px;margin-bottom:22px;}
+.fp-brand p{font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.75;max-width:300px;margin-bottom:22px;}
 .fp-social{display:flex;gap:10px;}
 .fp-soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:white;text-decoration:none;transition:background .2s;}
 .fp-soc-btn:hover{background:var(--lavande);}
-.fp-col h2,.fp-col h3,.fp-col h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px;}
+.fp-col h2,.fp-col h3,.fp-col h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:18px;}
 .fp-col ul{list-style:none;}
 .fp-col ul li{margin-bottom:10px;}
-.fp-col ul li a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s;}
+.fp-col ul li a,.fp-col ul li span{color:rgba(255,255,255,.78);text-decoration:none;font-size:.88rem;transition:color .2s;}
 .fp-col ul li a:hover{color:#F5C84A;}
 .footer-pro-bottom{max-width:1100px;margin:0 auto;padding:22px 0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
-.footer-pro-bottom p{font-size:.73rem;color:rgba(255,255,255,.25);}
-.footer-pro-bottom a{color:rgba(255,255,255,.3);text-decoration:underline;}
+.footer-pro-bottom p{font-size:.73rem;color:rgba(255,255,255,.7);}
+.footer-pro-bottom a{color:rgba(255,255,255,.8);text-decoration:underline;}
 .no-result{text-align:center;padding:40px;color:var(--text-muted);font-size:.9rem;display:none;}
 </style>
 </head>
@@ -137,7 +137,7 @@
 <section class="faq-hero">
   <div class="faq-hero-label">❓ Questions fréquentes</div>
   <h1>Vos questions avant de réserver</h1>
-  <p>Tapez un mot ou choisissez une rubrique. Il manque la vôtre ? Le téléphone marche aussi.</p>
+  <p>Tapez un mot ou choisissez une rubrique. Il manque la vôtre ? Le téléphone marche aussi.</p>
   <div class="faq-search">
     <input type="search" id="faq-search-input" aria-label="Rechercher dans les questions" placeholder="vaccin, chat, annuler…" oninput="searchFaq(this.value)">
     <button type="button" onclick="searchFaq(document.getElementById('faq-search-input').value)">Chercher</button>
@@ -147,9 +147,9 @@
 <!-- Stats rapides -->
 <div class="faq-stats">
   <div class="faq-stat"><strong>8 max</strong><span>chiens accueillis</span></div>
-  <div class="faq-stat"><strong>2 000 m²</strong><span>terrain clôturé</span></div>
+  <div class="faq-stat"><strong>2 000 m²</strong><span>terrain clôturé</span></div>
   <div class="faq-stat"><strong>0</strong><span>cage ou box</span></div>
-  <div class="faq-stat"><strong>25 €</strong><span>la nuit</span></div>
+  <div class="faq-stat"><strong>25 €</strong><span>la nuit</span></div>
   <div class="faq-stat"><strong>5/5</strong><span>sur Google</span></div>
 </div>
 
@@ -187,7 +187,7 @@
         </details>
         <details class="faq-item" data-cat="sejour">
           <summary class="faq-q"><span class="faq-ico" aria-hidden="true">🐕</span><span class="faq-txt">Combien de chiens accueillez-vous en même temps ?</span><span class="faq-arrow" aria-hidden="true">▾</span></summary>
-          <div class="faq-a-inner"><p><strong>Huit au maximum</strong>. C'est peu, et c'est voulu : au-delà, on surveille des chiens sans les connaître. Ils se partagent 2 000 m² clôturés.</p></div>
+          <div class="faq-a-inner"><p><strong>Huit au maximum</strong>. C'est peu, et c'est voulu : au-delà, on surveille des chiens sans les connaître. Ils se partagent 2 000 m² clôturés.</p></div>
         </details>
         <details class="faq-item" data-cat="sejour">
           <summary class="faq-q"><span class="faq-ico" aria-hidden="true">📱</span><span class="faq-txt">Donnez-vous des nouvelles pendant la garde ?</span><span class="faq-arrow" aria-hidden="true">▾</span></summary>
@@ -368,12 +368,12 @@
 
 <!-- ── CTA FINAL ── -->
 <section class="faq-cta">
-  <h2>Il reste un doute ?</h2>
-  <p>Appelez ou écrivez : nous préférons dix questions avant qu'un malentendu après.</p>
+  <h2>Il reste un doute ?</h2>
+  <p>Appelez ou écrivez : nous préférons dix questions avant qu'un malentendu après.</p>
   <div class="faq-cta-btns">
     <a class="btn-primary" href="tel:0777234088" style="background:var(--soleil);color:#1a0e00;">📞 07 77 23 40 88</a>
     <a class="btn-primary" href="https://wa.me/33777234088" target="_blank" style="background:#0B7A5E;" rel="noopener noreferrer">💬 WhatsApp</a>
-    <a class="btn-primary" href="reservation.html" style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);">📅 Réserver</a>
+    <a class="btn-primary" href="reservation.html" style="background:rgba(36,27,69,.3);border:1.5px solid rgba(255,255,255,.4);">📅 Réserver</a>
   </div>
 </section>
 
@@ -382,7 +382,7 @@
   <div class="footer-pro-grid">
     <div class="fp-brand">
       <div class="fp-logo">🐾 Milou Dogs Provence</div>
-      <p>Pension familiale 5★ à Miramas. Terrain 2 000 m², pas de cage, photos quotidiennes. Maximum 8 chiens pour un accueil vraiment personnalisé.</p>
+      <p>Pension familiale 5★ à Miramas. Terrain 2 000 m², pas de cage, photos quotidiennes. Maximum 8 chiens pour un accueil vraiment personnalisé.</p>
       <div class="fp-social">
         <a class="fp-soc-btn" href="https://facebook.com/miloudogsprovence" target="_blank" rel="noopener">📘</a>
         <a class="fp-soc-btn" href="https://tiktok.com/@miloudogs_provence" target="_blank" rel="noopener">🎵</a>

@@ -43,7 +43,7 @@
 
   function loadPhotos() {
     if (_photos) return Promise.resolve(_photos);
-    return db.ref('gallery_photos').orderByChild('ts').once('value').then((snap) => {
+    return App.borne(db.ref('gallery_photos').orderByChild('ts').once('value'), 20000).then((snap) => {
       const arr = [];
       snap.forEach((c) => { const v = c.val(); if (v && v.url) arr.push(v); });
       arr.reverse(); // plus récentes en premier

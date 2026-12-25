@@ -451,7 +451,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
     </div>
     <!-- RESTE EN BAS -->
     <div class="hero-bottom">
-      <p>Il dort dans la maison, court sur <strong>2 000 m² clôturés</strong> et vous recevez <strong>ses photos chaque jour</strong>. Le prix s'affiche avant de réserver, et vous payez à la fin du séjour.</p>
+      <p>Il dort dans la maison, court sur <strong>2 000 m² clôturés</strong> et vous recevez <strong>ses photos chaque jour</strong>. Le prix s'affiche avant de réserver, et vous payez à la fin du séjour.</p>
       <div class="hero-btns">
         <a class="hero-btn-main" href="reservation.html">
           <span>Réserver une garde</span>
@@ -459,14 +459,14 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
         </a>
         <a class="hero-btn-ghost" href="services.html">Voir les services &amp; tarifs</a>
       </div>
-      <p class="hero-autres"><span aria-hidden="true">🐱</span> Un chat, des lapins, des poules ? <a href="garde-animaux-domicile-miramas.html">On vient les garder chez vous</a> · <span aria-hidden="true">🦮</span> <a href="promenade-chien.html">Promenades</a> · <span aria-hidden="true">☀️</span> <a href="garderie-chien.html">Garderie</a></p>
+      <p class="hero-autres"><span aria-hidden="true">🐱</span> Un chat, des lapins, des poules ? <a href="garde-animaux-domicile-miramas.html">On vient les garder chez vous</a> · <span aria-hidden="true">🦮</span> <a href="promenade-chien.html">Promenades</a> · <span aria-hidden="true">☀️</span> <a href="garderie-chien.html">Garderie</a></p>
       <div class="hero-reassure">
-        <a href="tel:0777234088" class="hr-phone"><span class="hr-live" aria-hidden="true"></span> 07 77 23 40 88</a> <span class="hr-soft">ou</span> <a class="hr-phone" href="https://wa.me/33777234088?text=Bonjour%2C%20je%20voudrais%20faire%20garder%20mon%20animal." target="_blank" rel="noopener">WhatsApp</a> <span class="hr-soft">· réponse sous 24 h</span>
+        <a href="tel:0777234088" class="hr-phone"><span class="hr-live" aria-hidden="true"></span> 07 77 23 40 88</a> <span class="hr-soft">ou</span> <a class="hr-phone" href="https://wa.me/33777234088?text=Bonjour%2C%20je%20voudrais%20faire%20garder%20mon%20animal." target="_blank" rel="noopener">WhatsApp</a> <span class="hr-soft">· réponse sous 24 h</span>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><strong>5,0<span class="hs-star">★</span></strong><span>Note Google</span></div>
         <div class="hero-stat"><strong>25€</strong><span>Dès / nuit</span></div>
-        <div class="hero-stat"><strong>2 000<small>m²</small></strong><span>De terrain</span></div>
+        <div class="hero-stat"><strong>2 000<small>m²</small></strong><span>De terrain</span></div>
         <div class="hero-stat"><strong>8<small>max</small></strong><span>Chiens à la fois</span></div>
       </div>
     </div>
@@ -524,7 +524,8 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
 .hero-btn-main svg{transition:transform .25s;}
 .hero-btn-main:hover svg{transform:translateX(4px);}
 .hero-btn-main::before{content:""; position:absolute; top:0; left:-120%; width:60%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-18deg); animation:shine 4.5s ease-in-out 1.5s infinite;}
-@keyframes shine{0%,100%{left:-120%;}18%,40%{left:130%;}}
+/* transform et non left : un « left » animé compte comme un décalage de page (CLS) */
+@keyframes shine{0%,100%{transform:translateX(0) skewX(-18deg);}18%,40%{transform:translateX(416.67%) skewX(-18deg);}}
 .hero-btn-ghost{border-color:rgba(255,255,255,.3);}
 /* Ligne de réassurance : point "en direct" */
 .hero-reassure{margin-top:16px; animation:fadeup .8s .65s both;}
@@ -565,11 +566,11 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
        autant que nécessaire ; on translate de la largeur exacte d'un groupe. -->
   <div id="tb-track">
     <div class="tb-group">
-      <span class="trust-item">✅ <strong>Micro-entreprise déclarée</strong><small>SIRET 105 162 259 00011</small></span>
+      <span class="trust-item">✅ <strong>Micro-entreprise déclarée</strong><small>SIRET 105 162 259 00011</small></span>
       <span class="trust-item">🎓 <strong>ACACED chien</strong><small>La formation que la loi demande</small></span>
       <span class="trust-item">🛡️ <strong>Assurés RC Pro</strong><small>Responsabilité civile pro</small></span>
       <span class="trust-item">⭐ <strong>5,0 sur Google</strong><small><span class="tb-avis-n">89</span> avis clients</small></span>
-      <span class="trust-item">🌳 <strong>2 000 m² clôturés</strong><small>Terrain entièrement sécurisé</small></span>
+      <span class="trust-item">🌳 <strong>2 000 m² clôturés</strong><small>Terrain entièrement sécurisé</small></span>
       <span class="trust-item">🚫 <strong>Aucune cage</strong><small>Vie en liberté, comme à la maison</small></span>
       <span class="trust-item">👥 <strong>Maximum 8 chiens</strong><small>Petits groupes familiaux</small></span>
       <span class="trust-item">📸 <strong>Photos quotidiennes</strong><small>Des nouvelles chaque jour</small></span>
@@ -641,7 +642,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
       <a class="svc-mini-card fade-in" href="reservation.html?service=pension" style="text-decoration:none;color:inherit;display:block;">
         <span class="svc-mini-icon">🏠</span>
         <div class="svc-mini-name">Pension canine</div>
-        <p class="svc-mini-desc">Votre chien vit et dort dans notre maison, avec un terrain de 2 000 m² pour courir toute la journée.</p>
+        <p class="svc-mini-desc">Votre chien vit et dort dans notre maison, avec un terrain de 2 000 m² pour courir toute la journée.</p>
         <div class="svc-mini-price">25€<small>/nuit</small></div>
         <ul class="svc-mini-perks">
           <li>Pas de box ni de cage</li>
@@ -656,14 +657,14 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
         <div class="svc-mini-price">20€<small>/jour</small></div>
         <ul class="svc-mini-perks">
           <li>Demi-journée 10€</li>
-          <li>Terrain clôturé 2 000 m²</li>
+          <li>Terrain clôturé 2 000 m²</li>
           <li>Photos &amp; suivi WhatsApp</li>
         </ul>
       </a>
       <a class="svc-mini-card fade-in" href="promenade-chien.html" style="text-decoration:none;color:inherit;display:block;">
         <span class="svc-mini-icon">🦮</span>
         <div class="svc-mini-name">Promenade</div>
-        <p class="svc-mini-desc">Une vraie balade pour dépenser son énergie : en nature autour de Miramas, ou depuis chez vous.</p>
+        <p class="svc-mini-desc">Une vraie balade pour dépenser son énergie : en nature autour de Miramas, ou depuis chez vous.</p>
         <div class="svc-mini-price">15€<small>/sortie</small></div>
         <ul class="svc-mini-perks">
           <li>30 à 60 min en nature</li>
@@ -675,7 +676,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
         <span class="svc-neuf-pastille">✨ Nouveau</span>
         <span class="svc-mini-icon">🏔️</span>
         <div class="svc-mini-name">Forfait Évasion</div>
-        <p class="svc-mini-desc">Le samedi : 2 h de randonnée avec 4 copains max, puis toute la journée à la pension.</p>
+        <p class="svc-mini-desc">Le samedi : 2 h de randonnée avec 4 copains max, puis toute la journée à la pension.</p>
         <div class="svc-mini-price">35€<small>/journée</small></div>
         <ul class="svc-mini-perks">
           <li>5 chiens maximum</li>
@@ -697,7 +698,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
       <a class="svc-mini-card fade-in" href="garde-chien-domicile.html" style="text-decoration:none;color:inherit;display:block;">
         <span class="svc-mini-icon">🐶</span>
         <div class="svc-mini-name">Garde de chien à domicile</div>
-        <p class="svc-mini-desc">Il reste dans ses habitudes : on vient le sortir, le nourrir, lui donner ses médicaments.</p>
+        <p class="svc-mini-desc">Il reste dans ses habitudes : on vient le sortir, le nourrir, lui donner ses médicaments.</p>
         <div class="svc-mini-price">15€<small>/visite</small></div>
         <ul class="svc-mini-perks">
           <li>Sortie comprise</li>
@@ -708,7 +709,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
       <a class="svc-mini-card fade-in" href="garde-animaux-domicile-miramas.html" style="text-decoration:none;color:inherit;display:block;">
         <span class="svc-mini-icon">🐰</span>
         <div class="svc-mini-name">Lapins, poules &amp; NAC <span style="font-size:.65rem;background:var(--soleil);color:#1a0e00;border-radius:12px;padding:2px 8px;vertical-align:middle;font-family:'Lato','Lato secours','Lato Android',sans-serif;font-weight:800;">À DOMICILE</span></div>
-        <p class="svc-mini-desc">Lapin, rongeur, poules, furet, oiseau, tortue, poissons : repas, soins et un vrai moment avec eux.</p>
+        <p class="svc-mini-desc">Lapin, rongeur, poules, furet, oiseau, tortue, poissons : repas, soins et un vrai moment avec eux.</p>
         <div class="svc-mini-price">dès 8€<small>/visite</small></div>
         <ul class="svc-mini-perks">
           <li>Repas, eau fraîche &amp; soins</li>
@@ -767,7 +768,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
         <p style="font-size:.8rem;color:var(--text-muted);margin:0;">Poissons compris — dès 8€</p>
       </a>
     </div>
-    <p class="fade-in" style="font-size:.86rem;color:var(--text-muted);margin-top:26px;">Garde de chat, ville par ville :</p>
+    <p class="fade-in" style="font-size:.86rem;color:var(--text-muted);margin-top:26px;">Garde de chat, ville par ville :</p>
     <div class="fade-in" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;">
       <a href="garde-chat-miramas.html" class="btn-outline" style="font-size:.85rem;padding:8px 16px;">🐱 Miramas</a>
       <a href="garde-chat-istres.html" class="btn-outline" style="font-size:.85rem;padding:8px 16px;">🐱 Istres</a>
@@ -779,8 +780,8 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
       <a href="garde-chat-martigues.html" class="btn-outline" style="font-size:.85rem;padding:8px 16px;">🐱 Martigues</a>
     </div>
     <p class="fade-in" style="font-size:.86rem;color:var(--text-muted);margin-top:24px;line-height:1.8;">
-      Un chien en pension pendant que le chat reste chez vous ? <strong>C'est la même réservation</strong>, avec une réduction dès deux animaux.<br>
-      À lire : <a href="combien-de-temps-laisser-chat-seul.html" style="color:var(--lavande);font-weight:700;">combien de temps peut-on laisser un chat seul ?</a> ·
+      Un chien en pension pendant que le chat reste chez vous ? <strong>C'est la même réservation</strong>, avec une réduction dès deux animaux.<br>
+      À lire : <a href="combien-de-temps-laisser-chat-seul.html" style="color:var(--lavande);font-weight:700;">combien de temps peut-on laisser un chat seul ?</a> ·
       <a href="partir-en-vacances-avec-des-poules.html" style="color:var(--lavande);font-weight:700;">partir en vacances quand on a des poules</a>
     </p>
   </div>
@@ -812,7 +813,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
 }
 #evasion-home .evh-carte{
   display:block;text-decoration:none;
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:22px;
+  background:rgba(36,27,69,.42);border:1px solid rgba(255,255,255,.22);border-radius:22px;
   padding:24px;backdrop-filter:blur(16px) saturate(1.4);
   box-shadow:0 26px 64px rgba(0,0,0,.32);transition:transform .3s,border-color .3s;
 }
@@ -824,15 +825,15 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
     <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;" class="ev-home-split">
       <div class="fade-in">
         <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(245,200,74,.16);border:1px solid rgba(245,200,74,.45);color:#F5C84A;padding:7px 16px;border-radius:30px;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;">🏔️ Nouveau · tous les samedis</span>
-        <h2 class="section-title" style="color:white;margin:18px 0 14px;">Le <span style="color:#F5C84A;">Forfait Évasion</span> :<br>votre chien part en randonnée</h2>
+        <h2 class="section-title" style="color:white;margin:18px 0 14px;">Le <span style="color:#F5C84A;">Forfait Évasion</span> :<br>votre chien part en randonnée</h2>
         <p style="color:rgba(255,255,255,.84);font-size:1rem;line-height:1.8;font-weight:300;max-width:560px;">
           Chaque samedi, on emmène <strong style="color:#fff;">5 chiens maximum</strong> en randonnée dans les plus beaux
-          coins autour de Miramas : la garrigue, les rives de l'étang, les collines.
+          coins autour de Miramas : la garrigue, les rives de l'étang, les collines.
           Vous le déposez le matin, il marche <strong style="color:#fff;">deux heures</strong>, passe l'après-midi
           à la pension, et vous le récupérez le soir enfin fatigué.
         </p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px;">
-          <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9);padding:7px 14px;border-radius:20px;font-size:.8rem;font-weight:600;">🥾 2 h de balade</span>
+          <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9);padding:7px 14px;border-radius:20px;font-size:.8rem;font-weight:600;">🥾 2 h de balade</span>
           <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9);padding:7px 14px;border-radius:20px;font-size:.8rem;font-weight:600;">🏡 La journée à la pension</span>
           <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9);padding:7px 14px;border-radius:20px;font-size:.8rem;font-weight:600;">📸 Photos en direct</span>
         </div>
@@ -851,7 +852,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
             <div style="flex:1;height:9px;border-radius:6px;background:rgba(255,255,255,.18);"></div>
             <div style="flex:1;height:9px;border-radius:6px;background:rgba(255,255,255,.18);"></div>
           </div>
-          <div style="color:rgba(255,255,255,.68);font-size:.82rem;line-height:1.6;" id="evh-sous">5 places par sortie — voir les samedis disponibles</div>
+          <div style="color:rgba(255,255,255,.9);font-size:.82rem;line-height:1.6;" id="evh-sous">5 places par sortie — voir les samedis disponibles</div>
           <div style="color:#F5C84A;font-weight:800;font-size:.85rem;margin-top:14px;">Voir les dates &amp; réserver →</div>
         </a>
       </div>
@@ -864,7 +865,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
 <section id="simu" style="background:linear-gradient(135deg,#2d1f4e 0%,#4A3F72 100%);padding:56px 5%;">
   <div class="container" style="max-width:760px;text-align:center;">
     <p class="section-label" style="color:var(--gold);">💶 Estimation instantanée</p>
-    <h2 class="section-title" style="color:white;">Combien coûte la garde de votre chien ?</h2>
+    <h2 class="section-title" style="color:white;">Combien coûte la garde de votre chien ?</h2>
     <p style="color:rgba(255,255,255,.65);font-size:.92rem;margin:6px 0 26px;">Le même calcul que dans le formulaire. Vous payez à la fin du séjour.</p>
     <div style="background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25);">
       <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
@@ -883,7 +884,7 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
         <div style="flex:1;min-width:150px;text-align:left;">
           <label for="simu-arr" style="display:block;color:rgba(255,255,255,.8);font-size:.78rem;font-weight:700;margin-bottom:6px;">Arrivée</label>
           <select id="simu-arr" onchange="simuCalc()" style="width:100%;padding:12px 14px;border-radius:12px;border:none;font-family:'Lato','Lato secours','Lato Android',sans-serif;font-size:.95rem;font-weight:700;color:var(--lavande-dark);">
-            <option value="am">Le matin</option><option value="pm" selected>Après 13 h 30</option>
+            <option value="am">Le matin</option><option value="pm" selected>Après 13 h 30</option>
           </select>
         </div>
         <div style="flex:1;min-width:150px;text-align:left;">
@@ -895,11 +896,11 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
       </div>
       <div style="margin:22px 0 4px;">
         <span id="simu-total" style="font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:3rem;color:var(--gold);font-weight:700;line-height:1;">45€</span>
-        <div id="simu-detail" style="color:rgba(255,255,255,.6);font-size:.8rem;margin-top:6px;">10€ la première nuit + 25€ × 1 nuit + 10€ le matin du départ</div>
+        <div id="simu-detail" style="color:rgba(255,255,255,.88);font-size:.8rem;margin-top:6px;">10€ la première nuit + 25€ × 1 nuit + 10€ le matin du départ</div>
       </div>
-      <div id="simu-fetes" style="display:none;color:rgba(255,255,255,.55);font-size:.74rem;margin-top:10px;line-height:1.6;"></div>
+      <div id="simu-fetes" style="display:none;color:rgba(255,255,255,.88);font-size:.74rem;margin-top:10px;line-height:1.6;"></div>
       <a class="hero-btn-main" id="simu-lien" href="reservation.html?service=pension&amp;nuits=2&amp;chiens=1&amp;arr=pm&amp;dep=am" style="display:inline-block;margin-top:18px;">📅 Réserver à ce prix</a>
-      <p style="color:rgba(255,255,255,.4);font-size:.7rem;margin-top:12px;">Pension complète nuit &amp; journée · Sans acompte · Annulation gratuite</p>
+      <p style="color:rgba(255,255,255,.85);font-size:.74rem;margin-top:12px;">Pension complète nuit &amp; journée · Sans acompte · Annulation gratuite</p>
     </div>
   </div>
 </section>
@@ -1109,7 +1110,7 @@ function simuCalc(){
   <div class="container">
     <div class="section-header fade-in">
       <p class="section-label">🐾 Simple & rassurant</p>
-      <h2 class="section-title">Comment ça marche ?</h2>
+      <h2 class="section-title">Comment ça marche ?</h2>
       <p class="section-sub">Quatre étapes, sans acompte.</p>
     </div>
     <div class="hiw-grid">
@@ -1117,14 +1118,14 @@ function simuCalc(){
         <span class="hiw-num">1</span>
         <span class="hiw-ico">📅</span>
         <h3>Vous réservez</h3>
-        <p>Deux minutes en ligne, avec le prix affiché avant l'envoi. On vous répond sous 24 h.</p>
+        <p>Deux minutes en ligne, avec le prix affiché avant l'envoi. On vous répond sous 24 h.</p>
         <span class="hiw-arrow">→</span>
       </div>
       <div class="hiw-card reveal-scale">
         <span class="hiw-num">2</span>
         <span class="hiw-ico">🤝</span>
-        <h3>Test de 24 h</h3>
-        <p>Pour une première garde, une nuit d'essai pour vérifier qu'il se plaît chez nous. Vous habitez loin ? On se rencontre en visio.</p>
+        <h3>Test de 24 h</h3>
+        <p>Pour une première garde, une nuit d'essai pour vérifier qu'il se plaît chez nous. Vous habitez loin ? On se rencontre en visio.</p>
         <span class="hiw-arrow">→</span>
       </div>
       <div class="hiw-card reveal-scale">
@@ -1138,7 +1139,7 @@ function simuCalc(){
         <span class="hiw-num">4</span>
         <span class="hiw-ico">💳</span>
         <h3>Paiement à la fin</h3>
-        <p>Aucun acompte demandé : vous réglez seulement à la fin du séjour.</p>
+        <p>Aucun acompte demandé : vous réglez seulement à la fin du séjour.</p>
       </div>
     </div>
     <div class="hiw-cta">
@@ -1152,7 +1153,7 @@ function simuCalc(){
   <div class="container">
     <div class="section-header fade-in">
       <p class="section-label">🏡 Bien choisir</p>
-      <h2 class="section-title">Pension familiale ou chenil : ce qui change</h2>
+      <h2 class="section-title">Pension familiale ou chenil : ce qui change</h2>
       <p class="section-sub">Deux façons de garder un chien. Voici la nôtre, et les questions à poser partout ailleurs.</p>
     </div>
     <div class="fade-in" style="overflow-x:auto;margin-top:40px;-webkit-overflow-scrolling:touch;">
@@ -1165,12 +1166,12 @@ function simuCalc(){
           </tr>
         </thead>
         <tbody>
-          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">🏠 Logement</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ Maison familiale, vie normale</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Box individuel, ou vie en maison ?</td></tr>
-          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">🌿 Espace extérieur</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ 2 000 m² clôturés & sécurisés</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Combien de sorties, et de quelle durée ?</td></tr>
-          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">📱 Nouvelles de votre chien</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ Photos WhatsApp chaque jour</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Des photos, et à quel rythme ?</td></tr>
-          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">👥 Nombre de chiens</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ 8 max — suivi personnalisé</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Combien en même temps ?</td></tr>
-          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">😴 Nuit</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ Dans la maison, au chaud</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Quelqu'un dort-il sur place ?</td></tr>
-          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">⭐ Note clients</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ 5,0 ★ · 89 avis Google</td><td style="padding:14px 22px;text-align:center;color:#777;background:white;border-top:1px solid var(--border);">Où lire les avis ?</td></tr>
+          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">🏠 Logement</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ Maison familiale, vie normale</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Box individuel, ou vie en maison ?</td></tr>
+          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">🌿 Espace extérieur</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ 2 000 m² clôturés & sécurisés</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Combien de sorties, et de quelle durée ?</td></tr>
+          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">📱 Nouvelles de votre chien</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ Photos WhatsApp chaque jour</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Des photos, et à quel rythme ?</td></tr>
+          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">👥 Nombre de chiens</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ 8 max — suivi personnalisé</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Combien en même temps ?</td></tr>
+          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">😴 Nuit</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ Dans la maison, au chaud</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Quelqu'un dort-il sur place ?</td></tr>
+          <tr><td style="padding:14px 22px;font-weight:600;background:#faf9fb;border-top:1px solid var(--border);">⭐ Note clients</td><td style="padding:14px 22px;text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);border-top:1px solid var(--border);">✅ 5,0 ★ · 89 avis Google</td><td style="padding:14px 22px;text-align:center;color:#6b6760;background:white;border-top:1px solid var(--border);">Où lire les avis ?</td></tr>
         </tbody>
       </table>
     </div>
@@ -1264,19 +1265,19 @@ function vidFull(btn){
       <div class="avis-card fade-in">
         <div class="avis-header"><div class="avis-avatar av1">CD</div><div><div class="avis-name">Chrystelle Debray</div><div class="avis-date">printemps 2026</div></div></div>
         <div class="stars">★★★★★</div>
-        <p class="avis-text">"Une perle rare pour nos boules de poils ! C'est bien plus qu'une simple pension, c'est un véritable second foyer ! Mon bébé cocker, de nature très craintive, s'est senti en totale confiance. Ce jeune couple est juste merveilleux, attentionné et d'une douceur incroyable."</p>
+        <p class="avis-text">"Une perle rare pour nos boules de poils ! C'est bien plus qu'une simple pension, c'est un véritable second foyer ! Mon bébé cocker, de nature très craintive, s'est senti en totale confiance. Ce jeune couple est juste merveilleux, attentionné et d'une douceur incroyable."</p>
         <div class="google-badge"><span>Avis Google</span></div>
       </div>
       <div class="avis-card fade-in">
         <div class="avis-header"><div class="avis-avatar av2">OL</div><div><div class="avis-name">Orel Lgl</div><div class="avis-date">printemps 2026</div></div></div>
         <div class="stars">★★★★★</div>
-        <p class="avis-text">"Première essai pour mon beagle, très satisfaite, très gentil et bienveillant avec les animaux, je recommande à 100 %. Heureuse d'avoir trouvé cet endroit pour mon chien et en plus petit cadeau. Merci !"</p>
+        <p class="avis-text">"Première essai pour mon beagle, très satisfaite, très gentil et bienveillant avec les animaux, je recommande à 100 %. Heureuse d'avoir trouvé cet endroit pour mon chien et en plus petit cadeau. Merci !"</p>
         <div class="google-badge"><span>Avis Google</span></div>
       </div>
       <div class="avis-card fade-in">
         <div class="avis-header"><div class="avis-avatar av3">MV</div><div><div class="avis-name">Mathieu Vereertbrugghen</div><div class="avis-date">printemps 2026</div></div></div>
         <div class="stars">★★★★★</div>
-        <p class="avis-text">"C'est deux personnes vraiment exceptionnelles qui aiment les animaux, toujours positif et une super aventure et expérience. Je vous les conseille !"</p>
+        <p class="avis-text">"C'est deux personnes vraiment exceptionnelles qui aiment les animaux, toujours positif et une super aventure et expérience. Je vous les conseille !"</p>
         <div class="google-badge"><span>Avis Google</span></div>
       </div>
     </div>
@@ -1298,8 +1299,8 @@ function vidFull(btn){
     <div id="galerie-grid" style="display:none;columns:3;column-gap:14px;" class="reveal-scale"></div>
     <div id="galerie-empty" style="display:none;text-align:center;padding:60px 20px;">
       <div style="font-size:3.5rem;margin-bottom:16px;">📸</div>
-      <p style="font-size:1.05rem;font-weight:700;color:var(--lavande-dark);margin-bottom:8px;">Les photos arrivent bientôt !</p>
-      <p style="font-size:.88rem;color:var(--text-muted);max-width:380px;margin:0 auto 24px;">Nous partageons régulièrement des photos des chiens que nous gardons. Revenez nous voir !</p>
+      <p style="font-size:1.05rem;font-weight:700;color:var(--lavande-dark);margin-bottom:8px;">Les photos arrivent bientôt !</p>
+      <p style="font-size:.88rem;color:var(--text-muted);max-width:380px;margin:0 auto 24px;">Nous partageons régulièrement des photos des chiens que nous gardons. Revenez nous voir !</p>
       <a href="reservation.html" class="btn-primary" style="font-size:.88rem;">📅 Réserver une garde</a>
     </div>
     <!-- Lightbox -->
@@ -1370,20 +1371,20 @@ function nlSubmit(e){
 .footer-pro-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;max-width:1100px;margin:0 auto;padding:60px 0 48px;border-bottom:1px solid rgba(255,255,255,.07);}
 @media(max-width:760px){.footer-pro-grid{grid-template-columns:1fr;gap:32px;padding:40px 5%;}.footer-pro-cta-btns{flex-direction:column;align-items:center;}}
 .fp-logo{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:1.4rem;display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-.fp-brand p{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.75;max-width:300px;margin-bottom:22px;}
+.fp-brand p{font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.75;max-width:300px;margin-bottom:22px;}
 .fp-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,200,74,.12);border:1px solid rgba(245,200,74,.25);border-radius:20px;padding:6px 14px;font-size:.75rem;color:#F5C84A;font-weight:700;margin-bottom:20px;}
 .fp-social{display:flex;gap:10px;}
 .fp-soc-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:white;text-decoration:none;transition:all .2s;}
 .fp-soc-btn:hover{background:var(--lavande);transform:translateY(-3px);}
-.fp-col h2,.fp-col h3,.fp-col h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06);}
+.fp-col h2,.fp-col h3,.fp-col h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06);}
 .fp-col ul{list-style:none;}
 .fp-col ul li{margin-bottom:10px;}
-.fp-col ul li a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.88rem;transition:color .2s;display:flex;align-items:center;gap:8px;}
+.fp-col ul li a,.fp-col ul li span{color:rgba(255,255,255,.78);text-decoration:none;font-size:.88rem;transition:color .2s;display:flex;align-items:center;gap:8px;}
 .fp-col ul li a:hover{color:#F5C84A;}
 .footer-pro-bottom{max-width:1100px;margin:0 auto;padding:20px 0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
 @media(max-width:760px){.footer-pro-bottom{padding:20px 5%;}}
-.footer-pro-bottom p{font-size:.72rem;color:rgba(255,255,255,.22);}
-.footer-pro-bottom a{color:rgba(255,255,255,.3);text-decoration:underline;transition:color .2s;}
+.footer-pro-bottom p{font-size:.72rem;color:rgba(255,255,255,.7);}
+.footer-pro-bottom a{color:rgba(255,255,255,.8);text-decoration:underline;transition:color .2s;}
 .footer-pro-bottom a:hover{color:rgba(255,255,255,.6);}
 </style>
 
@@ -1398,12 +1399,12 @@ function nlSubmit(e){
     <dl class="bref">
       <div><dt>Où</dt><dd>Miramas (13140), entre Istres et Salon-de-Provence, à 4 minutes du Village des Marques.</dd></div>
       <div><dt>Où dort le chien</dt><dd>Dans la maison, avec nous. Il n'y a ni box, ni cage.</dd></div>
-      <div><dt>Dehors</dt><dd>2 000 m² de terrain clôturé, en accès libre la journée.</dd></div>
+      <div><dt>Dehors</dt><dd>2 000 m² de terrain clôturé, en accès libre la journée.</dd></div>
       <div><dt>Combien de chiens</dt><dd data-capacite-fixe>Huit au maximum en même temps.</dd></div>
       <div><dt>Prix de la pension</dt><dd>25 € la nuit. 30 € les 24, 25 et 31 décembre et le 1ᵉʳ janvier. −10 % à partir de deux animaux, −15 % à partir de trois.</dd></div>
       <div><dt>Autres tarifs</dt><dd><a href="garderie-chien.html">Garderie</a> 20 € la journée, <a href="promenade-chien.html">promenade</a> 15 €, <a href="garde-chien-domicile.html">visite pour un chien</a> 15 €, <a href="garde-chat-domicile.html">visite pour un chat</a> 12 €, <a href="garde-animaux-domicile-miramas.html">lapin, poules et NAC</a> dès 8 €, <a href="toilettage-chien.html">toilettage simple</a> 30 €.</dd></div>
-      <div><dt>Première garde</dt><dd>Un test de 24 heures, ou une rencontre en visio quand on habite loin.</dd></div>
-      <div><dt>Horaires</dt><dd>Tous les jours : arrivées et départs de 8 h à 12 h et de 13 h 30 à 19 h.</dd></div>
+      <div><dt>Première garde</dt><dd>Un test de 24 heures, ou une rencontre en visio quand on habite loin.</dd></div>
+      <div><dt>Horaires</dt><dd>Tous les jours : arrivées et départs de 8 h à 12 h et de 13 h 30 à 19 h.</dd></div>
       <div><dt>Paiement</dt><dd>À la fin du séjour. Aucun acompte.</dd></div>
       <div><dt>Garanties</dt><dd>Micro-entreprise déclarée, attestation ACACED chien, assurance responsabilité civile professionnelle.</dd></div>
       <div><dt>Ce qu'en disent les clients</dt><dd>5,0 sur 5 pour 89 avis Google. <a href="avis.html">Les lire</a></dd></div>
@@ -1411,10 +1412,10 @@ function nlSubmit(e){
     </dl>
     <div class="faq-accueil">
       <h3>Les questions qu'on nous pose avant de réserver</h3>
-      <details><summary>Combien coûte une pension pour chien à Miramas ?</summary><p>25 € la nuit chez nous. Si vous arrivez après 13 h 30, la première nuit passe à 10 €. Le jour du départ, comptez 10 € si vous venez le matin, ou une journée si vous venez l'après-midi. Deux nuits, du vendredi soir au dimanche matin, reviennent donc à 45 €.</p></details>
-      <details><summary>Où faire garder son chien près d'Istres, de Salon ou de Martigues ?</summary><p>Miramas est au milieu : Istres est à 8 km de la pension (11 minutes), Salon-de-Provence à 14 km (18 minutes) et Martigues à 23 km (27 minutes). <a href="zone-desservie.html">Voir les distances depuis chaque commune</a>.</p></details>
-      <details><summary>Comment reconnaître une bonne pension canine ?</summary><p>Posez cinq questions : où dort le chien, combien ils sont en même temps, si quelqu'un est là la nuit, si un essai est possible avant le séjour, et si la personne est déclarée, titulaire de l'ACACED et assurée. Une pension sérieuse répond sans hésiter et vous donne ses justificatifs.</p></details>
-      <details><summary>Et si j'ai aussi un chat ?</summary><p>Il reste chez vous : on passe le nourrir, nettoyer sa litière et jouer avec lui, pendant que votre chien est en pension. C'est une seule réservation, avec 10 % de réduction dès le deuxième animal.</p></details>
+      <details><summary>Combien coûte une pension pour chien à Miramas ?</summary><p>25 € la nuit chez nous. Si vous arrivez après 13 h 30, la première nuit passe à 10 €. Le jour du départ, comptez 10 € si vous venez le matin, ou une journée si vous venez l'après-midi. Deux nuits, du vendredi soir au dimanche matin, reviennent donc à 45 €.</p></details>
+      <details><summary>Où faire garder son chien près d'Istres, de Salon ou de Martigues ?</summary><p>Miramas est au milieu : Istres est à 8 km de la pension (11 minutes), Salon-de-Provence à 14 km (18 minutes) et Martigues à 23 km (27 minutes). <a href="zone-desservie.html">Voir les distances depuis chaque commune</a>.</p></details>
+      <details><summary>Comment reconnaître une bonne pension canine ?</summary><p>Posez cinq questions : où dort le chien, combien ils sont en même temps, si quelqu'un est là la nuit, si un essai est possible avant le séjour, et si la personne est déclarée, titulaire de l'ACACED et assurée. Une pension sérieuse répond sans hésiter et vous donne ses justificatifs.</p></details>
+      <details><summary>Et si j'ai aussi un chat ?</summary><p>Il reste chez vous : on passe le nourrir, nettoyer sa litière et jouer avec lui, pendant que votre chien est en pension. C'est une seule réservation, avec 10 % de réduction dès le deuxième animal.</p></details>
     </div>
   </div>
 </section>
@@ -1440,15 +1441,15 @@ function nlSubmit(e){
     <h2 class="section-title" style="margin-bottom:10px;">À Miramas, entre Istres et Salon-de-Provence</h2>
     <p style="font-size:.92rem;color:var(--text-muted);max-width:600px;margin:0 auto 28px;font-weight:300;">La maison et le terrain sont au calme, au nord de l'étang de Berre. L'adresse exacte vous est donnée à la confirmation de votre réservation.</p>
   </div>
-  <div class="carte-clic" data-hauteur="380"><a href="https://www.google.com/maps?cid=15388702352928937936" target="_blank" rel="noopener">🗺️ Afficher la carte</a><span>La carte vient de Google Maps : elle ne se charge que si vous la demandez.</span></div>
+  <div class="carte-clic" data-hauteur="380"><a href="https://www.google.com/maps?cid=15388702352928937936" target="_blank" rel="noopener">🗺️ Afficher la carte</a><span>La carte vient de Google Maps : elle ne se charge que si vous la demandez.</span></div>
 </section>
 
 <!-- Zones desservies (maillage interne SEO local) -->
 <section style="background:var(--cream);padding:56px 5%;border-top:1px solid var(--border);">
   <div style="max-width:1000px;margin:0 auto;text-align:center;">
     <p class="section-label">📍 Jusqu'à 40 km autour de Miramas</p>
-    <h2 class="section-title" style="margin-bottom:10px;">Vous habitez près d'ici ?</h2>
-    <p style="font-size:.92rem;color:var(--text-muted);max-width:680px;margin:0 auto 28px;font-weight:300;">Vous nous confiez votre chien à la pension, ou nous venons chez vous pour une promenade, un chat, des poules. Chaque commune a sa page : temps de route, prix de la visite, coins de balade.</p>
+    <h2 class="section-title" style="margin-bottom:10px;">Vous habitez près d'ici ?</h2>
+    <p style="font-size:.92rem;color:var(--text-muted);max-width:680px;margin:0 auto 28px;font-weight:300;">Vous nous confiez votre chien à la pension, ou nous venons chez vous pour une promenade, un chat, des poules. Chaque commune a sa page : temps de route, prix de la visite, coins de balade.</p>
 <style>
 .villes-liste{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px;padding:0;}
 .villes-liste a{display:block;background:#fff;border:1px solid var(--border);border-radius:22px;padding:9px 15px;font-size:.88rem;font-weight:700;color:var(--lavande-dark);text-decoration:none;}
@@ -1464,7 +1465,7 @@ function nlSubmit(e){
     <!-- villes:fin -->
 <p style="font-size:.95rem;margin:0 0 34px;"><a href="zone-desservie.html" style="color:var(--lavande);font-weight:700;">Toutes les communes, avec les distances et les prix</a></p>
     <h3>Vous venez de plus loin</h3>
-    <p style="font-size:.95rem;color:var(--text-muted);max-width:620px;margin:0 auto 16px;line-height:1.7;">Lyon, Genève, Grenoble, Toulouse : vous déposez votre chien en descendant dans le Sud. On fait connaissance en visio avant votre départ.</p>
+    <p style="font-size:.95rem;color:var(--text-muted);max-width:620px;margin:0 auto 16px;line-height:1.7;">Lyon, Genève, Grenoble, Toulouse : vous déposez votre chien en descendant dans le Sud. On fait connaissance en visio avant votre départ.</p>
     <ul class="villes-liste"><li><a href="pension-chien-sud-de-la-france.html">Sur la route des vacances</a></li><li><a href="pension-chien-aeroport-marseille.html">Avant un avion à Marignane</a></li><li><a href="garde-chien-croisiere-marseille.html">Avant une croisière</a></li><li><a href="vacances-provence-avec-chien.html">En vacances ici avec lui</a></li><li><a href="garde-chien-village-des-marques-miramas.html">Village des Marques</a></li><li><a href="dog-boarding-provence.html" hreflang="en" lang="en">Dog boarding in Provence</a></li></ul>
 </div>
   </div>
@@ -1474,7 +1475,7 @@ function nlSubmit(e){
 </main>
 <footer id="footer-pro">
   <div class="footer-pro-cta">
-    <h3>On garde une place pour lui ? 🐾</h3>
+    <h3>On garde une place pour lui ? 🐾</h3>
     <p>Regardez les disponibilités et le prix, puis envoyez votre demande.</p>
     <div class="footer-pro-cta-btns">
       <a class="footer-pro-cta-btn gold" href="reservation.html">📅 Réserver maintenant</a>
@@ -1521,7 +1522,7 @@ function nlSubmit(e){
       </ul>
     </div>
   </div>
-  <div class="pied-services" style="max-width:1100px;margin:0 auto 18px;padding:18px 0 0;text-align:center;">
+  <div class="pied-services" style="max-width:1100px;margin:0 auto 18px;padding:18px 5% 0;text-align:center;">
     <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);margin:0 0 10px;font-weight:700;">Nos services à Miramas &amp; alentours</p>
     <div style="display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-size:.82rem;line-height:1.6;">
       <a href="index.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Pension pour chien</a>

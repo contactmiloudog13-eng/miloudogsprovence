@@ -98,7 +98,7 @@ PENSION = ['Pension, la nuit', 'Une nuit de pension', 'Pension : la nuit', 'Nuit
 BTN1 = ['Voir les dates et le prix', 'Réserver sa place', 'Demander une garde', 'Choisir mes dates', 'Réserver en ligne']
 BTN2 = ['Écrire sur WhatsApp', 'Question sur WhatsApp', 'Nous écrire sur WhatsApp', 'WhatsApp', 'En parler sur WhatsApp']
 QUEST = ['Questions fréquentes', 'On nous demande souvent', 'Vos questions', 'Bon à savoir avant de réserver', 'Avant de vous décider']
-PRES = ['Les communes voisines', 'Autour de {v}', 'Aussi dans le secteur', 'Vous habitez à côté ?', 'Nos autres communes']
+PRES = ['Les communes voisines', 'Autour de {v}', 'Aussi dans le secteur', 'Vous habitez à côté\u00a0?', 'Nos autres communes']
 FAITS = [['{r}', '25 € la nuit', '5,0 · 89 avis Google'], ['Sans box ni cage', '{r}', 'Noté 5/5 sur Google'], ['8 chiens au plus', '{r}', '★ 5,0 sur Google'],
          ['2 000 m² clôturés', 'dès 25 €', '{r}'], ['{r}', 'Photos chaque jour', '89 avis, 5 étoiles']]
 FAITS_CHAT = [['12 € la visite', 'Photos à chaque passage', '★ 5,0 sur Google'], ['Il reste chez lui', '30 min sur place', '89 avis, 5 étoiles'], ['Dès 12 €', 'Litière comprise', '5/5 sur Google'],
@@ -137,7 +137,14 @@ FORMULE = re.compile(r'\{=(\d+)(?:;r(\d+))?(?:;x(\d+))?(?:;p(\d+))?\}')
 
 def typo(t):
     t = re.sub(r' ([?!:;€%»])', '\u00a0\\1', t).replace('« ', '«\u00a0')
+    t = re.sub(r'\b(\d{1,3}) (\d{3})\b', '\\1\u00a0\\2', t)  # « 2 000 m² » ne se coupe pas en fin de ligne
     return re.sub(r'(\d) (km|min|minutes|heures|nuits|chiens|m²|h\b|€)', '\\1\u00a0\\2', t)
+
+
+def typo_html(h):
+    """La même règle sur une page déjà en HTML : dans le texte visible, jamais dans une balise ni un script."""
+    P = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<[^>]+>)', h, flags=re.S)
+    return ''.join(typo(x) if i % 2 == 0 else x for i, x in enumerate(P))
 
 
 def en_ligne(t, v):

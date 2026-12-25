@@ -155,7 +155,7 @@ main#view-container{flex:1;padding:16px 16px calc(var(--tabbar-h) + var(--safe-b
 .pill.pension{background:var(--lavande-light);color:var(--lavande-dark);}
 .pill.garderie{background:var(--soleil-light);color:#b06a00;}
 .pill.promenade{background:var(--vert-light);color:var(--vert);}
-.pill.attente{background:#FFF6E0;color:#9a6b00;}
+.pill.attente{background:#FFF6E0;color:#835B00;}
 .pill.ok{background:var(--vert-light);color:var(--vert);}
 .pill.refus{background:var(--rouge-light);color:var(--rouge);}
 

@@ -38,7 +38,7 @@ python3 tests/serveur.py /autre/dossier 8898 &   # une autre version, pour compa
 | `test-adresse.js` | Neuf façons de donner son adresse (visite, transport), services en panne compris |
 | `test-envoi.js` | Ce qu'une demande envoie, comparé à `envoi-reference.json` ; `--ecrire` enregistre une nouvelle référence |
 | `test-pannes.js` | Base ou e-mail en panne, pour le site, le Forfait Évasion et l'application : rien ne se perd, aucun faux « envoyé », aucune fiche client écrasée ; `envois` ou `fiches` pour une seule partie |
-| `test-espace.js` | L'espace client **avec un compte** : réservations, annulation, avis, animaux, profil ; puis les six écrans de l'application |
+| `test-espace.js` | L'espace client **avec un compte** : réservations, annulation, avis, animaux, profil ; puis les six écrans de l'application, leur accessibilité, et ce qui s'affiche sans réseau |
 | `test-code.js` | Sans navigateur, en une seconde : chaque script se lit, aucun code dans une balise `<script src>`, aucun fichier manquant |
 | `test-visite.js` | Visite à domicile, seule ou combinée avec une pension |
 | `test-mobile.js` | Affichage mobile, débordements, zones tactiles |
@@ -77,6 +77,8 @@ accepte tout ne voit pas les fonctions que la vraie base bloque.
 |---|---|
 | `a11y.js` | Accessibilité avec **axe-core**, le moteur exact de Lighthouse |
 | `a11y-etapes.js` | La même chose à chaque étape du formulaire, options ouvertes, à 3 largeurs |
+| `a11y-ouvert.js` | Ce qui n'apparaît qu'au clic ou en faisant défiler : menu, robot, questions, photo en grand, barre du bas ; `--defile page…` pour contrôler vite beaucoup de pages |
+| `contraste-pixels.py` | Le contraste mesuré sur les pixels : axe s'abstient dès qu'un texte est posé sur un dégradé ou une photo |
 | `seo-bp.js` | Les contrôles SEO et « bonnes pratiques » de Lighthouse |
 | `lh.js` | FCP / LCP / CLS avec le bridage réseau **exact** de Lighthouse |
 | `mobile-vs-bureau.js` | Le même code sous les deux profils, chiffres à l'appui |

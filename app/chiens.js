@@ -58,7 +58,7 @@
     let chips = '<div class="dog-chips">';
     ids.forEach((id) => {
       const d = ds[id];
-      const av = d.photoUrl ? '<span class="av"><img src="' + d.photoUrl + '"></span>' : '<span class="av">' + emo(d.espece) + '</span>';
+      const av = d.photoUrl ? '<span class="av"><img src="' + esc(d.photoUrl) + '" alt=""></span>' : '<span class="av">' + emo(d.espece) + '</span>';
       chips += '<button class="dog-chip' + (id === selId() ? ' active' : '') + '" onclick="App.chienSelect(\'' + id + '\')">' + av + esc(d.nom || 'Animal') + '</button>';
     });
     chips += '<button class="dog-chip add" onclick="App.chienNew()">＋ Ajouter</button>';
@@ -74,7 +74,7 @@
       // En-tête : bouton Modifier quand verrouillé
       (locked ? '<div style="text-align:right;margin-bottom:6px;"><button class="btn btn-sm btn-ghost" style="width:auto;" onclick="App.chienEdit()">✏️ Modifier</button></div>' : '') +
       // Photo
-      '<div class="photo-circle" id="dog-photo">' + (d.photoUrl ? '<img src="' + d.photoUrl + '">' : emo(d.espece)) + '</div>' +
+      '<div class="photo-circle" id="dog-photo">' + (d.photoUrl ? '<img src="' + esc(d.photoUrl) + '" alt="Photo de ' + esc(d.nom || 'votre animal') + '">' : emo(d.espece)) + '</div>' +
       (locked ? '' :
         '<div style="text-align:center;margin-bottom:14px;">' +
         '<label class="btn btn-sm btn-ghost" style="display:inline-flex;">📷 ' + (d.photoUrl ? 'Changer la photo' : 'Ajouter une photo') +
@@ -134,7 +134,8 @@
   };
 
   function field(label, control) {
-    return '<div class="field"><label>' + esc(label) + '</label>' + control + '</div>';
+    const id = (control.match(/<(?:input|select|textarea)[^>]* id="([\w-]+)"/) || [])[1];   // le libellé désigne son champ
+    return '<div class="field"><label' + (id ? ' for="' + id + '"' : '') + '>' + esc(label) + '</label>' + control + '</div>';
   }
   function row2(a, b) { return '<div class="row-2">' + a + b + '</div>'; }
 
@@ -144,14 +145,15 @@
     if (!list.length) { host.innerHTML = locked ? '<div class="empty" style="padding:14px;">Aucun document.</div>' : ''; return; }
     host.innerHTML = '<div class="carnet-grid">' + list.map((u, i) =>
       '<div class="carnet-item">' +
-      (isImg(u) ? '<img src="' + u + '" class="zoomable">' : '<a class="pdf" href="' + u + '" target="_blank">📄 PDF ' + (i + 1) + '</a>') +
-      (locked ? '' : '<button class="del" onclick="App.chienCarnetDel(' + i + ')">🗑️</button>') + '</div>'
+      (isImg(u) ? '<img src="' + esc(u) + '" class="zoomable" alt="Carnet de santé, page ' + (i + 1) + '">' : '<a class="pdf" href="' + esc(u) + '" target="_blank" rel="noopener">📄 PDF ' + (i + 1) + '</a>') +
+      (locked ? '' : '<button class="del" onclick="App.chienCarnetDel(' + i + ')" aria-label="Supprimer la page ' + (i + 1) + '">🗑️</button>') + '</div>'
     ).join('') + '</div>';
   }
 
   // ── Actions ───────────────────────────────────────────────
   App.chienSelect = function (id) { _chienEdit = false; _addingNew = false; App.setSelectedChien(id); App.renderChiens(); };
-  App.chienNew = function () { _chienEdit = false; _addingNew = true; App.setSelectedChien(null); App.renderChiens(); var n=document.getElementById('c-nom'); if(n) n.focus(); };
+  let _refNeuf = null;
+  App.chienNew = function () { _refNeuf = null; _chienEdit = false; _addingNew = true; App.setSelectedChien(null); App.renderChiens(); var n=document.getElementById('c-nom'); if(n) n.focus(); };
   App.chienEdit = function () { _chienEdit = true; App.renderChiens(); };
   App.chienAge = function () {
     const age = App.computeAge(document.getElementById('c-naissance').value);
@@ -163,11 +165,11 @@
     App.toast('Compression de la photo…');
     try {
       const b64 = await App.compressImage(file, 800, 0.82);
-      document.getElementById('dog-photo').innerHTML = '<img src="' + b64 + '">';
+      document.getElementById('dog-photo').innerHTML = '<img src="' + b64 + '" alt="Photo de votre animal">';
       App._pendingPhoto = b64;
-      if (selId()) { await db.ref('users/' + uid() + '/chiens/' + selId()).update({ photoUrl: b64 }); App.toast('Photo enregistrée ✓'); }
+      if (selId()) { await App.borne(db.ref('users/' + uid() + '/chiens/' + selId()).update({ photoUrl: b64 }), 60000); App.toast('Photo enregistrée ✓'); }
       else App.toast('Photo prête — enregistrez le chien');
-    } catch (e) { App.toast('Erreur photo'); }
+    } catch (e) { App.toast('Photo : ' + (e.message || 'enregistrement impossible')); }
     input.value = '';
   };
 
@@ -186,12 +188,12 @@
         list.push(img ? await App.compressImage(f, 1400, 0.8) : await App.fileToDataURL(f));
         fill.style.width = Math.round(10 + ((k + 1) / files.length) * 80) + '%';
       }
-      await db.ref('users/' + uid() + '/chiens/' + selId()).update({ carnetUrls: list, carnetUrl: null });
+      await App.borne(db.ref('users/' + uid() + '/chiens/' + selId()).update({ carnetUrls: list, carnetUrl: null }), 90000);
       fill.style.width = '100%';
       setTimeout(() => { bar.style.display = 'none'; fill.style.width = '0'; }, 400);
       renderCarnet(list);
       App.toast('Carnet mis à jour ✓');
-    } catch (e) { App.toast('Erreur carnet'); bar.style.display = 'none'; }
+    } catch (e) { App.toast('Carnet : ' + (e.message || 'enregistrement impossible')); bar.style.display = 'none'; }
     input.value = '';
   };
 
@@ -200,7 +202,8 @@
     if (!confirm('Supprimer cette photo du carnet ?')) return;
     const list = carnetList(dogs()[selId()] || {});
     list.splice(i, 1);
-    await db.ref('users/' + uid() + '/chiens/' + selId()).update({ carnetUrls: list, carnetUrl: null });
+    try { await App.borne(db.ref('users/' + uid() + '/chiens/' + selId()).update({ carnetUrls: list, carnetUrl: null }), 60000); }
+    catch (e) { App.toast('Carnet : ' + e.message); return; }
     renderCarnet(list);
   };
 
@@ -208,7 +211,6 @@
     const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
     const nom = v('c-nom');
     if (!nom) { App.toast('Le nom de l\'animal est obligatoire'); return; }
-    const existing = selId() ? (dogs()[selId()] || {}) : {};
     const naissance = v('c-naissance');
     const data = {
       nom, espece: v('c-espece') || 'chien',
@@ -221,16 +223,16 @@
       allergies: v('c-allergies'), allergiesDetail: v('c-allergiesDetail'), infos: v('c-infos'),
       updatedAt: Date.now()
     };
-    if (existing.photoUrl) data.photoUrl = existing.photoUrl;
     if (App._pendingPhoto && !selId()) data.photoUrl = App._pendingPhoto;
-    const cl = carnetList(existing); if (cl.length) data.carnetUrls = cl;
     try {
       if (selId()) {
-        await db.ref('users/' + uid() + '/chiens/' + selId()).set(data);
+        // update() et non set() : ce que le site a écrit de son côté reste dans la fiche
+        await App.borne(db.ref('users/' + uid() + '/chiens/' + selId()).update(data));
       } else {
-        const ref = db.ref('users/' + uid() + '/chiens').push();
-        await ref.set(data);
-        App.setSelectedChien(ref.key);
+        // Une seconde tentative réécrit la même fiche : elle n'en crée pas une autre
+        const ref = _refNeuf || (_refNeuf = db.ref('users/' + uid() + '/chiens').push());
+        await App.borne(ref.set(data), 60000);
+        App.setSelectedChien(ref.key); _refNeuf = null;
         App._pendingPhoto = null;
       }
       _addingNew = false;
@@ -243,7 +245,8 @@
     if (!selId()) return;
     const nom = (dogs()[selId()] || {}).nom || 'cet animal';
     if (!confirm('Supprimer définitivement ' + nom + ' ?')) return;
-    await db.ref('users/' + uid() + '/chiens/' + selId()).remove();
+    try { await App.borne(db.ref('users/' + uid() + '/chiens/' + selId()).remove()); }
+    catch (e) { App.toast('Suppression : ' + (e.message || 'impossible')); return; }
     App.setSelectedChien(null);
     App.toast(nom + ' supprimé');
   };

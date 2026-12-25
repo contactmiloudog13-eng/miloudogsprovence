@@ -37,7 +37,7 @@
     const btn = document.getElementById('avis-btn'); btn.disabled = true;
     const p = App.getProfile(); const user = App.getUser();
     try {
-      await db.ref('avis').push({
+      await App.borne(db.ref('avis').push({
         userId: user.uid,
         prenom: p.prenom || user.displayName || '',
         nom: p.nom || '',
@@ -46,7 +46,7 @@
         visible: true,
         source: 'app',
         createdAt: Date.now()
-      });
+      }));
       out.classList.add('ok'); out.textContent = '✓ Merci pour votre avis !';
       document.getElementById('avis-text').value = '';
       App.toast('Avis publié, merci 🐾');
@@ -61,16 +61,19 @@
   }
   function stars(n) { n = Math.max(1, Math.min(5, n || 5)); return '★'.repeat(n) + '☆'.repeat(5 - n); }
 
+  // Deux avis écrits par des proches : non montrés, ni ici ni sur le site (règle de Google)
+  const NON_MONTRES = ['-OwEui3uVNpoNBfrPFte', '-OwF-7BhPVGC86yTOdrU'];
+
   async function loadAvis() {
     const host = document.getElementById('avis-list');
     try {
-      const [aSnap, gSnap] = await Promise.all([
+      const [aSnap, gSnap] = await App.borne(Promise.all([
         db.ref('avis').once('value'),
         db.ref('google_avis').once('value')
-      ]);
+      ]), 15000);
       const items = [];
       aSnap.forEach((c) => { const a = c.val(); if (a && a.visible !== false) items.push({ nom: ((a.prenom || '') + ' ' + ((a.nom || '')[0] || '') + (a.nom ? '.' : '')).trim() || 'Client', texte: a.texte, note: a.note, ts: a.createdAt || 0, src: 'client' }); });
-      gSnap.forEach((c) => { const a = c.val(); if (a) items.push({ nom: a.nom || 'Client', texte: a.texte, note: a.note, ts: a.ts || 0, src: 'google', date: a.date }); });
+      gSnap.forEach((c) => { const a = c.val(); if (a && NON_MONTRES.indexOf(c.key) < 0) items.push({ nom: a.nom || 'Client', texte: a.texte, note: a.note, ts: a.ts || 0, src: 'google' }); });
       items.sort((x, y) => (y.ts || 0) - (x.ts || 0));
       if (!items.length) { host.innerHTML = '<div class="card"><div class="empty">Aucun avis pour le moment. Soyez le premier !</div></div>'; return; }
       host.innerHTML = items.slice(0, 30).map((a) =>
