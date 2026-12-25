@@ -1,0 +1,60 @@
+titre: Canicule et chien : les bons gestes en Provence
+desc: À quelle température ne plus sortir son chien ? Comment reconnaître un coup de chaleur et quoi faire dans les cinq premières minutes. Les pièges de l'été provençal.
+h1: Protéger son chien de la chaleur en Provence
+chapo: Un chien ne transpire presque pas. Il se refroidit en haletant, et cela ne suffit plus dès que l'air approche de sa température. Voici les seuils, les gestes et les pièges d'ici.
+publie: 2026-06-30
+carte: Vous travaillez l'été ? | Au lieu d'un appartement fermé, une journée dans une maison, avec de l'ombre et de l'eau. | Réserver une journée | reservation.html?service=garderie-jour
+chiffres: La journée = 20 € ; La demi-journée = 10 €
+voir: vaccins-vermifuge-avant-pension.html = Tiques et phlébotomes ; voyager-avec-son-chien.html = Partir avec lui ; garderie-chien.html = La garderie en été
+questions: Idées reçues
+---
+## Les seuils à retenir
+
+| Température dehors | Ce que l'on fait |
+| Moins de 20 °C | Rien de spécial |
+| 20 à 25 °C | De l'eau, de l'ombre, pas de course à midi |
+| 25 à 30 °C | Sorties avant 9 heures et après 20 heures |
+| Plus de 30 °C | Dix minutes pour les besoins, sur l'herbe |
+
+Abaissez chaque ligne de cinq degrés pour un bouledogue, un carlin, un boxer, un chien obèse, cardiaque ou âgé. Le nez écrasé est le premier facteur de risque.
+
+**Le test du bitume.** Posez le dos de la main au sol pendant cinq secondes. Si vous la retirez, il se brûlera les coussinets.
+
+**La voiture.** Avec 24 °C dehors, l'habitacle dépasse 34 °C en dix minutes et 40 °C en une demi-heure. La vitre entrouverte n'y change presque rien.
+
+## Coup de chaleur : les cinq premières minutes
+
+Il halète très fort, bave, titube, vomit ; ses gencives sont rouge vif. Agissez avant d'appeler.
+
+1. Portez-le à l'ombre, sur un carrelage si possible.
+2. Mouillez-le **abondamment**, avec l'eau que vous avez. Ventre, cuisses, cou.
+3. Ventilez : éventail, ventilateur, climatisation de la voiture.
+4. Proposez à boire, sans forcer.
+5. Partez chez le vétérinaire, même s'il semble mieux. Les dégâts internes se voient plusieurs heures après.
+
+Ne l'enroulez pas dans une serviette mouillée : elle chauffe et garde la chaleur contre lui.
+
+! IMG_1140 | Un berger australien et un malinois debout et couché dans un petit bassin | Vingt centimètres d'eau suffisent à changer un après-midi.
+
+## Les pièges d'un été provençal
+
+**Les épillets.** Ces graines en forme de flèche se plantent entre les doigts, dans l'oreille, dans le nez. Après chaque balade, passez la main partout. Un chien qui secoue la tête d'un coup en a peut-être un.
+
+**Les massifs fermés.** Du 1er juin au 30 septembre, l'accès aux collines dépend du risque d'incendie. La carte du lendemain est publiée en fin d'après-midi par la préfecture.
+
+**L'eau qui stagne.** Une mare verte ou un bord d'étang couvert de mousse bleutée peuvent contenir des toxines. Il ne boit que l'eau que vous apportez.
+
+**Le mistral.** Il trompe : on sent moins la chaleur, mais il déshydrate.
+
+## Et la nuit ?
+
+Une chambre à 29 degrés l'épuise autant que nous. Laissez-lui le carrelage, retirez le coussin épais, fermez les volets dès le matin. Un tapis rafraîchissant aide, à condition qu'il ne le mange pas.
+
+?? Faut-il le tondre ?
+Non, sauf avis d'un professionnel. Le poil isole aussi du chaud. Brossez-le pour retirer le sous-poil mort.
+
+?? L'eau froide provoque-t-elle un choc ?
+C'est une vieille crainte. Dans l'urgence, refroidir vite sauve plus qu'une eau à la bonne température.
+
+?? Les glaçons sont-ils dangereux ?
+En petite quantité, non. Un glaçon au bouillon sans sel ni oignon est un bon jeu.

@@ -1,0 +1,60 @@
+titre: Vacances en Provence avec un chien : plages, sentiers, garde
+desc: Où aller avec un chien entre Marseille, Arles et les Alpilles ? Plages, calanques, visites interdites, risques de l'été, et une garde à la journée à 20 €.
+h1: Vacances en Provence avec un chien
+chapo: Il a droit à beaucoup de sentiers, à quelques plages, et à presque aucun monument. Voici où il est admis autour de Miramas, ce qui le menace en été, et quoi faire de lui le jour des musées.
+publie: 2026-12-26
+genre: service
+carte: Une journée sans lui | Dépose dès 8 heures, retour jusqu'à 19 heures. Un appel vidéo la veille, et c'est réglé. | Réserver une journée | reservation.html?service=garderie-jour&loin=1
+chiffres: La journée = 20 € ; La demi-journée = 10 € ; La nuit = 25 €
+voir: garde-chien-alpilles.html = Séjour dans les Alpilles ; garde-chien-cote-bleue.html = Séjour sur la Côte Bleue ; garde-chien-village-des-marques-miramas.html = Shopping à Miramas ; proteger-son-chien-de-la-chaleur.html = Gérer la chaleur
+questions: Sur place
+---
+## Admis, ou pas ?
+
+| Lieu | Le chien |
+| Calanques et îles du Frioul | En laisse, sur les sentiers |
+| Plages de Port-Saint-Louis | Oui, sauf zone surveillée de Napoléon |
+| Saintes-Maries, plage Est | En laisse, après la digue |
+| Plages de Marseille | Non, en règle générale |
+| Parc de Figuerolles, Martigues | En laisse |
+| Étang de l'Olivier, Istres | En laisse |
+| Carrières des Lumières, Les Baux | Non |
+| Réserve de la Crau, Peau de Meau | Non |
+| Métro, tram et bus de Marseille | En sac fermé seulement |
+
+Ces règles viennent de [l'office de tourisme de Marseille](https://www.marseille-tourisme.com/organisez-votre-sejour/visiter-marseille-avec-un-chien/), des [Carrières des Lumières](https://carrieres-lumieres.com/en/information-access) et du [guide des plages](https://www.plages.tv/chiens/liste-bouches-du-rhone). Une mairie peut les changer d'un été à l'autre : lisez le panneau à l'entrée.
+
+## Trois balades faciles à moins de vingt minutes
+
+**Miramas-le-Vieux.** Un village perché, des ruelles, une vue sur l'étang de Berre. Montez le matin, redescendez avant la chaleur, prenez une glace en laisse.
+
+**Le tour de l'étang de l'Olivier.** Plat, autour d'Istres, avec des oiseaux à observer de loin.
+
+**Le pont Flavien, à Saint-Chamas.** Deux arches romaines posées sur une rivière. Dix minutes de visite, puis la petite Camargue juste à côté, laisse courte.
+
+! lieu-pont-flavien | Le pont romain de Saint-Chamas et ses deux arches ornées de lions | Deux mille ans, et toujours gratuit pour les chiens.
+
+## Ce qu'un chien du Nord ne connaît pas
+
+- **Le phlébotome.** Un moustique du soir qui transmet la leishmaniose. Posez un collier répulsif deux semaines avant le départ.
+- **L'épillet.** Une graine en flèche qui entre dans les oreilles et entre les doigts. À chercher chaque soir.
+- **Les massifs fermés.** De juin à septembre, certaines collines sont interdites les jours de vent. La décision tombe la veille.
+- **Le bitume.** À 32 degrés dehors, il en fait plus de cinquante au sol.
+
+## La journée où il ne suit pas
+
+Un marché bondé en août, une abbaye, un parc aquatique, un repas de trois heures. Le laisser dans la location n'est pas une bonne idée : beaucoup de contrats l'interdisent, et il ne sait pas que vous allez revenir. Déposez-le le matin. Il joue, il dort, et le soir il n'a plus d'énergie pour ronger les pieds de la table.
+
+Vous pouvez aussi couper le séjour en deux : une semaine avec lui, quelques jours sans, pour le Verdon ou la Corse.
+
+?? Faut-il avoir fait un essai avant ?
+Pour les clients de la région, oui. Si vous êtes de passage, un appel vidéo suffit, puis nous surveillons de près les premières heures.
+
+?? Où trouver un vétérinaire un dimanche ?
+Composez le 3115, le numéro national des urgences vétérinaires. Il oriente vers la clinique de garde la plus proche.
+
+?? Est-il admis au restaurant ?
+En terrasse, presque toujours. En salle, le patron décide. Une gamelle d'eau arrive souvent avant le menu.
+
+?? Faut-il un vaccin particulier ?
+Aucun n'est obligatoire si vous venez de France. Parlez de la leishmaniose à votre vétérinaire si vous restez tout l'été.

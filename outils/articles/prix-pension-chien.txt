@@ -1,0 +1,76 @@
+titre: Prix d'une pension pour chien : la nuit, la semaine, l'été
+desc: Combien coûte une pension pour chien ? 25 € la nuit, 170 € la semaine, 345 € les quinze jours. Le tableau complet, les remises et les suppléments à vérifier.
+h1: Combien coûte une pension pour chien ?
+court: Prix d'une pension pour chien
+chapo: En France, comptez 15 à 30 € par jour en pension classique, 20 à 40 € en famille d'accueil. Chez nous, c'est 25 € la nuit, repas donnés et photos envoyées. Voici le détail, jusqu'au dernier euro.
+publie: 2026-12-26
+genre: service
+carte: Vos dates, votre prix | Le formulaire additionne tout devant vous. Vous voyez le total avant d'envoyer la demande. | Calculer mon séjour | reservation.html?service=pension
+chiffres: Une nuit = 25 € ; Une journée de garderie = 20 € ; Acompte = aucun
+voir: pension-ou-famille-accueil.html = Comparer les formules ; services.html = Tous nos tarifs ; garderie-chien.html = Le prix à la journée
+questions: Payer, annuler, déduire
+---
+## Le tableau, pour un, deux ou trois chiens
+
+| Durée | Un chien | Deux chiens | Trois chiens |
+| Une nuit | 20 € | 36 € | 51 € |
+| Vendredi soir au dimanche matin | 45 € | 81 € | 115 € |
+| Une semaine | 170 € | 306 € | 433 € |
+| Dix nuits | 245 € | 441 € | 625 € |
+| Quinze jours | 345 € | 621 € | 880 € |
+| Trois semaines | 520 € | 936 € | 1 326 € |
+
+Ces montants correspondent à une arrivée l'après-midi et à un départ le matin. La remise, 10 % pour deux chiens et 15 % pour trois, est déjà retirée.
+
+## Pourquoi une nuit à 20 € et non 25 ?
+
+Parce que l'heure compte. Une arrivée tardive ou un départ tôt coûtent moins cher.
+
+| Horaire | Effet sur le prix |
+| Arrivée avant 13 h 30 | La première nuit vaut 25 € |
+| Arrivée à partir de 13 h 30 | La première nuit vaut 10 € |
+| Départ à 8 heures | Rien à ajouter |
+| Départ dans la matinée | 10 € |
+| Départ dans l'après-midi | 25 € |
+
+L'astuce tient en une phrase : déposez-le l'après-midi, reprenez-le le matin.
+
+! IMG_0952 | Cinq chiens assis à l'ombre d'un grand arbre, au bord d'un chemin | Même tarif pour tout le monde, du plus petit au plus grand.
+
+## Les suppléments, chez nous
+
+- **Nuits de fête** (24, 25 et 31 décembre, 1er janvier) : 30 € au lieu de 25.
+- **Balade individuelle** pendant le séjour : 6 € les trente minutes, 9 € les quarante-cinq.
+- **Bain et brossage** : 30 €.
+- **Aller le chercher** : 10 €, plus 50 centimes du kilomètre. Gratuit dans Miramas.
+- **Accident dans la maison** : 5 € par pipi ou par crotte, pour le nettoyage.
+
+Rien d'autre. Donner un comprimé ou envoyer des photos ne se facture pas.
+
+## Comparer deux devis sans se tromper
+
+Un prix affiché ne dit pas tout. Posez ces cinq questions avant de choisir :
+
+1. Payez-vous à la nuit ou à la journée ? Pour un week-end, l'écart atteint un tiers.
+2. Le jour d'arrivée et le jour de départ sont-ils comptés tous les deux ?
+3. La haute saison change-t-elle le tarif, et de combien ?
+4. Faut-il un acompte, et le perdez-vous en cas d'annulation ?
+5. La nourriture, les sorties et les médicaments sont-ils compris ?
+
+Les fourchettes nationales citées en haut de page viennent du [guide de Groupama](https://www.groupama.fr/assurance-chien/conseils/garde-chien-vacances/), publié par un assureur.
+
+## Dix jours d'absence : trois budgets
+
+La pension revient à 245 €. Un particulier qui passe deux fois par jour, à 15 € la visite, coûte 300 €, et le chien dort seul. Un ami le fait pour rien : c'est le meilleur prix, s'il a l'habitude des chiens et un jardin fermé.
+
+?? Quand faut-il payer ?
+Au retour, quand vous reprenez votre chien. Aucun acompte n'est demandé.
+
+?? Et si j'annule ?
+Avant le début du séjour, vous ne devez rien. Une fois la garde commencée, elle est due en entier.
+
+?? Y a-t-il un crédit d'impôt ?
+Non, sauf dans un cas : le soin d'un animal chez une personne dépendante, par un organisme agréé pour les services à la personne. Une pension n'y donne pas droit.
+
+?? Les vacances scolaires sont-elles plus chères ?
+Non. Juillet et août sont au même prix que novembre. Seules quatre nuits de fin d'année changent.

@@ -569,7 +569,7 @@
               <label class="tp-deja-l"><input type="checkbox" id="test-deja" onchange="testDejaFait(this.checked)">
                 <span>Mon chien a <b>déjà fait son test</b> chez vous — inutile d’en refaire un.</span></label>
               <label class="tp-deja-l"><input type="checkbox" id="test-loin" onchange="testLoin(this.checked)">
-                <span><b>J’habite loin</b> (plus de 100 km) — on fait connaissance en visio, et les 24 premières heures du séjour servent de test.</span></label>
+                <span><b>J’habite loin</b> (plus de 100 km) ou je suis en vacances ici : on fait connaissance en visio, et les 24 premières heures du séjour servent de test.</span></label>
             </div>
 
             <!-- Balades pendant le séjour (pension) -->
@@ -1300,7 +1300,8 @@ function _pickupPrice(km){
     res.innerHTML='✅ '+cfg.emoji+' <strong>'+cfg.label+'</strong>'
       + (isMiramas?' — <strong>Miramas</strong>':' — distance <strong>'+fr(km)+' km</strong>')
       + ' → <strong>'+fr(price)+'€</strong>'
-      + ' <small style="color:var(--text-muted);">('+calc+')</small>';
+      + ' <small style="color:var(--text-muted);">('+calc+')</small>'
+      + (!isMiramas && km>65 ? '<br><small>Au-delà de 65 km, nous vous confirmons d’abord si ce trajet est possible.</small>' : '');
   }
   return price;
 }
@@ -2334,6 +2335,9 @@ function choixDepuisLien(){
   var vA={am:'09',pm:'17'}[p.get('arr')], vD={am:'10',pm:'17'}[p.get('dep')];
   if(hA && !hA.disabled && vA){ hA.value=vA; hA.dispatchEvent(new Event('change')); }
   if(hD && !hD.disabled && vD){ hD.value=vD; hD.dispatchEvent(new Event('change')); }
+  // Pages « vacanciers » et « clients de loin » : la case est deja cochee.
+  var tl=document.getElementById('test-loin');
+  if(p.get('loin')==='1' && tl && !tl.checked){ tl.checked=true; testLoin(true); }
   var d1=document.getElementById('date-debut'), d2=document.getElementById('date-fin'), iso=/^\d{4}-\d{2}-\d{2}$/;
   var du=p.get('du')||'', au=p.get('au')||'';
   if(d1 && iso.test(du) && du>=_auj()){

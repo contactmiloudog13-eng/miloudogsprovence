@@ -10,7 +10,8 @@ Règle du projet : deux pages ne se ressemblent pas à plus de 14 % (tests/simil
 Le menu, le pied de page et les polices sont repris de promenade-chien.html.
 
 Écriture des textes : « ## » titre, « - » liste, « ?? » question (réponse dessous),
-« ! IMG_1075 | description | légende » photo, [texte](lien), **gras**.
+« ! IMG_1075 | description | légende » photo, « a | b | c » tableau (chaque ligne
+commence par « | »), [texte](lien), **gras**.
 Prix calculés, qui suivent l'administration quand le tarif du déplacement change :
   {km} {min} {depl}                distance, durée, déplacement d'une journée
   {chat} {chien} {chat2} {chien2}  un ou deux passages le même jour, trajet compris
@@ -61,10 +62,12 @@ CSS = '''<style>
 .v-photo{margin:26px 0 30px;max-width:640px;}
 .v-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--lavande-light);}
 .v-photo figcaption{margin-top:8px;font-size:.86rem;line-height:1.5;color:var(--text-muted);}
+.v-defile{overflow-x:auto;}
 .v-table{width:100%;max-width:640px;border-collapse:collapse;margin:6px 0 20px;font-size:.95rem;}
 .v-table th,.v-table td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--border);line-height:1.4;font-variant-numeric:tabular-nums;}
 .v-table th{color:var(--text-muted);font-size:.82rem;font-weight:700;}
-.v-table td:not(:first-child),.v-table th:not(:first-child){text-align:right;white-space:nowrap;}
+.v-table td:not(:first-child),.v-table th:not(:first-child){text-align:right;}
+.v-table td:not(:first-child){white-space:nowrap;}
 .v-avis{margin:32px 0;padding:4px 0 4px 20px;border-left:3px solid var(--soleil);}
 .v-avis blockquote{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.12rem;line-height:1.6;color:var(--lavande-dark);max-width:58ch;}
 .v-avis figcaption{margin-top:8px;font-size:.86rem;color:var(--text-muted);}
@@ -76,7 +79,9 @@ CSS = '''<style>
 .v-pres ul{list-style:none;display:flex;flex-wrap:wrap;gap:9px;}
 .v-pres a{display:block;background:#fff;border:1px solid var(--border);border-radius:22px;padding:9px 16px;font-size:.9rem;font-weight:700;color:var(--lavande-dark);text-decoration:none;}
 .v-pres small{font-weight:400;color:var(--text-muted);}
-@media(max-width:860px){.v-corps{grid-template-columns:1fr;gap:30px;padding:30px 5% 46px;}.v-carte{position:static;order:-1;}.v-btns a{flex:1 1 100%;text-align:center;}.v-hero{padding-bottom:36px;}}
+.v-table.t th,.v-table.t td{text-align:left!important;white-space:normal!important;vertical-align:top;}
+@media(max-width:620px){.v-table.t thead{display:none;}.v-table.t tr{display:block;padding:11px 0;border-bottom:1px solid var(--border);}.v-table.t td{display:block;border:0;padding:2px 0;}.v-table.t td:first-child{font-weight:700;color:var(--lavande-dark);}.v-table.t td[data-l]::before{content:attr(data-l) ' ';color:var(--text-muted);}}
+@media(max-width:860px){.v-corps{grid-template-columns:minmax(0,1fr);gap:30px;padding:30px 5% 46px;}.v-carte{position:static;order:-1;}.v-btns a{flex:1 1 100%;text-align:center;}.v-hero{padding-bottom:36px;}}
 </style>'''
 
 # Les mots des blocs communs changent d'une page à l'autre
@@ -173,7 +178,61 @@ def vivant(km, base):
 def tableau(communes):
     """Temps de route et prix du trajet pour les communes d'une page de secteur."""
     L = ''.join(f'<tr><td>{x}</td><td>{C[x]["km"]} km · {C[x]["min"]} min</td><td>{vivant(C[x]["km"], 0)}</td></tr>' for x in sorted(communes, key=lambda x: C[x]['min']))
-    return typo(f'<table class="v-table"><thead><tr><th>Commune</th><th>Route</th><th>Transport par nos soins</th></tr></thead><tbody>{L}</tbody></table>')
+    return typo(f'<div class="v-defile"><table class="v-table"><thead><tr><th>Commune</th><th>Route</th><th>Transport par nos soins</th></tr></thead><tbody>{L}</tbody></table></div>')
+
+
+def bloc_avis(a, suite=''):
+    return (f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(a["t"], quote=False))}\u00a0»</blockquote>'
+            f'<figcaption>{a["n"]}, avis Google{suite}</figcaption></figure>')
+
+
+def table(b, v):
+    """Lignes « a | b | c » ; la première est l'en-tête."""
+    B = [[x.strip() for x in l.strip().strip('|').split('|')] for l in b.split('\n')]
+    texte = max(len(x) for l in B[1:] for x in l[1:]) > 17        # phrases : aligné à gauche, empilé sur téléphone
+    L = [[en_ligne(x, v) for x in l] for l in B]
+    label = [f' data-l="{html.escape(typo(x if x.endswith("?") else x + " :"), quote=True)}"' if texte and i else '' for i, x in enumerate(B[0])]
+    return (f'<div class="v-defile"><table class="v-table{" t" if texte else ""}"><thead><tr>' + ''.join(f'<th>{x}</th>' for x in L[0]) + '</tr></thead><tbody>'
+            + ''.join('<tr>' + ''.join(f'<td{label[i]}>{x}</td>' for i, x in enumerate(l)) + '</tr>' for l in L[1:]) + '</tbody></table></div>')
+
+
+def rendre(d, v, communes=(), i=0, suite=''):
+    """Texte -> liste de blocs HTML, et liste des questions-réponses."""
+    out, faq, n = [], [], 0
+    blocs = [b.strip() for b in re.split(r'\n\s*\n', d['corps'])]
+    avis = AVIS[d['avis']] if d.get('avis') else None
+    place = max(2, sum(1 for b in blocs if not b.startswith('??')) // 2)
+    for b in blocs:
+        if b.startswith('?? '):
+            q, r = b[3:].split('\n', 1); faq.append((q.strip(), ' '.join(r.split('\n')).strip())); continue
+        if avis and n >= place and b.startswith('## '): out.append(bloc_avis(avis, suite)); avis = None
+        n += 1
+        if b.startswith('## '): out.append(f'<h2>{en_ligne(b[3:], v)}</h2>')
+        elif b.startswith('### '): out.append(f'<h3>{en_ligne(b[4:], v)}</h3>')
+        elif b == '{{table}}': out.append(tableau(communes))
+        elif b.startswith('| '): out.append(table(b, v))
+        elif b.startswith('! '): out.append(photo(b, v)); n -= 1
+        elif b.startswith('1. '): out.append('<ol>' + ''.join(f'<li>{en_ligne(re.sub(r"^[0-9]+[.] ", "", x), v)}</li>' for x in b.split('\n')) + '</ol>')
+        elif b.startswith('- '): out.append('<ul>' + ''.join(f'<li>{en_ligne(x[2:], v)}</li>' for x in b.split('\n')) + '</ul>')
+        else: out.append(f'<p>{en_ligne(" ".join(b.split(chr(10))), v)}</p>')
+    if avis: out.append(bloc_avis(avis, suite))
+    if faq:
+        out.append(f'<h2>{d.get("questions") or QUEST[i % 5]}</h2>')
+        out += [f'<details><summary>{en_ligne(q, v)}</summary><p>{en_ligne(r, v)}</p></details>' for q, r in faq]
+    return out, faq
+
+
+def ecrire(p, neuf):
+    """N'écrit que si le contenu a changé : la date de mise à jour reste vraie."""
+    sans = lambda x: re.sub(r'"dateModified":"[^"]*"', '', x)
+    if os.path.exists(p):
+        vieux = open(p, encoding='utf8').read()
+        if sans(vieux) == sans(neuf): return False
+    open(p, 'w', encoding='utf8').write(neuf); return True
+
+
+PRO = {"@type": "LocalBusiness", "@id": SITE + "#entreprise", "name": "Milou Dogs Provence", "url": SITE, "telephone": "+33777234088", "image": SITE + "hero-banner.webp",
+       "priceRange": "8 € – 35 €", "address": {"@type": "PostalAddress", "addressLocality": "Miramas", "postalCode": "13140", "addressRegion": "Bouches-du-Rhône", "addressCountry": "FR"}}
 
 
 def page(d, i, toutes):
@@ -183,28 +242,7 @@ def page(d, i, toutes):
     communes = [x.strip() for x in d['communes'].split(',')] if zone else [v]
     k = CARTE[i % 5]; url = SITE + d['slug'] + '.html'
     route = 'À Miramas même' if v == 'Miramas' else f"{brut['km']} · {c['min']} min"
-    # corps
-    out, faq, liste = [], [], False
-    blocs = [b.strip() for b in re.split(r'\n\s*\n', d['corps'])]
-    avis = AVIS[d['avis']] if d.get('avis') else None
-    place = max(2, sum(1 for b in blocs if not b.startswith('??')) // 2)
-    n = 0
-    for b in blocs:
-        if b.startswith('?? '):
-            q, r = b[3:].split('\n', 1); faq.append((q.strip(), ' '.join(r.split('\n')).strip())); continue
-        if avis and n >= place and b.startswith('## '):
-            out.append(f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(avis["t"], quote=False))}\u00a0»</blockquote><figcaption>{avis["n"]}, avis Google{" pour la garde de son chien" if genre == "chat" else ""}</figcaption></figure>'); avis = None
-        n += 1
-        if b.startswith('## '): out.append(f'<h2>{en_ligne(b[3:], vif)}</h2>')
-        elif b == '{{table}}': out.append(tableau(communes))
-        elif b.startswith('! '): out.append(photo(b, vif)); n -= 1
-        elif b.startswith('1. '): out.append('<ol>' + ''.join(f'<li>{en_ligne(re.sub(r"^[0-9]+[.] ", "", x), vif)}</li>' for x in b.split('\n')) + '</ol>')
-        elif b.startswith('- '): out.append('<ul>' + ''.join(f'<li>{en_ligne(x[2:], vif)}</li>' for x in b.split('\n')) + '</ul>')
-        else: out.append(f'<p>{en_ligne(" ".join(b.split(chr(10))), vif)}</p>')
-    if avis: out.append(f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(avis["t"], quote=False))}\u00a0»</blockquote><figcaption>{avis["n"]}, avis Google{" pour la garde de son chien" if genre == "chat" else ""}</figcaption></figure>')
-    if faq:
-        out.append(f'<h2>{QUEST[i % 5]}</h2>')
-        out += [f'<details><summary>{en_ligne(q, vif)}</summary><p>{en_ligne(r, vif)}</p></details>' for q, r in faq]
+    out, faq = rendre(d, vif, communes, i, ' pour la garde de son chien' if genre == 'chat' else '')
     # carte de prix
     L = []
     if v != 'Miramas': L.append((k['route'], route))
@@ -234,8 +272,7 @@ def page(d, i, toutes):
     puces = [f'<li><a href="{o["slug"]}.html">{"Garde de chat" if o["genre"] == "chat" else "Garde de chien"} à {v}</a></li>' for o in jumelle]
     puces += [f'<li><a href="{o["slug"]}.html">{nom_de(o)}</a></li>' for o in pres] + ['<li><a href="zone-desservie.html">Toutes les communes</a></li>']
     # données structurées
-    pro = {"@type": "LocalBusiness", "@id": SITE + "#entreprise", "name": "Milou Dogs Provence", "url": SITE, "telephone": "+33777234088", "image": SITE + "hero-banner.webp",
-           "priceRange": "8 € – 35 €", "address": {"@type": "PostalAddress", "addressLocality": "Miramas", "postalCode": "13140", "addressRegion": "Bouches-du-Rhône", "addressCountry": "FR"}}
+    pro = PRO
     def offre(n, p, u=None): return {"@type": "Offer", "name": n, "price": p, "priceCurrency": "EUR", "url": SITE + (u or d['slug'] + '.html')}
     offres = ([offre('Pension pour chien, la nuit', '25'), offre('Garderie pour chien, la journée', '20', 'garderie-chien.html')] if genre != 'chat' else [])
     if visites and genre != 'chien': offres.append(offre('Visite à domicile pour un chat, 30 minutes, hors déplacement', '12'))
@@ -341,7 +378,7 @@ def ecrire_zone(D):
             c = C[x]; nom = f'<a href="{liens[x]}.html">{x}</a>' if x in liens else x
             if x == 'Miramas': lignes += f'<tr><td>{nom}</td><td>sur place</td><td>12 €</td><td>15 €</td><td>offert</td></tr>'; continue
             loin = c['km'] > 40
-            lignes += (f'<tr><td>{nom}</td><td>{c["km"]} km · {c["min"]} min</td>' + ('<td>—</td><td>—</td>' if loin else f'<td>{vivant(c["km"], CHAT)}</td><td>{vivant(c["km"], CHIEN)}</td>') + f'<td>{vivant(c["km"], 0)}</td></tr>')
+            lignes += (f'<tr><td>{nom}</td><td>{c["km"]} km · {c["min"]} min</td>' + ('<td>—</td><td>—</td>' if loin else f'<td>{vivant(c["km"], CHAT)}</td><td>{vivant(c["km"], CHIEN)}</td>') + (f'<td>{vivant(c["km"], 0)}</td></tr>' if c['km'] <= 60 else '<td>—</td></tr>'))
         out.append(typo(f'<h2>{titre}</h2><div class="v-defile"><table class="v-table z"><thead><tr><th>Commune</th><th>Route</th><th>Chat</th><th>Chien</th><th>Transport</th></tr></thead><tbody>{lignes}</tbody></table></div>'))
     t = entre(t, '<!-- communes:debut -->', '<!-- communes:fin -->', '\n' + '\n'.join(out) + '\n')
     open(p, 'w', encoding='utf8').write(t)
@@ -371,6 +408,6 @@ if __name__ == '__main__':
     n = 0
     for i, d in enumerate(D):
         if filtre and filtre not in d['slug']: continue
-        open(os.path.join(R, d['slug'] + '.html'), 'w', encoding='utf8').write(page(d, i, D)); n += 1
+        n += ecrire(os.path.join(R, d['slug'] + '.html'), page(d, i, D))
     ecrire_accueil(D); ecrire_zone(D); ecrire_sitemap(D)
     print(n, 'pages écrites')

@@ -1,0 +1,52 @@
+titre: Voyager avec son chien : voiture, train, avion, frontières
+desc: Harnais ou caisse, billet de train, cabine ou soute, passeport et rage : les règles pour voyager avec un chien, et les cas où il vaut mieux le faire garder.
+h1: Voyager avec son chien : les règles, moyen par moyen
+court: Voyager avec son chien
+chapo: Avant d'acheter les billets, posez-vous une question : que fera-t-il pendant que vous serez au musée, à la plage ou au restaurant ? Si la réponse est « il attendra », lisez la fin.
+publie: 2026-06-30
+carte: S'il reste | Dites-nous vos dates, le prix s'affiche avant l'envoi. Rien à payer avant votre retour. | Calculer le prix | reservation.html?service=pension
+chiffres: Un week-end = 45 € ; Une semaine = 170 €
+voir: pension-chien-aeroport-marseille.html = Prendre l'avion à Marseille ; garde-chien-croisiere-marseille.html = Partir en croisière ; vacances-provence-avec-chien.html = Vacances en Provence avec lui
+questions: Avant de réserver les billets
+---
+## En voiture
+
+Un chien libre sur la banquette devient un projectile au premier coup de frein. La loi demande que le conducteur ne soit pas gêné ; votre assureur aussi.
+
+- **Moins de dix kilos** : une caisse fixée, au sol derrière le siège.
+- **De dix à trente** : un harnais de voiture, attaché à la ceinture, jamais un collier.
+- **Plus lourd** : le coffre d'un break, avec une grille.
+
+Arrêtez-vous toutes les deux heures. Attachez-le **avant** d'ouvrir la porte : sur une aire d'autoroute, un chien affolé court droit devant lui. S'il vomit, faites-le partir à jeun depuis trois heures, vitres entrouvertes, et demandez un traitement à votre vétérinaire.
+
+## En train
+
+À la SNCF, tout animal paie. Les petits voyagent dans un sac de 45 × 30 × 25 cm au maximum. Les autres portent une muselière et restent à vos pieds. Le billet se prend en même temps que le vôtre. Les prix changent souvent, ils sont sur [la page officielle](https://www.sncf-connect.com/aide/voyager-avec-un-animal). Sur les trains régionaux du Sud, un [forfait animal](https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/tarifs-cartes/tarifs-speciaux/forfait-animal-regionsud) existe.
+
+## En avion
+
+Tout dépend de la compagnie. Ryanair et easyJet n'embarquent que les chiens d'assistance. D'autres acceptent en cabine un animal de huit kilos au plus, sac compris. Au-delà, il part en soute, ce qui est refusé à la plupart des races à nez court. Réservez sa place au téléphone, le nombre est limité par vol.
+
+! IMG_1073 | Un border collie, un malinois et un jeune husky marchant sur un chemin de campagne | Le seul moyen de transport qu'ils approuvent tous les trois.
+
+## Passer une frontière
+
+Dans l'Union européenne et en Suisse : une puce, un vaccin contre la rage fait depuis au moins vingt et un jours, et un passeport délivré par un vétérinaire. L'Irlande, Malte, la Finlande et la Norvège demandent en plus un vermifuge un à cinq jours avant l'arrivée. Hors d'Europe, comptez plusieurs mois et renseignez-vous auprès du consulat.
+
+## Quand il vaut mieux qu'il reste
+
+- Le trajet est plus long que le séjour.
+- Il fera plus de trente degrés sur place.
+- L'hébergement interdit de le laisser seul dans la chambre, ce qui est presque toujours le cas.
+- Vous changez d'hôtel chaque soir.
+
+Ce n'est pas l'abandonner. Un chien se moque des paysages : il veut de l'ombre, des copains et une gamelle à l'heure.
+
+?? Faut-il lui donner un calmant ?
+Pas sans avis vétérinaire. Certains produits empêchent le chien de bouger sans calmer sa peur, et ils sont déconseillés en avion.
+
+?? Mon chien supporte-t-il un ferry ?
+Une traversée de nuit, souvent. Demandez une cabine où il est accepté plutôt qu'un chenil sur le pont.
+
+?? Et pour un simple week-end ?
+Au-dessous de trois heures de route, emmenez-le. Au-dessus, il passera plus de temps dans la voiture qu'avec vous.

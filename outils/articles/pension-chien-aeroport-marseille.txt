@@ -1,0 +1,59 @@
+titre: Pension pour chien près de l'aéroport Marseille-Provence
+desc: Où laisser son chien avant un vol à Marignane ? Une pension en famille à 39 minutes des terminaux, 25 € la nuit. À quelle heure le déposer selon votre vol.
+h1: Pension pour chien près de l'aéroport de Marseille
+court: Aéroport Marseille-Provence
+chapo: Un avion n'attend pas, un chien inquiet non plus. La pension est à 34 km des terminaux, trente-neuf minutes par la route. Voici quand le déposer et le reprendre selon votre horaire de vol.
+publie: 2026-12-26
+genre: service
+carte: Depuis les terminaux | Pour l'été et Noël, réservez en même temps que vos billets. | Réserver pour mes dates | reservation.html?service=pension
+chiffres: Route = 34 km · 39 min ; La nuit = 25 € ; Une semaine = 170 €
+voir: garde-chien-marignane.html = Vous habitez Marignane ; garde-chien-vitrolles.html = Vous habitez Vitrolles ; voyager-avec-son-chien.html = L'emmener en avion ; garde-chien-croisiere-marseille.html = Vous partez en bateau
+questions: Avant de décoller
+---
+## Votre vol part à…
+
+| Décollage | Dépose | Première nuit |
+| Avant 11 h | La veille, de 13 h 30 à 19 h | 10 € |
+| Entre 11 h et 17 h | Le jour même, de 8 h à midi | 25 € |
+| Après 17 h | Le jour même, dès 13 h 30 | 10 € |
+
+Ces créneaux laissent deux heures devant vous à l'aéroport. Ajoutez une demi-heure un vendredi soir ou un samedi de juillet, car la D113 et l'A7 se chargent vite.
+
+## Votre avion atterrit à…
+
+| Atterrissage | Retrouvailles | Dernière journée |
+| Avant 10 h | Le jour même, avant midi | 10 € |
+| Entre 10 h et 17 h | Le jour même, avant 19 h | 25 € |
+| Après 17 h | Le lendemain matin | 10 € |
+
+## Trois voyages, trois prix
+
+- **Rome, un week-end.** Départ vendredi à 18 h, retour dimanche soir. Dépose vendredi après-midi, reprise lundi matin : 70 €.
+- **Les Canaries, une semaine.** Départ samedi à 7 h, retour le samedi suivant à 15 h. Dépose vendredi après-midi, reprise samedi en fin de journée : 210 €.
+- **La Réunion, quinze jours.** Départ dimanche à 21 h, retour un lundi à 10 h. Dépose dimanche après-midi, reprise lundi avant midi : 370 €.
+
+! IMG_1130 | Un chien bringé en harnais, langue pendante, assis près d'un buisson | Lui aussi est en vacances. Sans liquides de plus de cent millilitres.
+
+## Y aller en train
+
+Des TER relient Miramas à la gare Vitrolles-Aéroport en une vingtaine de minutes. Une navette rejoint ensuite les terminaux tous les jours. Vous pouvez donc arriver par le rail, nous confier le chien devant la gare de Miramas et continuer sans voiture. Regardez les horaires avant : tôt le matin et tard le soir, les trains sont rares.
+
+## Retard, grève, correspondance ratée
+
+Écrivez-nous dès que vous le savez. Votre chien reste, la nuit de plus est à 25 €, et vous n'avez personne à réveiller à deux heures du matin. C'est l'intérêt d'une maison habitée plutôt que d'un voisin qui avait prévu de sortir.
+
+## L'emmener ou pas ?
+
+Ryanair et easyJet n'embarquent que les chiens d'assistance. D'autres compagnies acceptent un petit chien en cabine, avec un sac et une place réservée à l'avance. Pour un week-end, le trajet lui coûte plus qu'il ne lui apporte.
+
+?? Peut-on le déposer à cinq heures du matin ?
+Non. Nous ouvrons à 8 heures. La veille au soir, c'est plus simple pour tout le monde, et cela n'ajoute que 10 €.
+
+?? Il n'a jamais dormi ailleurs, est-ce un problème ?
+Un essai de vingt-quatre heures a lieu avant le premier séjour. Si vous habitez à plus de cent kilomètres, on se parle en vidéo et les premières heures du séjour en tiennent lieu.
+
+?? Pouvez-vous nous le ramener au retour ?
+Oui, jusqu'à une soixantaine de kilomètres. Le prix du trajet s'affiche dans le formulaire.
+
+?? Que se passe-t-il s'il est malade pendant que je suis dans l'avion ?
+Nous appelons la personne de confiance que vous avez indiquée, puis un vétérinaire. Laissez-nous les deux numéros.

@@ -1,0 +1,53 @@
+titre: Pension, famille d'accueil ou pet-sitter : que choisir ?
+desc: Chenil, pension en famille, famille d'accueil, pet-sitter, visites : prix constatés, présence la nuit, obligations légales, et quel chien va avec quoi.
+h1: Pension ou famille d'accueil : que choisir pour son chien ?
+chapo: Il n'existe pas de meilleure solution, seulement une solution qui va à votre chien. Voici les cinq formules, leurs prix, leurs limites, et les deux documents à demander partout.
+publie: 2026-06-30
+carte: Notre formule | Pension en famille à Miramas. Huit chiens au plus, dans la maison, sur un terrain clos de 2 000 m². | Voir les tarifs | services.html
+chiffres: La nuit = 25 € ; La semaine = 170 € ; Avis Google = 89, note 5/5
+voir: prix-pension-chien.html = Combien coûte une pension ? ; garde-chien-reactif.html = Il n'aime pas les autres chiens ; a-propos.html = Qui sommes-nous ?
+questions: Trois cas particuliers
+---
+## Les cinq formules côte à côte
+
+| Formule | Où dort-il ? | Prix courant | Pour quel chien ? |
+| Chenil | Dans un box, avec des sorties | 15 à 30 € par jour | Indépendant, habitué à dehors |
+| Pension en famille | Dans une maison habitée | 25 € la nuit chez nous | Sociable, attaché à l'humain |
+| Famille d'accueil | Chez un particulier | 20 à 40 € par jour | Calme, seul ou avec un copain |
+| Pet-sitter chez vous | Dans son panier | Très variable | Âgé, malade, très casanier |
+| Visites | Chez vous, seul la nuit | Au passage | Chien adulte, absence d'un jour |
+
+Les fourchettes du chenil et de la famille d'accueil viennent du [guide de Groupama](https://www.groupama.fr/assurance-chien/conseils/garde-chien-vacances/). Elles varient selon la région et la saison.
+
+## Chenil ne veut pas dire mauvais
+
+Un chenil propre, avec des sorties en groupe et du personnel présent, vaut mieux qu'un particulier débordé. Allez-y à l'heure du repas : l'odeur, le bruit et la réaction des chiens à l'approche de quelqu'un vous diront l'essentiel. La question à poser : combien de temps passe-t-il hors du box chaque jour ?
+
+## Famille d'accueil : le meilleur et le pire
+
+Quand cela marche, votre chien gagne une deuxième famille. Le risque vient de l'amateurisme : porte de jardin mal fermée, chien confié à un ado, annulation la veille du départ. Demandez à voir l'endroit où il dormira, et qui sera là pendant la journée.
+
+! IMG_1138 | Trois chiens couchés à l'ombre sur la terrasse carrelée d'une maison | Une pension en famille ressemble à cela : une terrasse, et du monde dessus.
+
+## Les deux papiers à demander
+
+**L'attestation ACACED.** Garder des chiens contre de l'argent est une activité encadrée. La personne doit avoir suivi une formation et pouvoir vous montrer son attestation.
+
+**L'assurance professionnelle.** Une assurance habitation ne couvre pas la garde rémunérée. Si votre chien blesse quelqu'un ou se blesse, c'est ce contrat qui compte.
+
+Un numéro SIRET, vérifiable en ligne, montre aussi que l'activité est déclarée. Le nôtre figure dans les [mentions légales](mentions-legales.html).
+
+## Décider en trois questions
+
+1. Reste-t-il calme quand il croise un chien inconnu ? Si oui, la vie en groupe lui plaira.
+2. Supporte-t-il cinq heures sans vous ? Si non, cherchez une présence permanente.
+3. A-t-il un traitement, plus de douze ans, ou les deux ? Si oui, gardez-le dans ses murs quand vous le pouvez.
+
+?? Un chiot de quatre mois, où le laisser ?
+Dans une maison, avec des chiens adultes équilibrés, une fois ses vaccins terminés. Il apprend plus vite à leur contact.
+
+?? Deux chiens inséparables ?
+Ensemble, sans hésiter. La plupart des pensions proposent une remise pour le deuxième.
+
+?? Et le chat de la maison ?
+Il ne suit pas. Un chat vit mieux sans vous chez lui qu'avec nous ailleurs : [comparez pension et visites](chat-pension-ou-visites-a-domicile.html).

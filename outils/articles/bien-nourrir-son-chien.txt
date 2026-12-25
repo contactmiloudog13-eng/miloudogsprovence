@@ -1,0 +1,56 @@
+titre: Combien de croquettes par jour ? Le tableau par poids
+desc: Quelle ration pour un chien de 5, 10, 20 ou 40 kg, combien apporter pour une semaine de pension, et les aliments toxiques avec le numéro à appeler.
+h1: Bien nourrir son chien : la bonne ration et les erreurs à éviter
+court: Bien nourrir son chien
+chapo: Le gobelet doseur ment souvent de vingt pour cent. Une balance de cuisine, elle, dit la vérité. Voici des repères par poids, et ce qu'il ne faut jamais lui donner.
+publie: 2026-06-30
+carte: Pour un séjour | Apportez sa nourriture habituelle. Nous la donnons à vos heures et dans vos quantités. | Prix d'un séjour | reservation.html?service=pension
+voir: preparer-son-chien-a-une-garde.html = Tout ce qu'il faut apporter ; eduquer-son-chiot-ordres-de-base.html = Utiliser les friandises utilement ; blog.html = Tous nos conseils
+questions: À table
+---
+## Repères pour un adulte en bonne santé
+
+| Poids du chien | Par jour | Pour une semaine | Pour quinze jours |
+| 5 kg | 100 g | 700 g | 1,5 kg |
+| 10 kg | 165 g | 1,2 kg | 2,5 kg |
+| 20 kg | 280 g | 2 kg | 4,2 kg |
+| 30 kg | 380 g | 2,7 kg | 5,7 kg |
+| 40 kg | 470 g | 3,3 kg | 7,1 kg |
+
+Ces chiffres valent pour des croquettes ordinaires, autour de 370 kcal pour 100 g, et pour une heure ou deux d'activité quotidienne. Retirez un cinquième pour un chien stérilisé et tranquille. Ajoutez un quart pour un sportif. L'étiquette du sac et votre vétérinaire passent avant ce tableau.
+
+**Le contrôle qui ne trompe pas.** Passez les mains sur ses flancs. Vous devez sentir les côtes sans appuyer, et voir une taille quand vous le regardez du dessus.
+
+## Cinq erreurs courantes
+
+1. **Changer de marque du jour au lendemain.** Étalez sur sept jours : un quart de nouveau, puis la moitié, puis trois quarts.
+2. **Compter les repas, pas les extras.** Une croûte de fromage pour un chien de six kilos, c'est un hamburger pour vous.
+3. **Un seul gros repas.** Deux gamelles valent mieux, surtout chez les grands chiens, sujets à la torsion d'estomac.
+4. **Courir juste après.** Gardez une heure de calme.
+5. **Nourrir à table.** Il n'a pas faim. Il a compris que cela marchait.
+
+! IMG_1146 | Un chien de berger aux grandes oreilles, assis, le regard fixé vers l'avant | Ce regard n'est pas de la faim. C'est de la stratégie.
+
+## Ce qui l'empoisonne
+
+- **Chocolat, café, thé.** Le noir est le pire. Une demi-tablette peut suffire pour un petit chien.
+- **Raisin, frais ou sec.** Il abîme les reins, sans dose connue sans danger.
+- **Oignon, ail, poireau, ciboulette.** Crus ou cuits, même dans une sauce.
+- **Xylitol.** Un sucrant des chewing-gums et de certaines pâtes à tartiner. Très rapide, très grave.
+- **Noix de macadamia, alcool, pâte à pain crue.**
+- **Os cuits.** Ils éclatent en pointes.
+
+S'il en a mangé, notez l'heure et la quantité, gardez l'emballage et appelez votre vétérinaire. Les centres antipoison animaliers répondent aussi : 02 40 68 77 40 à Nantes, 04 78 87 10 40 à Lyon. Ne le faites pas vomir de vous-même.
+
+## Changer d'air, garder sa gamelle
+
+En séjour, un chien boude parfois le premier dîner. Cela passe le lendemain. Ce qui ne passe pas, c'est un changement d'aliment ajouté au changement de maison. Fournissez donc de quoi tenir, avec deux jours d'avance en cas de retard.
+
+?? Croquettes ou pâtée ?
+Les deux conviennent si l'étiquette porte la mention « aliment complet ». La pâtée hydrate mieux, les croquettes se conservent et se transportent mieux.
+
+?? Il mange de l'herbe, est-ce qu'il est malade ?
+Rarement. Beaucoup le font par goût. Consultez s'il vomit plusieurs fois par semaine.
+
+?? Et les restes du dimanche ?
+Un peu de viande maigre, de la courgette ou de la carotte cuite, sans sauce ni sel : oui. Le reste, non.
