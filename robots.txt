@@ -11,5 +11,6 @@ Disallow: /merci.html
 Disallow: /CLAUDE.md
 Disallow: /tests/
 Disallow: /outils/
+Disallow: /preview-design.html
 
 Sitemap: https://miloudogsprovence.fr/sitemap.xml

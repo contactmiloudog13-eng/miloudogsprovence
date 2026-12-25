@@ -26,7 +26,7 @@ CAS.push(['pension-chien-aeroport-marseille', 1, 3, 'pm', 'am', 70], ['pension-c
       await p.goto(`${B}reservation.html?service=pension&chiens=${chiens}&arr=${arr}&dep=${dep}&du=${iso(d)}&au=${iso(f)}`, { waitUntil: 'domcontentloaded' });
       await p.waitForFunction(() => /\d+ €/.test((document.getElementById('price-total') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
       const t = await p.evaluate(() => +((document.getElementById('price-total').textContent.match(/(\d+)\s*€/) || [])[1] || 0));
-      const ecrit = fs.readFileSync(path.join(R, page + '.html'), 'utf8').replace(/[\u00a0\u202f]/g, ' ').replace(/(\d) (\d{3}) €/g, '$1$2 €').includes(prix + ' €');
+      const ecrit = fs.readFileSync(path.join(R, page + '.html'), 'utf8').replace(/&nbsp;|[\u00a0\u202f]/g, ' ').replace(/(\d) (\d{3}) €/g, '$1$2 €').includes(prix + ' €');
       if (t !== prix || !ecrit) { ko++; console.log('KO', page, `${chiens} chien(s), ${nuits} nuit(s), ${arr}→${dep} : page ${ecrit ? prix : 'sans ' + prix} €, formulaire ${t} €`); }
     }
   }));

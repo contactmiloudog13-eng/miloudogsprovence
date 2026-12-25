@@ -109,7 +109,10 @@ function check(nom, ok, detail) {
   // Bandeau d'information
   const bandeau = await page.evaluate(() => {
     const d = document.getElementById('date-debut');
-    d.value = '2026-12-23';
+    // le prochain jour fort à venir : une date passée est effacée par le formulaire
+    const fort = MDP_FETES.periodesAVenir().flatMap((x) => x.joursForts).find((x) => x > new Date().toISOString().slice(0, 10));
+    d.value = fort;
+    document.getElementById('date-fin').value = new Date(new Date(fort).getTime() + 2 * 864e5).toISOString().slice(0, 10);
     d.dispatchEvent(new Event('change'));
     const b = document.getElementById('fetes-banner');
     return { visible: b && b.style.display === 'block', txt: b ? b.innerText : '' };
@@ -129,8 +132,17 @@ function check(nom, ok, detail) {
 
   // ── Acceptation des CGV : blocage
   console.log('\n▌ reservation.html — la case CGV est bloquante');
-  await page.evaluate(() => goStep(3));
+  // Un client déjà venu, une garde à venir : sinon le formulaire demande d'abord le test de 24 h
+  const pris = await page.evaluate(() => {
+    const j = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+    window.__testDejaFait = true;
+    document.getElementById('date-debut').value = j(40); document.getElementById('date-fin').value = j(44);
+    document.getElementById('heure-debut-h').value = '09'; document.getElementById('heure-fin-h').value = '08';
+    goStep(3);
+    return document.getElementById('step-panel-3').style.display !== 'none' ? '' : document.getElementById('error-msg').innerText;
+  });
   await page.waitForTimeout(300);
+  check('étape 3 atteinte', pris === '', pris);
 
   check('case CGV présente et décochée', await page.isVisible('#cgv-accept') && !(await page.isChecked('#cgv-accept')));
   check('lien vers les CGV', await page.getAttribute('.cgu-row a', 'href') === 'cgv.html');
@@ -167,13 +179,14 @@ function check(nom, ok, detail) {
   await page.goto(BASE + '/cgv.html', { waitUntil: 'domcontentloaded' });
   const arts = await page.$$eval('.ml-box h2', (hs) => hs.map((h) => h.textContent.trim()));
   const nums = arts.map((a) => parseInt(a));
-  check('numérotation continue 1 → 14', nums.join(',') === [...Array(14)].map((_, i) => i + 1).join(','), nums.join(','));
+  check('numérotation continue 1 → 15', nums.join(',') === [...Array(15)].map((_, i) => i + 1).join(','), nums.join(','));
   check('article 12 = Propreté', /^12\. Propreté/.test(arts[11]), arts[11]);
   check('article 13 = Dégâts matériels', /^13\. Dégâts/.test(arts[12]), arts[12]);
-  check('article 14 = Droit applicable (reste le dernier)', /^14\. Droit applicable/.test(arts[13]), arts[13]);
+  check('article 14 = Visites à domicile', /^14\. Visites/.test(arts[13]), arts[13]);
+  check('article 15 = Droit applicable (reste le dernier)', /^15\. Droit applicable/.test(arts[14]), arts[14]);
 
   const corps = await page.innerText('.ml-box');
-  check('date de mise à jour à jour', /Dernière mise à jour : août 2026/.test(corps));
+  check('date de mise à jour à jour', /Dernière mise à jour : décembre 2026/.test(corps));
   check('aucune date d\'entrée en vigueur sur les nouvelles clauses',
     !/(applicable|en vigueur|à compter du|à partir du)\s+(le\s+)?\d{1,2}\s+\w+\s+20\d\d/i.test(corps));
   // Regle changee en aout 2026 : 5 € par dejection, sans delai d'adaptation.
@@ -191,9 +204,9 @@ function check(nom, ok, detail) {
   await page.waitForTimeout(800);
   const enc = await page.innerText('#fetes-info').catch(() => '');
   check('encadré fêtes affiché', enc.length > 50);
-  check('grille : tarif habituel + 30 €, plus de 35 €', /tarif habituel/.test(enc) && /30€ \/ nuit/.test(enc) && !/35€/.test(enc));
-  check('mention « uniquement » les jours de fête', /uniquement les 24, 25, 31 décembre et 1ᵉʳ janvier/.test(enc));
-  check('mention « en dehors de ces jours »', /En dehors de ces jours/.test(enc));
+  check('grille : tarif habituel + 30 €, plus de 35 €', /tarif habituel/.test(enc) && /30\s€/.test(enc) && !/35€/.test(enc));
+  check('jours de fête nommés', /sauf les 24, 25, 31 décembre et 1ᵉʳ janvier/.test(enc), enc.slice(0, 120));
+  check('un seul encadré de fêtes', await page.$$eval('#fetes-info > div', (d) => d.length) === 1);
   check('services non concernés précisés', /garderie/i.test(enc) && /toilettage/i.test(enc));
 
   // ─────────────────────────────────────────────── FAQ

@@ -16,8 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Réserver : pension chien, promenade, visite chat à domicile – Miramas</title>
-<meta name="description" content="Réservez en ligne : pension chien dès 25€/nuit, garderie, promenade, toilettage, ou visites à domicile pour chat et NAC dès 8€. Devis instantané, réponse sous 24h. Miramas &amp; alentours.">
+<title>Réserver : pension chien, visites chat, promenade – Miramas</title>
+<meta name="description" content="Réservez en ligne votre pension chien (25 €/nuit), garderie, promenade, toilettage ou visites pour chat et NAC. Le prix s'affiche tout de suite, réponse sous 24 h.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://miloudogsprovence.fr/reservation.html">
@@ -201,7 +201,7 @@
 .step-prog-item.done .step-prog-num{background:var(--vert);color:white;}
 .step-prog-item.done .step-prog-num::before{content:'✓';}
 .step-prog-item.done .step-prog-num-txt{display:none;}
-.step-prog-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#9e9690;white-space:nowrap;}
+.step-prog-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);white-space:nowrap;}
 .step-prog-item.active .step-prog-label{color:var(--lavande-dark);}
 .step-prog-item.done .step-prog-label{color:var(--vert);}
 .step-prog-line{flex:1;height:2px;background:#E5E0D8;margin:0 6px;margin-bottom:21px;min-width:16px;transition:background .3s;}
@@ -2490,9 +2490,6 @@ function validateParrainCode(val) {
     }).catch(function(){ fb.innerHTML = ''; });
   }, 600);
 }
-
-// ===== URL DU GOOGLE APPS SCRIPT (à remplacer après déploiement) =====
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxq0PSvFOunFHokWiDbyj3u6Z9w7XPemx6WQQOJ0O7W2ejJ2VJFiZCDSm6BUG-Amyzqew/exec';
 
 async function submitReservation() {
   if (window.__congeBlocked) { alert('🏖️ Nous sommes en congés sur les dates choisies. Merci de sélectionner une autre période.'); return; }

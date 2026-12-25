@@ -95,7 +95,7 @@
 .remember-row input[type=checkbox]{
   width:16px;height:16px;accent-color:var(--lavande);cursor:pointer;
 }
-.forgot-link{
+.forgot-link{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;
   font-size:.85rem;color:var(--lavande);text-decoration:none;font-weight:700;
   transition:color .2s;
 }
@@ -208,7 +208,7 @@
           <input type="checkbox" id="remember">
           Se souvenir de moi
         </label>
-        <a href="#" class="forgot-link" onclick="sendReset();return false;">Mot de passe oublié ?</a>
+        <button type="button" class="forgot-link" onclick="sendReset()">Mot de passe oublié ?</button>
       </div>
 
       <button type="submit" class="btn-auth" id="btn-login">

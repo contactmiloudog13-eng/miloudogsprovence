@@ -68,9 +68,11 @@ function check(nom, ok, detail) {
   console.log('\n▌ Mobile — débordement du champ date');
   await page.evaluate(() => {
     const d = document.getElementById('date-debut');
-    d.value = '2026-12-23'; d.dispatchEvent(new Event('input')); d.dispatchEvent(new Event('change'));
+    // le prochain jour fort à venir : une date passée est effacée par le formulaire
+    const fort = MDP_FETES.periodesAVenir().flatMap((x) => x.joursForts).find((x) => x > new Date().toISOString().slice(0, 10));
+    d.value = fort; d.dispatchEvent(new Event('input')); d.dispatchEvent(new Event('change'));
     const f = document.getElementById('date-fin');
-    if (f) { f.value = '2027-01-03'; f.dispatchEvent(new Event('input')); f.dispatchEvent(new Event('change')); }
+    if (f) { f.value = new Date(new Date(fort).getTime() + 3 * 864e5).toISOString().slice(0, 10); f.dispatchEvent(new Event('input')); f.dispatchEvent(new Event('change')); }
   });
   await page.waitForTimeout(500);
 

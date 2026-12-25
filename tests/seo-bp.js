@@ -58,7 +58,8 @@ function noter(regle, page, detail) {
       const imgsSansAlt = [], imgsRatio = [];
       document.querySelectorAll('img').forEach(i => {
         if (!i.hasAttribute('alt')) imgsSansAlt.push((i.getAttribute('src') || '?').split('/').pop());
-        if (i.naturalWidth && i.clientWidth) {
+        // comme Lighthouse : une image recadrée (object-fit: cover) n'est pas une image déformée
+        if (i.naturalWidth && i.clientWidth && getComputedStyle(i).objectFit === 'fill') {
           const rNat = i.naturalWidth / i.naturalHeight, rAff = i.clientWidth / i.clientHeight;
           if (Math.abs(rNat - rAff) / rNat > 0.05) imgsRatio.push((i.getAttribute('src') || '?').split('/').pop());
         }
