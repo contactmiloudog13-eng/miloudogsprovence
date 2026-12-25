@@ -10,12 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://miloudogsprovence.fr/avis.html">
-<meta property="og:title" content="Avis clients – Milou Dogs Provence">
-<meta property="og:description" content="Note parfaite 5/5 sur Google : pension pour chien, promenades et visites à domicile.">
+<meta property="og:title" content="Avis Milou Dogs Provence : 5/5 sur Google">
+<meta property="og:description" content="Première séparation, chien craintif, photos chaque jour : les mots de nos clients.">
 <meta property="og:image" content="https://miloudogsprovence.fr/hero-banner.png">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Avis clients 5★ – pension chien &amp; garde d'animaux à Miramas</title>
-<meta name="description" content="Note parfaite 5,0/5 sur Google. Témoignages de familles satisfaites de la pension pour chien et des visites à domicile Milou Dogs Provence, à Miramas.">
+<title>Avis Milou Dogs Provence : pension et visites, 5/5 sur Google</title>
+<meta name="description" content="Première séparation, chien craintif, photos chaque jour : lisez ce que racontent les clients de Milou Dogs Provence, à Miramas. Noté 5/5 sur Google.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://miloudogsprovence.fr/avis.html">
@@ -81,64 +81,27 @@
 .avis-hero-wave svg{display:block;width:100%;}
 
 /* ═══════════════════════════════════════
-   STATS STRIP
-═══════════════════════════════════════ */
-.avis-stats{
-  background:white;
-  padding:0;
-  border-bottom:1px solid var(--border);
-}
-.avis-stats-inner{
-  max-width:1100px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(4,1fr);
-}
-@media(max-width:640px){.avis-stats-inner{grid-template-columns:repeat(2,1fr);}}
-.a-stat{
-  text-align:center;padding:28px 20px;
-  border-right:1px solid var(--border);
-  position:relative;
-}
-.a-stat:last-child{border-right:none;}
-.a-stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--lavande-dark);line-height:1;}
-.a-stat-label{font-size:.75rem;color:var(--text-muted);margin-top:4px;font-weight:500;}
-.a-stat .a-stat-icon{font-size:1.4rem;margin-bottom:6px;}
-
-/* ═══════════════════════════════════════
    AVIS SECTION
 ═══════════════════════════════════════ */
 .avis-page-body{background:#f8f6ff;padding:60px 5%;}
 .avis-page-inner{max-width:1200px;margin:0 auto;}
 
-/* Section header */
-.avis-section-header{
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:16px;margin-bottom:32px;
-}
-.avis-section-title{
-  display:flex;align-items:center;gap:12px;
-}
-.avis-section-title h2{
-  font-family:'Playfair Display',serif;font-size:1.5rem;
-  color:var(--lavande-dark);margin:0;
-}
-.avis-section-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:linear-gradient(135deg,var(--lavande-light),#e8e0ff);
-  border:1.5px solid var(--lavande);border-radius:20px;
-  padding:6px 16px;font-size:.75rem;font-weight:700;
-  color:var(--lavande-dark);letter-spacing:.06em;text-transform:uppercase;
-}
-.avis-section-badge.google{
-  background:linear-gradient(135deg,#e8f4fd,#d6f0e0);
-  border-color:#4285F4;color:#1a5276;
-}
+.avis-fil{font-size:.8rem!important;margin:0 auto 18px!important;color:rgba(255,255,255,.75)!important;}
+.avis-fil a{color:#F5C84A;}
+.avis-theme,.avis-resume{padding:0;background:none;}
+.avis-theme{margin:0 0 34px;scroll-margin-top:90px;}
+.avis-theme h2,.avis-resume h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--lavande-dark);margin:0 0 8px;line-height:1.25;}
+.avis-intro{color:var(--text-muted);font-size:.98rem;line-height:1.7;margin:0 0 22px;max-width:62ch;}
+.avis-resume{max-width:760px;margin:0 0 44px;}
+.avis-resume p{font-size:1rem;line-height:1.8;color:var(--text);margin:0 0 14px;}
+.avis-resume a:not(.avis-filter-btn){color:var(--lavande);font-weight:700;}
 
 /* Grille avis */
 /* Vraie masonry : les cartes se calent sous la précédente, sans pavé blanc */
 .avis-masonry{
   column-count:3;
   column-gap:20px;
-  margin-bottom:48px;
+  margin-bottom:20px;
 }
 .avis-masonry > .avis-card-new{
   break-inside:avoid;
@@ -151,14 +114,13 @@
 @media(max-width:580px){.avis-masonry{column-count:1;}}
 
 /* Barre de filtres */
-.avis-filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 28px;}
+.avis-filters{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;}
 .avis-filter-btn{
   font-family:'Lato',sans-serif;font-size:.82rem;font-weight:700;
   color:var(--text-muted);background:white;border:1.5px solid var(--border);
-  padding:9px 18px;border-radius:30px;cursor:pointer;transition:all .2s;
+  padding:9px 18px;border-radius:30px;text-decoration:none;transition:border-color .2s,color .2s;
 }
 .avis-filter-btn:hover{border-color:var(--lavande);color:var(--lavande);}
-.avis-filter-btn.active{background:var(--lavande);border-color:var(--lavande);color:white;}
 
 /* Lire la suite / Réduire */
 .ac-text.clamp{
@@ -200,68 +162,11 @@
 .av3{background:#e6f5ec;color:#1a7a45;}
 .av4{background:#fce8e8;color:#8B3030;}
 .av5{background:#e4eff5;color:#2A5F7A;}
-.ac-info{}
-.ac-name{font-weight:700;font-size:.92rem;color:var(--text);}
-.ac-date{font-size:.75rem;color:var(--text-muted);margin-top:1px;}
+.ac-name{font-family:'Lato',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);margin:0;}
+.ac-date{font-size:.78rem;color:var(--text-muted);margin:1px 0 0;}
 
-.ac-stars{color:#F5C84A;font-size:1.05rem;letter-spacing:1px;}
-.ac-text{font-size:.88rem;color:var(--text-muted);line-height:1.75;font-style:italic;font-weight:300;}
-.ac-source{
-  display:flex;align-items:center;gap:6px;
-  font-size:.72rem;color:var(--text-muted);
-  margin-top:auto;padding-top:12px;
-  border-top:1px solid var(--border);
-}
-.ac-source .g-dot{
-  width:14px;height:14px;border-radius:50%;
-  background:linear-gradient(135deg,#4285F4,#34A853);
-  flex-shrink:0;
-}
-
-/* Featured card */
-.avis-card-new.featured{
-  border-color:var(--soleil);
-  background:linear-gradient(145deg,#FFFDF5,#FFF8E6);
-}
-.avis-card-new.featured::after{
-  content:'⭐ Coup de cœur';
-  position:absolute;top:14px;right:14px;
-  background:var(--soleil);color:white;
-  font-size:.65rem;font-weight:700;letter-spacing:.08em;
-  padding:3px 10px;border-radius:10px;text-transform:uppercase;
-}
-
-/* Loading */
-.avis-loading{
-  text-align:center;padding:60px 20px;
-  color:var(--text-muted);
-}
-.avis-loading .spin{
-  display:inline-block;font-size:2.5rem;
-  animation:spin 1.5s linear infinite;
-  margin-bottom:12px;
-}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-/* Empty */
-.avis-empty{text-align:center;padding:48px 20px;color:var(--text-muted);}
-
-/* ═══════════════════════════════════════
-   BANDEAU CONFIANCE
-═══════════════════════════════════════ */
-.trust-strip{
-  background:linear-gradient(135deg,var(--lavande-light),#f0ecfb);
-  border:1.5px solid rgba(107,91,149,.2);
-  border-radius:20px;padding:28px 36px;
-  display:flex;align-items:center;gap:24px;
-  flex-wrap:wrap;margin-bottom:48px;
-  justify-content:center;text-align:center;
-}
-.trust-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 16px;}
-.trust-item + .trust-item{border-left:1px solid rgba(107,91,149,.2);}
-@media(max-width:600px){.trust-item+.trust-item{border-left:none;border-top:1px solid rgba(107,91,149,.2);padding:12px 0;}}
-.trust-val{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--lavande-dark);}
-.trust-lbl{font-size:.72rem;color:var(--text-muted);font-weight:500;}
+.ac-stars{color:#E0A800;font-size:1rem;letter-spacing:1px;margin:0;}
+.ac-text{font-size:.94rem;color:var(--text);line-height:1.7;margin:0;}
 
 /* ═══════════════════════════════════════
    CTA FINAL
@@ -276,7 +181,7 @@
   content:'🐾';font-size:12rem;opacity:.04;
   position:absolute;right:-20px;bottom:-30px;line-height:1;pointer-events:none;
 }
-.avis-cta h3{font-family:'Playfair Display',serif;font-size:1.9rem;color:white;margin-bottom:10px;}
+.avis-cta h2{font-family:'Playfair Display',serif;font-size:1.9rem;color:white;margin-bottom:10px;}
 .avis-cta p{color:rgba(255,255,255,.65);font-weight:300;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;}
 .avis-cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
 /* Encadre d'aide a la redaction, sous les boutons du CTA */
@@ -319,98 +224,10 @@
 .footer-pro-bottom{max-width:1100px;margin:0 auto;padding:22px 0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
 .footer-pro-bottom p{font-size:.73rem;color:rgba(255,255,255,.25);}
 .footer-pro-bottom a{color:rgba(255,255,255,.3);text-decoration:underline;}
-</style>
-</head>
-<body>
-<nav>
-  <a class="nav-logo" href="index.html"><span class="paw">🐾</span><span>Milou Dogs Provence</span></a>
-  <button class="hamburger" onclick="toggleMenu(this)" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
-  <ul class="nav-links" id="navlinks">
-    <li><a href="index.html" data-icon="🏠">Accueil</a></li>
-    <li><a href="services.html" data-icon="🐾">Services &amp; Tarifs</a></li>
-    <li><a href="forfait-evasion.html" data-icon="🏔️">Forfait Évasion</a></li>
-    <li><a href="a-propos.html" data-icon="❤️">À propos</a></li>
-    <li><a href="avis.html" data-icon="⭐">Avis</a></li>
-    <li><a href="galerie.html" data-icon="📸">Galerie</a></li>
-    <li><a href="blog.html" data-icon="📝">Conseils</a></li>
-    <li><a href="faq.html" data-icon="❓">FAQ</a></li>
-    <li><a href="garde-animaux-domicile-miramas.html" data-icon="🐱">Chats &amp; NAC</a></li>
-    <li><a href="reservation.html" data-icon="📅">Réservation</a></li>
-    <li id="nav-auth-item"></li>
-    <li class="nav-mobile-cta" style="padding:14px 20px;border:none;"><a href="reservation.html" class="btn-primary" style="display:block;text-align:center;">📅 Réserver maintenant</a></li>
-  </ul>
-  <span id="nav-desktop-auth"></span>
-  <a class="nav-cta" href="reservation.html">Réserver</a>
-</nav>
-<main id="contenu">
 
-<!-- ══ HERO ══ -->
-<header class="avis-hero">
-  <div class="hero-label">⭐ Avis clients vérifiés</div>
-  <h1>Ils nous font confiance</h1>
-  <p>Note parfaite 5.0 sur Google · Découvrez ce que disent nos familles</p>
-  <div class="hero-note-card">
-    <div class="hero-note-big">5.0</div>
-    <div class="hero-stars-row">★★★★★</div>
-    <div class="hero-note-sub"><span class="avis-count-live" id="total-count">89</span> avis Google · Milou Dogs Provence</div>
-  </div>
-</header>
-
-<!-- vague -->
-<div class="avis-hero-wave">
-  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="60">
-    <path d="M0,60 C360,0 1080,60 1440,20 L1440,60 Z" fill="#f8f6ff"/>
-  </svg>
-</div>
-
-<!-- ══ STATS STRIP ══ -->
-<div class="avis-stats">
-  <div class="avis-stats-inner">
-    <div class="a-stat">
-      <div class="a-stat-icon">⭐</div>
-      <div class="a-stat-num" id="count-note">5.0</div>
-      <div class="a-stat-label">Note Google</div>
-    </div>
-    <div class="a-stat">
-      <div class="a-stat-icon">💬</div>
-      <div class="a-stat-num"><span id="count-avis">0</span></div>
-      <div class="a-stat-label">Avis publiés</div>
-    </div>
-    <div class="a-stat">
-      <div class="a-stat-icon">✅</div>
-      <div class="a-stat-num"><span id="count-satisf">0</span>%</div>
-      <div class="a-stat-label">Clients satisfaits</div>
-    </div>
-    <div class="a-stat">
-      <div class="a-stat-icon">🏆</div>
-      <div class="a-stat-num">#1</div>
-      <div class="a-stat-label">Pension de la région</div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ MUR D'AVIS 3D (inspiré « 3D Testimonails » — ReUI / 21st.dev) ══ -->
-<section class="avis-wall" id="avis-wall" style="display:none;">
-  <div class="aw-head">
-    <div class="aw-label">🐾 Le mur des familles</div>
-    <h2>Des dizaines d'avis, une seule note&nbsp;: 5,0</h2>
-  </div>
-  <div class="aw-stage" id="aw-stage">
-    <div class="aw-plane">
-      <div class="aw-col" data-dir="down"></div>
-      <div class="aw-col" data-dir="up"></div>
-      <div class="aw-col" data-dir="down"></div>
-    </div>
-    <div class="aw-fade aw-fade-t"></div>
-    <div class="aw-fade aw-fade-b"></div>
-  </div>
-</section>
-<style>
+/* Mur d'avis animé */
 .avis-wall{background:#241F3A;padding:46px 0 52px;position:relative;overflow:hidden;}
 .avis-wall::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(123,111,160,.35),transparent 62%);pointer-events:none;}
-.aw-head{text-align:center;max-width:760px;margin:0 auto 26px;padding:0 20px;position:relative;z-index:2;}
-.aw-label{display:inline-block;background:rgba(255,255,255,.10);color:#F5C84A;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:30px;margin-bottom:14px;border:1px solid rgba(245,200,74,.25);}
-.aw-head h2{font-size:clamp(1.5rem,3.2vw,2.1rem);color:#fff;margin:0;}
 .aw-stage{position:relative;height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden;gap:6px;perspective:300px;}
 .aw-plane{display:flex;flex-direction:row;align-items:center;gap:18px;transform:translateX(-60px) translateZ(-100px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg);}
 /* Pas de « gap » ici : la boucle translateY(-50%) doit tomber au pixel près.
@@ -442,94 +259,391 @@
   .aw-plane{transform:rotateX(8deg) rotateZ(6deg);gap:12px;}
   .aw-col{width:180px;}
 }
-@media(prefers-reduced-motion:reduce){
-  .aw-col{animation:none!important;}
-  .aw-plane{transform:none;}
-  .aw-stage{height:auto;padding:10px 0;}
-}
+@media(prefers-reduced-motion:reduce){.avis-wall{display:none;}}
 </style>
-
-<!-- ══ CORPS DE PAGE ══ -->
-<div class="avis-page-body">
-  <div class="avis-page-inner">
-
-    <!-- Bandeau confiance -->
-    <div class="trust-strip fade-in">
-      <div class="trust-item"><div class="trust-val">2 000 m²</div><div class="trust-lbl">Terrain clôturé</div></div>
-      <div class="trust-item"><div class="trust-val">0 cage</div><div class="trust-lbl">Liberté totale</div></div>
-      <div class="trust-item"><div class="trust-val">8 max</div><div class="trust-lbl">Petits groupes</div></div>
-      <div class="trust-item"><div class="trust-val">📸 Quotidien</div><div class="trust-lbl">Photos chaque jour</div></div>
-      <div class="trust-item"><div class="trust-val">5 ans</div><div class="trust-lbl">D'expérience</div></div>
-    </div>
-
-    <!-- ─── Barre de filtres ─── -->
-    <div class="avis-filters" id="avis-filters">
-      <button class="avis-filter-btn active" data-sort="featured" onclick="setAvisSort('featured',this)">⭐ Coup de cœur</button>
-      <button class="avis-filter-btn" data-sort="recent" onclick="setAvisSort('recent',this)">🕐 Plus récents</button>
-      <button class="avis-filter-btn" data-sort="best" onclick="setAvisSort('best',this)">🔥 Mieux notés</button>
-    </div>
-
-    <!-- ─── Avis récents espace client ─── -->
-    <div id="fb-avis-section" style="display:none;margin-bottom:48px;">
-      <div class="avis-section-header">
-        <div class="avis-section-title">
-          <span style="font-size:1.5rem;">🐾</span>
-          <h2>Avis de nos clients</h2>
-        </div>
-        <span class="avis-section-badge">Témoignages récents</span>
-      </div>
-      <div class="avis-masonry" id="fb-avis-grid"></div>
-    </div>
-
-    <!-- ─── Avis Google ─── -->
-    <div>
-      <div class="avis-section-header">
-        <div class="avis-section-title">
-          <span style="font-size:1.5rem;">⭐</span>
-          <h2>Avis Google vérifiés</h2>
-        </div>
-        <span class="avis-section-badge google">Google · <span class="avis-count-live">89</span> avis</span>
-      </div>
-
-      <!-- Loading -->
-      <div id="google-avis-loading" class="avis-loading">
-        <div class="spin">🐾</div>
-        <p>Chargement des avis…</p>
-      </div>
-
-      <!-- Grille -->
-      <div class="avis-masonry" id="google-avis-grid" style="display:none;"></div>
-
-      <!-- Vide -->
-      <div id="google-avis-empty" class="avis-empty" style="display:none;">
-        <p style="font-size:2rem;">💬</p>
-        <p>Les avis arrivent bientôt !</p>
-      </div>
-    </div>
-
-    <!-- ─── CTA ─── -->
-    <div class="avis-cta fade-in">
-      <h3>Votre chien mérite le meilleur 🐾</h3>
-      <p>Rejoignez nos familles satisfaites et offrez à votre compagnon un séjour inoubliable dans un cadre familial unique.</p>
-      <div class="avis-cta-btns">
-        <a class="btn-white" href="reservation.html">📅 Réserver maintenant</a>
-        <a class="btn-google-new" href="https://g.page/r/CdAXjNRBp4_VEBM/review" target="_blank" rel="noopener">⭐ Laisser un avis Google</a>
-      </div>
-      <!-- Un avis qui NOMME le service et la commune rattache la fiche Google a
-           ces requetes. C'est ce qui fait ressortir « visite a domicile » et les
-           communes voisines dans la carte, la ou le referencement classique est
-           trop concurrentiel. On suggere, on n'ecrit pas a leur place. -->
-      <div class="avis-aide">
-        <p class="avis-aide-t">Un coup de main pour votre avis&nbsp;?</p>
-        <p class="avis-aide-p">Deux détails aident énormément les familles qui nous cherchent&nbsp;: <strong>le service dont vous avez bénéficié</strong> et <strong>votre commune</strong>.</p>
-        <p class="avis-aide-ex">Par exemple&nbsp;: «&nbsp;Visite à domicile pour notre chat à Istres pendant nos vacances&nbsp;» · «&nbsp;Pension pour notre chien à Miramas&nbsp;» · «&nbsp;Garderie à la journée&nbsp;» · «&nbsp;Forfait Évasion&nbsp;»</p>
-        <p class="avis-aide-p" style="margin-top:10px;">Écrivez-le avec vos mots, et seulement si c'est vrai&nbsp;— c'est votre expérience qui compte.</p>
-      </div>
-    </div>
-
+<noscript><style>.ac-text.clamp{display:block;overflow:visible;}.avis-wall{display:none;}</style></noscript>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><span class="paw">🐾</span><span>Milou Dogs Provence</span></a>
+  <button class="hamburger" onclick="toggleMenu(this)" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="index.html" data-icon="🏠">Accueil</a></li>
+    <li><a href="services.html" data-icon="🐾">Services &amp; Tarifs</a></li>
+    <li><a href="forfait-evasion.html" data-icon="🏔️">Forfait Évasion</a></li>
+    <li><a href="a-propos.html" data-icon="❤️">À propos</a></li>
+    <li><a href="avis.html" data-icon="⭐">Avis</a></li>
+    <li><a href="galerie.html" data-icon="📸">Galerie</a></li>
+    <li><a href="blog.html" data-icon="📝">Conseils</a></li>
+    <li><a href="faq.html" data-icon="❓">FAQ</a></li>
+    <li><a href="garde-animaux-domicile-miramas.html" data-icon="🐱">Chats &amp; NAC</a></li>
+    <li><a href="reservation.html" data-icon="📅">Réservation</a></li>
+    <li id="nav-auth-item"></li>
+    <li class="nav-mobile-cta" style="padding:14px 20px;border:none;"><a href="reservation.html" class="btn-primary" style="display:block;text-align:center;">📅 Réserver maintenant</a></li>
+  </ul>
+  <span id="nav-desktop-auth"></span>
+  <a class="nav-cta" href="reservation.html">Réserver</a>
+</nav>
+<main id="contenu">
+<header class="avis-hero">
+  <p class="avis-fil"><a href="/">Accueil</a> › Avis</p>
+  <h1>Ils sont venus, ils racontent</h1>
+  <p>Voici les mots de nos clients, fautes de frappe comprises. Cherchez un chien qui ressemble au vôtre.</p>
+  <div class="hero-note-card">
+    <div class="hero-note-big">5/5</div>
+    <div class="hero-stars-row" aria-hidden="true">★★★★★</div>
+    <div class="hero-note-sub"><span class="avis-count-live" id="total-count">89</span> avis sur Google</div>
   </div>
+</header>
+<div class="avis-hero-wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="60"><path d="M0,60 C360,0 1080,60 1440,20 L1440,60 Z" fill="#f8f6ff"/></svg>
 </div>
 
+<section class="avis-wall" id="avis-wall" aria-hidden="true">
+  <div class="aw-stage" id="aw-stage">
+    <div class="aw-plane">
+      <div class="aw-col" data-dir="down"></div>
+      <div class="aw-col" data-dir="up"></div>
+      <div class="aw-col" data-dir="down"></div>
+    </div>
+    <div class="aw-fade aw-fade-t"></div>
+    <div class="aw-fade aw-fade-b"></div>
+  </div>
+</section>
+
+<div class="avis-page-body"><div class="avis-page-inner">
+  <section class="avis-resume">
+    <h2>De quoi parlent-ils ?</h2>
+    <p>Nous avons recopié vingt-neuf avis sur cette page. Six racontent un premier essai. Sept parlent des photos et des nouvelles reçues pendant la garde. Quatre décrivent un chien retrouvé en pleine forme. Et huit mentionnent un détail que nous n'avions jamais mis en avant : le petit cadeau offert au nouvel arrivant.</p>
+    <div class="avis-filters" role="navigation" aria-label="Thèmes des avis"><a class="avis-filter-btn" href="#premiere">Première fois</a><a class="avis-filter-btn" href="#craintif">Chien craintif</a><a class="avis-filter-btn" href="#photos">Photos et nouvelles</a><a class="avis-filter-btn" href="#lieu">Le lieu, les balades</a><a class="avis-filter-btn" href="#court">En deux lignes</a></div>
+  </section>
+
+  <section class="avis-theme" id="derniers" style="display:none;">
+    <h2>Les derniers arrivés</h2>
+    <div class="avis-masonry" id="google-avis-grid"></div>
+  </section>
+
+  <section class="avis-theme" id="fb-avis-section" style="display:none;">
+    <h2>Déposés dans l'espace client</h2>
+    <div class="avis-masonry" id="fb-avis-grid"></div>
+  </section>
+
+  <section class="avis-theme" id="premiere">
+    <h2>La toute première séparation</h2>
+    <p class="avis-intro">« Va-t-il supporter d'être laissé ? » C'est la question qu'on nous pose le plus au téléphone. Voici ce qu'en disent ceux qui sont passés par là.</p>
+    <div class="avis-masonry">
+      <article class="avis-card-new" data-cle="-OwEml5vg2ofn6PGPOpO">
+        <div class="ac-header">
+          <div class="ac-avatar av1" aria-hidden="true">AA</div>
+          <div><h3 class="ac-name">Ana Abz</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Un grand merci à Milou Dogs pour s’être très bien occupé de notre chienne Sam! C’était sa première expérience en petsitting et elle s’est très bien amusée ! Ça fait plaisir d’avoir trouvé des personnes investies et rassurantes! À bientôt 🐾<br>PS: Sammy vous remercie pour le cadeau de bienvenue !</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEmyE1UDNhnYo0zcGG">
+        <div class="ac-header">
+          <div class="ac-avatar av2" aria-hidden="true">MC</div>
+          <div><h3 class="ac-name">Martine Chauvet</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Nous avons procédé à la période d’essai<br>Tout s’est très bien passé, l accueil est familial les responsables sont très prévenant et aux petits soins .Les chiennes ont bien profité de leur moment avec leur copains et copines🐶 et en plus elles sont reparties avec leur boîtes de friandises!!<br>C est très rassurant pour leur futur séjour 🤩🤩🐶</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEndP09CvE7kV4dYWG">
+        <div class="ac-header">
+          <div class="ac-avatar av3" aria-hidden="true">CS</div>
+          <div><h3 class="ac-name">Carole Sanchez-Gal</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Prise de contact facile et échanges réactifs (tel et sms). Aujourd’hui c’était l’essai pour notre Laya qui s’est sentie tout de suite à l’aise et qui est rentrée fatiguée d’avoir passé un après-midi de jeux, d’interactions…. L’accueil est vraiment chaleureux et en plus il y a un cadeau de bienvenue ! Spoiler 1ère friandise complètement validée et engloutie 😉<br>Le second plus : photos et messages durant l’essai.<br>Essai concluant et qui crée un climat de confiance.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEob9NMaTWEF6P6P3G">
+        <div class="ac-header">
+          <div class="ac-avatar av4" aria-hidden="true">AG</div>
+          <div><h3 class="ac-name">Annabelle Greeno</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Adaptation ce jour pour notre Louloutte. Très bon accueil. Très flex sur les plages horaires. Très bonne approche. Très bonne communication. Un petit paradis pour les poilus, traités comme des rois! Lilou et son compagnon sont de réels amoureux des bêtes. Ce qui fait la différence. Je recommande. Petit cadeau de bienvenue super mignon. Merci ✨</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEo628LjNqnDXtSqvs">
+        <div class="ac-header">
+          <div class="ac-avatar av5" aria-hidden="true">RN</div>
+          <div><h3 class="ac-name">Ra Nii</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Chez Milou Dogs, l'équipe est accueillante, bienveillante et à l'écoute. Très satisfaite de cette première expérience et heureuse que mon Berger Australien ait pu découvrir de nouvelles choses à son rythme. Merci d'avoir pris soin de lui. Nous reviendrons avec grand plaisir. Je recommande sans hésitation ! 🐾😊 Merci pour le cadeau 🤩</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEov1dHT88vPECOcqN">
+        <div class="ac-header">
+          <div class="ac-avatar av1" aria-hidden="true">OL</div>
+          <div><h3 class="ac-name">Orel Lgl</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Première essai pour mon beagle, très satisfaite, très gentil et bienveillant avec les animaux, je recommande à 100 %.<br>Heureuse d’avoir trouvé cet endroit pour mon chien et en plus petit cadeau.<br>merci</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEuUoAPbBXBMgSjRd4">
+        <div class="ac-header">
+          <div class="ac-avatar av2" aria-hidden="true">D</div>
+          <div><h3 class="ac-name">David</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Une garde exceptionnelle ! Notre chien s’est senti chez lui dès les premières heures. On voit tout de suite la passion et le professionnalisme.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEqKZrfpqxBVM30IBd">
+        <div class="ac-header">
+          <div class="ac-avatar av3" aria-hidden="true">LV</div>
+          <div><h3 class="ac-name">Lisa Valencia</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Très professionnel et passionné par les animaux. Mon chien était heureux et en confiance dès la première rencontre. Merci Miloudogs !</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+    </div>
+  </section>
+  <section class="avis-theme" id="craintif">
+    <h2>Un chien craintif, ou qui a déjà souffert</h2>
+    <p class="avis-intro">Un cocker qui se méfie de tout, un braque passé par un refuge. Prenez le temps de lire ces deux-là jusqu'au bout.</p>
+    <div class="avis-masonry">
+      <article class="avis-card-new" data-cle="-OwEnqvtioaBMT3Powix">
+        <div class="ac-header">
+          <div class="ac-avatar av4" aria-hidden="true">LR</div>
+          <div><h3 class="ac-name">Laetitia Reynaud</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Je recommande cette pension sans la moindre hésitation.<br><br>Confier son chien n'est jamais une démarche anodine, et dans mon cas encore moins. Snoopy est un jeune Braque de 15 mois qui a connu un début de vie compliqué : plusieurs mois dans sa famille d'origine puis un passage en refuge avant de rejoindre notre foyer. J'avais donc besoin de trouver une pension dans laquelle je pourrais avoir une confiance totale.<br><br>Dès le premier contact, j'ai été rassurée par la gentillesse, la disponibilité et le sérieux du couple qui accueille les chiens. Ils prennent réellement le temps de connaître chaque animal, son caractère, ses habitudes et ses besoins. La fiche à compléter est extrêmement détaillée, ce qui montre à quel point ils cherchent à personnaliser la prise en charge et à respecter au mieux le quotidien de chaque chien.<br><br>Les lieux sont très propres, parfaitement entretenus et facilement accessibles. Tout est pensé pour le bien-être des pensionnaires. J'ai également beaucoup apprécié la patience dont ils ont fait preuve face à mes nombreuses recommandations et questions de maîtresse un peu stressée !<br><br>Pendant le séjour, j'ai reçu régulièrement des nouvelles, des photos et des vidéos. C'est extrêmement rassurant de voir son chien détendu, épanoui et parfaitement intégré. On sent qu'il ne s'agit pas simplement de garder des chiens, mais de leur offrir une véritable parenthèse dans un environnement familial et bienveillant.<br><br>J'ai aussi apprécié leur sérieux dans les présentations et les phases d'adaptation, qui permettent de s'assurer que tout se passe dans les meilleures conditions pour chaque chien.<br><br>Enfin, la fidélité de leurs clients est récompensée par de petites attentions toujours appréciées, et ils font preuve d'une grande souplesse lorsque cela est possible, ce qui est un vrai plus.<br><br>Et pour terminer sur une note d'humour : je pense que le meilleur avis reste celui de Snoopy lui-même. Le jour du départ, Monsieur n'avait manifestement aucune envie de rentrer à la maison ! Impossible de le motiver à monter dans la voiture, et une fois parti, nous avons presque eu l'impression qu'il regrettait davantage sa pension que ses humains...<br><br>Un immense merci pour votre accueil, votre bienveillance, votre disponibilité et tout l'amour que vous apportez aux chiens qui vous sont confiés. Vous avez largement dépassé mes attentes et je vous confierai Snoopy à nouveau les yeux fermés.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEonf-cnLMYrzxL_6N">
+        <div class="ac-header">
+          <div class="ac-avatar av5" aria-hidden="true">CD</div>
+          <div><h3 class="ac-name">Chrystelle Debray</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Une perle rare pour nos boules de poils ! ⭐⭐⭐⭐⭐<br>C’est bien plus qu’une simple pension, c'est un véritable second foyer ! Ici, nos amours sont accueillis exactement comme à la maison.<br>Mon bébé cocker, qui est pourtant de nature très craintive, s'est senti en totale confiance : en moins d'une demi-heure, Luigi était détendu, serein et déjà prêt à jouer. C'est dire le miracle !<br>Dans cet endroit, les maîtres-mots sont clairs : bienveillance, disponibilité et gentillesse. L’amour qu'ils portent aux animaux crève les yeux. Ce jeune couple est juste merveilleux, attentionné et d'une douceur incroyable.<br>Je suis tellement rassurée et heureuse d’avoir croisé leur chemin. Pour la première fois, je peux enfin laisser mon bébé en toute sérénité et l'esprit léger.<br>Alors, n’hésitez pas une seule seconde ! Si vous recherchez le lieu parfait et de confiance pour votre compagnon à quatre pattes... ne cherchez plus, vous l'avez trouvé. Merci à eux ! ❤️</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+    </div>
+  </section>
+  <section class="avis-theme" id="photos">
+    <h2>Les photos et les nouvelles</h2>
+    <p class="avis-intro">Un téléphone qui vibre à la plage, et c'est votre chien couché dans l'herbe.</p>
+    <div class="avis-masonry">
+      <article class="avis-card-new" data-cle="-OwEoLOWVbX7InBr5r82">
+        <div class="ac-header">
+          <div class="ac-avatar av1" aria-hidden="true">MS</div>
+          <div><h3 class="ac-name">Mailis Sirerols_murcia</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Sky et revenu trop heureux j’ai reçu des vidéo et photos tout au long du séjour je recommande fortement ce jeune couple et le petit plus le cadeaux de bienvenue qui fais trop plaisir</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEpNkE34_TwuvS3ZNC">
+        <div class="ac-header">
+          <div class="ac-avatar av2" aria-hidden="true">ME</div>
+          <div><h3 class="ac-name">Montangon Elianeope</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">J’ai confier ma chienne 3 jours<br>J’ai eu des photos et nouvelle tous les jours ils sont au top ! Je recommande</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEohDtyXJYdWiZKv5W">
+        <div class="ac-header">
+          <div class="ac-avatar av3" aria-hidden="true">FI</div>
+          <div><h3 class="ac-name">Ferit Isik</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Super expérience chez Milou dogs ! On sent tout de suite l’amour des animaux et le sérieux. Mon chien a été traité comme un membre de la famille, avec beaucoup d’attention, de promenades et de jeux. J’ai reçu des nouvelles et des photos pendant son séjour, ce qui est très rassurant. Je l’ai récupéré heureux et en pleine forme. Je recommande les yeux fermés</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEqAGL5qY_wXoacWvo">
+        <div class="ac-header">
+          <div class="ac-avatar av4" aria-hidden="true">MM</div>
+          <div><h3 class="ac-name">Marion MASQUELIER</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Merci pour l'accueil d'Avane! Des personnes passionnées et de confiance, un magnifique espace pour les chiens, des photos tout au long du séjour et un petit cadeau de départ! Que demander de plus?</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEzuib1h338bFiWLfJ">
+        <div class="ac-header">
+          <div class="ac-avatar av5" aria-hidden="true">KL</div>
+          <div><h3 class="ac-name">Kenza Lhotelier</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Service au top ! Balades, nouvelles régulières et beaucoup de bienveillance. On sent vraiment l’amour des animaux 🐾</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+    </div>
+  </section>
+  <section class="avis-theme" id="lieu">
+    <h2>L'endroit et les balades</h2>
+    <p class="avis-intro">La maison, le terrain, la campagne autour.</p>
+    <div class="avis-masonry">
+      <article class="avis-card-new" data-cle="-OwEn6Y1Ym06Wj6WV0a1">
+        <div class="ac-header">
+          <div class="ac-avatar av1" aria-hidden="true">EL</div>
+          <div><h3 class="ac-name">Eric Lachaud</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Notre chien « Chet » passe de merveilleux moments avec vous, merci de vous en occuper aussi bien.<br>Dans un cadre magnifique.. super équipe !</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEuclA3RJ1ZIgRcqSl">
+        <div class="ac-header">
+          <div class="ac-avatar av2" aria-hidden="true">R</div>
+          <div><h3 class="ac-name">Rebecca</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Miloudogs est un vrai petit paradis pour les chiens. Entre les balades quotidiennes et la tranquillité de la campagne, ils sont vraiment bien.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEo0aOaF8bKAYm-6d7">
+        <div class="ac-header">
+          <div class="ac-avatar av3" aria-hidden="true">VL</div>
+          <div><h3 class="ac-name">Vivian Leclere</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Rien a dire ❤️ équipe au top mon Loki c'est vraiment senti comme chez lui .je recommande a 1000%</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEpSZk4AVwN6cxMpLw">
+        <div class="ac-header">
+          <div class="ac-avatar av4" aria-hidden="true">キ</div>
+          <div><h3 class="ac-name">キルア</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Des personnes passionnées, attentionnées et à l’écoute des habitudes de chaque chien. Ça change totalement des pensions classiques.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEoTX0fWvNASSfXvGc">
+        <div class="ac-header">
+          <div class="ac-avatar av5" aria-hidden="true">AD</div>
+          <div><h3 class="ac-name">Amélie Dussordet Fargeau-Pécoul</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Les yeux fermés !!! Pour vos toutous c’est le paradis!</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEzzML1YUcIncKyUDH">
+        <div class="ac-header">
+          <div class="ac-avatar av1" aria-hidden="true">LF</div>
+          <div><h3 class="ac-name">Luna FOURQUIE</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Miloudogs est vraiment au top pour la garde et les promenades. Professionnel, ponctuel et très gentil avec les animaux 🐕</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+    </div>
+  </section>
+  <section class="avis-theme" id="court">
+    <h2>En deux lignes</h2>
+    <p class="avis-intro">Tout le monde n'aime pas écrire. Ceux-là sont allés droit au but.</p>
+    <div class="avis-masonry">
+      <article class="avis-card-new" data-cle="-OwEnHhmZxMbMLlawBQr">
+        <div class="ac-header">
+          <div class="ac-avatar av2" aria-hidden="true">EM</div>
+          <div><h3 class="ac-name">El Mehdi Bouaga</h3><p class="ac-date">juin 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Nous sommes ravis de notre expérience chez Milou Dogs Provence ! L’accueil a été chaleureux et très professionnel. Notre chien a été très bien pris en charge et il était visiblement heureux pendant son séjour. Nous l’avons retrouvé en pleine forme et serein, ce qui est très rassurant. Un grand merci pour votre gentillesse et votre attention envers les animaux. Nous reviendrons sans hésiter et recommandons cette pension les yeux fermés ! 🐶😊</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwF-27_XPMm4DArJHpc">
+        <div class="ac-header">
+          <div class="ac-avatar av3" aria-hidden="true">KL</div>
+          <div><h3 class="ac-name">klara libersart</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Une personne de confiance qui prend soin des animaux comme des siens. Mon chien est revenu détendu et heureux 😊</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEq6SMbho9QYhJWQg2">
+        <div class="ac-header">
+          <div class="ac-avatar av4" aria-hidden="true">MC</div>
+          <div><h3 class="ac-name">Margot CARTILLONE</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Garde parfaite, beaucoup d’attention et de bienveillance. Mon chien était heureux et détendu</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEp4T-4hq-jZpghRz4">
+        <div class="ac-header">
+          <div class="ac-avatar av5" aria-hidden="true">MV</div>
+          <div><h3 class="ac-name">Mathieu Vereertbrugghen</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Bonsoir c'est deux personnes vraiment exceptionnelle qui aiment les animaux toujours positif et une super aventure et expérience.<br>Je vous les conseilles.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEpDn-k766RHecEvcZ">
+        <div class="ac-header">
+          <div class="ac-avatar av1" aria-hidden="true">D</div>
+          <div><h3 class="ac-name">DryD</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">J’ai amené mon husky, il a été entre de bonne mains. Je recommande à 100%<br>Personne sympathique et de confiance.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEpIAzVdQO99ZXizI5">
+        <div class="ac-header">
+          <div class="ac-avatar av2" aria-hidden="true">J</div>
+          <div><h3 class="ac-name">Joana</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Ponctuel, professionnel et surtout très gentil avec les animaux. Je recommande sans hésiter.</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEqGeEwBrtIfl6QoEc">
+        <div class="ac-header">
+          <div class="ac-avatar av3" aria-hidden="true">AM</div>
+          <div><h3 class="ac-name">Audrey Muller</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Je recommande<br>Au petit soin pour nos toutous<br>Au top</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+      <article class="avis-card-new" data-cle="-OwEuZaX0VyRuWWLuKBp">
+        <div class="ac-header">
+          <div class="ac-avatar av4" aria-hidden="true">LG</div>
+          <div><h3 class="ac-name">Léa Garcia</h3><p class="ac-date">mai 2026, sur Google</p></div>
+        </div>
+        <p class="ac-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+        <p class="ac-text clamp">Géniale, Excellent service, on sent une vraie passion pour les animaux. Rien à redire !</p>
+        <button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="avis-resume">
+    <h2>D'où viennent ces avis ?</h2>
+    <p>De notre fiche Google. Des clients les y ont publiés entre mai et juin 2026, avec leur compte, et nous les avons recopiés sans rien retoucher. Google ne nous permet ni de les modifier ni de les effacer. La liste complète, dans l'ordre d'arrivée, <a href="https://www.google.com/maps?cid=15388702352928937936" target="_blank" rel="noopener">se lit sur Google</a>.</p>
+    <p>Presque tous parlent de chiens. Si nous avons gardé <a href="garde-chat-domicile.html">votre chat</a>, <a href="garde-lapin-rongeur-domicile.html">votre lapin</a> ou <a href="garde-poules-basse-cour-domicile.html">vos poules</a>, votre témoignage manque ici.</p>
+    <p>Une question à laquelle personne n'a répondu ? <a href="faq.html">La FAQ</a> et <a href="a-propos.html">la page qui nous présente</a> complètent la lecture.</p>
+  </section>
+
+  <div class="avis-cta">
+    <h2>Et le vôtre, comment s'appelle-t-il ?</h2>
+    <p>Le premier séjour commence par un essai de 24 heures à 25 €. Vous saurez vite s'il se plaît chez nous.</p>
+    <div class="avis-cta-btns">
+      <a class="btn-white" href="reservation.html">Choisir une date</a>
+      <a class="btn-google-new" href="https://g.page/r/CdAXjNRBp4_VEBM/review" target="_blank" rel="noopener">Écrire un avis sur Google</a>
+    </div>
+    <!-- Un avis qui nomme le service et la commune aide la fiche Google à ressortir sur ces
+         recherches. On suggère, on n'écrit pas à la place des gens. -->
+    <div class="avis-aide">
+      <p class="avis-aide-t">Vous êtes déjà client ?</p>
+      <p class="avis-aide-p">Deux détails aident les familles qui nous cherchent : <strong>le service</strong> que vous avez utilisé et <strong>votre commune</strong>.</p>
+      <p class="avis-aide-ex">« Visite à domicile pour notre chat à Istres pendant nos vacances » · « Garderie à la journée, nous habitons Salon »</p>
+      <p class="avis-aide-p" style="margin-top:10px;">Avec vos mots, et seulement si c'est vrai.</p>
+    </div>
+  </div>
+</div></div>
 </main>
 <footer id="footer-pro">
   <div class="footer-pro-grid">
@@ -570,7 +684,7 @@
     </div>
   </div>
   <div class="pied-services" style="max-width:1100px;margin:0 auto 18px;padding:18px 0 0;text-align:center;">
-    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 10px;font-weight:700;">Nos services à Miramas &amp; alentours</p>
+    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);margin:0 0 10px;font-weight:700;">Nos services à Miramas &amp; alentours</p>
     <div style="display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-size:.82rem;line-height:1.6;">
       <a href="index.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Pension pour chien</a>
       <a href="garderie-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Garderie pour chien</a>
@@ -581,6 +695,15 @@
       <a href="garde-nac-furet-oiseau-tortue.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Garde de NAC</a>
       <a href="toilettage-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Toilettage</a>
     </div>
+    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:700;margin:18px 0 10px;">Distances, prix et vacances</p>
+    <div style="display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-size:.82rem;line-height:1.6;">
+      <a href="zone-desservie.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Communes desservies</a>
+      <a href="prix-pension-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Prix d'une pension</a>
+      <a href="pension-chien-aeroport-marseille.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Près de l'aéroport</a>
+      <a href="garde-chien-croisiere-marseille.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Départ en croisière</a>
+      <a href="vacances-provence-avec-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Vacances en Provence</a>
+      <a href="pension-chien-sud-de-la-france.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Vous venez de loin</a>
+    </div>
   </div>
   <div class="footer-pro-bottom">
     <p>© 2026 Milou Dogs Provence · Tous droits réservés · Miramas, Bouches-du-Rhône</p>
@@ -588,303 +711,104 @@
   </div>
 </footer>
 
-<!-- Firebase SDKs -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="db-rest.js"></script>
-<script src="firebase-auth.js"></script>
-
 <script>
 function toggleMenu(btn){document.getElementById('navlinks').classList.toggle('open');btn.classList.toggle('open');}
 
-/* ─── Animation compteur ─── */
-function animCount(id, target, duration) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  let start = 0;
-  const step = () => {
-    start += target / 60;
-    if (start >= target) { el.textContent = target; return; }
-    el.textContent = Math.floor(start);
-    requestAnimationFrame(step);
-  };
-  step();
-}
+/* Les avis sont écrits dans la page par outils/avis.py. Ce script ne fait que la tenir à jour :
+   un avis ajouté dans l'administration après AVIS_RELEVE s'affiche en tête, un avis supprimé
+   disparaît. Base injoignable : la page reste complète, il ne se passe rien. */
+var AVIS_RELEVE = 1782679896871;
 
-/* ─── Helpers ─── */
-const AVATAR_COLORS = ['av1','av2','av3','av4','av5'];
-function getInitiales(nom) {
-  const p = (nom||'A').trim().split(' ');
-  return ((p[0]||'A')[0] + ((p[1]||'')[0]||'')).toUpperCase();
-}
-function renderStars(n) {
-  const nb = Math.max(1, Math.min(5, n||5));
-  return '<span style="color:#F5C84A;">' + '★'.repeat(nb) + '</span>'
-       + '<span style="color:#d0c8e0;">' + '★'.repeat(5-nb) + '</span>';
-}
-// ⚠️ Échappement HTML — ajouté le 04/08 après un banc XSS qui a prouvé
-// l'injection sur cette page (tests-regles/test_xss_dogs.js).
-// « a.texte » et « a.nom » sont écrits par les CLIENTS (nœud `avis`, chacun
-// dépose le sien) : sans échappement, un client malveillant exécutait du code
-// chez CHAQUE VISITEUR de la page des avis. Ne jamais retirer ces mdEsc().
+/* ⚠️ Échappement HTML : ne jamais retirer ces mdEsc(). Le nom et le texte d'un avis de l'espace
+   client sont écrits par les CLIENTS. Sans échappement, un compte malveillant exécutait du code
+   chez chaque visiteur (banc XSS du 04/08, tests-regles/test_xss_dogs.js). */
 function mdEsc(v) {
   return String(v == null ? '' : v)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-
-function buildCard(a, i, source) {
-  const cl = AVATAR_COLORS[i % AVATAR_COLORS.length];
-  // Toujours recalculer les initiales depuis le nom (certaines anciennes valeurs
-  // enregistrées valaient « Xundefined » pour les noms en un seul mot).
-  const initiales = getInitiales(a.nom);
-  const isFeat = a.featured === true;
-  return `
-    <div class="avis-card-new fade-in${isFeat ? ' featured' : ''}">
-      <div class="ac-header">
-        <div class="ac-avatar ${cl}">${mdEsc(initiales)}</div>
-        <div class="ac-info">
-          <div class="ac-name">${mdEsc(a.nom)}</div>
-          <div class="ac-date">${mdEsc(a.date)}</div>
-        </div>
-      </div>
-      <div class="ac-stars">${renderStars(a.note)}</div>
-      <p class="ac-text clamp">"${mdEsc(a.texte)}"</p>
-      <button class="ac-more" onclick="toggleMore(this)">Lire la suite ▾</button>
-      <div class="ac-source">
-        <div class="g-dot"></div>
-        <span>${source === 'google' ? 'Avis Google vérifié ✓' : '🐾 Client Milou Dogs vérifié'}</span>
-      </div>
-    </div>`;
+function initialesDe(nom) {
+  var p = String(nom || 'A').trim().split(/\s+/);
+  return ((p[0] || 'A')[0] + ((p[1] || '')[0] || '')).toUpperCase();
 }
-
-/* Affiche le bouton « Lire la suite » seulement si le texte déborde (>7 lignes) */
-function setupReadMore(container){
-  container.querySelectorAll('.ac-text.clamp').forEach(function(p){
-    if(p.scrollHeight - p.clientHeight > 4){
-      var btn = p.nextElementSibling;
-      if(btn && btn.classList.contains('ac-more')) btn.style.display = 'inline-block';
-    }
+function carteAvis(a, i, source) {
+  var note = Math.max(1, Math.min(5, a.note || 5));
+  return '<article class="avis-card-new"><div class="ac-header"><div class="ac-avatar av' + (i % 5 + 1) + '" aria-hidden="true">' + mdEsc(initialesDe(a.nom)) + '</div>'
+    + '<div><h3 class="ac-name">' + mdEsc(a.nom) + '</h3><p class="ac-date">' + mdEsc(a.date) + source + '</p></div></div>'
+    + '<p class="ac-stars" role="img" aria-label="' + note + ' étoiles sur 5">' + '★★★★★'.slice(0, note) + '☆☆☆☆☆'.slice(0, 5 - note) + '</p>'
+    + '<p class="ac-text clamp">' + mdEsc(a.texte).replace(/\n/g, '<br>') + '</p>'
+    + '<button type="button" class="ac-more" onclick="toggleMore(this)">Lire la suite</button></article>';
+}
+/* « Lire la suite » n'apparaît que si le texte dépasse sept lignes */
+function boutonsSuite(zone) {
+  zone.querySelectorAll('.ac-text.clamp').forEach(function (p) {
+    var b = p.nextElementSibling;
+    if (b && b.classList.contains('ac-more')) b.style.display = p.scrollHeight - p.clientHeight > 4 ? 'inline-block' : 'none';
   });
 }
-function toggleMore(btn){
-  var p = btn.previousElementSibling;
-  if(!p) return;
-  var open = !p.classList.contains('clamp');
-  if(open){ p.classList.add('clamp'); btn.textContent = 'Lire la suite ▾'; }
-  else    { p.classList.remove('clamp'); btn.textContent = 'Réduire ▴'; }
+function toggleMore(btn) {
+  var p = btn.previousElementSibling, ferme = p.classList.toggle('clamp');
+  btn.textContent = ferme ? 'Lire la suite' : 'Réduire';
+  btn.setAttribute('aria-expanded', ferme ? 'false' : 'true');
+}
+function montrer(section, grille, liste, source) {
+  if (!liste.length) return;
+  var g = document.getElementById(grille);
+  g.innerHTML = liste.map(function (a, i) { return carteAvis(a, i, source); }).join('');
+  document.getElementById(section).style.display = '';
+  boutonsSuite(g);
 }
 
-/* ─── Tri / filtres ─── */
-var AVIS_SORT = 'featured';
-var GOOGLE_ITEMS = [];
-var CLIENT_ITEMS = [];
+/* Mur animé, sous le bandeau : un décor, refait à partir des avis de la page */
+(function () {
+  var mur = document.getElementById('avis-wall'), cols = mur.querySelectorAll('.aw-col');
+  var src = [].map.call(document.querySelectorAll('.avis-theme .avis-card-new'), function (c) {
+    return { nom: c.querySelector('.ac-name').textContent, date: c.querySelector('.ac-date').textContent, texte: c.querySelector('.ac-text').textContent.replace(/\s+/g, ' ').trim() };
+  }).filter(function (a) { return a.texte.length > 20; });
+  [].forEach.call(cols, function (col, ci) {
+    var une = src.filter(function (a, i) { return i % cols.length === ci; }).slice(0, 7).map(function (a) {
+      var x = a.texte.length > 130 ? a.texte.slice(0, 130).replace(/\s+\S*$/, '') + '…' : a.texte;
+      return '<div class="aw-card"><div class="aw-hd"><div class="aw-av">' + mdEsc(initialesDe(a.nom)) + '</div><div><div class="aw-nm">' + mdEsc(a.nom) + '</div><div class="aw-dt">' + mdEsc(a.date) + '</div></div></div><div class="aw-st">★★★★★</div><p class="aw-tx">« ' + mdEsc(x) + ' »</p></div>';
+    }).join('');
+    col.innerHTML = une + une;                       // deux copies : le défilement boucle sans saut
+    var c = col.children, ecart = c.length > 1 ? c[c.length / 2].offsetTop - c[0].offsetTop : 0;
+    if (ecart > 0) col.style.setProperty('--awShift', (-ecart) + 'px');
+  });
+})();
+boutonsSuite(document);
+window.addEventListener('load', function () { boutonsSuite(document); });
 
-/* Convertit une date relative FR (« il y a 2 semaines », « hier »…) en
-   nombre de jours écoulés. Plus le nombre est petit, plus l'avis est récent. */
-function relDaysFr(str){
-  if(!str) return null;
-  var s = str.toLowerCase();
-  if(s.indexOf("aujourd") >= 0) return 0;
-  if(s.indexOf("hier") >= 0) return 1;
-  // Date absolue JJ/MM/AAAA (ex : 28/06/2026)
-  var abs = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if(abs){ return Math.max(0,(Date.now() - new Date(+abs[3], +abs[2]-1, +abs[1]))/86400000); }
-  // Date absolue « 12 juin 2026 »
-  var MOIS = {janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
-  var ab2 = s.match(/(\d{1,2})\s+([a-zûéô]+)\s+(\d{4})/);
-  if(ab2 && MOIS[ab2[2]] != null){ return Math.max(0,(Date.now() - new Date(+ab2[3], MOIS[ab2[2]], +ab2[1]))/86400000); }
-  var m = s.match(/(\d+|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s*(minute|heure|jour|semaine|mois|ans?|ann)/);
-  if(!m) return null;
-  var words = {un:1, une:1, deux:2, trois:3, quatre:4, cinq:5, six:6, sept:7, huit:8, neuf:9, dix:10};
-  var n = parseInt(m[1], 10); if(isNaN(n)) n = words[m[1]] || 1;
-  var u = m[2];
-  if(u === 'minute') return n/1440;
-  if(u === 'heure')  return n/24;
-  if(u === 'jour')   return n;
-  if(u === 'semaine')return n*7;
-  if(u === 'mois')   return n*30;
-  return n*365; // an / ans / année
-}
-/* Ancienneté en jours (petit = récent), commune aux avis Google et clients */
-function recencyOf(a){
-  var d = relDaysFr(a.date);
-  if(d != null) return d;
-  if(a._ts) return (Date.now() - a._ts) / 86400000; // fallback : date d'ajout
-  return 1e9; // inconnue → tout en bas
-}
-function sortItems(arr){
-  var a = arr.slice();
-  if(AVIS_SORT === 'best'){
-    a.sort(function(x,y){ return (y.note||0)-(x.note||0) || recencyOf(x)-recencyOf(y); });
-  } else if(AVIS_SORT === 'recent'){
-    a.sort(function(x,y){ return recencyOf(x)-recencyOf(y); }); // ancienneté croissante = + récent d'abord
-  } else { // featured : coups de cœur d'abord, puis les plus récents
-    a.sort(function(x,y){
-      var fx = x.featured?1:0, fy = y.featured?1:0;
-      return fy-fx || recencyOf(x)-recencyOf(y);
+if (window.MDPdb) {
+  MDPdb.lire('google_avis').then(function (base) {
+    var cles = base ? Object.keys(base) : [];
+    if (!cles.length) return;
+    document.querySelectorAll('.avis-card-new[data-cle]').forEach(function (c) { if (!base[c.dataset.cle]) c.remove(); });
+    montrer('derniers', 'google-avis-grid', cles.map(function (k) { return base[k]; })
+      .filter(function (a) { return a && (a.ts || 0) > AVIS_RELEVE; })
+      .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }), ', sur Google');
+  });
+  MDPdb.suivreSnapshot('avis', 'createdAt', function (snap) {
+    var liste = [];
+    snap.forEach(function (c) {
+      var a = c.val();
+      if (a.visible === false) return;
+      liste.unshift({ nom: (a.prenom || '?') + ' ' + ((a.nom || '?')[0] || '') + '.', texte: a.texte || '', note: a.note || 5,
+        date: a.createdAt ? new Date(a.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '' });
     });
-  }
-  return a;
-}
-function renderGoogleGrid(){
-  var grid = document.getElementById('google-avis-grid');
-  if(!grid || !GOOGLE_ITEMS.length) return;
-  grid.innerHTML = sortItems(GOOGLE_ITEMS).map(function(a,i){ return buildCard(a,i,'google'); }).join('');
-  observeFade(grid); setupReadMore(grid);
-}
-function renderClientGrid(){
-  var grid = document.getElementById('fb-avis-grid');
-  if(!grid || !CLIENT_ITEMS.length) return;
-  grid.innerHTML = sortItems(CLIENT_ITEMS).map(function(a,i){ return buildCard(a,i,'client'); }).join('');
-  observeFade(grid); setupReadMore(grid);
-}
-function setAvisSort(s, btn){
-  AVIS_SORT = s;
-  document.querySelectorAll('.avis-filter-btn').forEach(function(b){ b.classList.remove('active'); });
-  if(btn) btn.classList.add('active');
-  renderGoogleGrid(); renderClientGrid();
-}
-function observeFade(grid){
-  var obs = new IntersectionObserver(function(els){ els.forEach(function(e){
-    if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
-  }); }, {threshold:.1});
-  grid.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
-}
-
-/* ─── Mur d'avis 3D (inspiré « 3D Testimonails » — ReUI / 21st.dev) ─── */
-function awEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-function awCard(a){
-  var txt = String(a.texte||'').replace(/\s+/g,' ').trim();
-  if (txt.length > 130) txt = txt.slice(0,130).replace(/\s+\S*$/,'') + '…';
-  return '<div class="aw-card">'
-    + '<div class="aw-hd"><div class="aw-av">' + awEsc(getInitiales(a.nom)) + '</div>'
-    + '<div><div class="aw-nm">' + awEsc(a.nom||'') + '</div>'
-    + '<div class="aw-dt">' + awEsc(a.date||'') + '</div></div></div>'
-    + '<div class="aw-st">' + renderStars(a.note) + '</div>'
-    + '<p class="aw-tx">« ' + awEsc(txt) + ' »</p>'
-    + '</div>';
-}
-function renderAvisWall(){
-  var sec = document.getElementById('avis-wall');
-  if (!sec) return;
-  // On part des avis Google, complétés par ceux de l'espace client
-  var src = (window.GOOGLE_ITEMS||[]).concat(window.CLIENT_ITEMS||[])
-              .filter(function(a){ return a && String(a.texte||'').trim().length > 20; });
-  if (src.length < 3) { sec.style.display = 'none'; return; }   // pas assez → on n'affiche pas
-  var cols = sec.querySelectorAll('.aw-col');
-  // Répartition en round-robin pour que chaque colonne soit variée
-  var buckets = [[],[],[]];
-  src.forEach(function(a,i){ buckets[i % cols.length].push(a); });
-  buckets.forEach(function(b,ci){
-    if (!b.length) b = src.slice(0,3);
-    b = b.slice(0,7);           // 7 avis max par colonne : boucle déjà longue, DOM léger
-    // On duplique la colonne (x2) : le défilement -50% boucle sans couture
-    var one = b.map(awCard).join('');
-    cols[ci].innerHTML = one + one;
-  });
-  sec.style.display = '';
-  // Décalage EXACT = distance entre la 1re carte de chaque copie (offsetTop, espace
-  // de mise en page, insensible au transform 3D du parent). Évite le saut de boucle.
-  requestAnimationFrame(function(){
-    cols.forEach(function(col){
-      var cards = col.querySelectorAll('.aw-card');
-      if (cards.length < 2) return;
-      var half = cards.length / 2;
-      var shift = cards[half].offsetTop - cards[0].offsetTop;
-      if (shift > 0) col.style.setProperty('--awShift', (-shift) + 'px');
-    });
+    montrer('fb-avis-section', 'fb-avis-grid', liste, '');
   });
 }
-
-/* ─── Chargement avis Google (admin) ─── */
-// Garde-fou : si le CDN Firebase est injoignable (anti-pub, proxy, operateur
-// qui filtre), cet appel levait une ReferenceError et bloquait la page sur
-// « Chargement… ». On sort proprement en masquant le bloc concerne.
-function loadGoogleAvis() {
-  if (typeof firebase === 'undefined' || !firebase.database) {
-    const l = document.getElementById('google-avis-loading'); if (l) l.style.display='none';
-    const e = document.getElementById('google-avis-empty');   if (e) e.style.display='block';
-    return;
-  }
-  MDPdb.lireSnapshot('google_avis', 'ts').then(snap => {
-    const grid    = document.getElementById('google-avis-grid');
-    const loading = document.getElementById('google-avis-loading');
-    const empty   = document.getElementById('google-avis-empty');
-    loading.style.display = 'none';
-
-    if (!snap.exists()) {
-      empty.style.display = 'block';
-      animCount('count-avis', 0, 800);
-      animCount('count-satisf', 100, 1200);
-      return;
-    }
-
-    const items = [];
-    snap.forEach(c => { const v = c.val(); v._ts = v.ts || 0; items.push(v); });
-
-    const total = items.length;
-    document.querySelectorAll('.avis-count-live').forEach(el => el.textContent = total);
-    document.getElementById('total-count').textContent = total;
-    animCount('count-avis', total, 800);
-    animCount('count-satisf', 100, 1200);
-
-    GOOGLE_ITEMS = items;
-    grid.style.display = '';
-    renderGoogleGrid();
-    renderAvisWall();
-  });
-}
-
-window.addEventListener('load', () => {
-  animCount('count-satisf', 100, 1200);
-  loadGoogleAvis();
-});
-
-/* ─── Avis espace client ─── */
-if (typeof firebase !== 'undefined' && firebase.database)
-MDPdb.suivreSnapshot('avis', 'createdAt', snap => {
-  const list = [];
-  snap.forEach(c => {
-    const a = c.val();
-    if (a.visible === false) return;
-    list.push({
-      nom: (a.prenom||'?') + ' ' + ((a.nom||'?')[0]||'') + '.',
-      texte: a.texte||'',
-      note: a.note||5,
-      date: a.createdAt ? new Date(a.createdAt).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}) : '',
-      _ts: a.createdAt || 0,
-      initiales: ((a.prenom||'?')[0] + ((a.nom||'?')[0]||'?')).toUpperCase()
-    });
-  });
-  if (!list.length) return;
-
-  CLIENT_ITEMS = list;
-  document.getElementById('fb-avis-section').style.display = 'block';
-  renderClientGrid();
-  renderAvisWall();
-});
-
-/* ─── Fade-in général ─── */
-const obsGlobal = new IntersectionObserver(els => els.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('visible'); obsGlobal.unobserve(e.target); }
-}), {threshold:.1});
-document.querySelectorAll('.fade-in').forEach(el => obsGlobal.observe(el));
 </script>
 
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="firebase-auth.js"></script>
+
 <script>
-/* ─── Effets 3D hover ─── */
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.avis-card-new').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  });
   /* Paw particles */
   const paws = ['🐾','🐾','🐾','🐕','🐶'];
   function spawn() {

@@ -33,8 +33,8 @@ async function pageAvecFlag(ctx, valeur) {
   await p.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
   await p.waitForTimeout(700);
   check('drapeau bien à false', await p.evaluate(() => window.MDP_FLAGS.carnetMalin === false));
-  check('section d\'accueil réellement invisible',
-    await p.evaluate(() => document.getElementById('carnet-section').offsetParent === null));
+  check('section absente de l\'accueil (ni visible, ni lisible par Google et les IA)',
+    await p.evaluate(() => document.getElementById('carnet-section') === null));
   check('aucun texte « Carnet Malin » visible sur l\'accueil',
     !(await p.evaluate(() => document.body.innerText)).includes('Carnet Malin'));
 

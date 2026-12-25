@@ -1,0 +1,60 @@
+titre: Garde de poules et basse-cour, Miramas et environs : 13 €
+desc: Trappe, abreuvoir, œufs, grillage : nous passons au poulailler matin et soir si besoin. 13 € la visite pour toute la basse-cour, à Miramas et dans les communes voisines.
+h1: Et vos poules, qui les rentre ce soir ?
+court: Poules et basse-cour
+rayon: Services = services.html
+genre: service
+signature: -
+service: Garde de poules et de basse-cour à domicile | Visite au poulailler, 30 minutes = 13 ; Visite au poulailler, une heure = 18
+chapo: Jeter du grain, n'importe quel voisin sait le faire. Penser à la trappe deux fois par jour pendant quinze jours, c'est une autre histoire.
+carte: Le prix du poulailler entier | Trois poules ou douze, c'est la même visite. Ajoutez le canard : le tarif ne bouge pas. | Réserver des passages | reservation.html?animal=poules
+chiffres: Un passage = 13 € ; Matin et soir = 26 € ; Une semaine, un passage par jour = 91 €
+voir: partir-en-vacances-avec-des-poules.html = Préparer le poulailler avant de partir ; garde-lapin-rongeur-domicile.html = Un clapier dans le jardin ? ; garde-animaux-domicile-miramas.html = Tous les animaux de la maison
+avis: lea
+questions: Avant de nous laisser le jardin
+---
+## Le renard n'a besoin que d'une nuit
+
+Une fouine se glisse dans [un trou de cinq centimètres sur sept](https://lahulotte.fr/wp-content/uploads/2024/04/lahulotte_conseils_nature_fouine.pdf). Le renard, lui, attend simplement que quelqu'un oublie. Un poulailler se défend donc avec une routine : ouvrir, fermer, compter. Dans cet ordre, tous les jours.
+
+Vous avez une porte automatique ? Gardez-la, elle rend service. Nous vérifions ce qu'elle ne sait pas faire : qu'aucune retardataire ne soit restée dehors, que la pile tienne et que rien ne bloque la glissière.
+
+## Un passage ou deux ?
+
+| Votre installation | Notre conseil | Prix par jour |
+| --- | --- | --- |
+| Porte automatique fiable, enclos couvert | Un passage | 13 € |
+| Trappe à la main | Deux passages : à l'ouverture et en fin de journée | 26 € |
+| Canicule annoncée | Deux passages, à cause de l'eau | 26 € |
+
+Ces prix valent pour Miramas. Dans les autres communes, il faut ajouter la route, [comptée une seule fois par jour](zone-desservie.html).
+
+En juin, les poules ne se couchent pas avant 21 h 30. Si votre trappe est manuelle, parlons-en avant de réserver : il faut trouver une heure qui convienne aux poules, pas seulement à nous.
+
+## Ce qu'on fait, une fois la barrière refermée
+
+- L'abreuvoir est vidé, frotté, rempli, puis posé à l'ombre.
+- Le grain est donné à la main, pour voir qui vient et qui boude.
+- Les œufs sont ramassés. Un œuf oublié finit picoré, et l'habitude reste.
+- Le pondoir est secoué, la litière remuée, complétée si elle est humide.
+- Le bas du grillage est inspecté sur tout le tour.
+
+## Trente-cinq degrés à l'ombre
+
+Une poule a chaud bien avant vous. Elle ouvre le bec, écarte les ailes, arrête de pondre. En juillet et en août, nous installons un second point d'eau, un bac peu profond pour les pattes, et de quoi faire de l'ombre si l'enclos est en plein soleil. Une poule qui reste couchée vous est signalée tout de suite, photo à l'appui.
+
+## Canards, oies, cailles, pintades
+
+Ils sont compris. Les canards salissent leur eau en une heure : nous changeons le bassin, il nous faut seulement un tuyau d'arrosage à portée de main. Le coq qui attaque les mollets, prévenez-nous. Nous viendrons en bottes.
+
+?? À qui vont les œufs ?
+À qui vous voulez. Au réfrigérateur, chez la voisine, ou dans notre panier si vous nous les offrez.
+
+?? Et si l'une d'elles meurt ?
+Cela arrive, surtout aux vieilles pondeuses. Nous l'isolons, nous vous appelons, et vous décidez. Les autres sont examinées le jour même.
+
+?? Vous occupez-vous aussi du chien et du chat ?
+Oui, au cours du même passage. Le chat ajoute 12 €, le chien 15 €, et la remise s'applique dès deux animaux.
+
+?? Faut-il réserver longtemps à l'avance ?
+Pour juillet, août et Noël, comptez un mois. Le reste de l'année, une semaine suffit souvent.

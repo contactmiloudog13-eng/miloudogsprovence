@@ -905,10 +905,12 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
 </section>
 
 <!-- ── Carnet prépayé (fidélité sans engagement) ──
-     Masqué par défaut : révélé uniquement si MDP_FLAGS.carnetMalin est vrai
-     (cf. site-flags.js). Masquer côté HTML plutôt qu'en JS évite que l'offre
-     n'apparaisse une fraction de seconde au chargement. -->
-<section id="carnet-section" style="padding:60px 5%;background:var(--cream);display:none;">
+     Offre coupée (MDP_FLAGS.carnetMalin = false, cf. site-flags.js). Son texte est rangé
+     dans un modèle que ni les visiteurs, ni Google, ni les IA ne lisent : elles
+     annonçaient encore « 10 nuits à 225 € ». Remettre l'interrupteur à true suffit. -->
+<style>@media(max-width:760px){.carnet-grid{grid-template-columns:1fr!important;}}</style>
+<script type="text/x-modele" id="modele-carnet">
+<section id="carnet-section" style="padding:60px 5%;background:var(--cream);">
   <div class="container" style="max-width:920px;">
     <div class="section-header" style="text-align:center;">
       <p class="section-label">🎟️ Nouveau · sans engagement</p>
@@ -940,11 +942,11 @@ nav{transition:height .3s ease,box-shadow .3s ease;}
     </div>
   </div>
 </section>
-<style>@media(max-width:760px){.carnet-grid{grid-template-columns:1fr!important;}}</style>
+</script>
 <script>
-// Le Carnet Malin n'est affiché que si l'interrupteur est armé (cf. site-flags.js).
 if (window.mdpFlag && window.mdpFlag('carnetMalin')) {
-  document.getElementById('carnet-section').style.display = '';
+  var _mc = document.getElementById('modele-carnet');
+  _mc.insertAdjacentHTML('afterend', _mc.textContent);
 }
 </script>
 
@@ -982,6 +984,15 @@ if (window.mdpFlag && window.mdpFlag('carnetMalin')) {
     tarifHaut: null,
     tarifFort: 30,
     joursForts: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01']
+  }, {
+    id: 'noel-2027',
+    label: 'Vacances de Noël',
+    libelleCourt: 'les 24, 25, 31 décembre et 1ᵉʳ janvier',
+    debut: '2027-12-18',
+    fin: '2028-01-02',
+    tarifHaut: null,
+    tarifFort: 30,
+    joursForts: ['2027-12-24', '2027-12-25', '2027-12-31', '2028-01-01']
   }];
 
   /* Période majorée contenant la date ISO (YYYY-MM-DD), sinon null.
@@ -1449,7 +1460,10 @@ function nlSubmit(e){
     <h3>Garde de chat à domicile</h3>
     <ul class="villes-liste"><li><a href="garde-chat-miramas.html">Miramas</a></li><li><a href="garde-chat-saint-chamas.html">Saint-Chamas</a></li><li><a href="garde-chat-istres.html">Istres</a></li><li><a href="garde-chat-salon-de-provence.html">Salon-de-Provence</a></li><li><a href="garde-chat-fos-sur-mer.html">Fos-sur-Mer</a></li><li><a href="garde-chat-berre-letang.html">Berre-l'Étang</a></li><li><a href="garde-chat-port-de-bouc.html">Port-de-Bouc</a></li><li><a href="garde-chat-martigues.html">Martigues</a></li></ul>
     <!-- villes:fin -->
-<p style="font-size:.95rem;"><a href="zone-desservie.html" style="color:var(--lavande);font-weight:700;">Toutes les communes, avec les distances et les prix</a></p>
+<p style="font-size:.95rem;margin:0 0 34px;"><a href="zone-desservie.html" style="color:var(--lavande);font-weight:700;">Toutes les communes, avec les distances et les prix</a></p>
+    <h3>Vous venez de plus loin</h3>
+    <p style="font-size:.95rem;color:var(--text-muted);max-width:620px;margin:0 auto 16px;line-height:1.7;">Lyon, Genève, Grenoble, Toulouse : vous déposez votre chien en descendant dans le Sud. On fait connaissance en visio avant votre départ.</p>
+    <ul class="villes-liste"><li><a href="pension-chien-sud-de-la-france.html">Sur la route des vacances</a></li><li><a href="pension-chien-aeroport-marseille.html">Avant un avion à Marignane</a></li><li><a href="garde-chien-croisiere-marseille.html">Avant une croisière</a></li><li><a href="vacances-provence-avec-chien.html">En vacances ici avec lui</a></li><li><a href="garde-chien-village-des-marques-miramas.html">Village des Marques</a></li><li><a href="dog-boarding-provence.html" hreflang="en" lang="en">Dog boarding in Provence</a></li></ul>
 </div>
   </div>
 </section>
@@ -1487,7 +1501,7 @@ function nlSubmit(e){
         <li><a href="garde-animaux-domicile-miramas.html">🐱 Chats &amp; NAC</a></li>
         <li><a href="parrainage.html">🎁 Parrainage</a></li>
         <li><a href="reservation.html">📅 Réservation</a></li>
-        <li><a href="https://miloucompagnie.fr/" target="_blank" rel="noopener">🐶 Garde de chien &amp; chat en Provence : Milou Compagnie</a></li>
+        <li><a href="https://miloucompagnie.fr/" target="_blank" rel="noopener">🤝 Milou Compagnie, réseau de gardiens</a></li>
         <li><a href="mentions-legales.html">📄 Mentions légales</a></li>
         <li><a href="cgv.html">📑 CGV</a></li>
       </ul>
@@ -1506,7 +1520,7 @@ function nlSubmit(e){
     </div>
   </div>
   <div class="pied-services" style="max-width:1100px;margin:0 auto 18px;padding:18px 0 0;text-align:center;">
-    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 10px;font-weight:700;">Nos services à Miramas &amp; alentours</p>
+    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);margin:0 0 10px;font-weight:700;">Nos services à Miramas &amp; alentours</p>
     <div style="display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-size:.82rem;line-height:1.6;">
       <a href="index.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Pension pour chien</a>
       <a href="garderie-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Garderie pour chien</a>
@@ -1516,6 +1530,15 @@ function nlSubmit(e){
       <a href="garde-animaux-domicile-miramas.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Pet sitter tous animaux</a>
       <a href="garde-nac-furet-oiseau-tortue.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Garde de NAC</a>
       <a href="toilettage-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Toilettage</a>
+    </div>
+    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:700;margin:18px 0 10px;">Distances, prix et vacances</p>
+    <div style="display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-size:.82rem;line-height:1.6;">
+      <a href="zone-desservie.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Communes desservies</a>
+      <a href="prix-pension-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Prix d'une pension</a>
+      <a href="pension-chien-aeroport-marseille.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Près de l'aéroport</a>
+      <a href="garde-chien-croisiere-marseille.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Départ en croisière</a>
+      <a href="vacances-provence-avec-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Vacances en Provence</a>
+      <a href="pension-chien-sud-de-la-france.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Vous venez de loin</a>
     </div>
   </div>
   <div class="footer-pro-bottom">

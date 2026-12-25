@@ -401,7 +401,7 @@ var _gesteVu = false;
     try {
       var brut = localStorage.getItem('mdp_vid');
       var obj  = brut ? JSON.parse(brut) : null;
-      if (!obj || !obj.id || (Date.now() - (obj.ne || 0)) > 400 * 864e5) {
+      if (!obj || !obj.id || (Date.now() - (obj.ne || 0)) > 390 * 864e5) {
         obj = { id: Math.random().toString(36).slice(2) + Date.now().toString(36), ne: Date.now() };
         visiteurNouveau = true;
       }

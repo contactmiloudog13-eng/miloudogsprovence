@@ -12,7 +12,7 @@ for (const n in grille) grille[n].forEach((p, i) => CAS.push(['prix-pension-chie
   CAS.push(['garde-chien-croisiere-marseille', 1, n, 'am', 'am', a]); CAS.push(['garde-chien-croisiere-marseille', 1, n + 1, 'pm', 'am', b]);
 });
 CAS.push(['pension-chien-aeroport-marseille', 1, 3, 'pm', 'am', 70], ['pension-chien-aeroport-marseille', 1, 8, 'pm', 'pm', 210], ['pension-chien-aeroport-marseille', 1, 15, 'pm', 'am', 370],
-  ['pension-chien-sud-de-la-france', 1, 14, 'pm', 'am', 345], ['pension-chien-sud-de-la-france', 2, 14, 'pm', 'am', 621], ['garde-chien-village-des-marques-miramas', 1, 1, 'pm', 'am', 20]);
+  ['pension-chien-sud-de-la-france', 1, 14, 'pm', 'am', 345], ['pension-chien-sud-de-la-france', 2, 14, 'pm', 'am', 621], ['garde-chien-village-des-marques-miramas', 1, 1, 'pm', 'am', 20], ['services', 1, 2, 'pm', 'pm', 60], ['services', 2, 7, 'am', 'am', 333]);
 (async () => {
   const nav = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
   const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 } });

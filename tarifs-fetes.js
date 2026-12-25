@@ -28,6 +28,15 @@
     tarifHaut: null,
     tarifFort: 30,
     joursForts: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01']
+  }, {
+    id: 'noel-2027',
+    label: 'Vacances de Noël',
+    libelleCourt: 'les 24, 25, 31 décembre et 1ᵉʳ janvier',
+    debut: '2027-12-18',
+    fin: '2028-01-02',
+    tarifHaut: null,
+    tarifFort: 30,
+    joursForts: ['2027-12-24', '2027-12-25', '2027-12-31', '2028-01-01']
   }];
 
   /* Période majorée contenant la date ISO (YYYY-MM-DD), sinon null.

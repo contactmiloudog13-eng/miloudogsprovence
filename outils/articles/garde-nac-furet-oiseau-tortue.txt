@@ -1,0 +1,58 @@
+titre: Garde de NAC à domicile : furet, oiseau, tortue, poissons
+desc: Furet 13 €, perroquet ou tortue 10 €, aquarium 8 € la visite. Nous venons chez vous autour de Miramas, avec vos consignes et une photo à chaque fois. Sauf les serpents.
+h1: Furet, perroquet, tortue, aquarium : on vient
+court: Nouveaux animaux de compagnie
+rayon: Services = services.html
+genre: service
+signature: -
+service: Garde de nouveaux animaux de compagnie à domicile | Visite pour un furet, 30 minutes = 13 ; Visite pour un oiseau, 30 minutes = 10 ; Visite pour une tortue ou un reptile, 30 minutes = 10 ; Visite pour un aquarium, 30 minutes = 8
+chapo: « Désolé, je ne saurais pas m'en occuper. » Si vous avez un perroquet, vous connaissez la phrase par cœur. Laissez-nous vos consignes, nous les suivons à la ligne.
+carte: Nos tarifs, trente minutes | L'aquarium se compte en entier, pas au poisson. Une heure sur place coûte 5 € de plus. | Demander une visite | reservation.html?animal=furet
+chiffres: Furet = 13 € ; Oiseau = 10 € ; Tortue, gecko, pogona = 10 € ; Aquarium = 8 €
+voir: garde-animaux-domicile-miramas.html = Comment se passe une visite ; garde-lapin-rongeur-domicile.html = Lapins, cochons d'Inde, hamsters ; zone-desservie.html = Les communes où nous allons
+avis: joana
+questions: On nous demande aussi
+---
+## Le furet, roi de l'évasion
+
+Il dort les trois quarts de la journée. Le reste du temps, il cherche une sortie. Avant de l'ouvrir, nous fermons la pièce, nous regardons sous le canapé et derrière la machine à laver, puis nous le laissons jouer pour de bon. Sa litière est changée à chaque passage. Il mange peu mais tout le temps, donc sa gamelle ne reste jamais vide.
+
+L'été, il faut le surveiller dès 26 degrés. S'il vit dans une véranda, prévoyez un autre endroit.
+
+## Les oiseaux ont besoin d'une voix
+
+Une perruche seule s'en sort avec des graines propres et de l'eau fraîche. Un gris du Gabon, non : il s'ennuie, il crie, il s'arrache les plumes. Nous lui parlons, nous laissons la radio s'il en a l'habitude, et nous notons ses mots pour utiliser les mêmes. Le fond de cage, la baignoire et les fruits du jour font partie de la visite.
+
+Deux précautions valent pour tous : jamais de courant d'air, et jamais de poêle antiadhésive qui chauffe à proximité. Ses fumées les tuent.
+
+## Tortues, geckos, pogonas
+
+| Où elle vit | Ce que nous vérifions |
+| --- | --- |
+| Au jardin | Clôture, ombre, coupelle d'eau, tortue retournée |
+| En aquaterrarium | Niveau d'eau, filtre, température, plage sèche |
+| En terrarium | Point chaud, lampe UV allumée, humidité |
+
+Une lampe grillée ne se voit pas au premier coup d'œil. Un reptile qui n'a plus chaud ne digère plus. Laissez une ampoule de rechange à côté du terrarium : c'est le meilleur service que vous puissiez lui rendre.
+
+Votre tortue d'Hermann hiverne ? De novembre à mars, un coup d'œil par semaine suffit largement.
+
+## L'aquarium : moins on nourrit, mieux il va
+
+La plupart des accidents de vacances viennent d'un ami trop généreux. Préparez les doses dans un pilulier, une case par jour : nous ne donnons rien d'autre. À chaque passage, nous contrôlons la pompe, le chauffage et la lumière, nous complétons le niveau et nous retirons un poisson mort avant qu'il ne pollue l'eau.
+
+## Pourquoi pas les serpents ?
+
+Nous n'en avons jamais élevé. Manipuler un python demande des gestes que nous ne connaissons pas, et nous préférons vous le dire. Araignées, mygales et scorpions suivent la même règle.
+
+?? Où trouver un vétérinaire pour lui ?
+Peu de cabinets soignent les oiseaux et les reptiles. Notez le vôtre, avec son numéro d'urgence, sur la feuille de consignes. Nous l'appelons aussitôt après vous.
+
+?? Peut-on faire un essai avant les vacances ?
+Oui. Réservez une seule visite, un jour où vous êtes chez vous. Vous nous regardez faire, et vous partez l'esprit libre.
+
+?? Changez-vous l'eau du bac ?
+Un appoint, toujours. Un changement partiel, si vous nous montrez le matériel et que vous réservez une heure.
+
+?? Plusieurs espèces à la maison, combien ça coûte ?
+Les tarifs s'additionnent, le trajet se paie une seule fois, et la remise de 10 ou 15 % se calcule toute seule.

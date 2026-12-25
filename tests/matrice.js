@@ -152,9 +152,11 @@ let total = 0, ok = 0, ignores = 0;
         if (r.valide && !r.hService) pbs.push('service non transmis à l\'admin');
         if (r.valide && !r.hAnimaux) pbs.push('animaux non transmis à l\'admin');
         else if (r.valide) {
+          // Les poules se comptent au poulailler : un seul prix, quel que soit leur nombre.
           const attendu = Object.assign({ chien: nc }, au.esp);
+          if (attendu.poules) attendu.poules = 1;
           for (const [k, q] of Object.entries(attendu)) {
-            if (q > 0 && !new RegExp('\\b' + q + ' ' + { chien:'chien',chat:'chat',lapin:'lapin',poules:'poule' }[k]).test(r.hAnimaux))
+            if (q > 0 && !new RegExp('\\b' + q + ' ' + { chien:'chien',chat:'chat',lapin:'lapin',poules:'poulailler' }[k]).test(r.hAnimaux))
               pbs.push('animal manquant dans l\'e-mail : ' + q + ' ' + k + ' (reçu « ' + r.hAnimaux + ' »)');
           }
         }

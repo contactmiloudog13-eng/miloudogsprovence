@@ -1,0 +1,61 @@
+titre: Qui sommes-nous ? Un couple, une maison, huit chiens au plus
+desc: Milou Dogs Provence, c'est notre maison de Miramas : huit chiens au maximum, 2 000 m² clôturés, aucun box. Nos règles, nos papiers, et ce que nous refusons.
+h1: Qui garde votre chien ?
+court: Qui sommes-nous
+rayon: -
+genre: article
+schema: AboutPage
+signature: -
+chapo: Nous sommes un couple de Miramas. Il n'y a pas de bâtiment au fond d'un champ : la pension, c'est notre maison. Vos chiens y vivent avec nous, de jour comme de nuit.
+carte: Parlons de lui | Un appel, un message ou une visio : racontez-nous votre animal, nous vous dirons franchement ce qui lui convient. | Voir ce que nous proposons | services.html
+chiffres: Chiens, au maximum = 8 ; Terrain clôturé = 2 000 m² ; Avis Google = 89, note 5/5 ; Une nuit = 25 €
+voir: avis.html = Ce que les clients écrivent ; zone-desservie.html = Où nous allons ; garderie-chien.html = Une journée chez nous, heure par heure ; mentions-legales.html = Mentions légales
+avis: snoopy2
+questions: Ce qu'on veut savoir avant de confier une laisse
+---
+## Pourquoi pas un chenil ?
+
+Nous aimons les chiens depuis toujours. Au moment d'en faire un métier, une question a tout décidé : où un chien qui partage votre salon toute l'année doit-il dormir quand vous partez ? Pas derrière une grille.
+
+Nous avons donc ouvert notre porte. Le jour, les chiens profitent du terrain. La nuit, ils dorment à l'intérieur, dans la même maison que nous.
+
+! IMG_1191 | Deux malinois assis dans l'herbe devant une haie, oreilles dressées | Deux malinois, un jour de grand soleil.
+
+## Nos règles
+
+| Chez nous | Jamais |
+| --- | --- |
+| Huit chiens au plus, et qui s'entendent | Un neuvième pour dépanner |
+| La maison, la nuit | Une cage, un box, un chenil derrière |
+| Une photo chaque jour, sans la réclamer | Vous laisser sans nouvelles |
+| Un essai de 24 heures, ou une visio si vous habitez loin | Accueillir un chien sans rien savoir de lui |
+| Les chats, lapins et poules soignés dans leur propre maison | Mélanger un chat avec huit chiens |
+
+Il nous arrive de dire non. Un chien qui attaque ses congénères serait malheureux dans un groupe, et les autres aussi. Nous vous proposons alors [une autre solution](garde-chien-reactif.html).
+
+## Les papiers, noir sur blanc
+
+Garder des animaux contre de l'argent est un métier encadré. Voici ce que nous pouvons vous montrer, et que vous devriez demander partout :
+
+| Document | Le nôtre |
+| --- | --- |
+| Entreprise déclarée | Micro-entreprise, SIRET 105 162 259 00011 |
+| Formation | Attestation ACACED, catégorie chien, délivrée le 26 juin 2026 |
+| Assurance | Responsabilité civile professionnelle |
+| Contrat | Signé à deux, avant de nous remettre l'animal |
+
+## D'où viennent les pensionnaires ?
+
+Surtout de Miramas, d'Istres et de Salon. Des familles arrivent aussi de Lyon ou de Genève : elles déposent leur chien [en descendant vers la mer](pension-chien-sud-de-la-france.html) et le reprennent sur le chemin du retour.
+
+?? Êtes-vous là en permanence ?
+Nous habitons sur place. Pas de gardien de nuit ni d'équipe qui tourne : ce sont les mêmes deux personnes du premier au dernier jour.
+
+?? Pourquoi l'adresse n'est-elle pas écrite ?
+Parce que c'est notre domicile et que des chiens y dorment. Vous la recevez avec la confirmation de votre réservation. La maison se trouve à Miramas, entre Istres et Salon-de-Provence.
+
+?? Peut-on vous confier autre chose qu'un chien ?
+Oui, mais à son domicile à lui : [chats](garde-chat-domicile.html), [lapins et rongeurs](garde-lapin-rongeur-domicile.html), [poules](garde-poules-basse-cour-domicile.html), [furets, oiseaux, tortues et poissons](garde-nac-furet-oiseau-tortue.html). La seule exception concerne les serpents.
+
+?? Comment vous joindre ?
+Par téléphone ou WhatsApp au [07 77 23 40 88](tel:0777234088), tous les jours. Un message laissé le soir reçoit sa réponse le lendemain.

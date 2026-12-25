@@ -14,7 +14,7 @@
   const T = {
     pension: 25, garderie: 20, demi: 10, promenade: 15, toilettage: 30,
     remise2: 10, remise3: 15,
-    deplMiramas: 10, deplFixe: 5, deplKm: 0.5,
+    deplMiramas: 0, deplFixe: 10, deplKm: 0.5,
     vChien: 15, vChat: 12, vFuret: 13, vPoules: 13, vLapin: 10,
     vRongeur: 10, vOiseau: 10, vTortue: 10, vPoisson: 8, vSupp1h: 5
   };
@@ -51,7 +51,7 @@
   const PK = { on: false, km: null, city: '', address: '', price: 0 };
 
   /* ── Géocodage (BAN) + distance depuis chez Milou ── */
-  const HOME = [5.013373, 43.570176];
+  const HOME = atob('NS4wMTMzNzMsNDMuNTcwMTc2').split(',').map(Number);   // position confidentielle, jamais en clair
   function havKm(a, b) {
     const R = 6371, dLa = (b[1] - a[1]) * Math.PI / 180, dLo = (b[0] - a[0]) * Math.PI / 180;
     const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[1] * Math.PI / 180) * Math.cos(b[1] * Math.PI / 180) * Math.sin(dLo / 2) ** 2;
@@ -62,8 +62,20 @@
       .then((r) => r.json()).then((j) => {
         const f = j && j.features && j.features[0];
         if (!f) return cb(null);
-        cb({ km: Math.round(havKm(HOME, f.geometry.coordinates) * 1.3 * 10) / 10, city: f.properties.city || '', label: f.properties.label });
+        const c = f.geometry.coordinates;
+        const fin = (km) => cb({ km: Math.round(km * 10) / 10, city: f.properties.city || '', label: f.properties.label });
+        // Vraie distance par la route, comme sur le site ; à défaut, une estimation
+        fetch('https://router.project-osrm.org/route/v1/driving/' + HOME.join(',') + ';' + c.join(',') + '?overview=false&alternatives=3')
+          .then((x) => x.json()).then((x) => { const m = metresRoute(x); fin(m ? m / 1000 : havKm(HOME, c) * 1.3); })
+          .catch(() => fin(havKm(HOME, c) * 1.3));
       }).catch(() => cb(null));
+  }
+  /* La plus courte des routes rapides (même choix que reservation.html) */
+  function metresRoute(j) {
+    const R = (j && j.routes) || []; if (!R.length) return null;
+    const vite = Math.min(...R.map((x) => x.duration));
+    const ok = R.filter((x) => x.duration <= vite * 1.1);
+    return (ok.length ? ok : [R[0]]).sort((a, b) => a.distance - b.distance)[0].distance;
   }
   function travelPrice(km, city) {
     if (/miramas/i.test(city || '')) return T.deplMiramas;
@@ -93,7 +105,7 @@
         : '<input type="text" id="r-chien" placeholder="Nom de votre animal"><div style="font-size:.74rem;color:var(--text-muted);margin-top:6px;">💡 Ajoutez son profil dans « Mes animaux » pour transmettre carnet & vaccins.</div>') +
       '</div>' +
       '<div class="field"><label>Nombre de chiens</label><select id="r-nb" onchange="App.resaCalc()">' +
-      '<option value="1">1 chien</option><option value="2">2 chiens (−' + T.remise2 + '%)</option><option value="3">3 chiens et + (−' + T.remise3 + '%)</option></select></div>' +
+      '<option value="1">1 chien</option><option value="2">2 chiens (−' + (T.remise2 || 10) + '%)</option><option value="3">3 chiens (−' + (T.remise3 || 15) + '%)</option></select></div>' +
       '<div class="row-2">' +
       '<div class="field"><label>Date d\'arrivée</label><input type="date" id="r-arr" min="' + today + '"></div>' +
       '<div class="field"><label>Heure</label><input type="time" id="r-arrh"></div>' +
@@ -155,7 +167,7 @@
       '<div id="factures-list"></div>';
 
     _svc = null; PK.on = false; PK.km = null; V.km = null;
-    ['r-arr', 'r-dep'].forEach((id) => { const e = document.getElementById(id); if (e) e.addEventListener('change', updateEstimate); });
+    ['r-arr', 'r-dep', 'r-arrh', 'r-deph'].forEach((id) => { const e = document.getElementById(id); if (e) e.addEventListener('change', updateEstimate); });
     App.renderReservationList();
     loadDispo();
   };
@@ -229,7 +241,9 @@
     const n = Math.round((new Date(d.value) - new Date(a.value)) / 86400000);
     return n > 0 ? n : 0;
   }
-  function discRate(nb) { return nb >= 3 ? T.remise3 / 100 : nb === 2 ? T.remise2 / 100 : 0; }
+  // Une remise laissée à 0 dans l'administration vaut 10 % et 15 %, comme sur le site
+  function discRate(nb) { return nb >= 3 ? (T.remise3 || 15) / 100 : nb === 2 ? (T.remise2 || 10) / 100 : 0; }
+  function minutes(id) { const v = ((document.getElementById(id) || {}).value || '').split(':'); return v.length === 2 ? v[0] * 60 + +v[1] : null; }
 
   /* Majorations des périodes de forte affluence (cf. tarifs-fetes.js).
      Pension à la nuit uniquement — la garderie et les autres services
@@ -240,6 +254,7 @@
     const prix = F.tarifsSejour(a.value, n, base);
     return prix.some((p) => p !== base) ? prix : null;
   }
+  function chiens(nb) { return nb > 1 ? ' × ' + nb + ' chiens' : ''; }
   function detailNuits(prix) {
     const grp = {};
     prix.forEach((p) => { grp[p] = (grp[p] || 0) + 1; });
@@ -296,23 +311,43 @@
       total += v.visites;
       if (V.km != null && v.travel > 0) { lines.push('🚗 Déplacement — <b>' + String(v.travel).replace('.', ',') + '€</b> (' + String(v.travelPer).replace('.', ',') + '€ × ' + v.travelDays + ')'); total += v.travel; }
       else if (V.km == null) lines.push('🚗 <small>Saisissez l\'adresse pour le déplacement</small>');
-    } else if (_svc.range) {
-      const n = nights() || 1;
-      // Seule la pension à la nuit est majorée pendant les périodes de forte affluence
-      const maj = (_svc.id === 'pension' || _svc.id === 'test24') ? nuitsMajorees(_svc.price, n) : null;
-      const brut = maj ? maj.reduce((a, b) => a + b, 0) : _svc.price * n;
-      const sub = Math.round(brut * nb * (1 - disc));
-      lines.push(_svc.label + ' — ' + (maj ? detailNuits(maj) : _svc.price + '€ × ' + n) + ' × ' + nb + ' chien' + (nb > 1 ? 's' : '') + (disc ? ' (−' + Math.round(disc * 100) + '%)' : '') + ' = <b>' + sub + '€</b>');
+    } else if (_svc.id === 'garderie') {
+      // En garderie, chaque jour compte, du premier au dernier
+      const n = daysBetween((document.getElementById('r-arr') || {}).value, (document.getElementById('r-dep') || {}).value) || 1, sub = _svc.price * n * nb;
+      lines.push(_svc.label + ' — ' + _svc.price + '€ × ' + n + ' jour' + (n > 1 ? 's' : '') + chiens(nb) + ' = <b>' + sub + '€</b>');
       total += sub;
-      if (maj) lines.push(majorationNote(n, _svc.price));
+    } else if (_svc.range) {
+      /* Même règle que le formulaire du site (reservation.html, calcPrice) :
+         arrivée à partir de 13 h 30 → première nuit à 10 € (sauf nuit de fête) ;
+         départ à 8 h → rien, dans la matinée → 10 €, à partir de 14 h → une journée.
+         Un test de 24 h coûte une nuit, sans rien d'autre. */
+      const base = _svc.price, test = _svc.id === 'test24', n = test ? 1 : (nights() || 1);
+      const a = minutes('r-arrh'), d = minutes('r-deph'), F = window.MDP_FETES;
+      const maj = nuitsMajorees(base, n), prix = maj ? maj.slice() : Array(n).fill(base);
+      if (!test && a >= 13 * 60 + 30 && a <= 19 * 60 && prix[0] === base) prix[0] = 10;
+      const sub = prix.reduce((x, y) => x + y, 0) * nb;
+      lines.push(_svc.label + ' — ' + detailNuits(prix) + chiens(nb) + ' = <b>' + sub + '€</b>');
+      total += sub;
+      if (!test && d != null) {
+        const jour = (document.getElementById('r-dep') || {}).value;
+        const plus = d >= 14 * 60 ? (F && jour ? F.tarifNuit(jour, base) : base) : d >= 9 * 60 ? 10 : 0;
+        if (plus) { lines.push('➕ ' + (d >= 14 * 60 ? 'Journée de départ' : 'Matinée de départ') + ' — <b>' + plus * nb + '€</b>'); total += plus * nb; }
+      }
+      if (maj) lines.push(majorationNote(n, base));
     } else {
-      const sub = Math.round(_svc.price * nb * (1 - disc));
-      lines.push(_svc.label + ' — <b>' + sub + '€</b>');
+      const sub = _svc.price * nb;
+      lines.push(_svc.label + chiens(nb) + ' — <b>' + sub + '€</b>');
       total += sub;
     }
     if (PK.on && PK.km != null && _svc.id !== 'visite') {
       lines.push('🚗 Récupération à domicile — <b>' + String(PK.price).replace('.', ',') + '€</b>');
       total += PK.price;
+    }
+    // Remise sur l'ensemble, arrondie une seule fois, comme sur le site
+    if (disc && _svc.id !== 'visite') {
+      const moins = Math.round(total * disc);
+      lines.push('🤍 Remise ' + nb + ' chiens (−' + Math.round(disc * 100) + '%) — <b>−' + moins + '€</b>');
+      total -= moins;
     }
     total = Math.round(total * 100) / 100;
     el.innerHTML = lines.join('<br>') + '<br><span style="font-size:1.05rem;">💶 Total estimé : <b>' + String(total).replace('.', ',') + '€</b></span> <small style="color:var(--text-muted);">· à confirmer</small>';
@@ -325,7 +360,7 @@
     const host = document.getElementById('r-dispo'); if (!host) return;
     Promise.all([db.ref('availability').get(), db.ref('closures').get()]).then(([a, c]) => {
       const av = a.val() || {}, cl = c.val() || {};
-      const cap = av.capacity || 7, days = av.days || {};
+      const cap = av.capacity || 8, days = av.days || {};
       let html = '<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;">';
       const now = new Date();
       for (let i = 0; i < 14; i++) {

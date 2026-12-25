@@ -13,6 +13,11 @@ Même écriture que outils/villes.py. En tête de fichier :
   chiffres: Une nuit = 25 € ; Une semaine = 170 €         facultatif, dans l'encadré
   voir: page.html = Texte du lien ; autre.html = Autre texte
   avis, questions             facultatifs
+  rayon: Services = services.html    l'étage du fil d'Ariane (« Conseils » par défaut, « - » pour aucun)
+  service: Garde de lapin à domicile | Visite pour un lapin = 10 ; Visite d'une heure = 15
+                              ce que Google et les IA lisent comme service et comme prix
+  schema: AboutPage           la page parle de l'entreprise, ce n'est pas un article
+  signature: -                pas de ligne « Par … Publié le … »
 Règle du projet : deux pages ne se ressemblent pas à plus de 14 % (tests/similarite.py).
 """
 import os, sys, re, json, html, glob, datetime
@@ -43,21 +48,26 @@ def page(d, ancien):
         m = re.search(r'"dateModified":"([^"]+)"', ancien)
         if m: maj = m.group(1)
     def fabrique(maj):
-        fil = [('Accueil', ''), ('Conseils', 'blog.html')] + [(d.get('court') or d['h1'], d['slug'] + '.html')]
+        rayon = [] if d.get('rayon') == '-' else [tuple(x.strip() for x in (d.get('rayon') or 'Conseils = blog.html').split('='))]
+        fil = [('Accueil', '')] + rayon + [(d.get('court') or d['h1'], d['slug'] + '.html')]
         G = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": a + 1, "name": n, "item": V.SITE + u} for a, (n, u) in enumerate(fil)]}]
         art = {"@type": "Article" if service else "BlogPosting", "@id": url + "#article", "headline": nu(d['h1']), "description": d['desc'], "inLanguage": d.get('langue', 'fr-FR'),
-               "datePublished": d['publie'], "dateModified": maj, "author": {"@type": "Person", "name": "Lilou Houssard", "url": V.SITE + "a-propos.html"},
+               "datePublished": d.get('publie'), "dateModified": maj, "author": {"@type": "Person", "name": "Lilou Houssard", "url": V.SITE + "a-propos.html"},
                "publisher": {"@type": "Organization", "@id": V.SITE + "#entreprise", "name": "Milou Dogs Provence", "url": V.SITE},
                "mainEntityOfPage": url, "image": V.SITE + (d.get('image') or 'hero-banner.webp')}
-        G.insert(0, art)
+        if d.get('schema'):
+            G.insert(0, {"@type": d['schema'], "@id": url, "url": url, "name": nu(d['h1']), "description": d['desc'], "inLanguage": "fr-FR", "dateModified": maj, "mainEntity": V.PRO,
+                         "about": {"@type": "Person", "name": "Lilou Houssard", "jobTitle": "Pet sitter", "worksFor": {"@id": V.SITE + "#entreprise"}, "url": V.SITE + "a-propos.html"}})
+        elif not d.get('service'): G.insert(0, art)
+        else: G.insert(0, {"@type": "WebPage", "@id": url, "url": url, "name": nu(d['titre']), "description": d['desc'], "inLanguage": "fr-FR", "dateModified": maj, "isPartOf": {"@type": "WebSite", "name": "Milou Dogs Provence", "url": V.SITE}})
         if service:
-            G.append({"@type": "Service", "name": nu(d['h1']), "serviceType": "Pension pour chien", "provider": V.PRO, "areaServed": "Bouches-du-Rhône",
-                      "offers": [{"@type": "Offer", "name": "Pension pour chien, la nuit", "price": "25", "priceCurrency": "EUR", "url": url},
-                                 {"@type": "Offer", "name": "Garderie pour chien, la journée", "price": "20", "priceCurrency": "EUR", "url": url}]})
+            quoi, prix = [x.strip() for x in (d.get('service') or 'Pension pour chien | Pension pour chien, la nuit = 25 ; Garderie pour chien, la journée = 20').split('|')]
+            G.append({"@type": "Service", "name": nu(d['h1']), "serviceType": quoi, "provider": V.PRO, "areaServed": "Bouches-du-Rhône",
+                      "offers": [{"@type": "Offer", "name": n.strip(), "price": x.strip(), "priceCurrency": "EUR", "url": url} for n, x in (y.split('=') for y in prix.split(';'))]})
         if faq: G.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": nu(q), "acceptedAnswer": {"@type": "Answer", "text": nu(r)}} for q, r in faq]})
         ld = json.dumps({"@context": "https://schema.org", "@graph": G}, ensure_ascii=False, separators=(',', ':'))
         ariane = ' › '.join([f'<a href="{u or "index.html"}">{n}</a>' for n, u in fil[:-1]] + [f'<span>{V.typo(html.escape(fil[-1][0], quote=False))}</span>'])
-        quand = f"Publié le {date_fr(d['publie'])}" + (f", mis à jour le {date_fr(maj)}" if maj > d['publie'] else '')
+        quand = '' if d.get('signature') else f"Publié le {date_fr(d['publie'])}" + (f", mis à jour le {date_fr(maj)}" if maj > d['publie'] else '')
         return f'''<!DOCTYPE html>
 <html lang="{d.get('langue', 'fr-FR')[:2]}">
 <head>
@@ -85,8 +95,7 @@ def page(d, ancien):
   <nav aria-label="{'Breadcrumb' if d.get('langue', 'fr').startswith('en') else "Fil d'ariane"}" class="v-fil">{ariane}</nav>
   <h1>{V.en_ligne(d['h1'], {})}</h1>
   <p class="v-chapo">{V.en_ligne(d['chapo'], {})}</p>
-  <p class="v-date">{d.get('signature') or 'Par Lilou Houssard. ' + quand + '.'}</p>
-</div></div>
+{'' if d.get('signature') == '-' else '  <p class="v-date">' + (d.get('signature') or 'Par Lilou Houssard. ' + quand + '.') + '</p>' + chr(10)}</div></div>
 <div class="v-corps">
 <div class="v-texte">
 {chr(10).join(out)}

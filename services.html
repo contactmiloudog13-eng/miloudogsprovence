@@ -101,7 +101,7 @@
 /* ── TERRAIN ── */
 #terrain{background:var(--cream);padding:64px 5%;}
 .terrain-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;}
-@media(max-width:760px){.terrain-grid{grid-template-columns:1fr;}}
+@media(max-width:760px){.terrain-grid{grid-template-columns:minmax(0,1fr);}}
 .terrain-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;content-visibility:auto;contain-intrinsic-size:auto 348px;}
 .tp{background-size:cover;background-position:center;border-radius:14px;height:170px;}
 .tp1{background-image:url('IMG_1078-500.webp');}
@@ -114,16 +114,18 @@
 
 /* ── COMPARAISON ── */
 #comparaison{background:white;padding:64px 5%;}
-.comp-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(74,63,114,0.10);}
-.comp-table th{padding:14px 18px;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;}
-.comp-table th:first-child{background:#f5f0fa;color:var(--text-muted);text-align:left;}
-.comp-table th.th-milou{background:var(--lavande);color:white;text-align:center;width:32%;}
-.comp-table th.th-chenil{background:#f0f0f0;color:#6b6760;text-align:center;width:32%;}
-.comp-table td{padding:11px 18px;font-size:.85rem;border-top:1px solid var(--border);background:white;}
-.comp-table td:first-child{background:#faf9fb;color:var(--text);font-weight:600;font-size:.84rem;}
-.comp-table td.td-milou{text-align:center;color:var(--vert);font-weight:700;background:linear-gradient(135deg,#f7f4ff,#f0ecfb);}
-.comp-table td.td-chenil{text-align:center;color:#c0392b;background:white;}
-@media(max-width:600px){.comp-table th,.comp-table td{padding:10px 10px;font-size:.78rem;}}
+.calcul{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0;}
+.calcul>div{background:white;border:1px solid var(--border);border-radius:16px;padding:20px 22px;}
+.calcul dt{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--lavande-dark);margin-bottom:6px;}
+.calcul dd{margin:0;font-size:.95rem;line-height:1.65;color:var(--text);}
+.calcul a,.calcul-p a{color:var(--lavande);font-weight:700;}
+.calcul-t{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--lavande-dark);margin:38px 0 14px;}
+.calcul-ex{list-style:none;padding:0;margin:0 0 26px;border-top:1px solid var(--border);}
+.calcul-ex li{display:flex;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border);line-height:1.6;}
+.calcul-ex strong{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--lavande-dark);min-width:72px;}
+.calcul-p{max-width:68ch;line-height:1.75;margin:0;}
+@media(max-width:900px){.calcul{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.calcul{grid-template-columns:1fr;gap:12px;}}
 </style>
 <style>/* Images allégées sur mobile */
 /* Le bandeau est desormais en 500 px pour tout le monde : plus besoin
@@ -155,8 +157,8 @@
 
 <div class="page-hero" style="background:linear-gradient(135deg,#2d1f4e 0%,#4A3F72 100%);background-size:unset;animation:none;padding:70px 5% 60px;">
   <p class="section-label" style="background:rgba(255,255,255,.15);color:#F5C84A;border-color:rgba(255,255,255,.2);">🐶 Services &amp; Tarifs</p>
-  <h1 style="color:white;font-size:clamp(1.8rem,4vw,2.6rem);">Pension, promenade &amp; garde d'animaux<br><span style="color:#F5C84A;">nos services et tarifs à Miramas</span></h1>
-  <p style="color:rgba(255,255,255,.75);">Pour votre chien : pension familiale sans cage, garderie, promenades et toilettage. Pour vos chats, lapins, poules et NAC : visites à domicile. À Miramas et alentours.</p>
+  <h1 style="color:white;font-size:clamp(1.8rem,4vw,2.6rem);">Pension, garderie, promenades, visites<br><span style="color:#F5C84A;">nos services et nos prix à Miramas</span></h1>
+  <p style="color:rgba(255,255,255,.75);">Le chien vient chez nous, ou nous venons chez lui. Les chats, les lapins et les poules restent toujours à la maison. Choisissez un service, le prix est dessous.</p>
 </div>
 
 <section id="services-content">
@@ -169,12 +171,12 @@
 
       <!-- Pension nuit — vedette -->
       <div class="t-card star" onclick="location.href='reservation.html'" style="grid-row:span 1;">
-        <div class="star-ribbon">⭐ Le plus populaire</div>
+        <div class="star-ribbon">⭐ Le plus demandé</div>
         <div class="t-card-top">
           <div class="t-icon">🏠</div>
           <div>
-            <div class="t-name">Pension nuit &amp; journée</div>
-            <div class="t-sub">1 nuit à plusieurs semaines</div>
+            <div class="t-name">Pension en famille</div>
+            <div class="t-sub">D'une nuit à plusieurs semaines</div>
           </div>
         </div>
         <div class="t-price-row">
@@ -182,9 +184,9 @@
           <span class="t-unit">/ nuit</span>
         </div>
         <ul class="t-perks">
-          <li>Repas, sorties &amp; câlins illimités</li>
-          <li>Nuit dans la maison, au chaud</li>
-          <li>Photos WhatsApp chaque jour</li>
+          <li>Il dort dans la maison, avec nous</li>
+          <li>Terrain de 2 000 m² en journée</li>
+          <li>Une photo sur WhatsApp chaque jour</li>
         </ul>
         <a href="garde-chien-miramas.html" onclick="event.stopPropagation()" style="display:inline-block;margin-top:6px;font-size:.8rem;color:var(--lavande);font-weight:700;text-decoration:none;">La pension à Miramas →</a>
       </div>
@@ -195,7 +197,7 @@
           <div class="t-icon">☀️</div>
           <div>
             <div class="t-name">Garderie à la journée</div>
-            <div class="t-sub">8h – 19h</div>
+            <div class="t-sub">Tous les jours, dès 8 h</div>
           </div>
         </div>
         <div class="t-price-row">
@@ -203,8 +205,8 @@
           <span class="t-unit">/ journée</span>
         </div>
         <ul class="t-perks">
-          <li>Repas inclus si fourni</li>
-          <li>Activités &amp; socialisation</li>
+          <li>Vous partez travailler, il a de la compagnie</li>
+          <li>Apportez sa gamelle, nous la servons</li>
         </ul>
         <a href="garderie-chien.html" onclick="event.stopPropagation()" style="display:inline-block;margin-top:6px;font-size:.8rem;color:var(--lavande);font-weight:700;text-decoration:none;">La garderie en détail →</a>
       </div>
@@ -223,8 +225,8 @@
           <span class="t-unit">/ demi-journée</span>
         </div>
         <ul class="t-perks">
-          <li>Durée fixe de 5h30</li>
-          <li>Arrivée flexible</li>
+          <li>Cinq heures et demie sur place</li>
+          <li>Pratique pour un rendez-vous ou un repas de famille</li>
         </ul>
         <a href="garderie-chien.html" onclick="event.stopPropagation()" style="display:inline-block;margin-top:6px;font-size:.8rem;color:var(--lavande);font-weight:700;text-decoration:none;">La garderie en détail →</a>
       </div>
@@ -243,9 +245,9 @@
           <span class="t-unit">/ 24 h</span>
         </div>
         <ul class="t-perks">
-          <li>Découverte des lieux &amp; des autres chiens</li>
-          <li>Une nuit sur place, comprise</li>
-          <li>On voit comment il vit la séparation</li>
+          <li>Il découvre la maison et les autres</li>
+          <li>La nuit est comprise</li>
+          <li>Vous habitez loin ? Une visio le remplace</li>
         </ul>
       </div>
 
@@ -286,8 +288,8 @@
           <span class="t-unit">/ promenade</span>
         </div>
         <ul class="t-perks">
-          <li>30 à 60 min en nature</li>
-          <li>Seul ou en petit groupe</li>
+          <li>30 à 60 minutes sur les chemins</li>
+          <li>Seul, ou avec deux ou trois copains</li>
         </ul>
         <a href="promenade-chien.html" onclick="event.stopPropagation()" style="display:inline-block;margin-top:6px;font-size:.8rem;color:var(--lavande);font-weight:700;text-decoration:none;">Les promenades en détail →</a>
       </div>
@@ -309,8 +311,8 @@
           <li>🐶 Chien 15€ · 🐱 Chat 12€ · 🐰 Lapin 10€</li>
           <li>🐔 Poules 13€ · 🦡 Furet 13€ · 🐹 Rongeur 10€</li>
           <li>🦜 Oiseau 10€ · 🐢 Tortue 10€ · 🐠 Poissons 8€</li>
-          <li>Repas, eau fraîche, soins & câlins</li>
-          <li>+5€ pour 1 heure au lieu de 30 min</li>
+          <li>Prix pour 30 minutes, 5€ de plus pour une heure</li>
+          <li>Poulailler et aquarium : un prix pour tous</li>
         </ul>
         <a href="garde-animaux-domicile-miramas.html" onclick="event.stopPropagation()" style="display:inline-block;margin-top:10px;font-size:.8rem;color:var(--lavande);font-weight:700;text-decoration:none;">Tout savoir sur les visites →</a>
         <p style="margin-top:8px;font-size:.76rem;color:var(--text-muted);line-height:1.7;" onclick="event.stopPropagation()">
@@ -337,9 +339,8 @@
           <span class="t-unit">/ séance</span>
         </div>
         <ul class="t-perks">
-          <li>Bain, séchage, brossage</li>
-          <li>Nettoyage oreilles inclus</li>
-          <li>Seul ou pendant la garde</li>
+          <li>Bain, séchage, brossage, oreilles</li>
+          <li>Pendant un séjour, ou juste pour ça</li>
         </ul>
         <a href="toilettage-chien.html" onclick="event.stopPropagation()" style="display:inline-block;margin-top:6px;font-size:.8rem;color:var(--lavande);font-weight:700;text-decoration:none;">Le toilettage en détail →</a>
       </div>
@@ -350,90 +351,48 @@
     <div class="fidelite-stripe fade-in">
       <div class="fi-icon">🎴</div>
       <div class="fi-text">
-        <strong>Carte de fidélité — offerte à chaque client</strong>
-        <span>Chaque visite compte. À la <strong>10ème visite : 1 demi-journée offerte !</strong> Sans limite de temps.</span>
+        <strong>La carte de fidélité est gratuite</strong>
+        <span>À la dixième visite, une demi-journée de garderie vous est offerte. Prenez votre temps, elle n'expire pas.</span>
       </div>
-      <a class="btn-primary" href="reservation.html" style="font-size:.85rem;padding:10px 22px;">Commencer à cumuler →</a>
+      <a class="btn-primary" href="reservation.html" style="font-size:.85rem;padding:10px 22px;">Faire ma première visite</a>
     </div>
 
     <div style="text-align:center;margin-top:32px;">
-      <a class="btn-primary" href="reservation.html">📅 Réserver maintenant</a>
+      <a class="btn-primary" href="reservation.html">📅 Voir le prix de mon séjour</a>
     </div>
 
   </div>
 </section>
 
-<section id="comparaison">
+<section id="calcul">
   <div class="container">
     <div class="section-header fade-in">
-      <p class="section-label">🆚 Pourquoi nous choisir ?</p>
-      <h2 class="section-title">Milou Dogs vs Chenil classique</h2>
-      <p class="section-sub">Votre chien mérite mieux qu'une cage. Voici pourquoi nos clients ne reviennent jamais en arrière.</p>
+      <h2 class="section-title">Comment se calcule votre total&nbsp;?</h2>
+      <p class="section-sub">Le formulaire fait l'addition et vous la montre avant l'envoi. Voici ce qu'il regarde.</p>
     </div>
-    <div class="fade-in" style="overflow-x:auto;">
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Critère comparé</span></th>
-            <th class="th-milou">🐾 Milou Dogs Provence</th>
-            <th class="th-chenil">🏢 Chenil classique</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Cage / Box</td>
-            <td class="td-milou">✅ Aucune cage, vie en liberté</td>
-            <td class="td-chenil">❌ Box ou cage toute la journée</td>
-          </tr>
-          <tr>
-            <td>Espace extérieur</td>
-            <td class="td-milou">✅ 2 000 m² clôturés</td>
-            <td class="td-chenil">⚠️ Sortie limitée en laisse</td>
-          </tr>
-          <tr>
-            <td>Ambiance</td>
-            <td class="td-milou">✅ Familiale, à la maison</td>
-            <td class="td-chenil">❌ Industrielle, bruyante</td>
-          </tr>
-          <tr>
-            <td>Photos quotidiennes</td>
-            <td class="td-milou">✅ Chaque jour sur WhatsApp</td>
-            <td class="td-chenil">❌ Aucune nouvelle</td>
-          </tr>
-          <tr>
-            <td>Nombre de chiens max</td>
-            <td class="td-milou">✅ 8 max — suivi personnalisé</td>
-            <td class="td-chenil">❌ Dizaines de chiens</td>
-          </tr>
-          <tr>
-            <td>Nuit à l'intérieur</td>
-            <td class="td-milou">✅ Dans la maison, au chaud</td>
-            <td class="td-chenil">❌ Box isolé ou cage</td>
-          </tr>
-          <tr>
-            <td>Note client</td>
-            <td class="td-milou">✅ 5.0 ★★★★★ sur Google</td>
-            <td class="td-chenil">⚠️ Variable</td>
-          </tr>
-          <tr>
-            <td>Tarif nuit</td>
-            <td class="td-milou">✅ 25€/nuit · Carte fidélité</td>
-            <td class="td-chenil">⚠️ 20€ à 50€+ sans avantage</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div style="text-align:center;margin-top:32px;">
-      <a class="btn-primary" href="reservation.html">📅 Réserver maintenant — dès 25€/nuit</a>
-    </div>
+    <dl class="calcul">
+      <div><dt>Les nuits</dt><dd>25&nbsp;€ chacune. Seules celles du 24, du 25 et du 31 décembre, et du 1<sup>er</sup> janvier, passent à 30&nbsp;€.</dd></div>
+      <div><dt>Votre heure d'arrivée</dt><dd>À partir de 13&nbsp;h 30, la première nuit ne coûte plus que 10&nbsp;€.</dd></div>
+      <div><dt>Votre heure de départ</dt><dd>À 8&nbsp;h, rien ne s'ajoute. Avant 14&nbsp;h, comptez 10&nbsp;€ de plus. Après, 25&nbsp;€.</dd></div>
+      <div><dt>Le nombre d'animaux</dt><dd>10&nbsp;% de moins pour deux, 15&nbsp;% de moins à partir de trois. La remise porte sur tout le devis.</dd></div>
+      <div><dt>La route</dt><dd>Offerte dans Miramas. Ailleurs, un forfait et 0,50&nbsp;€ du kilomètre aller-retour, une seule fois par jour. <a href="zone-desservie.html">Le prix pour votre commune</a></dd></div>
+      <div><dt>Les extras</dt><dd>Une balade pendant le séjour coûte 6&nbsp;€ pour 30&nbsp;minutes, 9&nbsp;€ pour 45. Un bain, 30&nbsp;€.</dd></div>
+    </dl>
+    <h3 class="calcul-t">Trois additions faites pour vous</h3>
+    <ul class="calcul-ex">
+      <li><strong>60&nbsp;€</strong> Un chien déposé le vendredi à 18&nbsp;h, repris le dimanche à 17&nbsp;h.</li>
+      <li><strong>333&nbsp;€</strong> Deux chiens pendant une semaine, du samedi matin au samedi suivant, à la même heure.</li>
+      <li><strong>120&nbsp;€</strong> Un chat à Miramas, une visite par jour pendant dix jours.</li>
+    </ul>
+    <p class="calcul-p">Vous hésitez entre deux adresses ? Posez les mêmes questions partout, chez nous aussi : où dort-il, combien sont-ils, qui est là la nuit. <a href="pension-ou-famille-accueil.html">Notre comparatif des modes de garde</a> vous aide à choisir, et <a href="prix-pension-chien.html">cette page</a> donne le prix de tous les séjours.</p>
   </div>
 </section>
 
 <section id="galerie">
   <div class="container" style="max-width:1140px;">
     <div class="section-header fade-in">
-      <p class="section-label">📸 Photos</p>
-      <h2 class="section-title">La vie chez Milou Dogs</h2>
+      <h2 class="section-title">Une journée ordinaire</h2>
+      <p class="section-sub">Courir, boire, dormir, recommencer. <a href="galerie.html" style="color:var(--lavande);font-weight:700;">Toutes les photos</a></p>
     </div>
     <div class="gallery-strip fade-in">
       <div class="photo g1"></div>
@@ -453,14 +412,13 @@
         <div class="tp tp3"></div><div class="tp tp4"></div>
       </div>
       <div class="terrain-text fade-in">
-        <p class="section-label">🏡 Notre espace</p>
-        <h2 class="section-title">2 000 m² de bonheur</h2>
-        <p class="section-sub">Une ambiance 100% familiale — les chiens vivent dans la maison, sur un grand terrain clôturé. Pas de box, pas de cage. Juste de l'amour !</p>
+        <h2 class="section-title">Ce qui est compris, quel que soit le séjour</h2>
         <ul>
-          <li><span class="check">✓</span> Terrain entièrement clôturé et sécurisé</li>
-          <li><span class="check">✓</span> Espace de jeu, repos, et détente</li>
-          <li><span class="check">✓</span> Chiens en liberté toute la journée</li>
-          <li><span class="check">✓</span> Accès intérieur maison la nuit</li>
+          <li><span class="check">✓</span> La maison la nuit, sans box ni cage</li>
+          <li><span class="check">✓</span> Le jardin clôturé, avec de l'ombre et de l'eau</li>
+          <li><span class="check">✓</span> Huit chiens au plus en même temps</li>
+          <li><span class="check">✓</span> Ses repas servis à ses heures habituelles</li>
+          <li><span class="check">✓</span> Ses médicaments par la bouche ou sur la peau, avec l'ordonnance</li>
         </ul>
       </div>
     </div>
@@ -469,10 +427,9 @@
 
 <section style="background:linear-gradient(135deg,var(--lavande-dark),var(--lavande));padding:48px 5%;text-align:center;">
   <div class="container">
-    <p class="section-label" style="color:var(--soleil);">🎁 Parrainage</p>
-    <h2 class="section-title" style="color:white;margin-bottom:12px;">Parrainez un ami = 10€ offerts pour vous</h2>
-    <p style="color:rgba(255,255,255,.8);font-weight:300;max-width:480px;margin:0 auto 28px;">Vous aimez nos services ? Recommandez-nous à un ami et gagnez 10€ sur votre prochaine garde !</p>
-    <a class="btn-primary" href="parrainage.html" style="background:var(--soleil);color:#1a0e00;">En savoir plus →</a>
+    <h2 class="section-title" style="color:white;margin-bottom:12px;">Un ami vient de votre part ? 10 € pour vous</h2>
+    <p style="color:rgba(255,255,255,.85);max-width:480px;margin:0 auto 28px;">Dix euros de moins sur votre prochaine garde, pour chaque personne qui réserve avec votre code.</p>
+    <a class="btn-primary" href="parrainage.html" style="background:var(--soleil);color:#1a0e00;">Comment ça marche</a>
   </div>
 </section>
 <style>
@@ -532,7 +489,7 @@
     </div>
   </div>
   <div class="pied-services" style="max-width:1100px;margin:0 auto 18px;padding:18px 0 0;text-align:center;">
-    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 10px;font-weight:700;">Nos services à Miramas &amp; alentours</p>
+    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);margin:0 0 10px;font-weight:700;">Nos services à Miramas &amp; alentours</p>
     <div style="display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-size:.82rem;line-height:1.6;">
       <a href="index.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Pension pour chien</a>
       <a href="garderie-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Garderie pour chien</a>
@@ -542,6 +499,15 @@
       <a href="garde-animaux-domicile-miramas.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Pet sitter tous animaux</a>
       <a href="garde-nac-furet-oiseau-tortue.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Garde de NAC</a>
       <a href="toilettage-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Toilettage</a>
+    </div>
+    <p style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:700;margin:18px 0 10px;">Distances, prix et vacances</p>
+    <div style="display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-size:.82rem;line-height:1.6;">
+      <a href="zone-desservie.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Communes desservies</a>
+      <a href="prix-pension-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Prix d'une pension</a>
+      <a href="pension-chien-aeroport-marseille.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Près de l'aéroport</a>
+      <a href="garde-chien-croisiere-marseille.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Départ en croisière</a>
+      <a href="vacances-provence-avec-chien.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Vacances en Provence</a>
+      <a href="pension-chien-sud-de-la-france.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Vous venez de loin</a>
     </div>
   </div>
   <div class="footer-pro-bottom">
@@ -593,22 +559,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   var host=document.getElementById('fetes-info');
   var F=window.MDP_FETES;
   if(!host||!F) return;
-  var aVenir=F.periodesAVenir();
-  if(!aVenir.length) return;
-  var fmt=function(iso){return new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'});};
-  host.innerHTML=aVenir.map(function(p){
-    return '<div style="background:#FDF3E0;border:1.5px solid var(--soleil);border-radius:18px;padding:22px 26px;margin-bottom:26px;">'+
-      '<div style="font-family:\'Playfair Display\',serif;font-size:1.15rem;color:#7a5a1a;margin-bottom:6px;">🎄 '+p.label+' — tarifs de la période</div>'+
-      '<p style="font-size:.9rem;color:#7a5a1a;line-height:1.7;margin:0 0 12px;">Pendant les vacances de Noël, la <strong>pension à la nuit</strong> garde son tarif habituel. Seuls les <strong>jours de fête</strong> sont majorés :</p>'+
-      '<ul style="list-style:none;margin:0 0 12px;padding:0;font-size:.9rem;color:#7a5a1a;line-height:1.9;">'+
-        (p.tarifHaut==null
-          ? '<li>→ <strong>tarif habituel</strong> sur le reste des vacances</li>'
-          : '<li>→ <strong>'+p.tarifHaut+'€ / nuit</strong> sur le reste des vacances</li>')+
-        '<li>→ <strong>'+p.tarifFort+'€ / nuit</strong> uniquement '+p.libelleCourt+'</li>'+
-      '</ul>'+
-      '<p style="font-size:.86rem;color:#7a5a1a;line-height:1.6;margin:0;"><strong>En dehors de ces jours, les tarifs affichés ci-dessous s\'appliquent normalement.</strong> Une nuit est facturée au tarif de son jour d\'arrivée : un séjour qui contient un jour de fête est calculé jour par jour. La garderie, les promenades, les visites à domicile et le toilettage ne sont pas concernés.</p>'+
-    '</div>';
-  }).join('');
+  // Un seul cadre : la prochaine période, et seulement dans les quatre mois qui la précèdent.
+  var p=F.periodesAVenir()[0], limite=new Date(Date.now()+120*864e5).toISOString().slice(0,10);
+  if(!p||p.debut>limite) return;
+  host.innerHTML='<div style="background:#FDF3E0;border:1.5px solid var(--soleil);border-radius:18px;padding:18px 24px;margin-bottom:26px;font-size:.95rem;color:#6d4f12;line-height:1.7;">'+
+    '<strong>🎄 '+p.label+' :</strong> '+(p.tarifHaut==null?'la nuit reste au tarif habituel':'la nuit passe à '+p.tarifHaut+'\u00a0€')+
+    ', sauf '+p.libelleCourt+', à <strong>'+p.tarifFort+'\u00a0€</strong>. Garderie, promenades, visites et toilettage ne changent pas.</div>';
 })();
 </script>
 <!-- Prix pilotés depuis l'admin (site_config/tarifs) — mise à jour en direct -->

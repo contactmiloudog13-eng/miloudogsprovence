@@ -62,6 +62,8 @@ CSS = '''<style>
 .v-photo{margin:26px 0 30px;max-width:640px;}
 .v-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--lavande-light);}
 .v-photo figcaption{margin-top:8px;font-size:.86rem;line-height:1.5;color:var(--text-muted);}
+.v-credit{display:block;margin-top:2px;font-size:.78rem;}
+.v-credit a{color:inherit;}
 .v-defile{overflow-x:auto;}
 .v-table{width:100%;max-width:640px;border-collapse:collapse;margin:6px 0 20px;font-size:.95rem;}
 .v-table th,.v-table td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--border);line-height:1.4;font-variant-numeric:tabular-nums;}
@@ -152,11 +154,20 @@ def nu(t, brut):
     return re.sub(r'\{(\w+)\}', lambda m: brut[m.group(1)], t)
 
 
+# Photos de Wikimedia Commons : la licence impose de citer l'auteur, la licence et la retouche.
+CREDITS = {
+    'lieu-miramas-le-vieux': ('Mathieu Brossais', 'CC BY-SA 4.0', 'by-sa/4.0'), 'lieu-etang-de-berre': ('Micka13', 'CC BY-SA 4.0', 'by-sa/4.0'),
+    'lieu-etang-olivier': ('Malost', 'CC BY-SA 3.0', 'by-sa/3.0'), 'lieu-pont-flavien': ('Mark Landon', 'CC BY 4.0', 'by/4.0')}
+
+
 def photo(b, v):
     f, alt, leg = [x.strip() for x in b[1:].split('|')]
     grand = f + '-800.webp'; petit = f + '-500.webp'
+    auteur, licence, adresse = CREDITS.get(f, ('', '', ''))
+    credit = (f' <small class="v-credit">Photo recadrée de {auteur}, Wikimedia Commons, <a href="https://creativecommons.org/licenses/{adresse}" target="_blank" '
+              f'rel="license noopener nofollow">{licence}</a></small>') if auteur else ''
     return (f'<figure class="v-photo"><img src="{petit}" srcset="{petit} 500w, {grand} 800w" sizes="(max-width:860px) 90vw, 640px" width="800" height="600" '
-            f'alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async"><figcaption>{en_ligne(leg, v)}</figcaption></figure>')
+            f'alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async"><figcaption>{en_ligne(leg, v)}{credit}</figcaption></figure>')
 
 
 def lire(p):
@@ -188,7 +199,7 @@ def bloc_avis(a, suite=''):
 
 def table(b, v):
     """Lignes « a | b | c » ; la première est l'en-tête."""
-    B = [[x.strip() for x in l.strip().strip('|').split('|')] for l in b.split('\n')]
+    B = [[x.strip() for x in l.strip().strip('|').split('|')] for l in b.split('\n') if not re.fullmatch(r'[|\s:-]+', l)]
     texte = max(len(x) for l in B[1:] for x in l[1:]) > 17        # phrases : aligné à gauche, empilé sur téléphone
     L = [[en_ligne(x, v) for x in l] for l in B]
     label = [f' data-l="{html.escape(typo(x if x.endswith("?") else x + " :"), quote=True)}"' if texte and i else '' for i, x in enumerate(B[0])]

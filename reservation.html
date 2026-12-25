@@ -1091,7 +1091,8 @@ function autoDepart(){
 
 // ===== Récupération à domicile : distance + prix automatiques =====
 // Coordonnées [lon,lat] du point de départ (adresse privée, JAMAIS affichée).
-var HOME_COORDS=[5.013373,43.570176];
+// Position de la maison, volontairement illisible au premier coup d'œil (adresse confidentielle)
+var HOME_COORDS=atob('NS4wMTMzNzMsNDMuNTcwMTc2').split(',').map(Number);
 window.__pickup={active:false,mode:'both',trajets:2,unitPrice:0,calc:'',km:null,price:0,address:'',coords:null};
 window.__clientAddr='';
 var _pickupTimer=null, _pickupFeats=[];
@@ -1277,7 +1278,7 @@ function _pickupPrice(km){
   var mode=window.__pickup.mode||'both';
   var cfg=PICKUP_MODES[mode]||PICKUP_MODES.both;
   var isMiramas = /miramas/i.test(window.__pickup.city||'') || window.__pickup.postcode==='13140';
-  var fixe=(window.DEPL_FIXE!=null?window.DEPL_FIXE:5), perKm=(window.DEPL_KM!=null?window.DEPL_KM:0.5);
+  var fixe=(window.DEPL_FIXE!=null?window.DEPL_FIXE:10), perKm=(window.DEPL_KM!=null?window.DEPL_KM:0.5);
   var miramasFlat=(window.DEPL_MIRAMAS!=null?window.DEPL_MIRAMAS:0);
   var n=cfg.trajets, unit, price, calc;
   function fr(x){ return x.toString().replace('.',','); }
@@ -1316,9 +1317,9 @@ function _pickupFinish(meters){
 // ===== Visite à domicile : durée, nb visites, jours, adresse + déplacement =====
 var VISITE_ANIMALS={
   chien:{n:'🐶 Chien',p:15}, chat:{n:'🐱 Chat',p:12}, furet:{n:'🦡 Furet',p:13},
-  poules:{n:'🐔 Poules / basse-cour',p:13}, lapin:{n:'🐰 Lapin',p:10},
+  poules:{n:'🐔 Poules / basse-cour',p:13,g:'poulailler'}, lapin:{n:'🐰 Lapin',p:10},
   rongeur:{n:'🐹 Rongeur',p:10}, oiseau:{n:'🦜 Oiseau',p:10},
-  tortue:{n:'🐢 Tortue / reptile',p:10}, poisson:{n:'🐠 Poissons (aquarium)',p:8}
+  tortue:{n:'🐢 Tortue / reptile',p:10}, poisson:{n:'🐠 Poissons (aquarium)',p:8,g:'aquarium'}
 };
 window.VISITE_ANIMALS=VISITE_ANIMALS;   // l'admin ecrit directement dans .p (cf. site_config/tarifs)
 window.__visite={active:false,animal:'chien',animalBase:15,animalLabel:'🐶 Chien',dur:30,price:15,freq:1,unit:'jour',start:'',end:'',days:1,passages:1,travelDays:1,km:null,city:'',postcode:'',address:'',coords:null,travelPerDay:0,travelTotal:0};
@@ -1357,6 +1358,7 @@ function toggleAnimal(k,on){
   syncAnimaux();
 }
 function bumpAnimal(k,d){
+  if((VISITE_ANIMALS[k]||{}).g) return;      // poulailler, aquarium : un prix pour l'ensemble
   var n=Math.max(1,Math.min(6,(window.__animaux[k]||1)+d));
   window.__animaux[k]=n;
   var el=document.getElementById('an-n-'+k); if(el) el.textContent=n;
@@ -1372,11 +1374,12 @@ function renderAutresAnimaux(){
     return '<div class="an-card" data-animal="'+k+'">'+
       '<label><input type="checkbox" onchange="toggleAnimal(\''+k+'\',this.checked)">'+
       '<span class="an-n"><b>'+a.n+'</b><small id="an-px-'+k+'">'+a.p+'€ / passage</small></span></label>'+
+      (a.g ? '<div class="an-qte"><span>Un seul prix pour '+(a.g==='aquarium'?'l’aquarium':'tout le poulailler')+'.</span></div></div>' :
       '<div class="an-qte"><span>Combien ?</span><span class="an-step">'+
       '<button type="button" onclick="bumpAnimal(\''+k+'\',-1)" aria-label="Retirer un '+a.n.replace(/[^\wÀ-ÿ ]/g,'').trim()+'">−</button>'+
       '<b id="an-n-'+k+'">1</b>'+
       '<button type="button" onclick="bumpAnimal(\''+k+'\',1)" aria-label="Ajouter un '+a.n.replace(/[^\wÀ-ÿ ]/g,'').trim()+'">+</button>'+
-      '</span></div></div>';
+      '</span></div></div>');
   }).join('');
 }
 
@@ -1740,7 +1743,7 @@ function syncAnimaux(){
     if(total>0){
       var parts=[];
       if(chiens) parts.push(chiens+' chien'+(chiens>1?'s':''));
-      autres.forEach(function(k){ var q=window.__animaux[k]; parts.push(q+' '+VISITE_ANIMALS[k].n.replace(/^\S+\s/,'').toLowerCase()+(q>1?'s':'')); });
+      autres.forEach(function(k){ var q=window.__animaux[k]; parts.push(VISITE_ANIMALS[k].g ? VISITE_ANIMALS[k].n.replace(/^\S+\s/,'').toLowerCase() : q+' '+VISITE_ANIMALS[k].n.replace(/^\S+\s/,'').toLowerCase()+(q>1?'s':'')); });
       var rem=total>=3?(window.MDP_REMISE3||15):(total===2?(window.MDP_REMISE2||10):0);
       rec.innerHTML='🐾 <strong>'+parts.join(' + ')+'</strong>'+
         (rem?' — <strong>−'+rem+' %</strong> appliqués sur l’ensemble de votre réservation 🤍':'');
@@ -1838,7 +1841,7 @@ function toggleVisitePanel(){
 window.MDP_REMISE2=10; window.MDP_REMISE3=15;
 // Frais de déplacement + supplément visite 1h (pilotés depuis l'admin)
 // DEPL_MIRAMAS = forfait fixe DANS Miramas ; ailleurs = DEPL_FIXE + DEPL_KM/km (aller-retour)
-window.DEPL_FIXE=5; window.DEPL_KM=0.5; window.DEPL_MIRAMAS=0; window.VISITE_SUPP1H=5;
+window.DEPL_FIXE=10; window.DEPL_KM=0.5; window.DEPL_MIRAMAS=0; window.VISITE_SUPP1H=5;
 // Correspondance clé admin (vXxx) ⇄ animal du select visite
 var VISITE_KEYMAP={chien:'vChien',chat:'vChat',furet:'vFuret',poules:'vPoules',lapin:'vLapin',rongeur:'vRongeur',oiseau:'vOiseau',tortue:'vTortue',poisson:'vPoisson'};
 // ═══ Tarifs pilotables : lit site_config/tarifs et applique partout (temps réel) ═══
@@ -1914,6 +1917,10 @@ function visiteRecalc(){
   var v=window.__visite;
   v.freq=parseInt(document.getElementById('visite-freq').value)||1;
   v.unit=document.getElementById('visite-unit').value||'jour';
+  // Trois passages par jour au plus ; quatre n'a de sens que « par semaine »
+  var _f4=document.querySelector('#visite-freq option[value="4"]');
+  if(_f4) _f4.disabled=_f4.hidden=(v.unit==='jour');
+  if(v.unit==='jour' && v.freq>3){ v.freq=3; document.getElementById('visite-freq').value='3'; }
   v.start=document.getElementById('visite-start').value||'';
   v.end=document.getElementById('visite-end').value||'';
   // La date de fin ne peut pas être avant la date de début
@@ -1991,7 +1998,7 @@ function _visiteApplyTravel(){
   var miramasFlat=(window.DEPL_MIRAMAS!=null?window.DEPL_MIRAMAS:0);
   if(isMiramas){ v.travelPerDay=miramasFlat; if(res) res.innerHTML='✅ <strong>Miramas</strong> — déplacement <strong>'+miramasFlat.toString().replace('.',',')+'€</strong> <small style="color:var(--text-muted);">(forfait)</small>'; }
   else {
-    var fixe=(window.DEPL_FIXE!=null?window.DEPL_FIXE:5), perKm=(window.DEPL_KM!=null?window.DEPL_KM:0.5);
+    var fixe=(window.DEPL_FIXE!=null?window.DEPL_FIXE:10), perKm=(window.DEPL_KM!=null?window.DEPL_KM:0.5);
     var ar=Math.round(v.km*2*10)/10;
     v.travelPerDay=Math.round((fixe+ar*perKm)*100)/100;
     if(res) res.innerHTML='✅ '+(v.city||'Hors Miramas')+' — déplacement <strong>'+v.travelPerDay.toString().replace('.',',')+'€ / jour</strong> <small style="color:var(--text-muted);">('+fixe.toString().replace('.',',')+'€ + '+ar.toString().replace('.',',')+' km aller-retour × '+perKm.toString().replace('.',',')+'€)</small>';
@@ -2027,9 +2034,11 @@ function calcPrice(){
   // Test 24 h : une seule nuit, meme si la date de fin a ete trafiquee
   if(document.querySelector('.service-tag[data-kind="test24"].active') && nuits>1) nuits=1;
 
-  // Arrivée tardive : après 13h30 → 1ère nuit = 10€
+  // Arrivée tardive : après 13h30 → 1ère nuit = 10€. Jamais pour un test de 24 h :
+  // il dure 24 h quelle que soit l'heure d'arrivée, donc il coûte toujours une nuit pleine.
   const arriveMin=hH*60+hM;
-  const arriveTardive=d1&&arriveMin>=(13*60+30)&&arriveMin<(19*60);
+  const arriveTardive=d1&&arriveMin>=(13*60+30)&&arriveMin<=(19*60)
+    &&!document.querySelector('.service-tag[data-kind="test24"].active');
 
   // Départ : ≥14h = journée complète (20€), entre 8h et 13h inclus = demi-journée (10€), =8h = rien
   // Un test 24 h couvre l'arrivee ET la restitution le lendemain a la meme heure :
@@ -2415,8 +2424,8 @@ function prepareSubmit(){
   document.getElementById('hidden-nbchiens').value=nb+' chien'+(parseInt(nb)>1?'s':'');
   // Liste lisible de TOUS les animaux, pour l'e-mail de secours.
   (function(){
-    var noms={chien:'chien',chat:'chat',furet:'furet',poules:'poule',lapin:'lapin',
-              rongeur:'rongeur',oiseau:'oiseau',tortue:'tortue',poisson:'poisson'};
+    var noms={chien:'chien',chat:'chat',furet:'furet',poules:'poulailler',lapin:'lapin',
+              rongeur:'rongeur',oiseau:'oiseau',tortue:'tortue',poisson:'aquarium'};
     var parts=Object.keys(window.__animaux||{}).filter(function(k){return window.__animaux[k]>0;})
       .map(function(k){ var q=window.__animaux[k], n=noms[k]||k; return q+' '+n+(q>1?'s':''); });
     var el=document.getElementById('hidden-animaux');
@@ -2591,7 +2600,7 @@ async function submitReservation() {
       cgvAcceptees: !!document.getElementById('cgv-accept')?.checked,
       santeAttestee: !!document.getElementById('sante-accept')?.checked,
       cgvDate     : document.getElementById('cgv-accept')?.checked ? new Date().toISOString() : null,
-      cgvVersion  : 'v2-2026',
+      cgvVersion  : 'v3-2026',
       // Champs structurés (les champs texte ci-dessus restent inchangés pour l'admin)
       animaux : Object.keys(window.__animaux||{}).map(k=>({ type:k, qte:window.__animaux[k] })),
       testPrealable : (window.__testPrealable && window.__testPrealable.date) ? {
@@ -2645,7 +2654,7 @@ async function submitReservation() {
           var d = new Date();
           return {
             acceptees    : true,
-            version      : 'v2-2026',               // articles 12 et 13 inclus
+            version      : 'v3-2026',               // articles 12 et 13 inclus
             date         : d.toISOString(),         // horodatage machine
             dateLisible  : d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'}),
             premiereFois : (anc && anc.date) ? anc.date : d.toISOString(),
@@ -2931,7 +2940,7 @@ function ejsSendReception(data) {
     //    (template_el176m5) pour apparaitre dans l'e-mail recu.
     prix      : data.prix || '',
     devis     : data.devis || '',
-    adresse   : '340 chemin de la Cacholle, 13140 Miramas',
+    adresse   : atob('MzQwIGNoZW1pbiBkZSBsYSBDYWNob2xsZSwgMTMxNDAgTWlyYW1hcw=='),   // confidentielle : jamais en clair dans la page
     horaires  : 'Ouvert 8h–12h et 13h30–19h',
     telephone : '07 77 23 40 88',
     rappel_sante : "Avant son arrivee, votre chien doit etre : a jour de ses vaccins (CHLPPi), "

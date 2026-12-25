@@ -1,0 +1,64 @@
+titre: Garde de lapin à domicile, Miramas et alentours : 10 €
+desc: Lapin, cochon d'Inde, hamster, rat : il reste chez vous et nous passons chaque jour. Foin, eau, litière, photo. 10 € la visite autour de Miramas, Istres et Salon.
+h1: Qui nourrit le lapin pendant vos vacances ?
+court: Lapins et rongeurs
+rayon: Services = services.html
+genre: service
+signature: -
+service: Garde de lapin et de rongeur à domicile | Visite pour un lapin, 30 minutes = 10 ; Visite pour un rongeur, 30 minutes = 10
+chapo: Un lapin qui n'a rien avalé depuis douze heures est en danger. C'est l'animal qui a l'air le plus facile à laisser, et c'est l'un de ceux qu'il faut voir tous les jours.
+carte: Trente minutes chez vous | Dans Miramas, le trajet est offert. Ailleurs, il est compté une fois par jour et s'affiche dans le formulaire. | Choisir les dates | reservation.html?animal=lapin
+chiffres: Un lapin = 10 € ; Deux lapins = 18 € ; Une heure sur place = 15 €
+voir: garde-animaux-domicile-miramas.html = Toutes les visites à domicile ; garde-chat-domicile.html = Vous avez aussi un chat ; zone-desservie.html = Venons-nous jusqu'à vous ?
+avis: klara
+questions: Lapins et rongeurs, en bref
+---
+## Son ventre ne prend pas de congés
+
+Le foin fait avancer le foin. Quand un lapin cesse de grignoter, son intestin ralentit, puis s'arrête : c'est la stase digestive. Prise le jour même, elle se soigne. Découverte trois jours plus tard, non. Un distributeur rempli à ras bord n'y change rien, car le problème n'est pas la quantité, c'est l'appétit.
+
+Voilà pourquoi nous comptons les crottes. Ce n'est pas poétique, mais c'est le meilleur bulletin de santé qui existe.
+
+## Ce que nous surveillons, espèce par espèce
+
+| Qui | Tous les jours | Ce qui nous fait décrocher le téléphone |
+| --- | --- | --- |
+| Lapin | Foin neuf, verdure, eau, coin toilette | Dos rond, petites crottes ou plus de crottes du tout |
+| Cochon d'Inde | Poivron ou autre source de vitamine C | Il ne siffle plus au bruit du sachet |
+| Hamster | Réserves, biberon, nid sec | Poils mouillés sous la queue |
+| Rat, souris, gerbille | Ration, eau, un moment de contact | Nez rougi, respiration qui crépite |
+
+## Une visite, dans l'ordre
+
+1. On l'observe sans le toucher : est-il debout, curieux, à l'affût ?
+2. On regarde ce qu'il a laissé dans la gamelle et dans le râtelier.
+3. On vide le coin toilette, on remet du foin, on rince le biberon.
+4. On ouvre le parc, s'il a l'habitude de sortir, et on reste avec lui.
+5. On vous envoie sa photo et deux lignes.
+
+## L'été en Provence
+
+Un lapin ne transpire pas. Au-delà de 28 degrés, il s'allonge, halète, et peut mourir d'un coup de chaud. Nous fermons les volets côté soleil et nous calons contre lui une bouteille d'eau gelée, roulée dans un torchon. Si le clapier est dehors, montrez-nous avant de partir l'endroit le plus frais de la maison.
+
+## Un lapin, un chat, et tout ce petit monde
+
+Tout le monde est vu pendant le même passage. Les tarifs s'ajoutent, le trajet n'est payé qu'une fois, et une remise s'applique : 10 % pour deux animaux, 15 % dès le troisième. À Miramas, une semaine pour un lapin et un chat, à raison d'un passage quotidien, revient à 139 €.
+
+## À préparer avant de fermer la porte
+
+- Ses granulés habituels, en quantité suffisante : un changement brusque lui détraque le ventre.
+- La liste des légumes autorisés, et ceux qu'il n'aime pas.
+- Le nom d'un vétérinaire qui connaît les lapins. Ils ne sont pas si nombreux.
+- Les pièces interdites, et les câbles qu'il adore ronger.
+
+?? Peut-il dormir chez vous ?
+Non. Huit chiens vivent parfois dans la maison, et il les sentirait à travers la porte. Il est plus tranquille dans son salon.
+
+?? Jusqu'à combien de jours sans personne ?
+Un seul. Dès le deuxième, il faut un passage, même avec deux biberons et une botte de foin.
+
+?? Savez-vous donner un traitement ?
+Une seringue de sirop, des gouttes, un comprimé écrasé : oui, si vous nous montrez comment il l'accepte. Pas de piqûre, c'est le travail d'un vétérinaire.
+
+?? Exigez-vous des vaccins ?
+Non, puisqu'il ne rencontre aucun autre animal. Parlez quand même de la myxomatose à votre vétérinaire : les moustiques la transmettent, et l'étang n'en manque pas.
