@@ -78,22 +78,36 @@
   <div class="merci-box fade-in">
     <div class="merci-icon">🐾</div>
     <h1>Demande envoyée avec succès !</h1>
-    <p>Merci pour votre confiance. Je vous recontacte dans les <strong>24h</strong> pour confirmer votre réservation.</p>
+    <p>Merci pour votre confiance. Je vous recontacte dans les <strong>24 h</strong> pour confirmer votre réservation.</p>
     <div class="merci-recap">
       <h2 id="merci-recap-title">📋 La suite se passe en 3 étapes</h2>
-      <div class="merci-step"><div class="merci-step-num">1</div><div><strong>Confirmation sous 24h</strong><br>Je vous rappelle au numéro indiqué pour valider les dates et le service.</div></div>
-      <div class="merci-step" id="merci-step-visite"><div class="merci-step-num">2</div><div><strong>Visite de présentation</strong><br>Avant le premier séjour, votre chien vient découvrir les lieux et nous faire connaissance.</div></div>
-      <div class="merci-step"><div class="merci-step-num" id="merci-step-sejour-num">3</div><div><strong>Séjour & photos quotidiennes</strong><br>Pendant toute la durée, je vous envoie des nouvelles et photos chaque jour sur WhatsApp.</div></div>
+      <div class="merci-step"><div class="merci-step-num">1</div><div><strong>Réponse sous 24 h</strong><br>Je vous rappelle au numéro indiqué pour valider les dates et le service.</div></div>
+      <div class="merci-step" id="merci-step-visite"><div class="merci-step-num">2</div><div id="merci-test-txt"><strong>Test 24 h</strong><br>Avant sa première garde, votre chien passe 24 h chez nous, nuit comprise. On fixe la date ensemble au téléphone.</div></div>
+      <div class="merci-step"><div class="merci-step-num" id="merci-step-sejour-num">3</div><div><strong id="merci-sejour-t">Séjour & photos quotidiennes</strong><br>Pendant toute la durée, je vous envoie des nouvelles et photos chaque jour sur WhatsApp.</div></div>
       <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
-        <h3 style="margin-bottom:12px;">🎒 Pensez à apporter</h3>
-        <div class="merci-step"><div style="font-size:1.3rem">🦮</div><div><strong>La laisse et le collier</strong></div></div>
-        <div class="merci-step"><div style="font-size:1.3rem">🥣</div><div><strong>Les croquettes habituelles</strong></div></div>
-        <div class="merci-step"><div style="font-size:1.3rem">🍽️</div><div><strong>La gamelle de votre chien</strong></div></div>
+        <div id="merci-sac-pension">
+          <h3 style="margin-bottom:12px;">🎒 Pensez à apporter</h3>
+          <div class="merci-step"><div style="font-size:1.3rem">📗</div><div><strong>Son carnet de santé</strong></div></div>
+          <div class="merci-step"><div style="font-size:1.3rem">🦮</div><div><strong>La laisse et le collier</strong></div></div>
+          <div class="merci-step"><div style="font-size:1.3rem">🥣</div><div><strong>Ses croquettes habituelles et sa gamelle</strong></div></div>
+        </div>
+        <div id="merci-sac-visite" style="display:none;">
+          <h3 style="margin-bottom:12px;">🔑 Pensez à préparer</h3>
+          <div class="merci-step"><div style="font-size:1.3rem">🔑</div><div><strong>Un double des clés, à me remettre avant le départ</strong></div></div>
+          <div class="merci-step"><div style="font-size:1.3rem">🥣</div><div><strong>Sa nourriture, avec les quantités notées</strong></div></div>
+          <div class="merci-step"><div style="font-size:1.3rem">📗</div><div><strong>Les coordonnées de son vétérinaire</strong></div></div>
+        </div>
       </div>
     </div>
     <!-- Actions : Avis Google + Partage -->
     <div class="merci-actions">
-      <a class="merci-action-card mac-google" href="https://g.page/r/CdAXjNRBp4_VEBM/review" target="_blank" rel="noopener">
+      <!-- L'avis n'est demandé qu'aux clients déjà venus : un nouveau n'a encore rien à raconter -->
+      <a class="merci-action-card" id="merci-wa" href="https://wa.me/33777234088" target="_blank" rel="noopener">
+        <div class="mac-icon">💬</div>
+        <h3>Une précision à ajouter ?</h3>
+        <p>Écrivez-moi sur WhatsApp, avec une photo de votre animal : on fait connaissance tout de suite.</p>
+      </a>
+      <a class="merci-action-card mac-google" id="merci-avis" style="display:none;" href="https://g.page/r/CdAXjNRBp4_VEBM/review" target="_blank" rel="noopener">
         <div class="mac-icon">⭐</div>
         <h3>Laisser un avis Google</h3>
         <p>Vous êtes satisfait ? Un avis Google nous aide énormément — ça prend 30 secondes !</p>
@@ -101,14 +115,14 @@
       <a class="merci-action-card mac-partage" id="btn-partage" href="#" target="_blank" rel="noopener">
         <div class="mac-icon">🎁</div>
         <h3>Parrainer un ami</h3>
-        <p>Partagez Milou Dogs à un ami propriétaire de chien et gagnez 10€ sur votre prochaine garde !</p>
+        <p>Un ami réserve avec votre code parrain : 10€ pour vous sur votre prochaine garde.</p>
       </a>
     </div>
 
     <!-- Créer un compte (visible si non connecté) -->
     <div class="merci-compte" id="merci-compte-block" style="display:none;">
       <h3>📱 Suivez votre réservation en ligne</h3>
-      <p>Créez votre espace client gratuit pour suivre le statut de votre réservation, recevoir vos confirmations, et gérer la fiche de votre chien.</p>
+      <p>Créez votre espace client gratuit pour suivre le statut de votre réservation, recevoir vos confirmations, et gérer la fiche de votre animal. Vos coordonnées sont déjà reprises.</p>
       <a class="btn-primary" href="inscription.html">Créer mon espace client →</a>
     </div>
 
@@ -142,7 +156,7 @@
   </div>
   <p><a href="index.html" style="color:inherit;">Pension pour chien</a> · <a href="garderie-chien.html" style="color:inherit;">Garderie</a> · <a href="promenade-chien.html" style="color:inherit;">Promenade</a> · <a href="garde-chat-domicile.html" style="color:inherit;">Garde de chat à domicile</a> · <a href="garde-animaux-domicile-miramas.html" style="color:inherit;">Pet sitter tous animaux</a> · <a href="toilettage-chien.html" style="color:inherit;">Toilettage</a></p>
   <p>Miramas & Provence · ⭐⭐⭐⭐⭐ sur Google</p>
-  <p style="margin-top:20px;font-size:.75rem;opacity:.5;">© 2025 Milou Dogs Provence · Tous droits réservés</p>
+  <p style="margin-top:20px;font-size:.75rem;opacity:.5;">© 2026 Milou Dogs Provence · Tous droits réservés</p>
 </footer>
 <script>
 function toggleMenu(btn){document.getElementById('navlinks').classList.toggle('open');btn.classList.toggle('open');}
@@ -152,26 +166,39 @@ document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 // Lien parrainage WhatsApp
 (function(){
   const msg = encodeURIComponent(
-    "Bonjour ! Je te recommande Milou Dogs Provence pour la garde de ton chien à Miramas 🐾\n" +
-    "Pension familiale 5★, terrain 2000m², photos quotidiennes, à partir de 25€/nuit.\n\n" +
+    "Bonjour ! Je te recommande Milou Dogs Provence pour faire garder ton chien ou ton chat, à Miramas et autour 🐾\n" +
+    "Pension familiale 5★ sans cage, terrain de 2 000 m², photos chaque jour, 25€ la nuit.\n\n" +
     "Réserve ici : https://miloudogsprovence.fr/reservation.html\n\n" +
-    "N'oublie pas de mentionner mon prénom lors de ta réservation — j'ai droit à une réduction de 10€ 🎁"
+    "Demande-moi mon code parrain avant de réserver, j'ai droit à une réduction de 10€ 🎁"
   );
   const btn = document.getElementById('btn-partage');
   if (btn) btn.href = 'https://wa.me/?text=' + msg;
 })();
 
-// Client déjà venu → pas de visite de présentation : on retire l'étape et on renumérote.
+// La suite dépend de la demande : test 24 h pour un chien jamais venu, appel vidéo
+// pour un client éloigné, rien de tout ça pour un habitué ou pour un chat gardé
+// chez lui. (mdp_demande et mdp_returning : posés par reservation.html)
 (function(){
-  var returning = '0';
-  try { returning = sessionStorage.getItem('mdp_returning') || '0'; } catch(e){}
-  if (returning === '1') {
-    var v = document.getElementById('merci-step-visite');
-    if (v) v.remove();
-    var num = document.getElementById('merci-step-sejour-num');
-    if (num) num.textContent = '2';
-    var title = document.getElementById('merci-recap-title');
-    if (title) title.textContent = '📋 La suite se passe en 2 étapes';
+  var habitue = '0', dem = {};
+  try { habitue = sessionStorage.getItem('mdp_returning') || '0'; } catch(e){}
+  try { dem = JSON.parse(sessionStorage.getItem('mdp_demande') || '{}') || {}; } catch(e){}
+  var el = function(id){ return document.getElementById(id); };
+  var visiteSeule = dem.chiens === 0;                 // chats, lapins, poules… gardés chez eux
+  if (habitue === '1' || visiteSeule || dem.test === false) {
+    if (el('merci-step-visite')) el('merci-step-visite').remove();
+    if (el('merci-step-sejour-num')) el('merci-step-sejour-num').textContent = '2';
+    if (el('merci-recap-title')) el('merci-recap-title').textContent = '📋 La suite se passe en 2 étapes';
+  } else if (dem.loin && el('merci-test-txt')) {
+    el('merci-test-txt').innerHTML = '<strong>Appel vidéo</strong><br>On fait connaissance en visio. Les 24 premières heures du séjour servent de test.';
+  }
+  if (visiteSeule) {
+    if (el('merci-sejour-t')) el('merci-sejour-t').textContent = 'Passages & photos à chaque visite';
+    if (el('merci-sac-pension')) el('merci-sac-pension').style.display = 'none';
+    if (el('merci-sac-visite')) el('merci-sac-visite').style.display = '';
+  }
+  if (habitue === '1') {
+    if (el('merci-avis')) el('merci-avis').style.display = '';
+    if (el('merci-wa')) el('merci-wa').style.display = 'none';
   }
 })();
 </script>

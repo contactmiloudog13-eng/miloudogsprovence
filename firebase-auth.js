@@ -167,6 +167,7 @@ function _updateNav(user, prenomConnu) {
 // Met à jour partout le texte « Max N chiens » / « Maximum N chiens » / « N chiens maximum ».
 (function () {
   function applyMaxChiens(n) {
+    window.MDP_MAX_CHIENS = n; // relu par le robot (chatbot.js)
     if (!n || n < 1) return;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var nodes = [], node;
@@ -208,6 +209,7 @@ function _updateNav(user, prenomConnu) {
 // Remplace partout « N avis » / « N AVIS » par le vrai nombre saisi dans l'admin.
 (function () {
   function applyReviewCount(n) {
+    window.MDP_NB_AVIS = n; // relu par le robot (chatbot.js)
     if (!n || n < 1) return;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var nodes = [], node;

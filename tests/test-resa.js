@@ -11,6 +11,9 @@ function check(n, ok, d) {
 (async () => {
   const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1100, height: 950 } });
+  // Horloge figée : les dates du plan (septembre, Noël 2026) finissaient par
+  // tomber dans le passé et faisaient échouer le test sans qu'il y ait de bug.
+  await page.clock.setFixedTime(new Date('2026-08-20T10:00:00'));
   const errs = [];
   page.on('pageerror', (e) => { if (!/emailjs|firebase/i.test(e.message)) errs.push(e.message); });
 

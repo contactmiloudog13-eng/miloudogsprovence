@@ -6,7 +6,7 @@
      haute priorite volaient de la bande passante a la feuille de style
      et retardaient l'affichage du texte. -->
 <link rel="preconnect" href="https://www.gstatic.com">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Milou Dogs Provence","description":"Pension familiale pour chiens à Miramas, garderie, promenades et toilettage simple, et garde d'animaux à domicile : visites pour chats, chiens, lapins, poules et NAC (repas, litière, soins, câlins et photos à chaque passage).","telephone":"+33777234088","url":"https://miloudogsprovence.fr/","address":{"@type":"PostalAddress","addressLocality":"Miramas","addressRegion":"Bouches-du-Rhône","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":43.5833,"longitude":5.0},"openingHours":"Mo-Su 08:00-19:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"87"},"priceRange":"€€","@id":"https://miloudogsprovence.fr/#entreprise","hasMap":"https://www.google.com/maps?cid=15388702352928937936","sameAs":["https://www.google.com/maps?cid=15388702352928937936"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Milou Dogs Provence","description":"Pension familiale pour chiens à Miramas, garderie, promenades et toilettage simple, et garde d'animaux à domicile : visites pour chats, chiens, lapins, poules et NAC (repas, litière, soins, câlins et photos à chaque passage).","telephone":"+33777234088","url":"https://miloudogsprovence.fr/","address":{"@type":"PostalAddress","addressLocality":"Miramas","addressRegion":"Bouches-du-Rhône","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":43.5833,"longitude":5.0},"openingHours":["Mo-Su 08:00-12:00","Mo-Su 13:30-19:00"],"priceRange":"€€","@id":"https://miloudogsprovence.fr/#entreprise","hasMap":"https://www.google.com/maps?cid=15388702352928937936","sameAs":["https://www.google.com/maps?cid=15388702352928937936"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://miloudogsprovence.fr/reservation.html">
@@ -39,7 +39,8 @@
 <style>
 #resa-section{background:white;}
 .resa-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;}
-@media(max-width:820px){.resa-layout{grid-template-columns:1fr;}}
+/* Sur téléphone : le formulaire d'abord, le bloc contact ensuite */
+@media(max-width:820px){.resa-layout{grid-template-columns:1fr;gap:28px;}.resa-info{order:2;}#resa-section{padding-top:24px;}}
 .resa-info p.section-sub{max-width:100%;margin-bottom:28px;}
 .resa-info ul{list-style:none;}
 .resa-info ul li{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-muted);}
@@ -165,7 +166,7 @@
 .an-bloc{margin-top:14px;}
 .an-bloc-t{display:block;font-size:.8rem;font-weight:800;color:var(--lavande-dark);text-transform:none;letter-spacing:0;margin-bottom:8px;}
 .an-bloc-t small{font-weight:400;color:var(--text-muted);font-size:.78rem;}
-.an-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;}
+.an-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px;}
 .an-card{border:1.5px solid var(--border);border-radius:11px;background:#fff;transition:border-color .18s,background .18s;overflow:hidden;}
 .an-card.on{border-color:var(--lavande);background:var(--lavande-light);}
 .an-card label{display:flex;align-items:center;gap:9px;padding:10px 11px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;}
@@ -213,6 +214,10 @@
 .step-back-btn{padding:14px 22px;background:transparent;color:var(--text-muted);border:1.5px solid var(--border);border-radius:40px;font-family:'Lato',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;}
 .step-back-btn:hover{border-color:var(--lavande);color:var(--lavande);}
 .step-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--lavande);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.resa-compte{background:var(--lavande-light);border-radius:12px;padding:11px 14px;margin:0 0 18px;font-size:.86rem;line-height:1.55;color:var(--lavande-dark);}
+.resa-compte a,.resa-aide a{color:var(--lavande-dark);font-weight:700;}
+.resa-rassure{font-size:.86rem;line-height:1.55;color:var(--text-muted);text-align:center;margin:2px 0 14px;}
+.resa-aide{text-align:center;font-size:.88rem;line-height:1.9;color:var(--text-muted);margin:20px 0 0;padding-top:16px;border-top:1px solid var(--border);}
 @media(max-width:480px){.step-prog-label{font-size:.6rem;}.step-prog-line{min-width:10px;}.step-back-btn{padding:14px 14px;font-size:.85rem;}}
 </style>
 </head>
@@ -242,10 +247,10 @@
   <div class="resa-hero-inner">
     <div class="resa-hero-label">📅 Réservation en ligne</div>
     <h1>Réservez en <em>quelques minutes</em></h1>
-    <p>Confirmation sous 24h · Visite de présentation · Photos quotidiennes 🐾</p>
+    <p>Le prix s'affiche avant l'envoi · Rien à payer en ligne · Réponse sous 24 h 🐾</p>
     <div class="resa-hero-stats">
-      <div class="rhs"><strong>24h</strong><span>Réponse garantie</span></div>
-      <div class="rhs"><strong>5★</strong><span>87 avis Google</span></div>
+      <div class="rhs"><strong>24 h</strong><span>Pour répondre</span></div>
+      <div class="rhs"><strong>5★</strong><span>89 avis Google</span></div>
       <div class="rhs"><strong>25€</strong><span>La nuit</span></div>
       <div class="rhs"><strong>🏡</strong><span>Sans cage</span></div>
     </div>
@@ -264,11 +269,12 @@
 .rhs:last-child{border-right:none;}
 .rhs strong{display:block;font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--soleil);line-height:1;}
 .rhs span{font-size:.65rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.08em;margin-top:3px;display:block;}
-@media(max-width:760px){.resa-hero{padding:56px 5% 40px;}.resa-hero-stats{max-width:100%;}.rhs strong{font-size:1.2rem;}}
+@media(max-width:760px){.resa-hero{padding:26px 5% 22px;}.resa-hero-label{display:none;}.resa-hero h1{font-size:1.75rem;margin-bottom:8px;}
+  .resa-hero > .resa-hero-inner > p{font-size:.92rem;line-height:1.5;margin-bottom:16px;}.resa-hero-stats{max-width:100%;}.rhs{padding:10px 6px;}.rhs strong{font-size:1.1rem;}}
 </style>
 
 <div style="background:linear-gradient(135deg,var(--vert-light),#d4edda);border-bottom:2px solid var(--vert);padding:12px 5%;text-align:center;font-size:.88rem;color:var(--vert);font-weight:700;">
-  🐾 Places limitées — Maximum 7 chiens acceptés simultanément
+  🐾 Places limitées — Maximum 8 chiens acceptés en même temps
 </div>
 <section id="resa-section">
   <div class="container">
@@ -280,6 +286,7 @@
         <div class="contact-box">
           <h2>📞 Contact direct</h2>
           <div class="contact-item">📱 <a href="tel:0777234088">07 77 23 40 88</a></div>
+          <div class="contact-item">💬 <a href="https://wa.me/33777234088" target="_blank" rel="noopener">WhatsApp</a></div>
           <div class="contact-item">📘 <a href="https://facebook.com/miloudogsprovence" target="_blank" rel="noopener noreferrer">Facebook</a></div>
           <div class="contact-item">🎵 <a href="https://tiktok.com/@miloudogs_provence" target="_blank" rel="noopener noreferrer">TikTok</a></div>
           <div class="contact-item">📍 Miramas, Bouches-du-Rhône</div>
@@ -340,17 +347,20 @@
 
             <!-- Champs client (masqués si connecté) -->
             <div id="client-section">
+              <!-- Le compte est proposé, jamais imposé : la fenêtre qui s'ouvrait
+                   ici envoyait les gens s'inscrire au milieu de leur demande. -->
+              <p class="resa-compte">👤 Déjà un compte ? <a href="connexion.html?next=reservation.html" data-ev="resa_compte_connexion">Connectez-vous</a>, tout sera pré-rempli. Sinon continuez : <strong>pas besoin de compte pour réserver.</strong></p>
               <div class="form-row">
                 <div class="form-group"><label for="prenom">Prénom *</label><input id="prenom" autocomplete="given-name" name="Prénom" type="text" placeholder="Votre prénom"></div>
                 <div class="form-group"><label for="nom">Nom</label><input id="nom" autocomplete="family-name" name="Nom" type="text" placeholder="Votre nom"></div>
               </div>
               <div class="form-row">
                 <div class="form-group"><label for="tel">Téléphone *</label><input id="tel" autocomplete="tel" name="Téléphone" type="tel" placeholder="07 00 00 00 00" oninput="validTel(this);verifClientConnu(this.value)"><small id="tel-msg" style="font-size:.78rem;margin-top:4px;display:none;"></small></div>
-                <div class="form-group"><label for="email">Email</label><input id="email" autocomplete="email" name="Email" type="email" placeholder="votre@email.fr"></div>
+                <div class="form-group"><label for="email">Email <span style="font-weight:400;text-transform:none;letter-spacing:0;">(pour recevoir le récapitulatif)</span></label><input id="email" autocomplete="email" name="Email" type="email" placeholder="votre@email.fr"></div>
               </div>
               <div class="form-row">
-                <div class="form-group"><label id="chien-label" for="chien">Nom du chien *</label><input id="chien" name="Chien" type="text" placeholder="Nom de votre chien"></div>
-                <div class="form-group"><label for="race">Race</label><input id="race" name="Race" type="text" placeholder="Ex: Labrador, Beagle…"></div>
+                <div class="form-group"><label id="chien-label" for="chien">Nom de votre animal *</label><input id="chien" name="Chien" type="text" placeholder="Ex : Rex, Minette…"></div>
+                <div class="form-group"><label for="race">Race</label><input id="race" name="Race" type="text" placeholder="Ex : labrador, chat européen…"></div>
               </div>
               <input type="hidden" id="age-chien" name="Âge chien" value="">
               <input type="hidden" id="poids-chien" name="Poids chien" value="">
@@ -500,6 +510,18 @@
                 <div id="visite-result" class="addon-result"></div>
               </div>
             </div>
+            <!-- Places libres : à voir AVANT de choisir ses dates -->
+            <details id="dispo-cal" style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;margin:2px 0 14px;">
+              <summary style="cursor:pointer;font-weight:800;font-size:.9rem;color:var(--lavande-dark);list-style-position:inside;">📅 Voir les disponibilités en direct</summary>
+              <div id="dispo-cal-body" style="margin-top:12px;"><span style="font-size:.82rem;color:var(--text-muted);">Chargement du calendrier…</span></div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.72rem;color:var(--text-muted);">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#DCEFD8;border:1px solid #9CC48F;vertical-align:middle;"></span> Disponible</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FDEBC8;border:1px solid #E8A84C;vertical-align:middle;"></span> Dernières places</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F8D3CE;border:1px solid #D9695B;vertical-align:middle;"></span> Complet</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#3a3530;vertical-align:middle;"></span> Congés</span>
+              </div>
+            </details>
+
             <!-- Dates du sejour, presentees comme le panneau visite a domicile -->
             <div id="sejour-card" class="addon-card checked" style="display:none;">
               <span class="addon-title" id="sejour-titre">Votre séjour</span>
@@ -528,7 +550,7 @@
             <!-- Test obligatoire avant la 1re garde (nouveaux clients) -->
             <div id="test-prealable" style="display:none;">
               <div class="tp-t" id="tp-titre">🐣 Test 24 h — pour votre chien</div>
-              <p class="tp-d">On ne découvre pas un chien le jour où ses maîtres partent. Avant votre première garde, votre chien passe <strong>24 h chez nous</strong> — il visite les lieux, rencontre les autres, et on voit comment il vit la nuit. C’est ce qui fait qu’un séjour se passe bien.</p>
+              <p class="tp-d">On ne découvre pas un chien le jour où ses maîtres partent. Avant votre première garde, votre chien passe <strong>24 h chez nous</strong> — il visite les lieux, rencontre les autres, et on voit comment il vit la nuit. C’est ce qui fait qu’un séjour se passe bien. Il coûte le prix d’une nuit : <strong id="tp-prix">25€</strong>.</p>
               <p class="tp-d" style="margin-top:-4px"><strong>Pas encore de date ?</strong> Envoyez quand même votre demande : on vous appelle pour fixer le test ensemble.</p>
               <div class="form-row">
                 <div class="form-group">
@@ -546,6 +568,8 @@
               <div id="test-msg" class="tp-msg"></div>
               <label class="tp-deja-l"><input type="checkbox" id="test-deja" onchange="testDejaFait(this.checked)">
                 <span>Mon chien a <b>déjà fait son test</b> chez vous — inutile d’en refaire un.</span></label>
+              <label class="tp-deja-l"><input type="checkbox" id="test-loin" onchange="testLoin(this.checked)">
+                <span><b>J’habite loin</b> (plus de 100 km) — on fait connaissance en visio, et les 24 premières heures du séjour servent de test.</span></label>
             </div>
 
             <!-- Balades pendant le séjour (pension) -->
@@ -584,7 +608,6 @@
               </div>
             </div>
 
-            <!-- Disponibilités en direct (publiées depuis l'admin) -->
             <!-- ═══ 4. Et si on ajoutait… ═══ -->
             <div id="options-sejour" style="display:none;margin-top:22px;">
               <div class="opt-titre">✨ Et si on ajoutait…</div>
@@ -615,16 +638,6 @@
               </div>
             </div>
 
-            <details id="dispo-cal" style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;margin:2px 0 14px;">
-              <summary style="cursor:pointer;font-weight:800;font-size:.9rem;color:var(--lavande-dark);list-style-position:inside;">📅 Voir les disponibilités en direct</summary>
-              <div id="dispo-cal-body" style="margin-top:12px;"><span style="font-size:.82rem;color:var(--text-muted);">Chargement du calendrier…</span></div>
-              <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.72rem;color:var(--text-muted);">
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#DCEFD8;border:1px solid #9CC48F;vertical-align:middle;"></span> Disponible</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FDEBC8;border:1px solid #E8A84C;vertical-align:middle;"></span> Dernières places</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F8D3CE;border:1px solid #D9695B;vertical-align:middle;"></span> Complet</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#3a3530;vertical-align:middle;"></span> Congés</span>
-              </div>
-            </details>
 
             <div class="step-panel-nav">
               <button type="button" class="step-back-btn" onclick="goStep(1)">← Retour</button>
@@ -640,7 +653,7 @@
               <div id="price-detail" style="line-height:1.8;"></div>
               <div id="price-total" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;border-top:1.5px solid var(--lavande);padding-top:12px;"></div>
             </div>
-            <div class="form-group"><label>Message</label><textarea id="message" name="Message" placeholder="Informations supplémentaires sur votre chien, ses habitudes, allergies…"></textarea></div>
+            <div class="form-group"><label>Message</label><textarea id="message" name="Message" placeholder="Ses habitudes, ses allergies, un traitement, ce qui lui fait peur…"></textarea></div>
             <div class="form-group">
               <label>🎁 Code parrain <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#aaa;">(optionnel)</span></label>
               <input id="parrainage" name="Parrainage" type="text" placeholder="ex : SOPHIE-A3F2" style="text-transform:uppercase;letter-spacing:.08em;" oninput="this.value=this.value.toUpperCase();validateParrainCode(this.value)">
@@ -666,6 +679,7 @@
               </label>
             </div>
 
+            <p class="resa-rassure">🔒 <strong>Rien à payer maintenant</strong> : le règlement se fait à la fin du séjour, et on vous répond sous 24 h.</p>
             <div class="step-panel-nav">
               <button type="button" class="step-back-btn" onclick="goStep(2)">← Retour</button>
               <button type="button" class="form-submit" id="btn-submit" onclick="submitReservation()" style="flex:1;margin-top:0;">📅 Envoyer ma demande</button>
@@ -674,6 +688,7 @@
           </div>
 
         </form>
+        <p class="resa-aide">Une question avant d'envoyer ? <a href="https://wa.me/33777234088" target="_blank" rel="noopener">💬 WhatsApp</a> ou <a href="tel:0777234088">📞 07 77 23 40 88</a></p>
       </div>
     </div>
   </div>
@@ -710,7 +725,7 @@ function _resaEv(nom){
   var m = document.getElementById('error-msg');
   if (!m || !window.MutationObserver) return;
   var causes = [
-    [/date de fin doit être après/, 'fin_avant_arrivee'], [/prénom, téléphone/, 'coordonnees'], [/choisir un service\./, 'service'],
+    [/date de fin doit être après/, 'fin_avant_arrivee'], [/prénom, votre téléphone/, 'coordonnees'], [/Vérifiez votre numéro/, 'telephone'], [/choisir un service\./, 'service'],
     [/congés/, 'conges'], [/date du test|Le test doit/, 'test'],
     [/visite à domicile|dates de début\/fin/, 'visite'], [/date et l.heure de fin/, 'fin'],
     [/service, une date et une heure/, 'dates'], [/déjà passée/, 'date_passee'],
@@ -730,12 +745,6 @@ function goStep(n) {
   if (n > _currentStep) {
     if (_currentStep === 1 && !_validateStep1()) return;
     if (_currentStep === 2 && !_validateStep2()) return;
-  }
-  // Incitation forte à créer un compte (une fois par session, invités seulement)
-  if (_currentStep === 1 && n === 2 && !window.__acctOk) {
-    var _u = null; try { _u = firebase.auth().currentUser; } catch(e){}
-    var _seen = false; try { _seen = sessionStorage.getItem('mdp_acct') === '1'; } catch(e){}
-    if (!_u && !_seen) { showAcctModal(); return; }
   }
   document.getElementById('step-panel-' + _currentStep).style.display = 'none';
   document.getElementById('step-panel-' + n).style.display = '';
@@ -759,50 +768,23 @@ function goStep(n) {
   if (n === 3) calcPrice();
 }
 
-// ── Modale « Créez votre compte » (forte incitation, 1 fois par session) ──
-function showAcctModal(){
-  _resaEv('resa_modal_compte');
-  // On mémorise les infos déjà saisies pour les reporter sur l'inscription
+// Garde les coordonnées saisies pour pré-remplir l'inscription, proposée APRÈS
+// l'envoi (merci.html), quand la demande est déjà partie.
+function memoriseCoordonnees(){
   try{
     var v=function(id){ var e=document.getElementById(id); return e?e.value.trim():''; };
     sessionStorage.setItem('mdp_prefill', JSON.stringify({
       prenom:v('prenom'), nom:v('nom'), email:v('email'), tel:v('tel'),
       chien:v('chien'), race:v('race'), poids:v('poids-chien')
     }));
+    // Ce que merci.html doit savoir pour annoncer la bonne suite
+    var tb=document.getElementById('test-prealable');
+    sessionStorage.setItem('mdp_demande', JSON.stringify({
+      chiens:mdpNbChiens(),
+      test:!!(tb && tb.style.display!=='none' && !window.__testDejaFait),
+      loin:!!window.__testLoin
+    }));
   }catch(e){}
-  var m=document.getElementById('acct-modal');
-  if(!m){
-    m=document.createElement('div');
-    m.id='acct-modal';
-    m.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(20,12,40,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;';
-    m.innerHTML='<div style="background:#fff;border-radius:22px;max-width:430px;width:100%;padding:30px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:acctIn .35s cubic-bezier(.23,1,.32,1);">'
-      +'<div style="font-size:2.6rem;margin-bottom:10px;">🐾</div>'
-      +'<h3 style="font-family:\'Playfair Display\',serif;color:var(--lavande-dark);font-size:1.35rem;margin:0 0 8px;">Créez votre compte en 1 minute</h3>'
-      +'<p style="font-size:.88rem;color:var(--text-muted);line-height:1.65;margin:0 0 18px;">C\'est <strong>fortement recommandé</strong> pour profiter du meilleur de Milou Dogs :</p>'
-      +'<div style="text-align:left;font-size:.86rem;color:var(--text);display:flex;flex-direction:column;gap:9px;margin-bottom:22px;">'
-      +'<span>📔 <strong>Journal de séjour</strong> — photos de votre chien pendant la garde</span>'
-      +'<span>📅 <strong>Suivi en direct</strong> de vos réservations</span>'
-      +'<span>⚡ <strong>Réservation express</strong> la prochaine fois (tout est pré-rempli)</span>'
-      +'<span>🎁 Accès au <strong>parrainage</strong> (−10€ par ami)</span>'
-      +'</div>'
-      +'<a href="inscription.html?next=reservation.html" data-ev="resa_modal_inscription" style="display:block;background:linear-gradient(135deg,var(--lavande),var(--lavande-dark));color:#fff;padding:14px;border-radius:40px;font-weight:800;font-size:.95rem;text-decoration:none;margin-bottom:10px;">✨ Créer mon compte</a>'
-      +'<a href="connexion.html?next=reservation.html" data-ev="resa_modal_connexion" style="display:block;background:var(--lavande-light);color:var(--lavande-dark);padding:12px;border-radius:40px;font-weight:700;font-size:.88rem;text-decoration:none;margin-bottom:14px;">J\'ai déjà un compte</a>'
-      +'<button onclick="acctSkip()" style="background:none;border:none;color:var(--text-muted);font-size:.78rem;text-decoration:underline;cursor:pointer;font-family:inherit;">Continuer sans compte</button>'
-      +'</div>';
-    var st=document.createElement('style'); st.textContent='@keyframes acctIn{from{opacity:0;transform:translateY(22px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}';
-    document.head.appendChild(st);
-    document.body.appendChild(m);
-  }
-  m.style.display='flex';
-  document.body.style.overflow='hidden';
-}
-function acctSkip(){
-  _resaEv('resa_modal_sans_compte');
-  try{ sessionStorage.setItem('mdp_acct','1'); }catch(e){}
-  window.__acctOk=true;
-  var m=document.getElementById('acct-modal'); if(m) m.style.display='none';
-  document.body.style.overflow='';
-  goStep(2);
 }
 
 function _validateStep1() {
@@ -813,10 +795,17 @@ function _validateStep1() {
     if (!el.value.trim()) { el.style.borderColor = '#c0392b'; err = true; }
     else el.style.borderColor = '';
   });
+  // Sans numéro joignable, la demande ne sert à rien : 9 chiffres au minimum,
+  // quel que soit le pays (les clients suisses étaient notés « invalides »).
+  const _tel = document.getElementById('tel');
+  const telCourt = !err && _tel.value.replace(/\D/g, '').length < 9;
+  if (telCourt) { _tel.style.borderColor = '#c0392b'; err = true; }
   if (err) {
     const msg = document.getElementById('error-msg');
     msg.style.display = 'block';
-    msg.textContent = '⚠️ Merci de remplir votre prénom, téléphone et le nom de votre chien.';
+    msg.textContent = telCourt
+      ? '⚠️ Vérifiez votre numéro : c\'est là qu\'on vous confirme la garde.'
+      : '⚠️ Merci de remplir votre prénom, votre téléphone et le nom de votre animal.';
     document.getElementById('step-panel-1').appendChild(msg);
     setTimeout(() => msg.style.display = 'none', 4000);
   }
@@ -952,7 +941,8 @@ function _validateStep2() {
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
-function validTel(el){const v=el.value.replace(/\s/g,'');const ok=/^(0|\+33)[1-9][0-9]{8}$/.test(v);const msg=document.getElementById('tel-msg');msg.style.display=v.length>0?'block':'none';if(ok){el.style.borderColor='var(--vert)';msg.style.color='var(--vert)';msg.textContent='✓ Numéro valide';}else if(v.length>0){el.style.borderColor='#c0392b';msg.style.color='#c0392b';msg.textContent='⚠️ Numéro invalide (ex: 07 77 23 40 88)';}}
+// Numéro français (0… ou +33…) ou étranger avec son indicatif (+41, 0032…)
+function validTel(el){const v=el.value.replace(/[\s.\-()\/]/g,'');const ok=/^0[1-9]\d{8}$/.test(v)||/^(\+|00)[1-9]\d{7,13}$/.test(v);const msg=document.getElementById('tel-msg');msg.style.display=v.length>0?'block':'none';if(ok){el.style.borderColor='var(--vert)';msg.style.color='var(--vert)';msg.textContent='✓ Numéro valide';}else if(v.length>0){el.style.borderColor='#c0392b';msg.style.color='#c0392b';msg.textContent='⚠️ Ex : 06 12 34 56 78, ou +41 79 123 45 67 depuis l’étranger';}}
 function removeTag(e,el){e.stopPropagation();el.classList.add('active');toggleTag(el);}
 function toggleTag(el){
   const wasActive = el.classList.contains('active');
@@ -1116,7 +1106,7 @@ window.addEventListener('load', function(){
       MDPdb.lire('closures').then(function(v){return v||{};})
     ]).then(function(res){
       var avail=res[0], closures=res[1];
-      var cap=avail.capacity||7, days=avail.days||{};
+      var cap=avail.capacity||8, days=avail.days||{};
       var body=document.getElementById('dispo-cal-body'); if(!body) return;
       var today=new Date(); today.setHours(0,0,0,0);
       var monthsFr=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
@@ -1471,6 +1461,7 @@ function majTitreSejour(){
   var tag=document.querySelector('.service-tag.active:not([data-visite])');
   var visiteSeule=!tag;
   carte.style.display=visiteSeule?'none':'';   // en visite seule, tout est dans le panneau visite
+  var cal=document.getElementById('dispo-cal'); if(cal) cal.style.display=visiteSeule?'none':'';
   if(visiteSeule) return;
   var t=document.getElementById('sejour-titre'), sub=document.getElementById('sejour-sous');
   var nom=tag.textContent.replace('✕','').trim();
@@ -1546,6 +1537,7 @@ async function verifClientConnu(tel){
    telephone, donc absent de Firebase). On le retient pour les fois suivantes. */
 function testDejaFait(on){
   window.__testDejaFait=!!on;
+  if(on){ window.__testLoin=false; var tl=document.getElementById('test-loin'); if(tl) tl.checked=false; }
   var d=document.getElementById('test-date'), h=document.getElementById('test-h'), m=document.getElementById('test-m');
   [d,h,m].forEach(function(e){ if(e){ e.disabled=!!on; if(on) e.value=''; } });
   var msg=document.getElementById('test-msg');
@@ -1559,6 +1551,20 @@ function testDejaFait(on){
   }
   syncTest24Tag();
   calcPrice();
+}
+
+/* Client eloigne (Lyon, Geneve, vacanciers…) : un aller-retour rien que pour le
+   test est impossible. On fait connaissance en visio et les 24 premieres heures
+   du sejour servent de test. Rien n'est automatique : chaque demande est
+   confirmee a la main. */
+function testLoin(on){
+  if(on){ var dj=document.getElementById('test-deja'); if(dj && dj.checked){ dj.checked=false; testDejaFait(false); } }
+  window.__testLoin=!!on;
+  ['test-date','test-h','test-m'].forEach(function(id){
+    var e=document.getElementById(id); if(!e) return;
+    e.disabled=!!on; if(on) e.value=(id==='test-m'?'00':'');
+  });
+  majTestPrealable();
 }
 
 /* Le test ne concerne que les gardes chez nous, et pas le test lui-meme */
@@ -1615,6 +1621,13 @@ function majTestPrealable(){
   if(arr){ var v=new Date(arr+'T12:00:00'); v.setDate(v.getDate()-1);
     d.max=v.getFullYear()+'-'+('0'+(v.getMonth()+1)).slice(-2)+'-'+('0'+v.getDate()).slice(-2); }
   d.min=new Date().toISOString().split('T')[0];
+  var _pt=document.querySelector('.service-tag[data-kind="test24"]'), _pe=document.getElementById('tp-prix');
+  if(_pt && _pe) _pe.textContent=_pt.dataset.price+'€'+(mdpNbChiens()>1?' par chien':'');
+  if(window.__testLoin){
+    msg.className='tp-msg ok';
+    msg.textContent='✅ Pas de trajet en plus : on vous appelle en visio, et les 24 premières heures du séjour servent de test.';
+    window.__testPrealable={date:'',heure:''}; calcPrice(); return;
+  }
   var val=d.value;
   if(!val){ msg.className='tp-msg'; msg.textContent='Pas de date pour l’instant ? Pas de souci : on vous appelle pour fixer le test ensemble.'; window.__testPrealable={date:'',heure:''}; calcPrice(); return; }
   if(arr && val>=arr){
@@ -1726,7 +1739,13 @@ function syncAnimaux(){
 
   // 4. Nom(s) du chien demandé(s) à l'étape 1
   var lbl=document.getElementById('chien-label');
-  if(lbl) lbl.textContent=chiens>1?('Noms des '+chiens+' chiens *'):'Nom du chien *';
+  if(lbl) lbl.textContent=total>1?'Noms de vos animaux *':'Nom de votre animal *';
+
+  // 5. Attestation vaccins : elle ne parle que des chiens. Elle bloquait l'envoi
+  // d'une demande pour un chat ou des poules.
+  var sr=document.getElementById('sante-row'), sc=document.getElementById('sante-accept');
+  if(sr) sr.style.display=chiens?'':'none';
+  if(sc && !chiens) sc.checked=false;
 
   if(typeof majTitreSejour==='function'){ majTitreSejour(); majTitreVisite(); }
   if(typeof calcPrice==='function') calcPrice();
@@ -2186,6 +2205,12 @@ function calcPrice(){
     var _tpSub=_tpPx*Math.max(1,nbChiens);
     P('🐣','Test 24 h avant la garde'+_xC(nbChiens),_jm(window.__testPrealable.date),_tpPx,Math.max(1,nbChiens),_tpSub);
     total+=_tpSub;
+  } else {
+    // Date non choisie : le test n'est pas dans le total, autant le dire tout de
+    // suite plutôt que de le laisser découvrir au téléphone.
+    var _tb24=document.getElementById('test-prealable'), _tg24=document.querySelector('.service-tag[data-kind="test24"]');
+    if(_tb24 && _tb24.style.display!=='none' && !window.__testDejaFait && !window.__testLoin)
+      NOTE('🐣 Test 24 h avant la première garde : date à fixer ensemble, en plus de ce total ('+((_tg24&&_tg24.dataset.price)||25)+'€ par chien)');
   }
 
   // ── Toilettage pendant le séjour ──
@@ -2274,6 +2299,43 @@ function calcPrice(){
   box.style.display='block';
 }
 
+/* Choix transmis par la page d'origine, pour ne pas refaire tout le parcours :
+     ?animal=chat                          pages « garde de chat », NAC…
+     ?service=promenade                    pages promenade, garderie, toilettage…
+     ?service=pension&chiens=2&nuits=7     simulateur de l'accueil
+     &du=2027-02-06&au=2027-02-13          dates, si elles sont connues
+   Tout reste modifiable, et une valeur inconnue est ignoree. */
+function choixDepuisLien(){
+  var p; try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+  var a=p.get('animal')||'', s=p.get('service')||'', n=parseInt(p.get('chiens'),10), nb=parseInt(p.get('nuits'),10);
+  if(a!=='chien' && Object.prototype.hasOwnProperty.call(VISITE_ANIMALS,a)){
+    setNbChiens(0);
+    var cb=document.querySelector('.an-card[data-animal="'+a+'"] input[type=checkbox]');
+    if(cb) cb.checked=true;
+    toggleAnimal(a,true);
+  } else if(n>=1 && n<=3) setNbChiens(n);
+  if(/^[a-z0-9-]+$/.test(s)){
+    var t=document.querySelector('.service-tag[data-kind="'+s+'"]');
+    if(t && t.style.display!=='none' && !t.classList.contains('active')) t.click();
+  }
+  var d1=document.getElementById('date-debut'), d2=document.getElementById('date-fin'), iso=/^\d{4}-\d{2}-\d{2}$/;
+  var du=p.get('du')||'', au=p.get('au')||'';
+  if(d1 && iso.test(du) && du>=_auj()){
+    d1.value=du; d1.dispatchEvent(new Event('change'));
+    if(d2 && iso.test(au) && au>du){ d2.value=au; d2.dispatchEvent(new Event('change')); }
+    calcPrice();
+  } else if(d1 && d2 && nb>=1 && nb<=60){
+    // Nombre de nuits connu mais pas les dates : la fin se propose des que
+    // l'arrivee est choisie.
+    d1.addEventListener('change',function(){
+      if(!d1.value || d2.value || d2.disabled) return;
+      var x=new Date(d1.value+'T12:00:00'); x.setDate(x.getDate()+nb);
+      d2.value=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);
+      d2.dispatchEvent(new Event('change')); calcPrice();
+    });
+  }
+}
+
 function getPriceSummary(){
   const box=document.getElementById('price-box');
   if(box.style.display==='none')return'';
@@ -2288,7 +2350,7 @@ function prepareSubmit(){
   // Seule l'acceptation des conditions générales reste à contrôler ici
   // (le bouton d'envoi est un type="button" : l'attribut required ne se déclenche pas).
   const sante=document.getElementById('sante-accept');
-  if(sante && !sante.checked){
+  if(sante && mdpNbChiens()>0 && !sante.checked){
     const msg=document.getElementById('error-msg');
     document.getElementById('step-panel-3').appendChild(msg);
     msg.style.display='block';
@@ -2320,6 +2382,7 @@ function prepareSubmit(){
       if(_tb && _tb.style.display!=='none'){
         var _tp=window.__testPrealable||{};
         _ht.value = window.__testDejaFait ? 'Déjà fait (déclaré par le client)'
+          : window.__testLoin ? 'CLIENT ÉLOIGNÉ — visio à prévoir, puis les 24 premières heures du séjour servent de test'
           : _tp.date ? ('Le '+new Date(_tp.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(_tp.heure?(' à '+_tp.heure):''))
           : 'À FIXER — le client n’a pas choisi de date, à rappeler';
         _ht.disabled=false;
@@ -2501,7 +2564,9 @@ async function submitReservation() {
       dateDepart   : document.getElementById('date-fin')?.value || '',
       heureDepart  : (hFH && hFM) ? hFH + ':' + hFM : '',
       prix      : document.getElementById('hidden-devis').value,
-      message   : document.getElementById('message').value,
+      message   : (window.__testLoin && (document.getElementById('test-prealable')||{style:{}}).style.display!=='none'
+                    ? '🚗 J\'habite loin (plus de 100 km) : visio, puis les 24 premières heures du séjour servent de test.\n' : '')
+                  + document.getElementById('message').value,
       parrainage: document.getElementById('parrainage').value,
       cgvAcceptees: !!document.getElementById('cgv-accept')?.checked,
       santeAttestee: !!document.getElementById('sante-accept')?.checked,
@@ -2620,6 +2685,7 @@ async function submitReservation() {
   const w3data = await Promise.race([_w3, new Promise(function(res){ setTimeout(function(){ res(null); }, 10000); })]);
   if (!w3data || !w3data.success) console.warn('Web3Forms : e-mail non confirme', w3data);
 
+  memoriseCoordonnees();
   // Redirection dans tous les cas : la demande est au moins dans Firebase.
   window.location.href = 'merci.html';
 }
@@ -2636,6 +2702,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(typeof renderAutresAnimaux==='function'){ renderAutresAnimaux(); syncAnimaux(); }
   if(typeof bloqueDatesPassees==='function') bloqueDatesPassees();
   if(typeof grise12h==='function') grise12h();
+  if(typeof choixDepuisLien==='function') choixDepuisLien();
   ['date-debut','date-fin','test-date','visite-start','visite-end'].forEach(function(id){
     var e=document.getElementById(id); if(!e) return;
     ['input','change','blur'].forEach(function(ev){

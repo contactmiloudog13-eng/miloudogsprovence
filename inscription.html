@@ -281,7 +281,7 @@
       <div class="form-row-2">
         <div class="form-group">
           <label for="codepostal">Code postal</label>
-          <input type="text" id="codepostal" placeholder="13140" inputmode="numeric" maxlength="5" autocomplete="postal-code" oninput="onCodePostalInput(this)">
+          <input type="text" id="codepostal" placeholder="13140" maxlength="10" autocomplete="postal-code" oninput="onCodePostalInput(this)">
         </div>
         <div class="form-group">
           <label for="ville">Ville</label>
@@ -533,7 +533,7 @@
 
 <footer>
   <div class="footer-logo">🐾 Milou Dogs Provence</div>
-  <p style="margin-top:12px;font-size:.75rem;opacity:.5;">© 2025 Milou Dogs Provence · <a href="mentions-legales.html" style="color:rgba(255,255,255,.4);text-decoration:underline;">Mentions légales</a></p>
+  <p style="margin-top:12px;font-size:.75rem;opacity:.5;">© 2026 Milou Dogs Provence · <a href="mentions-legales.html" style="color:rgba(255,255,255,.4);text-decoration:underline;">Mentions légales</a></p>
 </footer>
 
 <!-- Firebase SDKs -->
@@ -672,7 +672,9 @@ function firebaseError(code) {
 }
 
 function validatePhone(tel) {
-  return /^(\+33|0033|0)[67]\d{8}$/.test(tel.replace(/[\s.\-]/g,''));
+  // Numéro français (fixe ou mobile), ou étranger avec son indicatif (+41, 0032…)
+  var v = tel.replace(/[\s.\-()\/]/g,'');
+  return /^0[1-9]\d{8}$/.test(v) || /^(\+|00)[1-9]\d{7,13}$/.test(v);
 }
 // Clé unique normalisée d'un numéro (pour empêcher les doublons) : chiffres seuls, sans 33/0 initial
 function _phoneKey(tel) {
@@ -752,7 +754,7 @@ document.getElementById('register-form').addEventListener('submit', async e => {
     showError('Veuillez remplir tous les champs.'); return;
   }
   if (!validatePhone(telephone)) {
-    showError('Numéro de téléphone invalide (ex : 06 12 34 56 78).'); return;
+    showError('Numéro de téléphone invalide (ex : 06 12 34 56 78, ou +41 79 123 45 67).'); return;
   }
   if (password.length < 6) {
     showError('Le mot de passe doit contenir au moins 6 caractères.'); return;
@@ -856,9 +858,10 @@ function pickAdresse(i){
 }
 var _cpTimer = null;
 function onCodePostalInput(input){
-  var cp = (input.value||'').replace(/\D/g,'').slice(0,5);
-  if(cp !== input.value) input.value = cp;
-  if(cp.length !== 5) return;
+  // Seuls les codes postaux français (5 chiffres) proposent leurs communes ; un
+  // code suisse, belge ou anglais est laissé tel quel.
+  var cp = (input.value||'').trim();
+  if(!/^\d{5}$/.test(cp)) return;
   clearTimeout(_cpTimer);
   _cpTimer = setTimeout(function(){
     fetch('https://geo.api.gouv.fr/communes?codePostal=' + cp + '&fields=nom&format=json')
@@ -952,7 +955,7 @@ async function submitGoogleProfile() {
   if (!prenom || !nom || !telephone || !adresse || !codePostal || !ville) {
     showError('Veuillez remplir toutes vos informations (prénom, nom, téléphone et adresse complète).'); return;
   }
-  if (!validatePhone(telephone)) { showError('Numéro de téléphone invalide (ex : 06 12 34 56 78).'); return; }
+  if (!validatePhone(telephone)) { showError('Numéro de téléphone invalide (ex : 06 12 34 56 78, ou +41 79 123 45 67).'); return; }
   if (!document.getElementById('cgu').checked) { showError('Veuillez accepter les mentions légales.'); return; }
   setLoading(true);
   try {

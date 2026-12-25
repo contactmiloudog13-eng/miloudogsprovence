@@ -8,7 +8,7 @@ const REPONSES = [
   // ── NOMBRE DE CHIENS ─────────────────────────────────────
   {
     mots: ['chien','max','maximum','nombre','limite','place','simultane','gardez','capacite'],
-    rep: `🐕 Nous accueillons maximum 7 chiens simultanément.\n\nPas de box, pas de cage — ils vivent dans la maison sur un terrain de 2 000 m² clôturé. Ambiance 100% familiale !`
+    rep: `🐕 Nous accueillons maximum {MAX} chiens en même temps.\n\nPas de box, pas de cage : ils vivent dans la maison, avec un terrain clôturé de 2 000 m².`
   },
   // ── TARIFS ───────────────────────────────────────────────
   {
@@ -45,7 +45,7 @@ const REPONSES = [
   // ── RÉCUPÉRATION À DOMICILE ──────────────────────────────
   {
     mots: ['recuperation','recuperer','chercher','venir chercher','deplacement','kilometre','transport','ramener','emmener','conduire'],
-    rep: `🚗 Récupération à domicile :\n\nJe peux venir chercher (et ramener) votre chien. Tarif : 5€ de forfait + 0,50€/km en aller-retour, calculé automatiquement selon votre adresse sur la page Réservation.`
+    rep: `🚗 Transport à domicile :\n\nJe peux venir chercher votre chien, et le ramener. À Miramas, c'est offert. Ailleurs, le prix dépend de la distance : il s'affiche tout seul dans le devis de la page Réservation dès que vous tapez votre adresse.`
   },
   // ── PLUSIEURS ANIMAUX ────────────────────────────────────
   {
@@ -55,22 +55,22 @@ const REPONSES = [
   // ── RÉSERVATION ──────────────────────────────────────────
   {
     mots: ['reserver','reserv','reservation','reserver','booker','prendre','rendez','comment','inscrire','inscription'],
-    rep: `📅 Pour réserver :\n\n1. Remplissez le formulaire sur la page Réservation\n2. Ou appelez-nous : 07 77 23 40 88\n\nUne visite de présentation est organisée avant le 1er séjour 🐶`
+    rep: `📅 Pour réserver :\n\n1. Remplissez le formulaire sur la page Réservation\n2. Ou appelez-nous / WhatsApp : 07 77 23 40 88\n\nLe prix s'affiche avant l'envoi, et rien n'est à payer en ligne : le règlement se fait à la fin du séjour.\n\n🐣 Avant la toute première garde, votre chien passe un Test 24 h chez nous (25€, nuit comprise).`
   },
   // ── DISPONIBILITÉS ───────────────────────────────────────
   {
     mots: ['dispo','disponible','disponibilite','place','libre','occupe','complet','plein','juillet','aout','vacances','ete','noel','paques','ferie'],
-    rep: `📅 Pour connaître nos disponibilités, contactez-nous directement :\n\n📞 07 77 23 40 88\n💬 WhatsApp au même numéro\n\nOn vous répond sous 24h !`
+    rep: `📅 Les places libres sont en direct sur la page Réservation : ouvrez « Voir les disponibilités en direct » à l'étape des dates.\n\nUne date serrée ? Appelez ou écrivez sur WhatsApp : 07 77 23 40 88. On vous répond sous 24 h.`
   },
-  // ── VISITE DE PRÉSENTATION ───────────────────────────────
+  // ── TEST 24 H AVANT LA PREMIÈRE GARDE ────────────────────
   {
-    mots: ['visite','presentation','rencontre','premiere','premier','obligatoire','avant','decouvrir','connaitre'],
-    rep: `🤝 Avant tout 1er séjour, on organise une visite de présentation chez nous.\n\nVotre chien découvre les lieux, rencontre les autres pensionnaires, et on échange sur ses habitudes, son alimentation et son caractère. C'est gratuit et indispensable !`
+    mots: ['test','essai','24 h','24h','presentation','rencontre','premiere','premier','avant','decouvrir','connaitre','visiter la pension'],
+    rep: `🐣 Avant la première garde, votre chien passe 24 h chez nous, nuit comprise : c'est le Test 24 h (25€).\n\nIl découvre la maison et les autres chiens, et on voit comment il vit la nuit. Il ne se fait qu'une seule fois.\n\nPas de date en tête ? Envoyez quand même votre demande : on vous appelle pour le fixer ensemble.\n\nUn chat, un lapin ou des poules gardés chez vous n'ont pas de test à faire.`
   },
   // ── VACCINS / SANTÉ ──────────────────────────────────────
   {
     mots: ['vaccin','vaccine','sante','obligatoire','carnet','puce','tique','traitement','vermifuge','antiparasitaire','chppil','non vaccine','pas vaccine','sans vaccin'],
-    rep: `💉 Oui, les vaccins sont obligatoires !\n\nVotre chien doit être :\n• À jour des vaccins (CHPPIL minimum)\n• Traité contre les puces et tiques\n\nLe carnet de santé est demandé lors de la visite de présentation.`
+    rep: `💉 Oui, les vaccins sont obligatoires !\n\nVotre chien doit être :\n• À jour de ses vaccins (CHPPiL minimum)\n• Identifié (puce ou tatouage)\n• Traité contre les puces, les tiques et les vers\n\nApportez son carnet de santé le jour du dépôt.`
   },
   // ── PHOTOS / NOUVELLES ───────────────────────────────────
   {
@@ -85,32 +85,32 @@ const REPONSES = [
   // ── MÉDICAMENTS ──────────────────────────────────────────
   {
     mots: ['medicament','traitement','comprime','pilule','soin','medical','ordonnance'],
-    rep: `💊 Oui, je peux administrer des médicaments si nécessaire.\n\nMentionnez-le lors de la visite de présentation et laissez les instructions claires. La santé de votre chien est ma priorité !`
+    rep: `💊 Oui, je peux administrer des médicaments si nécessaire.\n\nDites-le dans votre demande et laissez-nous l'ordonnance avec des instructions claires. La santé de votre chien est ma priorité !`
   },
   // ── RACES / TAILLES ──────────────────────────────────────
   {
     mots: ['race','taille','grand','petit','gros','labrador','berger','bouledogue','chihuahua','epagneul','golden','husky','categorie','dangereux','1ere','2eme','agressif','mechant'],
-    rep: `🐕 J'accueille la grande majorité des chiens, toutes races et toutes tailles !\n\nSeuls les chiens avec une agressivité avérée envers d'autres animaux ou humains ne peuvent pas être acceptés. La visite de présentation permet d'évaluer ça ensemble sereinement.`
+    rep: `🐕 J'accueille la grande majorité des chiens, toutes races et toutes tailles !\n\nSeuls les chiens avec une agressivité avérée envers d'autres animaux ou humains ne peuvent pas être acceptés. Le Test 24 h permet de voir ça ensemble, sereinement.`
   },
   // ── CHIOT / VIEUX CHIEN ──────────────────────────────────
   {
     mots: ['chiot','bebe','jeune','vieux','vieille','age','senior','fragile','handicap'],
-    rep: `🐶 J'accueille les chiots comme les seniors !\n\nChaque chien reçoit une attention adaptée à son âge et ses besoins. On en discute lors de la visite de présentation.`
+    rep: `🐶 J'accueille les chiots comme les seniors !\n\nChaque chien reçoit une attention adaptée à son âge et ses besoins. On en parle avec vous avant le Test 24 h.`
   },
   // ── PARRAINAGE ───────────────────────────────────────────
   {
     mots: ['parrain','parrainage','filleul','ami','recommande','recommandation','sponsor','offre','bon plan','gagne','gagner','combien gagne','si je parraine'],
-    rep: `🎁 Notre offre parrainage :\n\n→ Vous parrainez un ami = 10€ offerts pour VOUS sur votre prochaine garde !\n→ Votre ami veut aussi une réduction ? Il n'a qu'à parrainer quelqu'un à son tour 😊\n\nIl suffit que votre ami mentionne votre prénom lors de sa réservation.`
+    rep: `🎁 Notre offre parrainage :\n\n→ Vous parrainez un ami = 10€ offerts pour VOUS sur votre prochaine garde !\n→ Votre ami veut aussi une réduction ? Il n'a qu'à parrainer quelqu'un à son tour 😊\n\nIl suffit que votre ami entre votre code parrain en réservant. Votre code est dans votre espace client.`
   },
   // ── RÉDUCTIONS / PROMOS ──────────────────────────────────
   {
     mots: ['reduction','remise','promo','promotion','offre','gratuit','cadeau','nuit offerte'],
-    rep: `💰 Nos offres en ce moment :\n\n🎁 1 nuit offerte sur la pension complète !\n👨‍👩‍👧 2 chiens de la même famille = réduction (appelez pour devis)\n🤝 Parrainage : 10€ offerts pour vous si votre ami réserve\n\nContactez-nous au 07 77 23 40 88 🐾`
+    rep: `💰 Comment payer moins cher :\n\n🐾 2 animaux : −10%, 3 animaux et plus : −15% (calculé tout seul dans le devis)\n🎴 Carte de fidélité : 1 demi-journée offerte à la 10e visite\n🤝 Parrainage : 10€ pour vous quand un ami réserve avec votre code`
   },
   // ── PAIEMENT ─────────────────────────────────────────────
   {
     mots: ['paiem','payer','virement','paypal','espece','cb','carte','cheque','acompte','depot','reglement'],
-    rep: `💳 Modes de paiement acceptés :\n\n• Espèces\n• Virement bancaire\n• PayPal\n\nLe règlement se fait à la fin du séjour. Un acompte peut être demandé pour les longs séjours.`
+    rep: `💳 Modes de paiement acceptés :\n\n• Espèces\n• Virement bancaire\n• PayPal\n\nLe règlement se fait à la fin du séjour, quand vous récupérez votre chien. Aucun acompte n'est demandé pour réserver.`
   },
   // ── URGENCE VÉTÉRINAIRE ──────────────────────────────────
   {
@@ -130,27 +130,27 @@ const REPONSES = [
   // ── PLUSIEURS CHIENS MÊME FAMILLE ───────────────────────
   {
     mots: ['deux','2','plusieurs','frere','soeur','ensemble','meme famille','meme maison'],
-    rep: `🐕🐕 Oui, j'accepte plusieurs chiens de la même famille !\n\nIls restent ensemble et une réduction est appliquée. Contactez-nous au 07 77 23 40 88 pour un devis personnalisé.`
+    rep: `🐕🐕 Oui, j'accepte plusieurs chiens de la même famille !\n\nIls restent ensemble, et la réduction se calcule toute seule dans le devis : −10% à 2, −15% à partir de 3.`
   },
   // ── CONTACT / TÉLÉPHONE ──────────────────────────────────
   {
     mots: ['contact','telephone','appel','appeler','joindre','numero','whatsapp','facebook','tiktok','reseau','mail','email'],
-    rep: `📞 Contactez-nous :\n\n• Téléphone / WhatsApp : 07 77 23 40 88\n• Facebook : Milou Dogs Provence\n• TikTok : @miloudogs_provence\n\nDisponible 7j/7 de 8h à 19h 🐾`
+    rep: `📞 Contactez-nous :\n\n• Téléphone / WhatsApp : 07 77 23 40 88\n• Facebook : Milou Dogs Provence\n• TikTok : @miloudogs_provence\n\nOuvert 7j/7, de 8h à 12h et de 13h30 à 19h 🐾`
   },
   // ── HORAIRES ─────────────────────────────────────────────
   {
     mots: ['horaire','heure','ouvert','ouverture','ferme','quand','matin','soir','weekend','dimanche','samedi'],
-    rep: `🕐 Nous sommes disponibles 7j/7 de 8h à 19h.\n\n📞 07 77 23 40 88`
+    rep: `🕐 Nous sommes ouverts 7j/7, de 8h à 12h et de 13h30 à 19h.\n\n📞 07 77 23 40 88`
   },
   // ── LOCALISATION ─────────────────────────────────────────
   {
     mots: ['miramas','adresse','localisation','lieu','situe','trouve','ville','13','bouches','rhone','provence','trajet','distance','loin'],
-    rep: `📍 Nous sommes situés à Miramas, Bouches-du-Rhône (13).\n\nL'adresse exacte est communiquée lors de la prise de contact. Appelez le 07 77 23 40 88 !`
+    rep: `📍 Nous sommes à Miramas (13140), dans les Bouches-du-Rhône.\n\n🚗 11 min d'Istres, 18 min de Salon-de-Provence, 21 min de Fos-sur-Mer, 27 min de Martigues.\n\nL'adresse exacte vous est donnée à la confirmation. Toutes les communes : miloudogsprovence.fr/zone-desservie.html`
   },
   // ── PROMENADE ────────────────────────────────────────────
   {
     mots: ['promen','balade','sortie','marche','randon','foret','nature','dehors'],
-    rep: `🦮 Promenades en pleine nature provençale : 15€\n\n30 à 60 minutes, seul ou en petit groupe, dans les environs de Miramas 🌿`
+    rep: `🦮 Promenades en pleine nature provençale : 15€\n\n30 à 60 minutes, seul ou en petit groupe, dans les environs de Miramas 🌿\n\nJe peux aussi venir le promener dans votre quartier : 15€ les 30 min, 20€ l'heure (déplacement offert à Miramas).`
   },
   // ── TOILETTAGE ───────────────────────────────────────────
   {
@@ -160,7 +160,7 @@ const REPONSES = [
   // ── AVIS / RÉPUTATION ────────────────────────────────────
   {
     mots: ['avis','note','google','commentaire','reputation','etoile','stars','confiance','serieux','fiable'],
-    rep: `⭐ Nous avons une note parfaite 5.0/5 sur Google avec 87 avis vérifiés !\n\nConsultez tous les témoignages sur notre page Avis 😊`
+    rep: `⭐ Nous avons 5,0/5 sur Google avec {AVIS} avis.\n\nVous pouvez les lire sur notre page Avis 😊`
   },
   // ── ASSURANCE ────────────────────────────────────────────
   {
@@ -181,7 +181,9 @@ function repondre(msg){
     const score=r.mots.filter(mot=>m.includes(normalise(mot))).length;
     if(score>bestScore){bestScore=score;bestRep=r.rep;}
   }
-  return bestScore>0 ? bestRep : DEFAUT;
+  // {MAX} et {AVIS} : valeurs de l'admin (posées par firebase-auth.js), sinon repli
+  return (bestScore>0 ? bestRep : DEFAUT)
+    .replace('{MAX}', window.MDP_MAX_CHIENS||8).replace('{AVIS}', window.MDP_NB_AVIS||89);
 }
 
 // ── STYLES ───────────────────────────────────────────────────
@@ -303,72 +305,21 @@ document.addEventListener('focusout', function(){
   setTimeout(function(){ btn.style.opacity='1';btn.style.pointerEvents=''; },300);
 });
 
-// ── Google Analytics GA4 ─────────────────────────────────────
-const GA_ID = 'G-XXXXXXXXXX'; // ← remplace par ton vrai ID GA4
-function loadGA() {
-  if (window._gaLoaded) return;
-  window._gaLoaded = true;
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.gtag = gtag;
-  gtag('js', new Date());
-  gtag('config', GA_ID);
-}
+// Pas de bandeau cookies : le site ne dépose aucun traceur publicitaire ou
+// d'audience tiers. L'ancien bloc Google Analytics n'a jamais eu d'identifiant
+// (G-XXXXXXXXXX) et le bandeau couvrait le bas de l'écran pour rien. Avant de
+// remettre un traceur, il faudra remettre un bandeau de consentement.
 
-// ── Bandeau RGPD ─────────────────────────────────────────────
-(function(){
-  const KEY = 'mdp_consent';
-  const consent = localStorage.getItem(KEY);
-  if (consent === 'accepted') { loadGA(); return; }
-  if (consent === 'refused') return;
-
-  const cssRgpd = `
-  #mdp-rgpd{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#1a1625;color:white;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 -4px 24px rgba(0,0,0,0.3);font-family:'Lato',sans-serif;font-size:.82rem;line-height:1.5;}
-  #mdp-rgpd p{flex:1;min-width:220px;margin:0;color:rgba(255,255,255,.75);}
-  #mdp-rgpd a{color:#b8aee8;text-underline-offset:3px;}
-  .rgpd-btns{display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap;}
-  #rgpd-accept{background:var(--vert,#5a7a4a);color:white;border:none;padding:9px 22px;border-radius:30px;font-family:'Lato',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:opacity .2s;}
-  #rgpd-accept:hover{opacity:.85;}
-  #rgpd-refuse{background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);padding:9px 18px;border-radius:30px;font-family:'Lato',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .2s;}
-  #rgpd-refuse:hover{color:white;border-color:rgba(255,255,255,.5);}
-  @media(max-width:480px){#mdp-rgpd{flex-direction:column;gap:12px;}.rgpd-btns{width:100%;}}`;
-  const stR = document.createElement('style'); stR.textContent = cssRgpd; document.head.appendChild(stR);
-
-  const bar = document.createElement('div');
-  bar.id = 'mdp-rgpd';
-  bar.innerHTML = `
-    <p>🍪 Nous utilisons des cookies pour mesurer l'audience et améliorer votre expérience. Vos données ne sont jamais vendues. <a href="mentions-legales.html">En savoir plus</a></p>
-    <div class="rgpd-btns">
-      <button id="rgpd-refuse">Uniquement les nécessaires</button>
-      <button id="rgpd-accept">✓ Tout accepter</button>
-    </div>`;
-  bar.setAttribute('role','region');
-  bar.setAttribute('aria-label','Gestion des cookies');
-  document.body.appendChild(bar);
-
-  document.getElementById('rgpd-accept').addEventListener('click', function(){
-    localStorage.setItem(KEY, 'accepted');
-    bar.remove(); loadGA();
-  });
-  document.getElementById('rgpd-refuse').addEventListener('click', function(){
-    localStorage.setItem(KEY, 'refused');
-    bar.remove();
-  });
-})();
-
-// ── Barre CTA sticky (mobile) : Réserver + Appeler ────────────
+// ── Barre CTA sticky (mobile) : Réserver + WhatsApp + Appeler ──
 (function(){
   const page=(location.pathname.split('/').pop()||'index.html');
   const skip=['reservation.html','espace-client.html','connexion.html','inscription.html','merci.html'];
   if(skip.indexOf(page)!==-1) return;
   const css=`
   #mdp-cta-bar{position:fixed;bottom:0;left:0;right:0;z-index:9990;display:none;gap:0;background:rgba(26,22,37,.97);backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.28);}
-  #mdp-cta-bar a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-family:'Lato',sans-serif;font-weight:800;font-size:.9rem;text-decoration:none;}
+  #mdp-cta-bar a{flex:1;text-align:center;padding:13px 4px;border-radius:12px;font-family:'Lato',sans-serif;font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap;}
   #mdp-cta-bar .cta-resa{background:linear-gradient(135deg,#F5C84A,#E8A030);color:#1a0e00;margin-right:8px;}
+  #mdp-cta-bar .cta-wa{background:#128C4A;color:#fff;margin-right:8px;}
   #mdp-cta-bar .cta-tel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
   @media(max-width:760px){
     #mdp-cta-bar.show{display:flex;}
@@ -379,9 +330,11 @@ function loadGA() {
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const bar=document.createElement('div');
   bar.id='mdp-cta-bar';
-  bar.innerHTML='<a class="cta-resa" href="reservation.html">📅 Réserver</a><a class="cta-tel" href="tel:0777234088">📞 Appeler</a>';
+  bar.innerHTML='<a class="cta-resa" href="reservation.html">📅 Réserver</a>'+
+    '<a class="cta-wa" href="https://wa.me/33777234088?text='+encodeURIComponent('Bonjour, je voudrais faire garder mon animal. Mes dates : ')+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
+    '<a class="cta-tel" href="tel:0777234088">📞 Appeler</a>';
   bar.setAttribute('role','region');
-  bar.setAttribute('aria-label','Gestion des cookies');
+  bar.setAttribute('aria-label','Réserver ou nous joindre');
   document.body.appendChild(bar);
   let shown=false;
   window.addEventListener('scroll',function(){
