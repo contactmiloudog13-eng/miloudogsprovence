@@ -2,7 +2,7 @@ titre: Vacances en Provence avec un chien : plages, sentiers, garde
 desc: Où aller avec un chien entre Marseille, Arles et les Alpilles ? Plages, calanques, visites interdites, risques de l'été, et une garde à la journée à 20 €.
 h1: Vacances en Provence avec un chien
 chapo: Il a droit à beaucoup de sentiers, à quelques plages, et à presque aucun monument. Voici où il est admis autour de Miramas, ce qui le menace en été, et quoi faire de lui le jour des musées.
-publie: 2026-12-26
+publie: 2026-12-25
 genre: service
 carte: Une journée sans lui | Dépose dès 8 heures, retour jusqu'à 19 heures. Un appel vidéo la veille, et c'est réglé. | Réserver une journée | reservation.html?service=garderie-jour&loin=1
 chiffres: La journée = 20 € ; La demi-journée = 10 € ; La nuit = 25 €

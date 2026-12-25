@@ -3,7 +3,7 @@ desc: Combien coûte une pension pour chien ? 25 € la nuit, 170 € la semaine
 h1: Combien coûte une pension pour chien ?
 court: Prix d'une pension pour chien
 chapo: En France, comptez 15 à 30 € par jour en pension classique, 20 à 40 € en famille d'accueil. Chez nous, c'est 25 € la nuit, repas donnés et photos envoyées. Voici le détail, jusqu'au dernier euro.
-publie: 2026-12-26
+publie: 2026-12-25
 genre: service
 carte: Vos dates, votre prix | Le formulaire additionne tout devant vous. Vous voyez le total avant d'envoyer la demande. | Calculer mon séjour | reservation.html?service=pension
 chiffres: Une nuit = 25 € ; Une journée de garderie = 20 € ; Acompte = aucun

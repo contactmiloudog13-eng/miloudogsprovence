@@ -3,7 +3,7 @@ desc: De Lyon, Grenoble ou Genève, déposez votre chien sur la route des vacanc
 h1: Pension pour chien dans le Sud, sur la route des vacances
 court: Pension dans le Sud de la France
 chapo: Vous descendez vers la mer, la Corse ou l'Espagne, et il ne peut pas suivre jusqu'au bout. Déposez-le à quinze minutes de l'A7, reprenez-le au retour, sans détour ni aller-retour inutile.
-publie: 2026-12-26
+publie: 2026-12-25
 genre: service
 carte: Vous habitez loin | Cochez « J'habite loin » dans le formulaire. On vous appelle en vidéo, sans déplacement. | Envoyer mes dates | reservation.html?service=pension&loin=1
 chiffres: Quinze jours = 345 € ; Deux chiens = 621 € ; Acompte = aucun

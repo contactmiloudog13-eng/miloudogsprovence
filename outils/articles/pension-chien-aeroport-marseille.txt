@@ -3,7 +3,7 @@ desc: Où laisser son chien avant un vol à Marignane ? Une pension en famille �
 h1: Pension pour chien près de l'aéroport de Marseille
 court: Aéroport Marseille-Provence
 chapo: Un avion n'attend pas, un chien inquiet non plus. La pension est à 34 km des terminaux, trente-neuf minutes par la route. Voici quand le déposer et le reprendre selon votre horaire de vol.
-publie: 2026-12-26
+publie: 2026-12-25
 genre: service
 carte: Depuis les terminaux | Pour l'été et Noël, réservez en même temps que vos billets. | Réserver pour mes dates | reservation.html?service=pension
 chiffres: Route = 34 km · 39 min ; La nuit = 25 € ; Une semaine = 170 €

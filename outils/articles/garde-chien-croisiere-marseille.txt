@@ -3,7 +3,7 @@ desc: Vous embarquez à Marseille et le chien reste à terre. Une pension en fam
 h1: Croisière au départ de Marseille : où faire garder son chien ?
 court: Croisière à Marseille
 chapo: Sur presque tous les navires, seuls les chiens d'assistance montent à bord. Il faut donc une adresse à terre, assez proche du port pour ne pas courir le jour de l'embarquement.
-publie: 2026-12-26
+publie: 2026-12-25
 genre: service
 carte: À une heure du port | Déposez-le le matin même ou la veille. Rien à régler avant votre retour à quai. | Choisir mes dates | reservation.html?service=pension
 chiffres: Jusqu'au terminal = 59 km · 56 min ; Croisière de 7 nuits = 185 €

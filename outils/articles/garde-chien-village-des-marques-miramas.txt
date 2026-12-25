@@ -3,7 +3,7 @@ desc: Une matinée ou une journée d'outlet à Miramas ? La garde de votre chien
 h1: Où laisser son chien pendant le Village des Marques ?
 court: Village des Marques, Miramas
 chapo: Cent dix boutiques, du bitume et un parking en plein soleil : pour vous une bonne affaire, pour lui un mauvais après-midi. Nous sommes à trois kilomètres.
-publie: 2026-12-26
+publie: 2026-12-25
 genre: service
 carte: À quatre minutes | Dites-nous votre heure d'arrivée. Vous recevez une réponse sous vingt-quatre heures. | Demander une demi-journée | reservation.html?service=garderie-demi&loin=1
 chiffres: Distance = 3 km · 4 min ; La demi-journée = 10 € ; La journée = 20 €
