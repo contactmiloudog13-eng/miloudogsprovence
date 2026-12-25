@@ -368,14 +368,26 @@ document.addEventListener('focusout', function(){
   if(!footer)return;
   const socialLinks=footer.querySelector('.social-links');
   if(!socialLinks)return;
-  if(socialLinks.querySelector('[href*="maps.google"]'))return; // déjà ajouté
+  if(socialLinks.querySelector('[href*="google.com/maps"],[href*="maps.google"]'))return; // déjà ajouté
   const a=document.createElement('a');
-  a.href='https://maps.google.com/?q=Miramas+13140+Bouches-du-Rhône';
+  a.href='https://www.google.com/maps?cid=15388702352928937936';
   a.target='_blank';a.rel='noopener';a.textContent='📍 Miramas (Google Maps)';
   socialLinks.appendChild(a);
 })();
 
 })();
+
+/* ── Carte Google à la demande : rien n'est demandé à Google avant le clic. Sans
+   JavaScript, le lien ouvre simplement la fiche Google Maps. ── */
+document.addEventListener('click',function(e){
+  var a=e.target.closest && e.target.closest('.carte-clic a'); if(!a) return;
+  e.preventDefault();
+  var b=a.closest('.carte-clic'), f=document.createElement('iframe');
+  f.title='Carte : Milou Dogs Provence à Miramas';
+  f.width='100%'; f.height=b.getAttribute('data-hauteur')||'320'; f.style.cssText='border:0;display:block;';
+  f.src='https://maps.google.com/maps?q=Rond-Point%20des%20Quatre%20Chemins,%20Miramas%2013140&z=12&output=embed';
+  b.classList.add('ouverte'); b.textContent=''; b.appendChild(f);
+});
 
 /* ── MENU MOBILE : ordre imposé + « Plus » + Mon espace / Déconnexion ─────────
    Ne s'exécute QUE sur téléphone → le menu de l'ordinateur reste intact. */

@@ -2304,6 +2304,7 @@ function calcPrice(){
      ?service=promenade                    pages promenade, garderie, toilettage…
      ?service=pension&chiens=2&nuits=7     simulateur de l'accueil
      &du=2027-02-06&au=2027-02-13          dates, si elles sont connues
+     &arr=pm&dep=am                        arrivée et départ, matin ou après-midi
    Tout reste modifiable, et une valeur inconnue est ignoree. */
 function choixDepuisLien(){
   var p; try{ p=new URLSearchParams(location.search); }catch(e){ return; }
@@ -2318,6 +2319,11 @@ function choixDepuisLien(){
     var t=document.querySelector('.service-tag[data-kind="'+s+'"]');
     if(t && t.style.display!=='none' && !t.classList.contains('active')) t.click();
   }
+  // Matin ou apres-midi : memes heures que celles supposees par le simulateur.
+  var hA=document.getElementById('heure-debut-h'), hD=document.getElementById('heure-fin-h');
+  var vA={am:'09',pm:'17'}[p.get('arr')], vD={am:'10',pm:'17'}[p.get('dep')];
+  if(hA && !hA.disabled && vA){ hA.value=vA; hA.dispatchEvent(new Event('change')); }
+  if(hD && !hD.disabled && vD){ hD.value=vD; hD.dispatchEvent(new Event('change')); }
   var d1=document.getElementById('date-debut'), d2=document.getElementById('date-fin'), iso=/^\d{4}-\d{2}-\d{2}$/;
   var du=p.get('du')||'', au=p.get('au')||'';
   if(d1 && iso.test(du) && du>=_auj()){

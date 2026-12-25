@@ -294,3 +294,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   background:linear-gradient(90deg,var(--lavande),var(--gold));
 }
 .section-header .section-sub{margin-top:22px;}
+
+/* Menu ordinateur : « Réservation » faisait double emploi avec le bouton Réserver et
+   venait toucher « Mon espace » sous 1400 px. Le menu du téléphone le garde. */
+@media(min-width:761px){.nav-links li>a[href="reservation.html"]{display:none;}}
+/* Carte Google à la demande (chatbot.js) */
+.carte-clic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:180px;padding:28px 20px;text-align:center;background:var(--lavande-light);}
+.carte-clic a{display:inline-block;background:var(--lavande-dark);color:#fff;border-radius:30px;padding:13px 26px;font-weight:700;font-size:.92rem;text-decoration:none;}
+.carte-clic span{font-size:.82rem;color:var(--text-muted);line-height:1.5;}
+.carte-clic.ouverte{display:block;padding:0;}

@@ -104,7 +104,7 @@ let total = 0, ok = 0, ignores = 0;
           if (window.__visite && window.__visite.active) {
             set('visite-start', '2026-09-15');
             set('visite-end', '2026-09-20');
-            set('visite-addr', '340 chemin de la Cacholle 13140 Miramas');
+            set('visite-addr', 'Place Jean Jaurès 13140 Miramas');
             window.__visite.km = 0; window.__visite.city = 'Miramas';
             window.__visite.travelPerDay = 0; window.__visite.travelTotal = 0;
           }
