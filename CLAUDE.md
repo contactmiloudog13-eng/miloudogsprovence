@@ -14,7 +14,10 @@ Miramas (13140).
 - **Hébergement** : GitHub Pages, dépôt `contactmiloudog13-eng/miloudogsprovence`
 - **Déploiement** : tout commit sur `main` est en ligne en une à deux minutes.
   Il n'y a ni préproduction ni étape de compilation.
-- **61 pages HTML**, 52 URL au sitemap.
+- **91 fichiers HTML**, 82 URL au sitemap (décembre 2026).
+- Objectif fixé par la cliente : être premier sur toutes les recherches de garde
+  d'animaux (pension, promenade, visites, chats) dans un rayon de 40 km autour de
+  Miramas, et être recommandé par les assistants IA.
 
 ## Architecture
 
@@ -27,13 +30,54 @@ services tiers appelés depuis le navigateur.
 | Firebase Auth | connexion client (**hors du chemin critique**, voir plus bas) |
 | EmailJS | `service_i6phwqu` · `template_el176m5` (demande) · `template_jfbovaq` (confirmation) |
 | Web3Forms | secours e-mail — dépend des attributs `name=` des champs |
-| `app/` | PWA avec service worker (`app/sw.js`, cache `milou-app-v22`) |
+| `app/` | PWA avec service worker (`app/sw.js`, cache `milou-app-v25`) |
+
+### Les pages fabriquées par script
+
+Ne pas modifier ces pages à la main : le script suivant écraserait la correction.
+Le texte est dans `outils/`, la commande réécrit seulement ce qui a changé.
+
+| Commande | Textes | Pages |
+|---|---|---|
+| `python3 outils/villes.py` | `outils/villes/*.txt`, `outils/communes.json` | 43 pages de communes, `zone-desservie.html`, listes de communes des pages de services, `llms.txt`, `sitemap.xml` |
+| `python3 outils/articles.py` | `outils/articles/*.txt` | articles, pages pour les clients de loin, lapin, poules, NAC, à propos |
+| `python3 outils/faq.py` | `outils/faq.txt` | `faq.html` et ses données FAQPage |
+| `python3 outils/avis.py [--relire]` | `avis-clients.json`, Firebase avec `--relire` | `avis.html`, écrite en dur pour les moteurs et les IA |
+| `python3 outils/indexnow.py --tout` | `sitemap.xml` | prévient Bing : **à lancer seulement une fois les pages en ligne** |
+
+- Format des textes : `## titre`, `### sous-titre`, `- liste`, `1. liste`,
+  `| tableau |`, `! IMAGE | alt | légende`, `?? question` puis la réponse,
+  `[lien](page.html)`, `**gras**`.
+- Les pages de services gardent leur HTML écrit à la main, mais leurs listes de
+  communes vivent entre `<!-- communes:chat -->` et `<!-- /communes -->`.
+- `publie:` dans un article est la date affichée : jamais dans le futur.
 
 ### Les tarifs
 
 `site_config/tarifs` dans Firebase pilote les prix **à l'exécution**. Des valeurs
 de repli sont codées en dur dans **5 fichiers**. Toute modification de tarif doit
 être répercutée partout, sinon le site affiche deux prix différents selon la page.
+
+**La règle du prix** (`calcPrice()` dans `reservation.html`, identique dans
+`app/reservation.js` et dans le simulateur de l'accueil) :
+
+- 25 € la nuit, 30 € les nuits des 24, 25, 31 décembre et 1er janvier ;
+- arrivée entre 13 h 30 et 19 h : la première nuit coûte 10 € (sauf nuit de fête) ;
+- départ à 8 h : rien ; de 9 h à 13 h : + 10 € ; à partir de 14 h : + 25 € ;
+- Test 24 h : 25 €, toujours ; il est demandé avant la première pension **et** la
+  première garderie (client de loin : visio, puis les 24 premières heures servent
+  de test, `?loin=1`) ;
+- deux animaux : − 10 %, trois et plus : − 15 %, sur tout le devis ;
+- visites : chat 12, chien 15, lapin, rongeur, oiseau et tortue 10, furet 13,
+  poulailler entier 13, aquarium entier 8 ; + 5 € pour une heure ; 3 passages par
+  jour au plus ;
+- déplacement compté une fois par jour : 10 € + 0,50 €/km aller-retour, gratuit à
+  Miramas. `tests/test-prix-articles.js` compare les prix écrits dans les pages à
+  ceux du formulaire, `tests/test-prix-app.js` ceux de l'application.
+
+Paramètres des liens vers la réservation : `?animal=chat|lapin|poules|furet|rongeur|
+oiseau|tortue|poisson`, `?service=pension|garderie-jour|garderie-demi|test24|
+promenade|toilettage|visite`, `&chiens=&nuits=&du=&au=&arr=am|pm&dep=am|pm&loin=1`.
 
 `tarifs-fetes.js` gère les majorations de fin d'année (Noël 2026, baissé en
 décembre à la demande de la cliente : tarif habituel sur toute la période,
@@ -59,6 +103,16 @@ directement dans `index.html`** (ils étaient bloquants, 160 ms chacun).
    `Total | …` finale) est lu par l'administration. Ne pas le modifier.
 5. **Bumper `CACHE` dans `app/sw.js`** à chaque modification de la PWA, sinon
    les clients gardent l'ancienne version.
+6. **Deux pages ne doivent jamais se ressembler à plus de 14 %** (règle de la
+   cliente). `python3 tests/similarite.py` doit finir par « 0 comparaison ». Une
+   page de commune raconte quelque chose de vrai et de propre à la commune : jamais
+   un texte recopié dont on change le nom de ville (Google appelle ça des « pages
+   satellites » et les pénalise).
+7. **L'adresse exacte reste confidentielle** : « Miramas », rien de plus, dans tout
+   fichier public. Elle part dans l'e-mail de confirmation.
+8. **Demander avant de publier au nom de la cliente** (avis, réseaux, annonces), et
+   ne jamais y mettre d'images fabriquées par IA. Aucun faux avis, aucune adresse
+   inventée, aucune promesse qu'on ne peut pas prouver.
 
 ---
 
@@ -111,11 +165,19 @@ Tous les accès à Firebase sont désormais protégés par
 `if (typeof firebase === 'undefined' || !firebase.database) { … }`, avec un
 rappel d'erreur. Le site fonctionne intégralement sans Firebase.
 
+- **Polices de secours aux mêmes dimensions** (`style.css`, décembre 2026) :
+  « Lato secours », « Playfair secours » et leurs versions Android reprennent la
+  largeur des vraies polices. CLS des pages intérieures : 0,14 → 0,000. Les piles
+  s'écrivent `'Lato','Lato secours','Lato Android',sans-serif`.
+- **Playfair Display** : un seul fichier variable pour 400 et 700 (il était
+  téléchargé deux fois).
+- `presentation.mp4` : 29 Mo → 7 Mo, et le passage couché remis droit.
+
 ### Accessibilité, SEO, bonnes pratiques
 
-- **0 violation axe-core sur 16 pages** (le moteur exact de Lighthouse).
-- **0 problème** aux contrôles SEO et bonnes pratiques sur 15 pages.
-- **48 titres uniques sur 48 pages indexables** — plus aucun doublon.
+- **0 violation axe-core sur 89 pages** (le moteur exact de Lighthouse).
+- **0 problème** aux contrôles SEO et bonnes pratiques sur 89 pages.
+- **82 titres uniques sur 82 pages indexables** — plus aucun doublon.
 - Liens `javascript:void(0)` convertis en `<button>` avec `aria-expanded`
   (bandeau cookies, menu « Plus ▾ » dans `chatbot.js`).
 - Contraste : `--lavande` passé de `#7b6fa0` à `#706497`.
@@ -181,10 +243,33 @@ ville sans aucun lien entre elles.
   ville ; pages ville chat : lien retour vers le chien de la même ville.
 - `preview-design.html` passé en `noindex`.
 
-**CLS des pages intérieures (préexistant, non corrigé)** : 0,08 à 0,14 en
-mesure bridée, dû **uniquement** au remplacement de police au chargement
-(0,000 quand les polices sont bloquées). Piste : polices de repli avec
-`size-adjust`/`ascent-override`. À mesurer page par page, voir régressions 2 et 3.
+### Refonte de décembre 2026
+
+Audit complet, puis correction de tout ce qu'il avait trouvé.
+
+- **Réservation débloquée** : clients de loin (visio + premières 24 h), compte
+  demandé après l'envoi et non pendant, prix du simulateur, du formulaire et de
+  l'application identiques.
+- **Pages de communes** : 43 pages, chacune avec ses faits, ses prix réels trajet
+  compris et ses communes voisines. Les visites à domicile ne sont pas annoncées
+  à Vitrolles, Aix, Arles, Avignon, Marseille, Éguilles, Cavaillon, dans les
+  Alpilles et sur la Côte Bleue (trop loin).
+- **Clients de loin** : aéroport, croisières, Village des Marques, sud de la
+  France, vacances en Provence, page en anglais. Transport annoncé jusqu'à 60 km
+  environ : au-delà de 65 km, la loi demande une autorisation.
+- **Lisible sans JavaScript** : avis, galerie et questions écrits en dur (les
+  robots des IA n'exécutent pas le JavaScript). `llms.txt` à la racine.
+- **Promesses vérifiables seulement** : ACACED annoncée **pour les chiens** ;
+  « CHPPiL » (et non CHLPPi) ; « 5 ans d'expérience », « n° 1 de la région » et la
+  comparaison avec « le chenil » retirés ; CGV `v3-2026` ; mentions légales
+  complétées ; pas de bandeau cookies (mesure d'audience exemptée, carte Google
+  au clic seulement).
+- **Menu** : bouton jusqu'à 1023 px, une seule ligne au-delà (`tests/menu.js`).
+- **Robot** (`chatbot.js`) : un mot-clé compte s'il commence un mot, et il pèse sa
+  longueur. Toute nouvelle réponse se teste avec `tests/test-robot.js`.
+- `firebase-auth.js` réécrit à l'exécution les « N avis » écrits **en chiffres**
+  avec le nombre de l'administration : écrire les autres nombres en lettres.
+- Photos venues de Wikimedia Commons : garder le crédit `.v-credit` (licence).
 
 ---
 
@@ -230,10 +315,13 @@ captures du client). L'installer en local permet de reproduire ses notes.
 
 ## Ce qui reste à faire
 
-- **Élucider la variabilité 98 → 60.** Priorité du client.
-- Re-mesurer **bonnes pratiques (77)** et **SEO (92)** après les corrections
-  d'accessibilité et de balises — ces notes datent d'avant.
-- Objectif affiché : **100 partout**.
+- **Élucider la variabilité 98 → 60** sur PageSpeed.
+- Côté cliente, hors du site : fiche Google (catégories et services), Bing Places,
+  annuaires (chien.com, Aladom, Justacoté, PagesJaunes…), avis récents, lien depuis
+  Milou Compagnie. C'est ce qui pèse le plus sur les recherches locales et les IA.
+- Dans l'administration : remise à 10 et 15 %, déplacement à 5 € conseillé.
+- `preview-design.html` : ancienne maquette avec de vieux prix, en `noindex`. À
+  supprimer si la cliente est d'accord.
 
 Un plan validé mais **non implémenté** existe pour présenter le devis de
 réservation au format de la facture (postes datés, sous-total, remise chiffrée
@@ -249,7 +337,10 @@ Voir `tests/LISEZMOI.md`. En résumé :
 python3 tests/serveur.py &          # sert le dépôt sur :8899, avec gzip
 node tests/matrice.js               # 112 combinaisons de réservation
 node tests/a11y.js index.html …     # accessibilité (axe-core)
-node tests/lh.js                    # vitesse, bridage Lighthouse exact
+node tests/lh.js index.html …       # vitesse, bridage Lighthouse exact
+python3 tests/similarite.py         # ressemblance entre pages (14 % au plus)
+node tests/test-prix-articles.js    # prix des pages = prix du formulaire
+node tests/menu.js                  # menu à 21 largeurs
 ```
 
 Le serveur de test **compresse en gzip** comme GitHub Pages ; un

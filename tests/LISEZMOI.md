@@ -22,7 +22,8 @@ texte en gzip ; un `python3 -m http.server` ordinaire ne le fait pas, ce qui
 fausse toute mesure de vitesse. D'où `serveur.py`, qui reproduit ce comportement :
 
 ```bash
-python3 tests/serveur.py &     # sert la racine du dépôt sur le port 8899
+python3 tests/serveur.py &              # sert la racine du dépôt sur le port 8899
+python3 tests/serveur.py /autre/dossier 8898 &   # une autre version, pour comparer
 ```
 
 ## Les scripts
@@ -37,6 +38,18 @@ python3 tests/serveur.py &     # sert la racine du dépôt sur le port 8899
 | `test-mobile.js` | Affichage mobile, débordements, zones tactiles |
 | `test-carnet.js` | Espace client et carnet |
 | `test-seo.js` | Balises, JSON-LD, sitemap |
+| `menu.js` | Menu du haut : 21 largeurs × 3 états (visiteur, cliente, Firebase absent) |
+| `nav.js` | Menu « Mon espace » |
+| `test-robot.js` | 36 questions de clients posées au robot du site |
+
+### Prix et textes
+
+| Script | Ce qu'il vérifie |
+|---|---|
+| `test-simulateur.js` | Le simulateur de l'accueil et le formulaire donnent le même prix (84 cas) |
+| `test-prix-articles.js` | Les prix écrits dans les pages sont ceux du formulaire (36 prix) |
+| `test-prix-app.js` | L'application et le site donnent le même prix (51 gardes) |
+| `similarite.py` | Ressemblance entre les pages, deux à deux : **14 % au plus** |
 | `matrice.js` | **112 combinaisons** du formulaire, balayées systématiquement |
 
 `matrice.js` est le plus utile après toute modification de `reservation.html` :
@@ -53,9 +66,13 @@ champs transmis à l'administration.
 | `lh.js` | FCP / LCP / CLS avec le bridage réseau **exact** de Lighthouse |
 | `mobile-vs-bureau.js` | Le même code sous les deux profils, chiffres à l'appui |
 | `contraste.js` | Contraste des couleurs |
-| `visuel.js`, `nav.js` | Rendu et navigation |
+| `visuel.js` | Rendu |
 
 Usage : `node tests/a11y.js index.html reservation.html faq.html …`
+
+`PORT=8898 node tests/lh.js index.html` mesure la version servie sur un autre port.
+Sur 89 pages, lancer trois paquets en parallèle : chaque script tient alors sous
+deux minutes.
 
 ## Pièges connus du harnais
 
