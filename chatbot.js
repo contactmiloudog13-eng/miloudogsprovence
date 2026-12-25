@@ -201,10 +201,10 @@ const css=`
 #mdp-btn{position:fixed;bottom:24px;right:24px;z-index:9999;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#F5C84A,#E8A030);display:flex;align-items:center;justify-content:center;font-size:1.55rem;cursor:pointer;border:none;box-shadow:0 6px 24px rgba(232,160,48,0.5);transition:transform .3s;animation:mdppulse 2.8s ease-in-out infinite;}
 #mdp-btn:hover{transform:scale(1.1);}
 @keyframes mdppulse{0%,100%{box-shadow:0 6px 24px rgba(245,200,74,0.55);}50%{box-shadow:0 6px 36px rgba(232,160,48,0.9),0 0 0 10px rgba(245,200,74,0.08);}}
-#mdp-notif{position:fixed;bottom:92px;right:24px;z-index:9998;background:white;border-radius:16px 16px 4px 16px;padding:12px 16px 12px 14px;box-shadow:0 8px 32px rgba(74,63,114,0.22);font-family:'Lato',sans-serif;font-size:.88rem;color:#2C2A26;max-width:220px;line-height:1.5;border:1px solid #E5E0D8;display:none;cursor:pointer;}
+#mdp-notif{position:fixed;bottom:92px;right:24px;z-index:9998;background:white;border-radius:16px 16px 4px 16px;padding:12px 16px 12px 14px;box-shadow:0 8px 32px rgba(74,63,114,0.22);font-family:'Lato','Lato secours','Lato Android',sans-serif;font-size:.88rem;color:#2C2A26;max-width:220px;line-height:1.5;border:1px solid #E5E0D8;display:none;cursor:pointer;}
 #mdp-notif strong{color:#4A3F72;}
 #mdp-notif-close{float:right;background:none;border:none;font-size:.9rem;cursor:pointer;color:#6B6760;margin-left:8px;line-height:1;}
-#mdp-box{position:fixed;bottom:92px;right:24px;z-index:9999;width:340px;max-width:calc(100vw - 32px);background:white;border-radius:20px;box-shadow:0 16px 56px rgba(74,63,114,0.25);border:1px solid #E5E0D8;display:none;flex-direction:column;overflow:hidden;font-family:'Lato',sans-serif;animation:mdpboxin .35s cubic-bezier(.23,1,.32,1);}
+#mdp-box{position:fixed;bottom:92px;right:24px;z-index:9999;width:340px;max-width:calc(100vw - 32px);background:white;border-radius:20px;box-shadow:0 16px 56px rgba(74,63,114,0.25);border:1px solid #E5E0D8;display:none;flex-direction:column;overflow:hidden;font-family:'Lato','Lato secours','Lato Android',sans-serif;animation:mdpboxin .35s cubic-bezier(.23,1,.32,1);}
 @keyframes mdpboxin{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
 #mdp-head{background:linear-gradient(135deg,#2d1f4e,#4A3F72);padding:14px 16px;display:flex;align-items:center;gap:10px;}
 #mdp-head-txt{flex:1;}
@@ -216,10 +216,10 @@ const css=`
 .mdp-msg.bot{background:#F0EDF8;color:#2C2A26;border-radius:4px 16px 16px 16px;align-self:flex-start;}
 .mdp-msg.user{background:linear-gradient(135deg,#7B6FA0,#4A3F72);color:white;border-radius:16px 4px 16px 16px;align-self:flex-end;}
 #mdp-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;}
-.mdp-sug{background:#F0EDF8;border:1px solid #D8D2EE;color:#4A3F72;border-radius:20px;padding:6px 12px;font-size:.78rem;cursor:pointer;font-family:'Lato',sans-serif;transition:background .2s;white-space:nowrap;}
+.mdp-sug{background:#F0EDF8;border:1px solid #D8D2EE;color:#4A3F72;border-radius:20px;padding:6px 12px;font-size:.78rem;cursor:pointer;font-family:'Lato','Lato secours','Lato Android',sans-serif;transition:background .2s;white-space:nowrap;}
 .mdp-sug:hover{background:#D8D2EE;}
 #mdp-form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #E5E0D8;}
-#mdp-input{flex:1;border:1px solid #E5E0D8;border-radius:24px;padding:9px 14px;font-family:'Lato',sans-serif;font-size:.87rem;outline:none;color:#2C2A26;}
+#mdp-input{flex:1;border:1px solid #E5E0D8;border-radius:24px;padding:9px 14px;font-family:'Lato','Lato secours','Lato Android',sans-serif;font-size:.87rem;outline:none;color:#2C2A26;}
 #mdp-input:focus{border-color:#7B6FA0;box-shadow:0 0 0 3px rgba(123,111,160,0.12);}
 #mdp-send{background:linear-gradient(135deg,#7B6FA0,#4A3F72);border:none;border-radius:50%;width:36px;height:36px;flex-shrink:0;cursor:pointer;color:white;font-size:.9rem;}
 @media(max-width:400px){#mdp-box,#mdp-notif{right:12px;width:calc(100vw - 24px);}#mdp-btn{right:12px;bottom:16px;}}
@@ -327,7 +327,7 @@ document.addEventListener('focusout', function(){
   if(skip.indexOf(page)!==-1) return;
   const css=`
   #mdp-cta-bar{position:fixed;bottom:0;left:0;right:0;z-index:9990;display:none;gap:0;background:rgba(26,22,37,.97);backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.28);}
-  #mdp-cta-bar a{flex:1;text-align:center;padding:13px 4px;border-radius:12px;font-family:'Lato',sans-serif;font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap;}
+  #mdp-cta-bar a{flex:1;text-align:center;padding:13px 4px;border-radius:12px;font-family:'Lato','Lato secours','Lato Android',sans-serif;font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap;}
   #mdp-cta-bar .cta-resa{background:linear-gradient(135deg,#F5C84A,#E8A030);color:#1a0e00;margin-right:8px;}
   #mdp-cta-bar .cta-wa{background:#128C4A;color:#fff;margin-right:8px;}
   #mdp-cta-bar .cta-tel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
@@ -468,7 +468,7 @@ document.addEventListener('click',function(e){
       // Le bouton reprend exactement l'apparence d'une entree du menu
       // (meme marge, meme police, pastille d'icone, separateur), plus une
       // fleche a droite qui pivote a l'ouverture.
-      st.textContent='.nav-more-toggle button{background:none;border:none;font:inherit;cursor:pointer;width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);font-family:Lato,sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);}'+
+      st.textContent='.nav-more-toggle button{background:none;border:none;font:inherit;cursor:pointer;width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);font-family:Lato,Lato secours,Lato Android,sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);}'+
         '.nav-more-toggle button::before{content:attr(data-icon);width:32px;height:32px;border-radius:10px;background:var(--lavande-light);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}'+
         '.nav-more-toggle button::after{content:"";margin-left:auto;margin-right:4px;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;}'+
         '.nav-more-toggle button[aria-expanded=true]::after{transform:rotate(-135deg);}'+

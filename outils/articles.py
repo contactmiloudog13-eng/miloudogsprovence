@@ -81,7 +81,7 @@ def page(d, ancien):
 <meta property="og:type" content="article"><meta property="og:locale" content="{d.get('langue', 'fr-FR').replace('-', '_')}"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(d['titre'])}">
 <meta property="og:description" content="{e(d['desc'])}">
-<meta property="og:image" content="{V.SITE}{d.get('image') or 'hero-banner.png'}">
+<meta property="og:image" content="{V.SITE}{d.get('image') or 'hero-banner.jpg'}">
 <script type="application/ld+json">{ld}</script>
 {V.POLICES}
 <link rel="stylesheet" href="style.css">

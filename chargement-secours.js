@@ -29,7 +29,7 @@
       'Vérifiez votre connexion, puis réessayez.' +
       '<div style="margin-top:14px;">' +
       '<button type="button" onclick="location.reload()" style="background:#7B6FA0;color:#fff;border:none;' +
-      'padding:9px 20px;border-radius:20px;font-family:Lato,sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;">' +
+      'padding:9px 20px;border-radius:20px;font-family:Lato,Lato secours,Lato Android,sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;">' +
       '↻ Réessayer</button></div>' +
       '<div style="margin-top:10px;font-size:.78rem;opacity:.8;">Si le problème persiste : 07 77 23 40 88</div>' +
       '</div>';

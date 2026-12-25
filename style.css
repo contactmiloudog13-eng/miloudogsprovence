@@ -4,6 +4,20 @@
    bloque par un anti-pub ou filtre par un operateur, la page reste blanche.
    Elles sont desormais chargees en <link> non bloquant dans chaque page ;
    en attendant, le texte s'affiche dans la police systeme. */
+/* Polices de secours, aux dimensions des vraies : quand Lato et Playfair arrivent, rien ne bouge.
+   Rapports de largeur mesurés sur les textes du site (Arial → Lato, Times → Playfair), et tirés de
+   @capsizecss/metrics pour les polices d'Android (Roboto, Noto Serif). */
+@font-face{font-family:'Lato secours';font-style:normal;font-weight:300;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:93.28%;ascent-override:105.81%;descent-override:22.83%;line-gap-override:0%}
+@font-face{font-family:'Lato secours';font-style:normal;font-weight:400;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:95.90%;ascent-override:102.92%;descent-override:22.21%;line-gap-override:0%}
+@font-face{font-family:'Lato secours';font-style:normal;font-weight:700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Arimo Bold');size-adjust:91.89%;ascent-override:107.41%;descent-override:23.18%;line-gap-override:0%}
+@font-face{font-family:'Lato Android';font-style:normal;font-weight:300;src:local('Roboto Light'),local('Roboto-Light');size-adjust:95.05%;ascent-override:103.84%;descent-override:22.41%;line-gap-override:0%}
+@font-face{font-family:'Lato Android';font-style:normal;font-weight:400;src:local('Roboto'),local('Roboto-Regular');size-adjust:96.12%;ascent-override:102.68%;descent-override:22.16%;line-gap-override:0%}
+@font-face{font-family:'Lato Android';font-style:normal;font-weight:700;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:97.56%;ascent-override:101.17%;descent-override:21.83%;line-gap-override:0%}
+@font-face{font-family:'Playfair secours';font-style:normal;font-weight:400;src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('Tinos');size-adjust:111.48%;ascent-override:97.06%;descent-override:22.52%;line-gap-override:0%}
+@font-face{font-family:'Playfair secours';font-style:normal;font-weight:700;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),local('Liberation Serif Bold'),local('Tinos Bold');size-adjust:107.15%;ascent-override:100.98%;descent-override:23.43%;line-gap-override:0%}
+@font-face{font-family:'Playfair secours';font-style:italic;font-weight:400;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic'),local('Tinos Italic');size-adjust:105.10%;ascent-override:102.95%;descent-override:23.88%;line-gap-override:0%}
+@font-face{font-family:'Playfair Android';font-style:normal;font-weight:400;src:local('Noto Serif'),local('NotoSerif');size-adjust:93.97%;ascent-override:115.14%;descent-override:26.71%;line-gap-override:0%}
+@font-face{font-family:'Playfair Android';font-style:normal;font-weight:700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:90.43%;ascent-override:119.65%;descent-override:27.76%;line-gap-override:0%}
 :root{
   --cream:#FAF6F0;--lavande:#706497;--lavande-light:#f0eef5;--lavande-dark:#4A3F72;
   --soleil:#E8A84C;--soleil-light:#FDF3E0;--vert:#5A7A4A;--vert-light:#EBF3E5;
@@ -13,8 +27,8 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
-h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+body{font-family:'Lato','Lato secours','Lato Android',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;}
 ::selection{background:rgba(123,111,160,0.22);color:var(--lavande-dark);}
 ::-webkit-scrollbar{width:5px;}
 ::-webkit-scrollbar-track{background:var(--cream);}
@@ -40,7 +54,7 @@ nav[aria-label="Fil d'ariane"]{
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
 .nav-logo .paw{font-size:28px;animation:pawspin 8s linear infinite;}
 @keyframes pawspin{0%,90%{transform:rotate(0);}95%{transform:rotate(-20deg);}100%{transform:rotate(0);}}
-.nav-logo span{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--lavande-dark);font-weight:700;}
+.nav-logo span{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:1.4rem;color:var(--lavande-dark);font-weight:700;}
 .nav-links{display:flex;gap:1.6rem;list-style:none;}
 .nav-links a{text-decoration:none;color:var(--text-muted);font-size:0.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:color .2s;}
 .nav-links a:hover,.nav-links a.active{color:var(--lavande);}
@@ -118,7 +132,7 @@ section{padding:80px 5%;}
 /* FOOTER */
 footer{background:var(--lavande-dark);color:white;text-align:center;padding:48px 5% 32px;position:relative;overflow:hidden;}
 footer::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:120px;background:radial-gradient(ellipse,rgba(245,200,74,0.06) 0%,transparent 70%);pointer-events:none;}
-.footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:20px;}
+.footer-logo{font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-size:1.5rem;margin-bottom:20px;}
 .social-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
 .social-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.9rem;transition:transform .3s,color .3s,text-shadow .3s;display:inline-block;}
 .social-links a:hover{transform:translateY(-5px) scale(1.12);color:var(--soleil);text-shadow:0 4px 16px rgba(245,200,74,0.5);}

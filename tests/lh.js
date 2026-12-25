@@ -74,7 +74,7 @@ const feu = (v, bon, moyen) => v <= bon ? '🟢' : v <= moyen ? '🟡' : '🔴';
   console.log('─'.repeat(84));
   for (const u of cibles) {
     const r = [];
-    for (let i = 0; i < 3; i++) r.push(await mesure(b, 'http://localhost:8899/' + u, true));
+    for (let i = 0; i < 3; i++) r.push(await mesure(b, 'http://localhost:' + (process.env.PORT || 8899) + '/' + u, true));
     const fcp = median(r.map(x => x.fcp)), lcp = median(r.map(x => x.lcp)), cls = median(r.map(x => x.cls));
     console.log(
       u.padEnd(28) +

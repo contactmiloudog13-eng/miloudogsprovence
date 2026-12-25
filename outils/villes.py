@@ -39,7 +39,7 @@ CSS = '''<style>
 .v-hero h1{font-size:clamp(1.95rem,4.8vw,3.05rem);line-height:1.16;color:#fff;margin:22px 0 0;max-width:22ch;text-wrap:balance;}
 .v-chapo{font-size:1.08rem;line-height:1.7;color:rgba(255,255,255,.88);max-width:62ch;margin-top:16px;}
 .v-faits{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
-.v-faits li{border:1px solid rgba(245,200,74,.55);border-radius:20px;padding:6px 13px;font-size:.85rem;font-weight:700;line-height:1.35;}
+.v-faits li{border:1px solid rgba(245,200,74,.55);border-radius:20px;padding:6px 12px;font-size:.85rem;font-weight:700;line-height:1.35;}
 .v-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
 .v-btns a{border-radius:32px;padding:14px 26px;font-weight:700;font-size:.96rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.4);color:#fff;}
 .v-btns a.v-or{background:#F5C84A;border-color:#F5C84A;color:#1a0e00;}
@@ -71,7 +71,7 @@ CSS = '''<style>
 .v-table td:not(:first-child),.v-table th:not(:first-child){text-align:right;}
 .v-table td:not(:first-child){white-space:nowrap;}
 .v-avis{margin:32px 0;padding:4px 0 4px 20px;border-left:3px solid var(--soleil);}
-.v-avis blockquote{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.12rem;line-height:1.6;color:var(--lavande-dark);max-width:58ch;}
+.v-avis blockquote{margin:0;font-family:'Playfair Display','Playfair secours','Playfair Android',serif;font-style:italic;font-size:1.12rem;line-height:1.6;color:var(--lavande-dark);max-width:58ch;}
 .v-avis figcaption{margin-top:8px;font-size:.86rem;color:var(--text-muted);}
 .v-texte details{background:#fff;border:1px solid var(--border);border-radius:14px;margin-bottom:10px;max-width:70ch;}
 .v-texte summary{cursor:pointer;padding:15px 18px;font-weight:700;color:var(--lavande-dark);line-height:1.45;}
@@ -101,7 +101,7 @@ QUEST = ['Questions fréquentes', 'On nous demande souvent', 'Vos questions', 'B
 PRES = ['Les communes voisines', 'Autour de {v}', 'Aussi dans le secteur', 'Vous habitez à côté ?', 'Nos autres communes']
 FAITS = [['{r}', '25 € la nuit', '5,0 · 89 avis Google'], ['Sans box ni cage', '{r}', 'Noté 5/5 sur Google'], ['8 chiens au plus', '{r}', '★ 5,0 sur Google'],
          ['2 000 m² clôturés', 'dès 25 €', '{r}'], ['{r}', 'Photos chaque jour', '89 avis, 5 étoiles']]
-FAITS_CHAT = [['12 € la visite', 'Photos à chaque passage', '★ 5,0 sur Google'], ['Il reste chez lui', '30 min sur place', '89 avis, 5 étoiles'], ['Dès 12 €', 'Litière comprise', 'Noté 5/5 sur Google'],
+FAITS_CHAT = [['12 € la visite', 'Photos à chaque passage', '★ 5,0 sur Google'], ['Il reste chez lui', '30 min sur place', '89 avis, 5 étoiles'], ['Dès 12 €', 'Litière comprise', '5/5 sur Google'],
               ['1 à 3 visites par jour', '12 € les 30 min', '5,0 · 89 avis Google'], ['Repas, litière, jeux', 'Dès 12 €', '★ 5,0 sur Google']]
 
 
@@ -310,7 +310,7 @@ def page(d, i, toutes):
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(d['titre'])}">
 <meta property="og:description" content="{e(d['desc'])}">
-<meta property="og:image" content="{SITE}hero-banner.png">
+<meta property="og:image" content="{SITE}hero-banner.jpg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 {POLICES}
 <link rel="stylesheet" href="style.css">

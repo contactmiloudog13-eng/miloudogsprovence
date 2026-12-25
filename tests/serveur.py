@@ -5,7 +5,7 @@ faites dessus sont serialisees et surestiment le poids du texte. Celui-ci
 reproduit le comportement de GitHub Pages (threads + gzip), ce qui rend les
 mesures de vitesse comparables au site reel.
 """
-import http.server, socketserver, gzip, os
+import http.server, socketserver, gzip, os, sys
 
 TYPES = {
     'html': 'text/html', 'css': 'text/css', 'js': 'application/javascript',
@@ -56,5 +56,7 @@ class Serveur(socketserver.ThreadingTCPServer):
 
 
 if __name__ == '__main__':
-    os.chdir('/home/user/miloudogsprovence')
-    Serveur(('', 8899), Handler).serve_forever()
+    # python3 tests/serveur.py [dossier] [port] — par défaut : la racine du dépôt, sur 8899
+    racine = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    os.chdir(sys.argv[1] if len(sys.argv) > 1 else racine)
+    Serveur(('', int(sys.argv[2]) if len(sys.argv) > 2 else 8899), Handler).serve_forever()
