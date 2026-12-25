@@ -1,0 +1,48 @@
+ville: Grans
+genre: mixte
+titre: Garde de chien et de chat à Grans, à 12 minutes
+desc: Grans touche presque Miramas : garderie sur la route de Clésud, pension en maison à 25 € la nuit, et visites chez vous pour le chat ou les poules dès {chat}.
+h1: Garde de chien et de chat à Grans
+chapo: Entre Grans et la pension, il y a {min} de voiture et la zone de Clésud. Si vous y travaillez, votre chien peut passer la journée chez nous sans que vous fassiez de détour.
+service: Pension, garderie et visites à domicile
+avis: ferit
+---
+## Vous travaillez à Clésud ?
+
+Entrepôts, transport, bureaux : la plateforme est à quelques minutes de chez nous. Le chien descend de la voiture à 8 heures, vous êtes à votre poste dix minutes plus tard, et vous le reprenez avant 19 heures. La journée coûte 20 €. Si vous commencez à 5 heures, choisissez plutôt la formule veille au soir : 10 € pour la nuit d'arrivée, puis 25 € pour la journée.
+
+Un collègue de votre quartier a aussi un chien ? Amenez-les ensemble et relayez-vous pour la route.
+
+## Au village : le chat, les poules, le potager
+
+Les maisons de Grans ont souvent un bout de jardin et ce qui va avec. Nous venons nourrir le chat, ouvrir aux poules, changer l'eau du lapin.
+
+- Un chat, une visite : {chat}.
+- Le même chat, matin et soir : {chat2}.
+- Chat et poules au même passage : {=25;r10}, remise comprise.
+
+Ce sont des prix à la journée, notre trajet inclus. L'arrosage de trois pots et le relevé du courrier vont avec.
+
+! IMG_1146 | Un berger croisé aux grandes oreilles, assis et attentif | « Tu as dit promenade ? »
+
+## Une promenade au bord de l'eau
+
+La Touloubre traverse la commune, et la fontaine Mary-Rose reste fraîche quand tout le reste cuit. C'est l'un des rares endroits du secteur où un chien peut marcher à l'ombre un après-midi de juin. Tenez-le près de vous à cause des canards, et gardez la grande boucle pour le matin.
+
+Si vous n'avez pas le temps, la [promenade](promenade-chien.html) de 30 à 60 minutes, au départ de la pension, est à 15 €.
+
+## Comment on commence
+
+1. Vous envoyez une demande en ligne ou un message, avec l'âge et le caractère de votre animal.
+2. Pour un chat, nous passons vous voir à Grans, c'est gratuit.
+3. Pour un chien, il vient passer 24 heures, une seule fois, pour 25 €.
+4. Ensuite, vous réservez quand vous voulez, même par SMS.
+
+?? Êtes-vous plus proches que les pensions de Salon ?
+Pour le centre de Grans, le temps de route est du même ordre. La vraie différence est ailleurs : ici, le chien vit dans la maison, et nous n'en gardons jamais plus de huit.
+
+?? Pouvez-vous passer le midi pour sortir mon chien ?
+Oui, pour {chien}. Si c'est tous les jours, la garderie devient plus intéressante, et il ne reste plus seul du tout.
+
+?? Est-ce que le trajet est offert depuis Grans ?
+Non, seulement dans Miramas. Pour Grans, il ajoute {depl} par jour, quel que soit le nombre de passages.

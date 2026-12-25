@@ -1,0 +1,47 @@
+ville: Saint-Chamas
+genre: chien
+titre: Garde de chien à Saint-Chamas, à 5 minutes de la pension
+desc: Saint-Chamas est la commune la plus proche de la pension : {min} de route. Votre chien y dort en maison pour 25 € la nuit, ou nous passons le sortir chez vous.
+h1: Garde de chien à Saint-Chamas : presque voisins
+chapo: Cinq minutes par la D10, et votre chien change déjà d'air. La proximité ouvre des possibilités : le déposer deux heures, passer le voir, ou nous demander de venir quand la journée s'allonge.
+service: Pension et garde de chien
+avis: loki
+---
+## Visite chez vous ou séjour chez nous : le calcul
+
+À Saint-Chamas, les deux se valent en confort, pas en prix. Prenons quatre jours d'absence, du jeudi soir au dimanche matin.
+
+- **En pension** : trois nuits, 70 €. Il n'est jamais seul.
+- **En visites**, deux par jour pendant quatre jours : {=30;x4}. Il garde ses habitudes, mais il passe ses nuits sans personne.
+
+Notre avis : la visite se justifie pour une journée, pour un chien âgé ou pour un animal qui ne supporte pas ses semblables. Sinon, la maison pleine de copains gagne.
+
+## Les ruelles, l'été
+
+Entre le Delà et le Pertuis, les rues gardent la chaleur jusque tard. Un chien se brûle les coussinets sur un sol que nous trouvons seulement tiède : posez le dos de la main cinq secondes par terre, si c'est désagréable pour vous, attendez. En juillet et en août, nous sortons avant 9 heures ou après 20 heures, et jamais entre les deux.
+
+! lieu-pont-flavien | Le pont Flavien, pont romain sur la Touloubre à Saint-Chamas | Le pont Flavien. En dessous, la Touloubre et de l'ombre toute la journée.
+
+## Trois sorties tout près
+
+**Le pont Flavien et la Touloubre.** L'herbe, l'eau et les grands arbres : notre itinéraire préféré avec les pensionnaires, à deux pas de la départementale.
+
+**La Petite Camargue.** De la place et un horizon dégagé au bord de l'étang de Berre. Les oiseaux y nichent au printemps, la laisse évite de les faire fuir.
+
+**Le port et le bord de l'eau.** Bien le matin avec un jeune chien : il croise des vélos, des cannes à pêche et des mouettes, et il apprend à s'en moquer.
+
+## Un coup de main ponctuel
+
+Réunion qui déborde, artisan à la maison, train raté : appelez le 07 77 23 40 88. À cette distance, nous pouvons souvent dépanner dans la journée, si l'une des huit places est libre. La demi-journée coûte 10 €.
+
+?? Faut-il quand même faire le test de 24 heures ?
+Oui, une seule fois, avant le premier séjour. Pour vous c'est facile : cinq minutes de route, et vous restez à portée si quelque chose cloche.
+
+?? Quel est le prix d'un passage à Saint-Chamas ?
+{chien} pour un chien, avec 30 minutes sur place et l'aller-retour. Deux passages le même jour reviennent à {chien2}.
+
+?? J'ai un chien et un chat, vous prenez les deux ?
+Le chien vient chez nous et le chat reste chez vous, où nous passons le nourrir. Tout tient dans une seule réservation, avec 10 % de moins sur l'ensemble. Voir la [garde de chat à Saint-Chamas](garde-chat-saint-chamas.html).
+
+?? Mon chien court après tout ce qui bouge.
+Le terrain est clos, il peut courir sans danger. En promenade, il reste attaché ou en longe, sauf si vous nous autorisez à faire autrement.

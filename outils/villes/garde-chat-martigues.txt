@@ -1,0 +1,45 @@
+ville: Martigues
+genre: chat
+titre: Garde de chat à Martigues : âgé, malade ou très attaché
+desc: Un chat âgé ou sous traitement supporte mal d'être déplacé. Nous venons chez vous à Martigues : comprimés, repas, litière, photos. {chat} la visite, trajet inclus.
+h1: Garde de chat à Martigues, avec ses soins et ses manies
+chapo: Treize ans, un comprimé matin et soir, une gamelle surélevée et un coussin attitré : certains chats ne se confient pas à n'importe qui. Nous prenons le temps d'apprendre le mode d'emploi du vôtre.
+service: Garde de chat à domicile
+avis: snoopy2
+---
+## Le chat senior, notre visite la plus lente
+
+Un vieux chat boit davantage, mange moins et dort plus profondément. Il faut donc regarder autre chose que l'assiette. À chaque passage, nous notons :
+
+- la quantité bue, avec un repère sur le bol ;
+- la litière : trop d'urine, ou plus du tout, demande un appel dans l'heure ;
+- la façon dont il se lève et dont il saute ;
+- le poil, qui se ternit quand il ne se toilette plus.
+
+Ces quatre lignes vous arrivent avec la photo. Si vous le souhaitez, elles peuvent aller directement à votre clinique vétérinaire.
+
+## Traitements : ce que nous faisons, ce que nous ne faisons pas
+
+Oui aux comprimés, aux gouttes dans les yeux, aux pâtes à avaler, aux pommades et aux pipettes. Non aux injections, donc non à l'insuline, et non aux perfusions. Pour un chat diabétique, voyez avec votre clinique qui peut venir le piquer ; nous assurons le reste.
+
+Préparez un pilulier par jour. L'erreur la plus fréquente n'est pas l'oubli, c'est la double dose.
+
+## Trois rives, une adresse
+
+Martigues se traverse en fonction des ponts. Que vous soyez à Jonquières, sur l'Île, à Ferrières, à Croix-Sainte, ou plus bas à La Couronne et à Carro, le devis tient compte de l'adresse exacte. Depuis le centre, une visite revient à {chat}. Comme la route pèse plus lourd que la visite, nous conseillons plutôt deux passages le même jour, à {chat2}, qu'un seul très court.
+
+## Quand la pension pour chat n'est pas la réponse
+
+On nous demande parfois de le prendre à Miramas. Nous refusons, même pour rendre service. À cet âge, un trajet en cage, une odeur inconnue et des aboiements derrière la porte suffisent à couper l'appétit. Or un chat qui ne mange plus pendant deux jours risque un problème au foie. Chez lui, il a tout sous la patte.
+
+?? Il n'accepte ses comprimés que de moi, comment faire ?
+Faites-le une fois devant nous. L'endroit, l'ordre et la récompense comptent plus que la personne.
+
+?? Peut-on espacer les visites pour payer moins ?
+Pour un jeune adulte, un jour sur un et pas moins. Pour un senior, non : c'est entre deux passages que les ennuis commencent.
+
+?? Que se passe-t-il s'il va mal un dimanche ?
+Nous vous appelons. Si vous êtes d'accord, ou injoignable, nous l'emmenons à la clinique de garde. Laissez une caisse de transport sortie, ouverte, avec une couverture dedans.
+
+?? Vous vous occupez aussi de la maison ?
+Volets, courrier, arrosage : c'est dans le prix. Pour le ménage, en revanche, il faut quelqu'un d'autre.

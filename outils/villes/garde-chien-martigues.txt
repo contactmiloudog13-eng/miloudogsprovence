@@ -1,0 +1,42 @@
+ville: Martigues
+genre: chien
+titre: Garde de chien à Martigues : pension et visites à domicile
+desc: Plage interdite, bateau trop petit, week-end sans lui : à {min} de Martigues, votre chien passe ses journées dehors et ses nuits dans la maison. 25 € la nuit.
+h1: Garde de chien à Martigues, de l'Île à Carro
+chapo: À Martigues, le chien suit partout… sauf à la plage en août, sur le bateau d'un ami ou au restaurant du port. Ces jours-là, il peut courir sur 2 000 m² avec une petite bande, à {km} au nord.
+service: Pension et garde de chien
+avis: avane
+---
+## L'été, trois jours types
+
+**Une journée à Carro ou à La Couronne.** En saison, les plages surveillées n'acceptent pas les chiens, et une voiture au soleil devient un four en dix minutes. La garderie, 20 €, ouvre à 8 heures : vous le reprenez avant 19 heures en rentrant.
+
+**Un week-end en mer.** Du vendredi soir au dimanche matin, 45 €. Du vendredi soir au dimanche fin d'après-midi, 60 €. Pas besoin de gilet de sauvetage à sa taille.
+
+**Dix jours de vacances.** Dix nuits reviennent à 245 €, photos quotidiennes comprises, 220,50 € l'unité si vous en avez deux.
+
+## Le trajet
+
+Par la D5, on traverse Saint-Mitre puis Istres. Évitez le pont levant aux heures de pointe : partez avant 7 h 45 ou après 9 heures. Si la route vous pèse, nous venons le prendre pour {chercher}, ou vous faites un seul des deux trajets.
+
+! IMG_1077 | Un golden retriever et un malinois les pattes dans un canal d'irrigation | Le canal, l'autre plage des chiens.
+
+## Figuerolles, et le reste de l'année
+
+Le parc de Figuerolles, 130 hectares au bord de l'étang de Berre, accepte les chiens en laisse. Évitez les abords de la ferme pédagogique. Hors saison, le sentier du littoral vers Carro fait de belles sorties d'hiver, avec du vent : un chien léger ou craintif préférera la pinède.
+
+## Quand la visite est la bonne idée
+
+Un senior qui dort dix-huit heures par jour n'a rien à gagner à déménager pour deux nuits. Nous passons chez vous à Jonquières, à Ferrières, à l'Île, à Croix-Sainte ou sur la côte : {chien} pour un passage, {chien2} matin et soir. On le sort à son pas, on donne ses comprimés à l'heure, on reste le temps qu'il se rendorme.
+
+?? Que faut-il apporter ?
+Sa nourriture pour le séjour, son carnet de santé et un tissu qui sent la maison. Les gamelles, l'eau et les jouets sont sur place.
+
+?? Est-ce que Martigues est trop loin pour un essai ?
+Non. Les 24 heures d'essai coûtent 25 €. Beaucoup en profitent pour passer une soirée tranquille, puis viennent le rechercher le lendemain.
+
+?? Acceptez-vous un chien non castré, ou une chienne en chaleur ?
+Dites-le avant de réserver. Selon les autres pensionnaires présents, nous vous répondrons oui, ou nous vous proposerons d'autres dates.
+
+?? Gardez-vous les chats à Martigues ?
+Oui, à votre domicile : voir la [garde de chat à Martigues](garde-chat-martigues.html).

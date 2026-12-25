@@ -1,0 +1,46 @@
+ville: Lançon-Provence
+genre: mixte
+titre: Garde de chien et de chat à Lançon-Provence et Sibourg
+desc: Un chien ne garde pas une maison vide, il attend. Pension à {min} de Lançon-Provence, visites pour le chat à {chat}, piscine, chaleur et épillets : nos conseils.
+h1: Garde de chien et de chat à Lançon-Provence
+chapo: « Il garde la maison. » On l'entend souvent, à Lançon comme à Sibourg. En vérité, un chien laissé seul dans un jardin pendant vos vacances ne garde rien : il attend, il aboie, et il a soif.
+service: Pension et visites à domicile
+avis: kenza
+---
+## Le jardin ne suffit pas
+
+Un grand terrain donne l'impression d'une vie agréable. Pour le chien, sans vous, c'est un parking avec de l'herbe. Les aboiements commencent le premier soir, les voisins s'en mêlent le deuxième. Et l'été ajoute trois risques bien réels dans les lotissements avec piscine.
+
+**La noyade.** Un chien nage, mais ne trouve pas toujours l'échelle. Une bâche à bulles est encore pire : il marche dessus, elle se referme.
+
+**Le coup de chaleur.** Une niche au soleil dépasse vite quarante degrés. L'ombre du matin n'est plus celle de l'après-midi.
+
+**L'épillet.** Une herbe jaune en forme d'épi, qui entre dans l'oreille ou la narine et n'en ressort pas seule.
+
+## Les deux solutions que nous proposons
+
+**Il vient chez nous.** Miramas est à {min} par la D19. Il partage la maison, il a de la compagnie, il rentre au frais quand il fait trop chaud. Une semaine coûte 170 €, un week-end 45 €.
+
+**Nous allons chez lui.** Une visite matin et soir, soit {chien2} par jour, pour un chien habitué à l'extérieur et qui supporte la solitude. Nous vérifions l'eau, l'ombre et la barrière de la piscine.
+
+! IMG_1130 | Un chien bringé en harnais, langue pendante, assis près d'un buisson | Pause obligatoire : on boit, on souffle, on repart.
+
+## Le chat de Lançon
+
+Il n'a pas besoin de bagages. Nous venons le nourrir, nettoyer sa litière et passer un moment avec lui : {chat}, et {chat2} pour deux visites dans la même journée. Au village comme à Sibourg, il garde ses cachettes, et vous recevez une photo.
+
+## Balades sur le plateau
+
+Le plateau au-dessus du village est magnifique en mars, avec le thym en fleur. À partir de juin, l'accès dépend du risque d'incendie du jour, et il n'y a presque pas d'ombre. Regardez aussi les tiques au retour : passez la main sous les aisselles, autour des oreilles et entre les coussinets.
+
+?? Je passe par l'aire de Lançon pour partir en vacances, puis-je le déposer ?
+Oui, si vous prenez une sortie avant ou après : comptez une demi-heure de détour. L'idéal est de l'amener la veille.
+
+?? Y a-t-il une piscine à la pension ?
+Les chiens ont de l'eau pour se rafraîchir, sous notre surveillance. Ils ne sont jamais laissés seuls près d'un bassin.
+
+?? Mon chien n'est jamais entré dans une maison. Est-ce un problème ?
+Non, il apprend vite, surtout en regardant les autres. Prévenez-nous simplement s'il n'est pas propre à l'intérieur.
+
+?? Combien de temps avant faut-il réserver ?
+Pour juillet et août, deux mois. Le reste de l'année, deux semaines suffisent en général.

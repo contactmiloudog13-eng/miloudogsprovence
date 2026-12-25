@@ -1,0 +1,48 @@
+ville: Berre-l'Étang
+genre: chien
+titre: Garde de chien à Berre-l'Étang : pension, garderie, visites
+desc: Il n'a connu que son jardin de Berre ? Première nuit ailleurs, clôture, moustiques, trajet : nos réponses, et une pension en maison à {min} pour 25 € la nuit.
+h1: Garde de chien à Berre-l'Étang : sa première nuit ailleurs
+chapo: Un chien qui a grandi dans un jardin de Mauran ou au bord des serres n'a parfois jamais dormi hors de chez lui. Ce n'est pas un obstacle : il faut seulement s'y prendre dans le bon ordre.
+service: Pension et garde de chien
+avis: laya
+---
+## Dans quel ordre faire les choses
+
+**D'abord, une demi-journée.** Pour 10 €, il vient 5 h 30, joue, observe, repart. Il apprend que vous revenez toujours.
+
+**Ensuite, vingt-quatre heures.** C'est l'essai demandé à tous les nouveaux avant un vrai séjour, 25 € tout compris. La nuit dit beaucoup : dort-il, tourne-t-il, vient-il chercher de la compagnie ?
+
+**Enfin, le séjour.** Quand il descend de la voiture en remuant la queue, vous partez tranquille.
+
+Ne concentrez pas tout la veille du départ. Étalez ces étapes sur un mois, surtout avant l'été.
+
+## « Il va s'échapper »
+
+C'est la crainte des propriétaires de chiens de jardin, et elle est fondée : beaucoup de fugues ont lieu les deux premiers jours. Le terrain est entièrement clôturé. Mettez-lui quand même un collier avec votre numéro. Et s'il porte une puce ? Vérifiez que votre téléphone actuel est bien enregistré au fichier I-CAD, c'est gratuit et cela prend cinq minutes.
+
+! IMG_1078 | Le grand terrain en herbe de la pension, bordé d'arbres | Le terrain, côté grands arbres. C'est là que se passent les après-midi.
+
+## Moustiques et phlébotomes : le sujet du coin
+
+Autour de l'étang, d'avril à octobre, le phlébotome pique au crépuscule et transmet la leishmaniose, une maladie grave du chien. Un collier ou une pipette adaptés limitent nettement le risque ; parlez-en à votre vétérinaire, qui connaît le secteur. Chez nous, les chiens rentrent le soir et dorment à l'intérieur : c'est aussi une protection.
+
+## La route depuis Berre
+
+On prend la D10, qui longe l'étang par Saint-Chamas : {km}. Pour une journée de garderie à 20 €, elle se fait bien si vous travaillez du côté de Miramas ou de Salon. Sinon, un passage à domicile coûte {chien}, et deux passages {chien2}, à la Beaugère comme au centre.
+
+## Et le week-end, à Berre ?
+
+La plage de Champigny admet les chiens en laisse. L'eau y est peu profonde, parfaite pour un premier bain. Rincez-le ensuite, et laissez-lui à boire de l'eau douce : un chien assoiffé avale celle de l'étang.
+
+?? Mon chien n'est jamais monté en voiture, comment l'amener ?
+Commencez par de petits tours qui finissent bien, puis venez nous voir. Nous pouvons aussi le prendre chez vous pour {chercher} le trajet.
+
+?? Et s'il ne mange pas ?
+Fréquent le premier jour, sans gravité. Nous lui laissons du temps, au calme, avec sa propre nourriture, et vous êtes prévenu si cela dure.
+
+?? Gardez-vous aussi les poules ?
+Oui, chez vous, comme les lapins et les chats. Ouvrir, fermer, nourrir, ramasser les œufs : tout est sur la page [garde de poules à domicile](garde-poules-basse-cour-domicile.html).
+
+?? Mon chien aboie beaucoup, est-ce un problème ?
+Dites-le-nous. La plupart aboient d'ennui et se calment dès qu'il se passe quelque chose autour d'eux.

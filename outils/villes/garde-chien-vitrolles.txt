@@ -1,0 +1,45 @@
+ville: Vitrolles
+genre: chien
+titre: Pension pour chien près de Vitrolles : maison, sans box
+desc: Dog-sitter du quartier ou pension à {min} de Vitrolles ? Quand choisir l'un ou l'autre, le prix d'un séjour, les parcs où le sortir. Pension à 25 € la nuit.
+h1: Pension pour chien près de Vitrolles
+chapo: Il y a des gardiens plus proches de chez vous que nous. Alors pourquoi des Vitrollais font-ils {min} de route ? Pour une maison, un grand terrain et un petit groupe. Et quand ce n'est pas le bon choix, nous le disons.
+service: Pension pour chien
+visites: non
+note: À cette distance, nous ne proposons pas de visite quotidienne. La pension se rentabilise en un aller-retour.
+avis: orel
+---
+## Restez dans le quartier si…
+
+Vous cherchez une promenade chaque midi, ou quelqu'un pour une soirée. Payer {depl} de déplacement pour une demi-heure n'aurait pas de sens. Un voisin de confiance ou un étudiant du Liourat fera très bien l'affaire, à condition de l'avoir rencontré avant.
+
+## Venez jusqu'ici si…
+
+- Vous partez au moins deux nuits : la route se fait une fois à l'aller, une fois au retour.
+- Votre chien vit en appartement et n'a pas souvent l'occasion de courir sans laisse.
+- Vous voulez qu'une personne soit là la nuit, pas seulement deux passages par jour.
+- Vous avez deux chiens : 10 % de moins sur tout le séjour.
+
+! IMG_1212 | Un beagle, un berger australien et un malinois dans le jardin de la pension | Beagle, australien, malinois : le trio improbable de la semaine.
+
+## Ce que cela coûte pour vos vacances
+
+Le pont de quatre jours, du mercredi soir au dimanche matin : quatre nuits pour 95 €. La semaine complète : 170 €. Les trois semaines d'août : 520 €. Le règlement se fait au retour, une fois le chien dans vos bras. Il n'y a pas de frais de dossier ni d'inscription.
+
+Un peu de calcul pour le trajet aussi : l'A7 puis la D113 et la D10, hors heures de pointe, se font en une bonne demi-heure. Si vous partez vers le nord, déposez-le en route, la bretelle de Salon est à 17 minutes de chez nous.
+
+## À Vitrolles, entre deux séjours
+
+Le parc des Trois Mares et le parc Didier Lamata admettent les chiens tenus en laisse. Le plateau, au-dessus du Rocher, est plus sauvage : beau au printemps, brûlant en août, et fermé certains jours d'été à cause du feu. Attention aux **épillets** dès le mois de mai. Ces petits épis se glissent entre les doigts et dans les oreilles. Un coup d'œil après chaque sortie évite une visite chez le vétérinaire.
+
+?? Faut-il monter à Miramas deux fois avant de partir ?
+Non. L'essai de 24 heures peut se caler un week-end, ou se remplacer par un appel vidéo suivi d'un premier séjour court. On choisit ensemble selon le chien.
+
+?? Peut-on le déposer tôt avant un vol à Marignane ?
+Nous ouvrons à 8 heures. Pour un départ matinal, il arrive la veille avant 19 heures et la nuit coûte 10 €.
+
+?? Combien de chiens seront là en même temps ?
+Huit au plus, août compris. Quand c'est plein, l'agenda en ligne affiche la date comme complète.
+
+?? Venez-vous le chercher ?
+C'est possible, pour {chercher} le trajet. La plupart des clients de Vitrolles préfèrent conduire eux-mêmes et visiter au passage.

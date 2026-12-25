@@ -1,0 +1,44 @@
+ville: Port-de-Bouc
+genre: chat
+titre: Garde de chat à Port-de-Bouc : litière, fenêtres, clés
+desc: Appartement fermé, litière qui sature, fenêtre basculante : ce que nous vérifions chez vous à Port-de-Bouc pendant vos vacances. {chat} la visite, photos envoyées.
+h1: Garde de chat à Port-de-Bouc : un appartement bien préparé
+chapo: La plupart des soucis de chat en vacances viennent de l'appartement, pas du chat. Dix minutes de préparation, une visite par jour, et vous pouvez éteindre votre téléphone l'esprit tranquille.
+service: Garde de chat à domicile
+avis: luigi2
+---
+## La litière, horloge de votre absence
+
+Une litière tient deux jours. Au troisième, l'odeur gêne le chat, qui commence à se retenir ou choisit le tapis. Se retenir n'est pas une question de propreté : chez un mâle, cela peut mener au blocage urinaire, qui se soigne en urgence. C'est pour cela que nous déconseillons une visite tous les trois jours, même si elle coûte moins cher.
+
+Prévoyez deux bacs si vous partez plus de quatre jours. Le sac plein part à la poubelle avec nous, il ne reste pas sur le palier.
+
+## Inspection avant départ, pièce par pièce
+
+- **Fenêtres** : fermées, ou bloquées à la française. Le battant qui s'incline est un piège pour le cou.
+- **Cuisine** : poubelle vidée, plaques coupées, sacs plastique rangés.
+- **Buanderie** : hublot de la machine fermé. Oui, ils y dorment.
+- **Salon** : fils, élastiques et rubans hors de portée.
+- **Balcon** : porte verrouillée, même au premier étage.
+
+## Aux Comtes, à Saint-Jean, aux Aigues Douces
+
+Boîte à clés, interphone, code du parking : nous notons tout sur une fiche, le jour de la rencontre. Certains immeubles changent leur code en début de mois. Demandez au syndic avant votre départ, sinon nous resterons en bas avec les croquettes.
+
+Depuis Miramas, il y a {km}. Le trajet se paie une fois par jour, il est déjà dans le prix : {chat} pour une visite, {chat2} pour deux.
+
+## Et le bruit des voisins ?
+
+Un chat seul fait peu de bruit, sauf la nuit s'il miaule derrière la porte. Une séance de jeu en fin de journée le fatigue et règle souvent la question. Dites à vos voisins que quelqu'un passe ; laissez-leur notre numéro. C'est aussi rassurant pour eux que pour vous.
+
+?? Peut-on n'avoir personne pendant deux jours ?
+Vingt-quatre heures, oui. Quarante-huit heures, nous le déconseillons : la gamelle se vide le premier jour et l'eau se salit.
+
+?? Je n'ai personne pour vous ouvrir, comment faire ?
+Nous prenons rendez-vous le soir ou le week-end, avant 19 heures, et vous remettez le double à ce moment-là.
+
+?? Comment réduire la facture ?
+Réservez pour les jours où il en a vraiment besoin, et demandez à un proche de passer les autres. La route pèse plus que la visite : autant que chaque déplacement serve.
+
+?? Vous gardez les chatons ?
+Oui, avec deux ou trois passages par jour avant six mois. Un petit mange peu à la fois et fait des bêtises très vite.

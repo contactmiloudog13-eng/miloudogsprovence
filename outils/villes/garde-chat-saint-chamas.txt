@@ -1,0 +1,44 @@
+ville: Saint-Chamas
+genre: chat
+titre: Garde de chat à Saint-Chamas, même s'il vit dehors
+desc: Votre chat court les ruelles de Saint-Chamas ? Nous passons le nourrir, noter s'il est rentré, et vous prévenir s'il manque. {chat} la visite, {min} de route.
+h1: Garde de chat à Saint-Chamas : le cas du chat qui sort
+chapo: Ici, beaucoup de chats ont deux adresses et trois gamelles. Garder un chat libre demande plus que des croquettes : il faut savoir s'il est passé, à quelle heure, et quand s'inquiéter.
+service: Garde de chat à domicile
+avis: lea
+---
+## « Vu » ou « pas vu » : notre règle
+
+À chaque passage, votre message commence par l'un de ces deux mots. S'il est là, vous avez sa photo. S'il n'y est pas, nous regardons si la gamelle a baissé, si la litière a servi, et nous restons un moment à l'appeler.
+
+- **Pas vu une fois** : rien d'anormal, il chasse ou il dort chez la voisine.
+- **Pas vu deux jours de suite** : nous revenons à une autre heure, tôt ou à la tombée de la nuit.
+- **Quarante-huit heures sans trace** : nous vous appelons et on décide ensemble. Tour du quartier, voisins, clinique, mairie, avis de recherche.
+
+Avant de partir, faites contrôler sa puce et vérifiez vos coordonnées sur le fichier national. C'est ce qui ramène un chat perdu, bien plus qu'une affiche.
+
+## Les dangers du village
+
+Le port et les voitures de la D10 le matin. Les garages ouverts, où un curieux se laisse enfermer le temps d'un week-end. Les nids de processionnaires, dans les pins, entre janvier et avril. Et les bagarres : une petite griffure bien fermée peut devenir un abcès en trois jours. Nous regardons la tête et les pattes dès qu'il se laisse approcher.
+
+## Faut-il l'enfermer pendant votre absence ?
+
+Notre conseil : non, s'il a toujours été libre. Un chat du dehors qu'on enferme miaule, marque et cherche la sortie. Mieux vaut garder la chatière ouverte et le nourrir le soir, pour l'inciter à dormir à l'intérieur. Une exception : s'il est malade, ou si vous venez d'emménager.
+
+! lieu-etang-de-berre | La rive de l'étang de Berre vue de la hauteur, eau calme et garrigue | L'étang, à quelques rues du port.
+
+## Le prix, avec la route
+
+De Miramas à Saint-Chamas, il n'y a que {km}. La visite de 30 minutes coûte {chat}, deux visites dans la journée {chat2}. Au Delà comme au Pertuis, on se gare où l'on peut et on finit à pied.
+
+?? Il mange chez les voisins, est-ce un souci ?
+Seulement s'il suit un régime. Prévenez-les avant de partir, un petit mot sur le collier fonctionne aussi.
+
+?? Et si ma chatière est réglée sur sa puce ?
+Très bien, laissez-la ainsi. Pensez à changer les piles : c'est la panne que l'on découvre toujours le mauvais jour.
+
+?? Combien de temps à l'avance faut-il réserver ?
+Une à deux semaines en temps normal, un mois pour l'été. Pour une urgence, appelez, nous sommes à {min}.
+
+?? Prenez-vous soin des plantes ?
+Oui, de l'arrosage raisonnable et du courrier. C'est inclus.

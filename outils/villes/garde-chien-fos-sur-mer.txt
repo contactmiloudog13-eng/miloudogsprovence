@@ -1,0 +1,47 @@
+ville: Fos-sur-Mer
+genre: chien
+titre: Garde de chien à Fos-sur-Mer, même en horaires décalés
+desc: Vous travaillez en poste à Fos ? Votre chien dort en maison à {min} de là. Ce que coûte une nuit, un poste du matin ou un week-end, calculé pour vous.
+h1: Garde de chien à Fos-sur-Mer quand on travaille en poste
+chapo: Trois-huit, astreintes, arrêts d'usine : à Fos, les journées ne ressemblent pas à celles d'un bureau, et le chien paie l'addition. Voici comment caler sa garde sur votre planning.
+service: Pension et garde de chien
+avis: rebecca
+---
+## Ce que coûte chaque poste
+
+La maison est ouverte aux arrivées et aux départs de 8 h à 12 h et de 13 h 30 à 19 h. Avec ces heures, voici les cas les plus courants.
+
+- **Poste de nuit** : vous le laissez vers 18 h, vous dormez un peu en rentrant, vous venez le chercher avant midi. Total : 20 €.
+- **Poste du matin** : dépose la veille au soir, retour l'après-midi. Total : 35 €.
+- **Poste d'après-midi** : il arrive en fin de matinée et repart le lendemain à 10 h. Total : 35 €.
+- **Une semaine complète d'arrêt technique** : sept nuits, 170 €.
+
+Envoyez-nous votre roulement par WhatsApp dès que vous l'avez. Nous bloquons les dates pour le mois, et vous n'y pensez plus.
+
+## Pourquoi pas le laisser douze heures ?
+
+Un chien adulte tient physiquement huit à neuf heures sans sortir. Au-delà, il se retient, et il s'inquiète. Avec le mistral qui secoue les volets et les bruits de la zone industrielle, certains finissent par gratter la porte ou aboyer sans arrêt. Une nuit chez nous de temps en temps évite d'en arriver là.
+
+! IMG_1133 | Jeune chien aux grandes oreilles assis près d'un petit canal à l'ombre | L'été, on cherche l'eau et l'ombre avant de chercher la distance.
+
+## La plage, le vent, le sable
+
+La ville a prévu un espace pour les chiens du côté du Cavaou. Les autres plages leur sont fermées en saison : demandez les dates en mairie, elles peuvent changer. Après la baignade, rincez-le à l'eau douce, surtout entre les doigts et derrière les oreilles, sinon le sel gratte pendant des jours. S'il sent vraiment la vase, un [bain avec séchage et brossage](toilettage-chien.html) coûte 30 €.
+
+Plus à l'intérieur, l'étang de l'Estomac et la butte de l'Hauture se marchent toute l'année, de préférence le soir en été.
+
+## Venir chez vous, à Fos
+
+Quand il vaut mieux qu'il reste à la maison, un passage revient à {chien}, kilomètres inclus. Deux passages le même jour montent à {chien2}. Sur plusieurs jours d'affilée, la pension devient vite plus avantageuse.
+
+?? Mon planning change au dernier moment, est-ce gênant ?
+Non, tant que nous sommes prévenus avant le début de la garde. Aucun acompte n'est demandé, donc rien n'est perdu.
+
+?? Peut-on le déposer à 6 heures du matin ?
+Non, la maison ouvre à 8 heures : les autres chiens dorment encore. Amenez-le la veille, la nuit d'arrivée tardive est à 10 €.
+
+?? Prenez-vous les grands chiens ?
+Oui. Malinois, bergers, golden et huskys sont des habitués. Il faut seulement qu'ils s'entendent avec les autres.
+
+?? Et s'il tombe malade pendant que je suis au poste ?
+Nous appelons, puis nous laissons un message. Si c'est urgent et que vous ne répondez pas, nous l'emmenons chez votre vétérinaire, ou au plus proche. Vous réglez ses soins sur facture.

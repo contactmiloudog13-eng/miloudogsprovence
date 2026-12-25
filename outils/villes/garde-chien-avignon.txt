@@ -1,0 +1,48 @@
+ville: Avignon
+genre: chien
+titre: Pension pour chien entre Avignon et la mer, sans cage
+desc: Juillet à Avignon, ou une descente vers le sud : déposez votre chien à {km}, sur la route. Maison, terrain clos, 25 € la nuit, 345 € les quinze jours.
+h1: Pension pour chien au sud d'Avignon
+chapo: Une heure de route pour faire garder son chien, cela se réfléchit. Ça vaut la peine dans trois cas : le festival, les départs vers la Méditerranée et les longues vacances. Pour le reste, trouvez plus près.
+service: Pension pour chien
+visites: non
+note: Prenez l'A7 jusqu'à Salon, puis l'A54. Comptez davantage un samedi de juillet.
+avis: sky
+---
+## En juillet, quand la ville devient un théâtre
+
+Pendant le festival, les rues de l'intramuros sont pleines du matin à la nuit. Les affiches, les tambours, les parades et quarante degrés dans l'après-midi : un chien n'y trouve ni sommeil ni trottoir. Beaucoup d'habitants louent leur appartement ces semaines-là, et partent.
+
+Trois semaines ici coûtent 520 €. Si vous louez votre logement, c'est une dépense à compter dans votre budget, pas une surprise.
+
+## Vous descendez vers la mer ?
+
+Nous sommes entre Salon et Istres, à une demi-heure de Martigues et à moins d'une heure de Marseille. Un ferry pour la Corse, une location où les animaux sont refusés, un mariage aux Saintes : vous le laissez en descendant, vous le reprenez en remontant. Le détour depuis l'A7 prend 17 minutes.
+
+! IMG_1240 | Un border collie blanc et noir devant deux malinois, sur des marches | Le comité d'accueil. Il pose rarement, d'habitude.
+
+## Faire connaissance à distance
+
+Personne ne va rouler deux heures pour un simple essai. Voici ce que nous faisons avec les clients qui viennent de loin :
+
+- un appel vidéo, pour vous montrer la maison, le terrain, et voir votre chien chez vous ;
+- une fiche complète : ce qu'il mange, ce qui lui fait peur, comment il se comporte avec un mâle, une femelle, un chiot ;
+- les premières vingt-quatre heures traitées comme un essai. Vous restez joignable, avec quelqu'un qui pourrait venir si vraiment cela n'allait pas.
+
+Cette dernière règle n'a rien d'une formalité. Un chien malheureux en groupe ne doit pas y rester quinze jours, et nous vous le dirons dès le premier soir.
+
+## Les dates qui partent vite
+
+Les vacances d'été, la semaine de Noël et le pont de l'Ascension. Hors de ces périodes, vous pouvez souvent vous y prendre une ou deux semaines avant. L'agenda en ligne montre les jours complets.
+
+?? Quel prix pour deux chiens pendant quinze jours ?
+621 €, remise de 10 % déduite. Avec trois chiens, la remise monte à 15 %.
+
+?? Vient-on chercher les chiens jusqu'à Avignon ?
+Techniquement oui, pour {chercher}. En pratique, le prix du trajet dépasse vite celui de la garde, et nous vous conseillons de conduire.
+
+?? Je prends le TGV à Avignon, est-ce sur ma route ?
+Non, c'est à l'opposé. Laissez-le plutôt la veille, ou regardez les trains au départ de Miramas.
+
+?? L'heure de retour peut-elle bouger ?
+Oui. Un bouchon à hauteur d'Orgon arrive à tout le monde. Au-delà de 19 heures, il reste une nuit de plus et vous venez le lendemain matin.

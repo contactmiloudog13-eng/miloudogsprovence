@@ -1,0 +1,50 @@
+ville: Salon-de-Provence
+genre: chat
+titre: Garde de chat à Salon-de-Provence, en appartement ou maison
+desc: Clés, digicode, balcon, litière : comment se passe la garde d'un chat chez vous à Salon-de-Provence. {chat} la visite et {chat2} pour deux le même jour.
+h1: Garde de chat à Salon-de-Provence, sans le déplacer
+chapo: Confier ses clés à quelqu'un, c'est la vraie question. Le chat, lui, s'en accommodera. Voici comment nous procédons à Salon, de la première poignée de main jusqu'au retour des clés.
+service: Garde de chat à domicile
+avis: mathieu
+---
+## Vos clés, du début à la fin
+
+**Le rendez-vous.** Nous venons chez vous, gratuitement, avant votre départ. Vous voyez à qui vous avez affaire, nous voyons où vit le chat. On teste la serrure ensemble, car une clé copiée la veille ferme souvent mal.
+
+**Pendant.** Choisissez un porte-clés sans nom ni adresse. Ceux qui entrent chez vous sont ceux que vous avez rencontrés.
+
+**Au retour.** Nous vous les rendons en main propre, avec les nouvelles du chat.
+
+Nous sommes déclarés, assurés en responsabilité civile professionnelle, et les documents vous sont envoyés si vous les demandez.
+
+## Chat d'appartement : l'ennui avant la faim
+
+Aux Canourgues, à Bel Air, à la Monaque ou dans les étages du centre, un chat voit passer peu de monde. Quand vous n'êtes plus là, il ne reste rien à regarder. Avant de partir :
+
+- laissez un volet entrouvert sur la rue, c'est sa télévision ;
+- changez un meuble de place ou sortez un carton, il aura de quoi inspecter ;
+- cachez trois jouets que nous sortirons l'un après l'autre.
+
+Et fermez le balcon. Un chat qui s'ennuie poursuit un pigeon sans mesurer le vide.
+
+## Une ou deux visites ?
+
+Pour trois jours, une seule : {chat} par jour, trajet compris. Pour une semaine ou davantage, deux : {chat2} par jour. La différence n'est que de 12 €, puisque notre route depuis Miramas est déjà payée. Si vous avez deux chats, comptez {=24;r10} par jour pour les deux, remise déduite.
+
+Vous avez vu passer des tarifs plus bas ? Regardez la durée réelle. Dix minutes suffisent pour remplir un bol. Il en faut trente pour voir comment un animal va.
+
+## Familles de la base, internes, étudiants
+
+Horaires de garde, stages, mutations : à Salon, on s'absente souvent sans l'avoir choisi. Si vos dates bougent avant la première visite, on les change, simplement. Rien n'est débité à la réservation.
+
+?? Mon immeuble a un gardien, faut-il le prévenir ?
+Oui, donnez-lui notre prénom et les jours de passage. Cela évite un malentendu devant la porte.
+
+?? Que faites-vous si l'ascenseur est en panne ou s'il y a une fuite ?
+Nous montons à pied, et pour une fuite, nous coupons l'eau puis nous vous appelons. Montrez-nous le robinet d'arrêt au rendez-vous.
+
+?? Peut-il rester seul du samedi au dimanche soir ?
+Un adulte en bonne santé, oui, avec de l'eau et une litière propre. Au-delà de vingt-quatre heures, faites passer quelqu'un.
+
+?? Et si j'ai aussi un chien ?
+Il a sa place à la pension, dans la maison, pendant que le chat reste à Salon. Voir la [garde de chien](garde-chien-salon-de-provence.html).

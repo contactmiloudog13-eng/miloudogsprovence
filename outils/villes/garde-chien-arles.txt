@@ -1,0 +1,44 @@
+ville: Arles
+genre: chien
+titre: Garde de chien près d'Arles : pension familiale sans box
+desc: Féria, Rencontres de la photo, moustiques de Camargue : quand Arles déborde, votre chien est mieux au calme. Pension en maison à {min}, 25 € la nuit.
+h1: Garde de chien près d'Arles, loin du bruit de la féria
+chapo: À Pâques et en septembre, la ville vit dehors jusque tard dans la nuit. Fanfares, pétards, foule, verres cassés : très bien pour nous, beaucoup moins pour lui. À {min} par la N113, il dort dans une maison calme.
+service: Pension pour chien
+visites: non
+note: La N113 est gratuite et directe. Partez avant 8 h ou après 9 h 30.
+avis: margot
+---
+## Le calendrier arlésien, vu par un chien
+
+- **Féria de Pâques et Féria du Riz** : trois ou quatre jours de bruit. Un long week-end chez nous coûte 70 €, du jeudi soir au dimanche matin.
+- **Rencontres de la photographie**, de juillet à septembre : si vous louez votre logement ou recevez du monde, il retrouve de la place ici.
+- **Le 14 Juillet et la Saint-Sylvestre** : les feux d'artifice font fuir des chiens chaque année. Ces nuits-là, il est à l'intérieur, volets fermés, avec de la compagnie.
+- **La saison**, pour ceux qui tiennent un restaurant, un gîte ou une boutique : un ou deux jours de garderie par semaine, à 20 €, lui évitent les étés passés derrière un comptoir.
+
+Pour les fêtes, réservez deux mois avant. Ce sont les dates que tout le monde veut.
+
+## Camargue : ce qu'il faut surveiller
+
+La chaleur humide fatigue un chien plus vite que la chaleur sèche. S'il halète la langue très large et cherche le carrelage, il a déjà trop chaud. Les moustiques transmettent le ver du cœur, et les phlébotomes la leishmaniose : le traitement préventif se discute avec votre vétérinaire, avant le printemps. En promenade dans les marais, gardez-le attaché, à cause des taureaux, des chevaux et des ragondins.
+
+! IMG_1140 | Un berger australien et un malinois se rafraîchissent dans un bassin | Trente-cinq degrés, un bassin, deux volontaires.
+
+## Trinquetaille, Raphèle, Moulès : par où passer
+
+Depuis le centre, rejoignez la voie rapide vers Saint-Martin-de-Crau, puis Miramas. Depuis Raphèle ou Moulès, vous gagnez dix minutes. Si vous travaillez à Saint-Martin ou à Salon, la dépose du matin se fait presque en chemin.
+
+Nous pouvons aussi faire la route : {chercher} par trajet.
+
+## Une semaine type
+
+Il arrive un samedi, à l'heure du goûter. Dimanche, il a compris où sont les gamelles. À partir du lundi, il attend la sortie du matin devant la porte. Vous recevez les photos vers midi ou en soirée. Le samedi suivant, vous le reprenez avant midi : 170 €.
+
+?? Mon chien a peur des pétards, que faites-vous ?
+Nous restons avec lui, dans une pièce fermée, avec du bruit de fond. S'il prend un traitement prescrit pour ces soirs-là, nous le donnons à l'heure dite.
+
+?? Pouvez-vous le garder pendant toute la saison d'été ?
+Au-delà d'un mois, il faut s'appeler. Nous vérifions que cela lui convient, avec un point chaque semaine.
+
+?? Acceptez-vous les chiens de berger et les chiens de travail ?
+Oui, et nous les connaissons bien. Il leur faut de la dépense et des consignes simples, pas seulement de l'espace.

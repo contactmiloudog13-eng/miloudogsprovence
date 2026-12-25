@@ -1,0 +1,43 @@
+ville: Istres
+genre: chat
+titre: Garde de chat à Istres : visites à domicile, absences longues
+desc: Trois semaines de mission, une mutation, des vacances ? Votre chat reste chez lui à Istres. Repas, litière, présence et photos, {chat} la visite trajet compris.
+h1: Garde de chat à Istres pendant vos longues absences
+chapo: Quatre jours, tout le monde connaît quelqu'un pour dépanner. Vingt jours, c'est une autre affaire. Nous assurons des visites régulières chez vous, à Istres, aussi longtemps que dure votre absence.
+service: Garde de chat à domicile
+avis: joana
+---
+## Ce qui change quand l'absence dure
+
+La première semaine, un chat attend. La deuxième, il s'habitue au nouveau rythme. C'est là que la régularité compte : mêmes heures, mêmes visages, mêmes gestes. Nous notons ce qu'il mange, parce qu'un appétit qui baisse doucement ne se voit pas d'un jour sur l'autre, mais sur dix jours, si.
+
+Au-delà de deux semaines, prévoyez :
+
+- une réserve de croquettes et de litière, avec un peu de marge ;
+- l'accord écrit pour consulter votre vétérinaire si vous êtes injoignable ;
+- un voisin ou un parent prévenu, avec un second jeu de clés ;
+- la durée maximale prévue, car une mission peut se prolonger.
+
+## Deux visites, une seule route
+
+Le trajet ne se compte qu'une fois par jour. À Istres, une visite revient à {chat}, et deux visites dans la même journée à {chat2}. La deuxième ne vous coûte donc que 12 €. Pour un chat seul longtemps, c'est l'argent le mieux dépensé : il a deux moments à attendre au lieu d'un.
+
+! lieu-etang-olivier | L'étang de l'Olivier à Istres sous un ciel de fin de journée | L'étang de l'Olivier, au bord de la vieille ville.
+
+## Du centre ancien au Ranquet
+
+Dans le centre ancien, on se gare mal et les escaliers sont raides : aucune importance, nous venons les mains vides. À Prépaou et à Rassuen, prévoyez le badge de l'entrée. Au Ranquet et à Entressen, les maisons ont souvent un jardin ; signalez-nous la chatière, la gamelle des voisins et le matou d'à côté qui vient se servir.
+
+Déménagement en cours ? Gardez-le dans une seule pièce, avec ses affaires, jusqu'à la fin du chantier. Nous pouvons venir le voir pendant que vous faites la route avec le camion.
+
+?? Vous pouvez m'envoyer des nouvelles malgré le décalage horaire ?
+Oui, par WhatsApp. Le message part après la visite, vous le lisez à votre réveil.
+
+?? Donnez-vous les médicaments ?
+Les comprimés, les gouttes et les pipettes, oui, avec l'ordonnance. Les piqûres, non : voyez cela avec votre clinique avant de partir.
+
+?? Un distributeur ne suffirait-il pas ?
+Il remplit la gamelle, il ne remarque pas qu'elle est restée pleine. Gardez-le en secours, entre deux passages.
+
+?? J'ai aussi un chien, comment faire ?
+Il part à la pension, à {min} d'Istres, et le chat garde la maison. Une réservation, une facture, 10 % de remise. Voir la [garde de chien à Istres](garde-chien-istres.html).

@@ -1,0 +1,46 @@
+ville: Berre-l'Étang
+genre: chat
+titre: Garde de chat à Berre-l'Étang, avec les poules et le lapin
+desc: Un chat, trois poules, un lapin : à Berre, une seule visite pour tout le monde. {chat} pour le chat, trajet compris, et 10 % de moins dès deux animaux.
+h1: Garde de chat à Berre-l'Étang, et de toute la basse-cour
+chapo: À Berre, le chat vit rarement seul. Il partage le jardin avec des poules, un lapin, parfois une tortue. Nous faisons la tournée complète en un passage, chacun à son tour.
+service: Garde de chat à domicile
+avis: kenza
+---
+## Une tournée, plusieurs animaux
+
+Chaque animal a son tarif pour 30 minutes : 12 € le chat, 13 € les poules, 10 € le lapin, 10 € la tortue ou l'oiseau. On additionne, on ajoute la route une seule fois, puis on retire 10 % dès le deuxième animal et 15 % à partir du troisième.
+
+- Le chat seul : {chat} la journée.
+- Le chat et les poules : {=25;r10}.
+- Le chat, les poules et le lapin : {=35;r15}.
+
+Plus il y a de monde, moins la route pèse. C'est l'inverse d'une pension, où l'on paie pour chacun.
+
+## Le bon moment pour passer
+
+Les poules rentrent d'elles-mêmes au crépuscule, et c'est le soir que rôdent renards et fouines. Le passage de fin de journée est donc celui qui compte. Le chat, lui, apprécie : c'est l'heure où il s'active.
+
+En hiver, la nuit tombe tôt et l'horaire avance. En été, quand il fait jour jusqu'à dix heures, une porte automatique rend service, et un second passage le matin ouvre le poulailler et remet de l'eau fraîche, indispensable au-dessus de trente degrés.
+
+## Serres, étang, jardins : la vie d'un chat de Berre
+
+Le chat d'ici chasse. Il ramène des lézards, des souris, et avale parfois un rongeur empoisonné. S'il vomit, s'il est abattu ou s'il saigne du nez, nous n'attendons pas : appel, puis vétérinaire. Rangez les granulés anti-limaces et les raticides avant de partir, même « bien cachés ».
+
+Autour de Mauran et de la Beaugère, la circulation agricole commence tôt. Un chat qui dort dedans la nuit évite l'essentiel du risque. Demandez-nous de le rentrer le soir, nous fermons la chatière en repartant.
+
+## Combien de temps pouvez-vous partir ?
+
+Une fin de semaine, un mois, peu importe : c'est le stock qui décide. Comptez un sac de graines, un de croquettes, de la paille et du foin. Si une réserve baisse trop vite, vous l'apprenez avant qu'elle soit vide.
+
+?? Et si le chat s'en prend aux poules ?
+Un adulte les ignore presque toujours. Des poussins, non. Dans ce cas, on ne les laisse jamais ensemble.
+
+?? Je peux garder les œufs ?
+Bien sûr. Ils sont ramassés à chaque passage et vous attendent au frais.
+
+?? Faut-il une rencontre avant ?
+Oui, une fois, chez vous et sans frais. Vous montrez l'enclos, les réserves et l'endroit où dort le chat.
+
+?? Mon chien aussi doit être gardé.
+Il vient à Miramas, en pension, à {min} de là. Lisez [garde de chien à Berre-l'Étang](garde-chien-berre-letang.html) si c'est sa première nuit dehors.

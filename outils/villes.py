@@ -9,9 +9,12 @@ On corrige le texte ici, jamais dans le HTML : il serait écrasé.
 Règle du projet : deux pages ne se ressemblent pas à plus de 14 % (tests/similarite.py).
 Le menu, le pied de page et les polices sont repris de promenade-chien.html.
 
-Dans les textes : {km} {min} {depl} {chat} {chien} {chat2} {chercher} sont calculés
-(distance arrondie, prix d'un passage déplacement compris) et suivent l'administration
-quand le tarif du déplacement change.
+Écriture des textes : « ## » titre, « - » liste, « ?? » question (réponse dessous),
+« ! IMG_1075 | description | légende » photo, [texte](lien), **gras**.
+Prix calculés, qui suivent l'administration quand le tarif du déplacement change :
+  {km} {min} {depl}                distance, durée, déplacement d'une journée
+  {chat} {chien} {chat2} {chien2}  un ou deux passages le même jour, trajet compris
+  {=25;r10;x7;p95}                 25 € de visites par jour sur 7 jours, plus 95 € de pension, −10 %
 """
 import json, re, html, os, sys, glob, datetime, urllib.parse
 ICI = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(ICI)
@@ -44,7 +47,7 @@ CSS = '''<style>
 .v-texte h2:first-child{margin-top:0;}
 .v-texte p,.v-texte li{font-size:1.01rem;line-height:1.75;color:var(--text);max-width:66ch;}
 .v-texte p{margin:0 0 14px;}
-.v-texte ul{margin:0 0 16px;padding-left:20px;}
+.v-texte ul,.v-texte ol{margin:0 0 16px;padding-left:20px;}
 .v-texte li{margin-bottom:6px;}
 .v-texte a,.v-carte a.v-lien{color:var(--lavande);font-weight:700;text-underline-offset:3px;}
 .v-carte{position:sticky;top:92px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;}
@@ -55,6 +58,13 @@ CSS = '''<style>
 .v-carte dd{margin:0;font-weight:700;color:var(--lavande-dark);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
 .v-carte p{font-size:.84rem;line-height:1.55;color:var(--text-muted);margin:12px 0 0;}
 .v-carte .btn-primary{display:block;text-align:center;margin-top:16px;padding:13px 18px;}
+.v-photo{margin:26px 0 30px;max-width:640px;}
+.v-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--lavande-light);}
+.v-photo figcaption{margin-top:8px;font-size:.86rem;line-height:1.5;color:var(--text-muted);}
+.v-table{width:100%;max-width:640px;border-collapse:collapse;margin:6px 0 20px;font-size:.95rem;}
+.v-table th,.v-table td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--border);line-height:1.4;font-variant-numeric:tabular-nums;}
+.v-table th{color:var(--text-muted);font-size:.82rem;font-weight:700;}
+.v-table td:not(:first-child),.v-table th:not(:first-child){text-align:right;white-space:nowrap;}
 .v-avis{margin:32px 0;padding:4px 0 4px 20px;border-left:3px solid var(--soleil);}
 .v-avis blockquote{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.12rem;line-height:1.6;color:var(--lavande-dark);max-width:58ch;}
 .v-avis figcaption{margin-top:8px;font-size:.86rem;color:var(--text-muted);}
@@ -79,7 +89,7 @@ CARTE = [
 ]
 PENSION = ['Pension, la nuit', 'Une nuit de pension', 'Pension : la nuit', 'Nuit en pension', 'Dormir chez nous']
 BTN1 = ['Voir les dates et le prix', 'Réserver sa place', 'Demander une garde', 'Choisir mes dates', 'Réserver en ligne']
-BTN2 = ['Écrire sur WhatsApp', 'Poser une question', 'Nous écrire', 'WhatsApp', 'Parler à quelqu\'un']
+BTN2 = ['Écrire sur WhatsApp', 'Question sur WhatsApp', 'Nous écrire sur WhatsApp', 'WhatsApp', 'En parler sur WhatsApp']
 QUEST = ['Questions fréquentes', 'On nous demande souvent', 'Vos questions', 'Bon à savoir avant de réserver', 'Avant de vous décider']
 PRES = ['Les communes voisines', 'Autour de {v}', 'Aussi dans le secteur', 'Vous habitez à côté ?', 'Nos autres communes']
 FAITS = [['{r}', '25 € la nuit', '5,0 · 89 avis Google'], ['Sans box ni cage', '{r}', 'Noté 5/5 sur Google'], ['8 chiens au plus', '{r}', '★ 5,0 sur Google'],
@@ -102,7 +112,20 @@ def valeurs(ville):
     vif = dict(brut)
     for k, b in base.items():
         if d: vif[k] = f'<span data-km="{km}" data-base="{b}">{brut[k]}</span>'
+    brut['_d'] = vif['_d'] = d; vif['_km'] = km
     return brut, vif
+
+
+def calc(m, v):
+    """{=BASE;rREMISE;xJOURS;pPENSION} : même arrondi que le formulaire (remise arrondie à l'euro)."""
+    b = int(m.group(1)); r = int(m.group(2) or 0); n = int(m.group(3) or 1); plus = int(m.group(4) or 0)
+    s = (v['_d'] + b) * n + plus; p = prix(s - int(s * r / 100 + .5))
+    if '_km' in v and v['_d']:
+        return f'<span data-km="{v["_km"]}" data-base="{b}" data-r="{r}" data-n="{n}" data-p="{plus}">{p}</span>'
+    return p
+
+
+FORMULE = re.compile(r'\{=(\d+)(?:;r(\d+))?(?:;x(\d+))?(?:;p(\d+))?\}')
 
 
 def typo(t):
@@ -114,12 +137,21 @@ def en_ligne(t, v):
     t = html.escape(t, quote=False)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<a href="{m.group(2)}"' + (' target="_blank" rel="noopener"' if m.group(2).startswith('http') else '') + f'>{m.group(1)}</a>', t)
+    t = FORMULE.sub(lambda m: calc(m, v), t)
     return typo(re.sub(r'\{(\w+)\}', lambda m: v[m.group(1)], t))
 
 
 def nu(t, brut):
     t = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t).replace('**', '')
+    t = FORMULE.sub(lambda m: calc(m, brut), t)
     return re.sub(r'\{(\w+)\}', lambda m: brut[m.group(1)], t)
+
+
+def photo(b, v):
+    f, alt, leg = [x.strip() for x in b[1:].split('|')]
+    grand = f + '-800.webp'; petit = f + '-500.webp'
+    return (f'<figure class="v-photo"><img src="{petit}" srcset="{petit} 500w, {grand} 800w" sizes="(max-width:860px) 90vw, 640px" width="800" height="600" '
+            f'alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async"><figcaption>{en_ligne(leg, v)}</figcaption></figure>')
 
 
 def lire(p):
@@ -148,12 +180,14 @@ def page(d, i, toutes):
         if b.startswith('?? '):
             q, r = b[3:].split('\n', 1); faq.append((q.strip(), ' '.join(r.split('\n')).strip())); continue
         if avis and n >= place and b.startswith('## '):
-            out.append(f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(avis["t"], quote=False))}\u00a0»</blockquote><figcaption>{avis["n"]}, avis Google</figcaption></figure>'); avis = None
+            out.append(f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(avis["t"], quote=False))}\u00a0»</blockquote><figcaption>{avis["n"]}, avis Google{" pour la garde de son chien" if genre == "chat" else ""}</figcaption></figure>'); avis = None
         n += 1
         if b.startswith('## '): out.append(f'<h2>{en_ligne(b[3:], vif)}</h2>')
+        elif b.startswith('! '): out.append(photo(b, vif)); n -= 1
+        elif b.startswith('1. '): out.append('<ol>' + ''.join(f'<li>{en_ligne(re.sub(r"^[0-9]+[.] ", "", x), vif)}</li>' for x in b.split('\n')) + '</ol>')
         elif b.startswith('- '): out.append('<ul>' + ''.join(f'<li>{en_ligne(x[2:], vif)}</li>' for x in b.split('\n')) + '</ul>')
         else: out.append(f'<p>{en_ligne(" ".join(b.split(chr(10))), vif)}</p>')
-    if avis: out.append(f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(avis["t"], quote=False))}\u00a0»</blockquote><figcaption>{avis["n"]}, avis Google</figcaption></figure>')
+    if avis: out.append(f'<figure class="v-avis"><blockquote>«\u00a0{typo(html.escape(avis["t"], quote=False))}\u00a0»</blockquote><figcaption>{avis["n"]}, avis Google{" pour la garde de son chien" if genre == "chat" else ""}</figcaption></figure>')
     if faq:
         out.append(f'<h2>{QUEST[i % 5]}</h2>')
         out += [f'<details><summary>{en_ligne(q, vif)}</summary><p>{en_ligne(r, vif)}</p></details>' for q, r in faq]
@@ -246,7 +280,7 @@ def page(d, i, toutes):
 document.addEventListener('DOMContentLoaded',function(){try{MDPdb.lire('site_config/tarifs').then(function(t){
   if(!t||t.deplFixe==null) return;
   var f=Number(t.deplFixe),k=Number(t.deplKm==null?.5:t.deplKm);
-  document.querySelectorAll('[data-km]').forEach(function(e){var p=Math.round((f+2*e.dataset.km*k+Number(e.dataset.base))*100)/100;e.textContent=String(p%1?p.toFixed(2):p).replace('.',',')+'\\u00a0€';});
+  document.querySelectorAll('[data-km]').forEach(function(e){var s=(f+2*e.dataset.km*k+Number(e.dataset.base))*(e.dataset.n||1)+Number(e.dataset.p||0),p=Math.round((s-Math.round(s*(e.dataset.r||0)/100))*100)/100;e.textContent=String(p%1?p.toFixed(2):p).replace('.',',')+'\\u00a0€';});
 }).catch(function(){});}catch(e){}});
 </script>
 </body>''')

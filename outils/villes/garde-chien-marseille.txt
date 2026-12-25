@@ -1,0 +1,48 @@
+ville: Marseille
+genre: chien
+titre: Pension pour chien près de Marseille, avec 2 000 m² clos
+desc: Sortir votre chien de Marseille le temps de vos vacances : maison sans cage, grand terrain, 8 chiens au plus, 25 € la nuit. À {km}, par l'A55 ou l'A7.
+h1: Pension pour chien près de Marseille
+chapo: Dans le 13e comme dans le 6e, un chien marche surtout entre des voitures. À {min} au nord-ouest, il trouve de l'herbe, un petit groupe, et quelqu'un à la maison jour et nuit.
+service: Pension pour chien
+visites: non
+note: Par l'A55 depuis le centre et les quartiers nord, par l'A7 depuis l'est.
+avis: luigi
+---
+## Pourquoi sortir de la ville
+
+À Marseille, la place manque pour tout le monde, chiens compris. Vous avez le choix entre un appartement chez un particulier, une structure avec des box, ou un peu de route. Avant de décider, posez les mêmes questions à tout le monde : où dort-il, combien sont-ils, qui est là la nuit, que se passe-t-il s'il se blesse.
+
+Nos réponses : dans la maison, huit au plus, nous, et votre vétérinaire ou celui de garde.
+
+## Un séjour, étape par étape
+
+**Une semaine avant**, vous remplissez la fiche : repas, peurs, médicaments, chiens qu'il aime ou non.
+
+**Le jour J**, comptez vingt minutes sur place. Il fait le tour du terrain, il rencontre les autres, vous nous racontez ses habitudes. Partez sans grands adieux, il comprendra mieux.
+
+**Pendant**, une photo par jour au minimum. Si vous n'en voulez pas pour couper vraiment, dites-le : cela arrive.
+
+**Au retour**, il aura faim, sommeil, et sentira la garrigue. Un [bain](toilettage-chien.html) à 30 € règle le troisième point.
+
+! IMG_1215 | Un cocker noir en harnais, assis dans l'herbe et tourné vers la caméra | Les petits gabarits passent souvent par le canapé avant le jardin.
+
+## Départs en ferry, en croisière, en avion
+
+Les cabines qui acceptent les animaux sont comptées, et la plupart des croisières les refusent. Quand le bateau part l'après-midi, vous pouvez faire l'aller-retour le matin même, en sécurité si vous quittez la pension avant 11 heures. Pour un embarquement le matin, amenez-le la veille.
+
+## Combien prévoir
+
+Quatre nuits du jeudi après-midi au lundi matin : 95 €. Une semaine : 170 €. Dix jours : 245 €. Le carburant et le péage de l'aller-retour représentent souvent moins qu'une nuit. Et si vous n'avez pas de voiture, nous faisons la route pour {chercher} dans chaque sens.
+
+?? Et les calanques avec lui, entre deux séjours ?
+Les chiens y sont admis en laisse, mais l'accès ferme certains jours d'été. Regardez l'application du Parc national la veille au soir.
+
+?? Il n'a jamais vu d'herbe, ou presque. Est-ce gênant ?
+Non, c'est même touchant à regarder. Vérifiez seulement son traitement contre les tiques.
+
+?? Prenez-vous un chien pour un mois entier ?
+Oui, si l'essai s'est bien passé. Nous faisons un point avec vous chaque semaine.
+
+?? Avez-vous des avis de clients ?
+89 avis sur Google, avec une moyenne de 5 sur 5. Lisez surtout ceux qui racontent un premier séjour, sur la [page des avis](avis.html).

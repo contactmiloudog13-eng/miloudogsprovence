@@ -1,0 +1,46 @@
+ville: Aix-en-Provence
+genre: chien
+titre: Garde de chien près d'Aix-en-Provence, en maison familiale
+desc: Votre chien aixois à la campagne pendant vos vacances : maison sans box, 2 000 m² d'herbe, 25 € la nuit. À {min} d'Aix par l'autoroute, avec prise en charge possible.
+h1: Garde de chien près d'Aix-en-Provence, à la campagne
+chapo: Le cours Mirabeau, les escaliers d'un deuxième étage et le parc entre deux cours : un chien d'Aix voit surtout du bitume. Pendant votre absence, il peut avoir de l'herbe, des copains et une porte ouverte sur le jardin.
+service: Pension pour chien
+visites: non
+note: Pour une visite de quelques minutes, mieux vaut quelqu'un d'Aix. Pour plusieurs nuits, la route se fait une seule fois.
+avis: david
+---
+## Étudiants, familles, retraités : trois situations
+
+**Vous étudiez à Aix et rentrez chez vos parents en train.** Le chien ne peut pas toujours suivre, et vos amis partent souvent les mêmes semaines que vous. Une semaine de révisions ou de vacances ici revient à 170 €.
+
+**Vous partez en famille à l'étranger.** Quinze jours coûtent 345 €, photos comprises. Les enfants suivent leur chien en vidéo, même depuis l'autre bout du monde.
+
+**Vous voyagez hors saison.** Mars, juin ou octobre : les places se trouvent facilement et il fait doux. C'est la meilleure période pour un chien âgé.
+
+! IMG_1075 | Un golden retriever, un border collie et un malinois allongés dans l'herbe | Fin de matinée. Personne ne bouge plus jusqu'à la gamelle.
+
+## Ce qui change pour un chien de ville
+
+Les premières heures, il renifle tout. Le deuxième jour, il court. Le troisième, il s'effondre à 21 heures sans qu'on lui demande. Un chien d'appartement a rarement la condition physique d'un chien de campagne, alors nous le freinons un peu au début, surtout s'il est lourd ou s'il a le museau court.
+
+Dans la maison, rien ne le dépayse : un canapé, une cuisine, des gens qui parlent. Un chien habitué à vivre à l'intérieur comprendrait mal d'être mis dans un box. Ici, il n'y en a pas.
+
+## Le trajet, franchement
+
+Il faut compter {km} et {min} par l'A8, l'A7 puis l'A54, péage en plus. Pour une seule nuit, cherchez plus près. À partir d'un long week-end, le calcul s'inverse. Trois idées pour alléger :
+
+- déposez-le la veille du départ, après 13 h 30, la nuit est à 10 € ;
+- si vous filez vers l'Espagne ou l'Italie, regardez de quel côté vous passez : nous sommes près de l'axe Arles-Montpellier ;
+- demandez-nous de venir : {chercher} pour un aller, tout compris.
+
+?? Comment vous rencontrer sans traverser le département ?
+En visio. Vingt minutes suffisent pour voir la maison, le terrain et poser vos questions. L'essai de 24 heures reste possible si vous préférez être sûr.
+
+?? Mon chien reste-t-il seul par moments ?
+Il n'est jamais seul la nuit. En journée, la vie de la maison continue autour de lui, avec les autres chiens et l'un de nous à portée de voix.
+
+?? Il est réactif en ville, est-ce rédhibitoire ?
+Pas toujours : beaucoup de chiens tirent en laisse sur le trottoir et jouent très bien en liberté. Décrivez-nous une rencontre récente. S'il attaque, en revanche, nous refuserons.
+
+?? Quels papiers préparer ?
+Le carnet de santé avec le vaccin CHLPPi à jour, le numéro de puce et une date de dernier vermifuge.

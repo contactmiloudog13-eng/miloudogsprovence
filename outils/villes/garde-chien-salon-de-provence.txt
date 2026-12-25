@@ -1,0 +1,43 @@
+ville: Salon-de-Provence
+genre: chien
+titre: Pension et garde de chien à Salon-de-Provence, sans cage
+desc: À {min} de Salon-de-Provence : pension en maison à 25 € la nuit, garderie à 20 € la journée. Horaires, trajet, prix réels et balades du côté du Val de Cuech.
+h1: Pension et garde de chien pour Salon-de-Provence
+chapo: La plupart des Salonais nous confient leur chien pour deux raisons : un appartement trop petit pour l'y laisser dix heures, ou des vacances où il ne peut pas suivre. Voici ce que nous proposons à {min} de chez vous.
+service: Pension et garde de chien
+avis: elianeope
+---
+## Garderie : une fois par semaine suffit souvent
+
+Un chien seul toute la semaine n'a pas besoin de la garderie tous les jours. Un ou deux jours bien placés, le mardi et le jeudi par exemple, coupent la semaine et vident le trop-plein. À 20 € la journée, cela fait 80 € par mois pour un jour par semaine.
+
+Les arrivées se font de 8 h à 12 h et de 13 h 30 à 19 h. Depuis le centre de Salon, prenez la D69 en direction de Grans, puis Miramas. Si vous embauchez avant 8 h 30, déposez-le la veille au soir : la nuit commencée après 13 h 30 est à 10 €.
+
+## Faire venir quelqu'un chez vous : quand ça vaut le coup
+
+Soyons clairs : une promenade isolée à Salon coûte {chien}, dont {depl} de route. Pour une seule sortie, vous payez surtout nos kilomètres. En revanche, avec deux passages dans la journée ({chien2}), un deuxième animal ou un chien malade qui ne doit pas bouger, la visite redevient une bonne solution.
+
+- Immeuble avec digicode ou badge : donnez-nous le code et un double le jour de la rencontre.
+- Canourgues, Bel Air, Tallagard, la Monaque, centre ancien : même tarif, seule la distance compte.
+
+! IMG_1138 | Trois chiens de berger couchés à l'ombre sur la terrasse de la pension | Après la course du matin, la terrasse se remplit toute seule.
+
+## Les Salonais et l'été
+
+La base aérienne 701, l'École de l'air et l'hôpital font vivre beaucoup de familles aux congés décalés. Tant mieux : en juin ou en septembre, il est bien plus facile d'avoir une place au dernier moment. Pour juillet, août et Noël, réservez six à huit semaines avant.
+
+## Sortir autour de Salon
+
+Le **Val de Cuech**, au nord-est de la ville, offre de l'ombre et un vrai chemin. Le **massif du Tallagard** se parcourt au printemps ou en automne, avec vue sur la Crau. En été, consultez la carte des massifs la veille : l'accès peut être interdit quand le vent se lève. Partout, on retient son chien à l'approche des troupeaux.
+
+?? Combien pour une semaine de vacances ?
+170 € pour sept nuits, en arrivant l'après-midi et en repartant le matin. Avec deux chiens, 306 € au lieu de 340 €, car la remise de 10 % se fait toute seule.
+
+?? Est-ce que mon chien sera enfermé la nuit ?
+Non. Il dort dans la maison, sur son tapis si vous l'apportez. Il n'existe ni box ni chenil chez nous.
+
+?? Vous passez le chercher à Salon ?
+Oui, pour {chercher} l'aller. Certains clients nous demandent le trajet du départ et viennent le reprendre eux-mêmes au retour.
+
+?? Vous gardez aussi les chats à Salon ?
+Oui, chez eux uniquement. Les détails sont sur la page [garde de chat à Salon-de-Provence](garde-chat-salon-de-provence.html).

@@ -1,0 +1,46 @@
+ville: Istres
+genre: chien
+titre: Garde de chien à Istres : pension sans cage à 11 minutes
+desc: Pension familiale à {km} d'Istres : votre chien dort dans la maison, 25 € la nuit, photos chaque jour. Garderie, promenades et visites à Istres et Entressen.
+h1: Garde de chien à Istres, départs longs compris
+chapo: Onze minutes séparent le centre d'Istres de la pension, par la route de Miramas. Une journée quand il y a trop de travail, trois semaines quand il y a une mission : la garde suit votre calendrier.
+service: Pension et garde de chien
+avis: chauvet
+---
+## Partir longtemps sans le perturber
+
+Avec la base aérienne 125, on part parfois vite, et pour longtemps. Un chien supporte bien une longue absence s'il garde trois repères : ses heures de repas, ses croquettes et une personne toujours là. C'est ce que permet une maison, où quelqu'un dort sur place toutes les nuits.
+
+Pour trois semaines, avec une arrivée l'après-midi et un départ le matin, comptez 520 €. Vous payez à la fin, il n'y a rien à avancer. Au-delà d'un mois, appelez-nous : on regarde le calendrier ensemble avant de vous dire oui.
+
+- Laissez-nous le nom d'un proche joignable à Istres et celui de votre vétérinaire.
+- Apportez un peu plus de croquettes que prévu : un retour peut glisser de quelques jours.
+- Précisez votre fuseau horaire : les photos arrivent quand vous pouvez les voir.
+
+## Et pour une simple journée
+
+La garderie accueille votre chien de 8 h à 19 h pour 20 €. Vous le déposez en partant travailler, il court avec les autres, il fait sa sieste et vous récupérez un chien calme. Pour un rendez-vous, la demi-journée est à 10 €.
+
+! IMG_1191 | Deux malinois assis côte à côte sur la pelouse de la pension | Ces deux-là attendent la balle, pas la photo.
+
+## Où sortir son chien à Istres
+
+Le tour de l'étang de l'Olivier reste la balade la plus simple : c'est plat, on marche au bord de l'eau, et les chiens y sont acceptés en laisse. Les chiens de catégorie portent la muselière. Les parcs Sainte-Catherine, de l'Olivier et Marcel-Guelfucci les acceptent aussi, d'après leurs fiches touristiques. À Entressen, le tour de l'étang offre plus de calme, avec des oiseaux qu'il vaut mieux ne pas déranger.
+
+Quand vous n'avez pas le temps, nous venons le faire à votre place. Un passage à Istres revient à {chien}, trajet compris, et à {chien2} pour deux passages dans la journée : la route ne se paie qu'une fois.
+
+## Istres et ses quartiers
+
+Centre ancien, Prépaou, Rassuen, le Ranquet, Entressen : nous nous déplaçons partout. Entressen est un peu plus loin par la route, le montant exact s'affiche dès que vous tapez votre adresse dans le formulaire.
+
+?? Mon départ est avancé, puis-je changer les dates ?
+Oui. Prévenez-nous dès que vous savez : tant que la garde n'a pas commencé, un changement ou une annulation ne coûte rien.
+
+?? Quelqu'un d'autre peut-il le récupérer ?
+Oui, si vous nous donnez son nom à l'avance. C'est utile quand le retour est décalé.
+
+?? Pouvez-vous venir le prendre à Istres ?
+Oui, pour {chercher} le trajet. C'est une case à cocher dans la réservation, à l'aller, au retour ou les deux.
+
+?? Il n'aime pas les autres chiens, que faire ?
+La pension se vit en groupe, elle ne lui conviendrait pas. Nous pouvons le promener seul ou passer le voir chez vous, matin et soir.

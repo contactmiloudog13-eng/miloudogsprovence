@@ -1,0 +1,42 @@
+ville: Fos-sur-Mer
+genre: chat
+titre: Garde de chat à Fos-sur-Mer : postes, week-ends, étés
+desc: À Fos, canicule, mistral et horaires en poste compliquent la vie du chat. Visites chez vous : fraîcheur, eau, litière, photos. {chat} le passage, route comprise.
+h1: Garde de chat à Fos-sur-Mer, l'été surtout
+chapo: Volets clos, 34 degrés dans le salon et personne avant dix jours : c'est la pire semaine de l'année pour un chat. Nous passons chez vous, à Fos, vérifier qu'il boit, qu'il respire et qu'il s'amuse un peu.
+service: Garde de chat à domicile
+avis: luna
+---
+## La liste de l'été
+
+1. Trois points d'eau, dans trois pièces, loin de la gamelle. Un chat boit mieux quand l'eau n'est pas près de la nourriture.
+2. Une pièce au nord laissée ouverte, carrelage libre.
+3. Une fenêtre sécurisée ou un ventilateur ; la climatisation sur 26, pas sur 20.
+4. De la pâtée le soir : elle hydrate, et nous jetons le reste au passage suivant.
+5. Un linge humide sur le dos s'il halète. Un chat qui halète comme un chien va mal, nous appelons aussitôt un vétérinaire.
+
+## Le vent aussi se prépare
+
+Par grand mistral, une porte claque et le chat se retrouve enfermé dans la salle de bains, sans eau ni litière, jusqu'à la visite suivante. Calez toutes les portes intérieures avant de partir. C'est le premier geste que nous faisons en entrant si vous l'avez oublié.
+
+## Horaires en poste : faut-il quelqu'un ?
+
+Pour une nuit de travail, non. Un chat adulte s'en sort. Cela devient utile quand s'enchaînent plusieurs douze heures, un déplacement ou un arrêt d'usine où vous dormez sur place. Dans ce cas, une visite au milieu suffit : {chat}, depuis Miramas, aller-retour compris. Deux visites dans la même journée reviennent à {chat2}.
+
+Au village, dans les pavillons vers les étangs ou près de la plage, le tarif dépend de la distance réelle. Il s'affiche quand vous entrez votre adresse.
+
+## Sable, puces et tiques
+
+Les chats qui sortent entre la dune et les roseaux ramènent de la compagnie. Traitez-le avant votre départ, pas après, et laissez la pipette suivante si vous êtes absent plus d'un mois. Nous la posons à la date marquée sur la boîte.
+
+?? Laissez-vous la climatisation allumée ?
+Nous suivons votre consigne. En l'absence de consigne, nous aérons tôt, fermons tout, et vous disons quelle température il fait dedans.
+
+?? Vous passez à heure fixe ?
+On convient d'un créneau avec vous. Pour un traitement à heure précise, dites-le dès la réservation : la tournée s'organise autour.
+
+?? Combien coûtent deux chats ?
+{=24;r10} par passage, remise de 10 % incluse. Ils partagent la route.
+
+?? Mon chien peut-il partir en pension pendant ce temps ?
+Oui, à {min} de Fos. La page [garde de chien à Fos-sur-Mer](garde-chien-fos-sur-mer.html) donne le prix selon votre poste.

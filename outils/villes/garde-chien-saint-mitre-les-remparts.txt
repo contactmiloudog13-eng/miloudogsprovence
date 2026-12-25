@@ -1,0 +1,45 @@
+ville: Saint-Mitre-les-Remparts
+genre: mixte
+titre: Garde de chien et chat à Saint-Mitre-les-Remparts
+desc: Chien qui nage à Varage, chat du village fortifié : à Saint-Mitre-les-Remparts, pension à {min}, visites à domicile dès {chat}, et nos conseils pour l'eau.
+h1: Garde d'animaux à Saint-Mitre-les-Remparts
+chapo: Six étangs, deux plages, un village dans ses remparts : Saint-Mitre est une commune de chiens mouillés et de chats perchés. Nous gardons les uns à la maison et les autres chez vous.
+service: Pension et visites à domicile
+avis: ranii
+---
+## Pour le chien qui aime l'eau
+
+À Massane comme à Varage, l'eau de l'étang est peu profonde et se réchauffe vite. Parfait pour jouer, à trois conditions.
+
+- **Le rincer.** L'eau est salée. Laissée dans le poil, elle provoque des rougeurs, surtout chez les chiens à peau fine.
+- **Lui donner à boire avant.** Sinon il avale de l'eau salée, et la soirée finit mal pour le tapis.
+- **Sécher les oreilles.** Chez un cocker ou un épagneul, une otite démarre en deux jours. Un coton doux suffit, jamais de coton-tige.
+
+Les plages surveillées n'acceptent pas les chiens pendant la saison. Les panneaux à l'entrée indiquent les dates.
+
+## Les étangs intérieurs : la laisse, vraiment
+
+Autour du Pourra, de Citis ou d'Engrenier vivent des oiseaux que l'on ne voit pas ailleurs, et une partie du site est protégée. Un chien lâché au printemps fait abandonner un nid en trente secondes. Le chemin vers Saint-Blaise, sous les pins, est agréable toute l'année ; attention aux chenilles processionnaires à la fin de l'hiver.
+
+! IMG_1073 | Un border collie, un malinois et un jeune husky en promenade sur un chemin | Trois caractères, un seul chemin. Le husky a posé sans discuter.
+
+## Partir sans lui : ce que cela coûte
+
+La pension demande une demi-heure de route au plus, par Istres. Deux nuits reviennent à 45 €, une semaine à 170 €. Il court sur un terrain fermé, puis il dort à l'intérieur, comme à la maison.
+
+Pour un aller-retour dans la journée, la garderie est à 20 €. Beaucoup la prennent le jour d'un mariage ou d'un déménagement, quand personne n'a le temps de surveiller une porte ouverte.
+
+## Un chat dans les remparts
+
+Rues étroites, toits qui se touchent, touristes en été : le chat du village vit au premier étage du monde. Une visite chez vous coûte {chat}, deux dans la même journée {chat2}. Nous notons s'il était là, ce qu'il a mangé, et si la litière a servi.
+
+Une maison en lotissement, un appartement au centre ? Rien ne change, si ce n'est la distance exacte.
+
+?? Est-ce que vous vous déplacez aussi à Varage et Massane ?
+Oui, partout dans la commune. L'adresse que vous saisissez dans le formulaire fixe le montant.
+
+?? Acceptez-vous un chien qui n'aime pas l'eau ?
+Personne n'est obligé de se baigner. Il y a de l'ombre et un canapé.
+
+?? Que faites-vous s'il se blesse à une patte ?
+Nous nettoyons, nous protégeons, et nous vous envoyons une photo. Si la coupure est profonde, direction le vétérinaire, après vous avoir appelé.

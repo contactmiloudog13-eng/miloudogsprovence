@@ -1,0 +1,43 @@
+ville: Cornillon-Confoux
+genre: mixte
+titre: Cornillon-Confoux : garde de chien, chat, poules, lapin
+desc: Une propriété à Cornillon-Confoux, plusieurs animaux, une seule personne à appeler. Le chien vient en pension, les autres restent chez vous. Exemple chiffré.
+h1: Faire garder tous ses animaux à Cornillon-Confoux
+chapo: Quand on vit sur la colline, on a rarement un seul animal. Le chien, deux chats, des poules, et la question revient avant chaque départ : qui s'occupe de tout le monde ? Nous, à {min} de là.
+service: Garde de tous les animaux
+avis: snoopy
+---
+## Un exemple réel de calcul
+
+Vous partez du jeudi soir au lundi matin. Vous avez un chien, un chat et quatre poules.
+
+- Le chien dort chez nous : quatre nuits, 95 €.
+- Le chat et les poules reçoivent une visite par jour, pendant cinq jours.
+- Avec trois animaux ou plus, tout le devis baisse de 15 %. La basse-cour compte pour un animal.
+
+Total : {=25;r15;x5;p95}, route comprise. À vous de comparer avec trois personnes différentes, trois jeux de clés et trois numéros à joindre.
+
+## La maison, pendant ce temps
+
+Une propriété isolée se surveille aussi. À chaque visite, nous faisons le tour : portail, volets, traces d'eau, colis devant la porte. Nous ne remplaçons pas une alarme, mais une voiture qui passe et une fenêtre qui s'ouvre découragent bien des curieux.
+
+Montrez-nous le compteur d'eau et le tableau électrique lors du rendez-vous. Après un orage, un disjoncteur qui saute, c'est aussi un congélateur et une pompe de bassin à l'arrêt.
+
+! IMG_0952 | Cinq chiens assis à l'ombre d'un grand arbre au bord d'un chemin | Cinq chiens, une seule ombre. Tout le monde a négocié.
+
+## Autour du village
+
+Depuis les remparts, la vue descend sur la vallée de la Touloubre. Les chemins entre Cornillon et Confoux passent par les vignes et les bories, avec peu de voitures. Deux précautions : le chien reste attaché quand la chasse est ouverte, de l'automne à la fin février, et l'on évite les murets en plein soleil au printemps, à cause des vipères.
+
+## Ce que nous demandons pour la basse-cour
+
+L'heure à laquelle elles rentrent. La quantité de grain. Où ranger les œufs. Et surtout, le point faible de l'enclos : il y en a toujours un, et le renard le connaît déjà. Mieux vaut le réparer avant votre départ que nous le découvrir après.
+
+?? Gardez-vous les chèvres ou les ânes ?
+Non, pas à ce jour. Nous nous limitons aux chiens, aux chats, à la basse-cour, aux lapins, aux rongeurs, aux furets, aux oiseaux, aux tortues et aux poissons.
+
+?? Quel est le tarif pour un chat tout seul ?
+{chat} la visite de 30 minutes, {chat2} pour deux visites le même jour. Le déplacement est inclus.
+
+?? Mon chien peut-il rester à la maison avec les autres ?
+Oui, s'il supporte la solitude entre deux passages : {chien} pour une visite. S'il aboie dès que vous fermez la porte, choisissez la pension.
