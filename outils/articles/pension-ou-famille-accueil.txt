@@ -4,7 +4,7 @@ h1: Pension ou famille d'accueil : que choisir pour son chien ?
 chapo: Il n'existe pas de meilleure solution, seulement une solution qui va à votre chien. Voici les cinq formules, leurs prix, leurs limites, et les deux documents à demander partout.
 publie: 2026-06-30
 carte: Notre formule | Pension en famille à Miramas. Huit chiens au plus, dans la maison, sur un terrain clos de 2 000 m². | Voir les tarifs | services.html
-chiffres: La nuit = 25 € ; La semaine = 170 € ; Avis Google = 89, note 5/5
+chiffres: La nuit = 25 € ; La semaine = 170 € ; Avis Google = 99, note 5/5
 voir: prix-pension-chien.html = Combien coûte une pension ? ; garde-chien-reactif.html = Il n'aime pas les autres chiens ; a-propos.html = Qui sommes-nous ?
 questions: Trois cas particuliers
 ---

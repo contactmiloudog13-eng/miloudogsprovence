@@ -8,7 +8,7 @@ schema: AboutPage
 signature: -
 chapo: Nous sommes un couple de Miramas. Il n'y a pas de bâtiment au fond d'un champ : la pension, c'est notre maison. Vos chiens y vivent avec nous, de jour comme de nuit.
 carte: Parlons de lui | Un appel, un message ou une visio : racontez-nous votre animal, nous vous dirons franchement ce qui lui convient. | Voir ce que nous proposons | services.html
-chiffres: Chiens, au maximum = 8 ; Terrain clôturé = 2 000 m² ; Avis Google = 89, note 5/5 ; Une nuit = 25 €
+chiffres: Chiens, au maximum = 8 ; Terrain clôturé = 2 000 m² ; Avis Google = 99, note 5/5 ; Une nuit = 25 €
 voir: avis.html = Ce que les clients écrivent ; zone-desservie.html = Où nous allons ; garderie-chien.html = Une journée chez nous, heure par heure ; mentions-legales.html = Mentions légales
 avis: snoopy2
 questions: Ce qu'on veut savoir avant de confier une laisse

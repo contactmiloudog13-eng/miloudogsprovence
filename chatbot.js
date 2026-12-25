@@ -193,7 +193,7 @@ function repondre(msg){
   }
   // {MAX} et {AVIS} : valeurs de l'admin (posées par firebase-auth.js), sinon repli
   return (bestScore>0 ? bestRep : DEFAUT)
-    .replace('{MAX}', window.MDP_MAX_CHIENS||8).replace('{AVIS}', window.MDP_NB_AVIS||89);
+    .replace('{MAX}', window.MDP_MAX_CHIENS||8).replace('{AVIS}', window.MDP_NB_AVIS||99);
 }
 
 // ── STYLES ───────────────────────────────────────────────────

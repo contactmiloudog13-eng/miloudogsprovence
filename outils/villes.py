@@ -104,10 +104,10 @@ BTN1 = ['Voir les dates et le prix', 'Réserver sa place', 'Demander une garde',
 BTN2 = ['Écrire sur WhatsApp', 'Question sur WhatsApp', 'Nous écrire sur WhatsApp', 'WhatsApp', 'En parler sur WhatsApp']
 QUEST = ['Questions fréquentes', 'On nous demande souvent', 'Vos questions', 'Bon à savoir avant de réserver', 'Avant de vous décider']
 PRES = ['Les communes voisines', 'Autour de {v}', 'Aussi dans le secteur', 'Vous habitez à côté\u00a0?', 'Nos autres communes']
-FAITS = [['{r}', '25 € la nuit', '5,0 · 89 avis Google'], ['Sans box ni cage', '{r}', 'Noté 5/5 sur Google'], ['8 chiens au plus', '{r}', '★ 5,0 sur Google'],
-         ['2 000 m² clôturés', 'dès 25 €', '{r}'], ['{r}', 'Photos chaque jour', '89 avis, 5 étoiles']]
-FAITS_CHAT = [['12 € la visite', 'Photos à chaque passage', '★ 5,0 sur Google'], ['Il reste chez lui', '30 min sur place', '89 avis, 5 étoiles'], ['Dès 12 €', 'Litière comprise', '5/5 sur Google'],
-              ['1 à 3 visites par jour', '12 € les 30 min', '5,0 · 89 avis Google'], ['Repas, litière, jeux', 'Dès 12 €', '★ 5,0 sur Google']]
+FAITS = [['{r}', '25 € la nuit', '5,0 · 99 avis Google'], ['Sans box ni cage', '{r}', 'Noté 5/5 sur Google'], ['8 chiens au plus', '{r}', '★ 5,0 sur Google'],
+         ['2 000 m² clôturés', 'dès 25 €', '{r}'], ['{r}', 'Photos chaque jour', '99 avis, 5 étoiles']]
+FAITS_CHAT = [['12 € la visite', 'Photos à chaque passage', '★ 5,0 sur Google'], ['Il reste chez lui', '30 min sur place', '99 avis, 5 étoiles'], ['Dès 12 €', 'Litière comprise', '5/5 sur Google'],
+              ['1 à 3 visites par jour', '12 € les 30 min', '5,0 · 99 avis Google'], ['Repas, litière, jeux', 'Dès 12 €', '★ 5,0 sur Google']]
 
 
 def prix(x):

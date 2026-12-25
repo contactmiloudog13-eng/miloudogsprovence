@@ -285,8 +285,8 @@ ville sans aucun lien entre elles.
   complet des services. **`streetAddress` retirée partout** : l'adresse est
   confidentielle (communiquée à la confirmation) et la fiche Google est en zone
   desservie. Elle reste dans l'e-mail EmailJS de `reservation.html`.
-- Nombre d'avis aligné sur Google : **87** (l'admin Firebase disait 76 et le
-  réécrit à l'exécution — à mettre à jour dans l'admin).
+- Nombre d'avis : **99** (dit par la cliente et saisi dans l'administration le 25 décembre 2026 ; Firebase le
+  réécrit à l'exécution, les pages l'ont aussi en dur : changer les deux).
 - Pages ville chien (8 communes) : section promenade / visites / chat de la
   ville ; pages ville chat : lien retour vers le chien de la même ville.
 - `preview-design.html` passé en `noindex`.

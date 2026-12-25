@@ -90,7 +90,7 @@ def principal(J):
   <div class="hero-note-card">
     <div class="hero-note-big">5/5</div>
     <div class="hero-stars-row" aria-hidden="true">★★★★★</div>
-    <div class="hero-note-sub"><span class="avis-count-live" id="total-count">89</span> avis sur Google</div>
+    <div class="hero-note-sub"><span class="avis-count-live" id="total-count">99</span> avis sur Google</div>
   </div>
 </header>
 <div class="avis-hero-wave" aria-hidden="true">
