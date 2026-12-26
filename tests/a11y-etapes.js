@@ -12,8 +12,8 @@ const U='http://localhost:8899/reservation.html?service=pension&chiens=2&du=2027
    if(r.length||d.length) defauts++;
    console.log(w+'px',nom.padEnd(22),r.length?'VIOLATIONS '+r.join(' ; '):'0 violation','|',d.length?'DÉBORDE '+d.join(' ; '):'rien ne dépasse'); };
   await passe('étape 1, prix visible');
-  await p.evaluate(()=>{['pickup-home','balade-on','evasion-on'].forEach(i=>{const e=document.getElementById(i); if(e&&!e.checked) e.click();});}); await passe('options ouvertes');
-  await p.evaluate(()=>{['pickup-home','balade-on','evasion-on'].forEach(i=>{const e=document.getElementById(i); if(e&&e.checked) e.click();}); [...document.querySelectorAll('.service-tag')].find(t=>t.dataset.kind==='visite').click();}); await passe('visite à domicile');
+  await p.evaluate(()=>{['pickup-home','traitement-on','balade-on','evasion-on'].forEach(i=>{const e=document.getElementById(i); if(e&&!e.checked) e.click();});}); await passe('options ouvertes');
+  await p.evaluate(()=>{['pickup-home','traitement-on','balade-on','evasion-on'].forEach(i=>{const e=document.getElementById(i); if(e&&e.checked) e.click();}); [...document.querySelectorAll('.service-tag')].find(t=>t.dataset.kind==='visite').click();}); await passe('visite à domicile');
   await p.focus('.service-tag[data-kind="pension"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
   console.log(w+'px','clavier :',await p.evaluate(()=>[...document.querySelectorAll('.service-tag')].filter(t=>t.getAttribute('aria-pressed')==='true').map(t=>t.dataset.kind).join())); await p.evaluate(()=>{document.getElementById('date-fin').value='';calcPrice();}); await passe('étape 1, prix attendu');
   await p.evaluate(()=>{document.getElementById('date-fin').value='2027-02-13';calcPrice();goStep(2);}); await passe('étape 2');

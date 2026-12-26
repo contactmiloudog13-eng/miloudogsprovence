@@ -71,6 +71,34 @@ const SCENARIOS = [
     T('retour possible jusqu\'au séjour, prix compris', e.etape === '1' && /185/.test(e.total || ''));
     T('aucune erreur JavaScript', !p.erreurs.length, p.erreurs[0] || '');
   }],
+  ['Un traitement à donner : 2 € par jour et par chien', async (b, T) => {
+    let p, e; const coche = () => p.click('#traitement-card .addon-check');
+    p = await ouvrir(b, SEJOUR);
+    T('la case est proposée pour une pension', await p.isVisible('#traitement-card') && !(await p.isVisible('#traitement-detail')));
+    T('décochée, rien dans l\'e-mail', await p.evaluate(() => !new FormData(document.getElementById('reservation-form')).has('Traitement')));
+    await coche(); e = await etat(p);
+    T('7 nuits : 14 € de plus', /199/.test(e.total || ''), e.total);
+    await p.click('#btn-etape-1'); e = await etat(p);
+    T('il faut dire quel traitement', e.etape === '1' && /quel traitement/.test(e.msg), e.msg);
+    await p.fill('#traitement-detail', 'Cardalis <b>1</b> | matin et soir');
+    T('le détail part, sans balise', await p.evaluate(() => _detailTraitement()) === 'Cardalis b 1 /b matin et soir', await p.evaluate(() => _detailTraitement()));
+    await p.evaluate(() => { setNbChiens(2); }); e = await etat(p);
+    T('2 chiens dont un traité : (370 + 14) − 10 %', await p.isVisible('#traitement-nb') && /346/.test(e.total || ''), e.total);
+    await p.selectOption('#traitement-nb', '2'); e = await etat(p);
+    T('les deux traités : (370 + 28) − 10 %', /358/.test(e.total || ''), e.total);
+    await p.evaluate(() => { setNbChiens(1); }); e = await etat(p);
+    T('retour à un chien : le nombre suit', /199/.test(e.total || ''), e.total);
+    await p.click('#btn-etape-1'); await p.fill('#prenom', 'Essai'); await p.fill('#tel', '0600000000'); await p.fill('#chien', 'Rex');
+    await p.click('#step-panel-2 .step-next-btn');
+    const d = await p.evaluate(() => { document.getElementById('cgv-accept').checked = document.getElementById('sante-accept').checked = true; prepareSubmit(); return [document.getElementById('hidden-devis').value, new FormData(document.getElementById('reservation-form')).get('Traitement'), _texteDemande()]; });
+    T('la ligne est dans le devis', /💊 Traitement à donner · 7 jours[^|]*\| 14€/.test(d[0]) && /Total \| .*199 €/.test(d[0]), d[0].slice(0, 260));
+    T('le traitement est dans l\'e-mail et dans le message WhatsApp', /Cardalis/.test(d[1]) && /Traitement : Cardalis/.test(d[2]));
+    await p.evaluate(() => { _montreEtape(1); const t = document.querySelector('.service-tag[data-kind="promenade"]'); toggleTag(t); });
+    T('une promenade seule : la case disparaît et se décoche', !(await p.isVisible('#traitement-card')) && await p.evaluate(() => !window.__traitement.active));
+    T('aucune erreur JavaScript', !p.erreurs.length, p.erreurs[0] || '');
+    p = await ouvrir(b, '?animal=chat');
+    T('pour un chat gardé chez lui, pas de case', !(await p.isVisible('#traitement-card')));
+  }],
   ['Un client déjà venu, sans compte : son numéro arrive après le séjour', async (b, T) => {
     let p, e;
     p = await ouvrir(b, SEJOUR);

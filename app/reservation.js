@@ -47,6 +47,7 @@
     ];
   }
   let _svc = null;
+  const TRAIT = 2;   // traitement à donner : € par jour et par chien, comme sur le site
   const V = { animal: 'chien', dur: 30, freq: 1, unit: 'jour', km: null, city: '', address: '' };
   const PK = { on: false, km: null, city: '', address: '', price: 0 };
 
@@ -78,7 +79,7 @@
       }).catch(() => rends(null));
   }
   // Une adresse tapée part vers l'administration : ni balise ni séparateur de devis
-  function propre(q) { return String(q).replace(/[<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160); }
+  function propre(q, max) { return String(q).replace(/[<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 160); }
   const NOTEE = '📍 Adresse notée. Le prix du déplacement vous est donné avec notre réponse.';
   /* La plus courte des routes rapides (même choix que reservation.html) */
   function metresRoute(j) {
@@ -124,6 +125,13 @@
       '<div class="field"><label for="r-dep">Date de fin</label><input type="date" id="r-dep" min="' + today + '"></div>' +
       '<div class="field"><label for="r-deph">Heure de départ</label><input type="time" id="r-deph"></div>' +
       '</div>' +
+      // Traitement à donner (pension, garderie, test)
+      '<div class="field" id="r-trait-wrap" style="display:none;"><label style="display:flex;align-items:center;gap:8px;">' +
+      '<input type="checkbox" id="r-trait" style="width:18px;height:18px;" onchange="App.resaTrait()"> 💊 Un traitement à lui donner (' + TRAIT + '€ par jour et par chien)</label>' +
+      '<div id="r-trait-panel" style="display:none;margin-top:8px;">' +
+      '<textarea id="r-trait-d" rows="2" maxlength="300" aria-label="Quel traitement, et à quelles heures" placeholder="Lequel, et à quelles heures ? Ex : un comprimé pour le cœur, matin et soir"></textarea>' +
+      '<div id="r-trait-nb-l" style="margin-top:8px;"><label for="r-trait-nb">Combien de chiens concernés</label><select id="r-trait-nb" onchange="App.resaCalc()"><option value="1">1 chien</option><option value="2">2 chiens</option><option value="3">3 chiens</option></select></div>' +
+      '<div style="font-size:.78rem;color:var(--text-muted);margin-top:6px;line-height:1.6;">À apporter : l\'ordonnance, un pilulier que vous avez rempli jour par jour, et la boîte d\'origine. Sans ordonnance, nous ne donnons rien. Pas de piqûre, insuline comprise, ni de soins la nuit. Si le traitement est trop lourd pour nous, nous vous le disons avant de confirmer.</div></div></div>' +
       // Récupération à domicile
       '<div class="field" id="r-pickup-wrap"><label style="display:flex;align-items:center;gap:8px;">' +
       '<input type="checkbox" id="r-pickup" style="width:18px;height:18px;" onchange="App.resaPickup()"> 🚗 Récupération à domicile</label>' +
@@ -192,6 +200,7 @@
     document.getElementById('r-dep-field').style.display = (_svc && _svc.range) ? '' : 'none';
     const pk = document.getElementById('r-pickup-wrap');
     if (pk) pk.style.display = isVisite ? 'none' : '';
+    document.getElementById('r-trait-wrap').style.display = chezNous() ? '' : 'none';
     updateEstimate();
   };
   App.resaDur = function (m) {
@@ -201,6 +210,28 @@
     updateEstimate();
   };
   App.resaCalc = updateEstimate;
+
+  // Un traitement ne se donne que pendant une garde chez nous
+  function chezNous() { return !!_svc && ['pension', 'garderie', 'demi', 'test24'].includes(_svc.id); }
+  function traitement() {
+    const c = document.getElementById('r-trait');
+    if (!c || !c.checked || !chezNous()) return null;
+    const nb = parseInt((document.getElementById('r-nb') || {}).value) || 1, sel = document.getElementById('r-trait-nb');
+    Array.from(sel.options).forEach((o) => { o.disabled = o.hidden = +o.value > nb; });
+    if (+sel.value > nb) sel.value = String(nb);
+    document.getElementById('r-trait-nb-l').style.display = nb > 1 ? '' : 'none';
+    return { nb: +sel.value, detail: propre(document.getElementById('r-trait-d').value, 300) };
+  }
+  App.resaTrait = function () {
+    const on = document.getElementById('r-trait').checked, d = document.getElementById('r-trait-d');
+    document.getElementById('r-trait-panel').style.display = on ? '' : 'none';
+    if (on && !d.value) {
+      const nom = document.getElementById('r-chien').value.trim().toLowerCase();
+      const f = Object.values(App.getChiens()).find((x) => (x.nom || '').trim().toLowerCase() === nom);
+      if (f && f.traitement === 'Oui') d.value = (f.traitementDetail || '').slice(0, 300);
+    }
+    updateEstimate();
+  };
 
   App.resaPickup = function () {
     PK.on = document.getElementById('r-pickup').checked;
@@ -358,6 +389,12 @@
       lines.push(_svc.label + chiens(nb) + ' — <b>' + sub + '€</b>');
       total += sub;
     }
+    const tr = traitement();
+    if (tr) {
+      const j = _svc.id === 'pension' ? (nights() || 1) : _svc.id === 'garderie' ? (daysBetween((document.getElementById('r-arr') || {}).value, (document.getElementById('r-dep') || {}).value) || 1) : 1;
+      lines.push('💊 Traitement à donner — ' + TRAIT + '€ × ' + j + ' jour' + (j > 1 ? 's' : '') + chiens(tr.nb) + ' = <b>' + TRAIT * j * tr.nb + '€</b>');
+      total += TRAIT * j * tr.nb;
+    }
     if (PK.on && PK.km != null && _svc.id !== 'visite') {
       lines.push('🚗 Récupération à domicile — <b>' + String(PK.price).replace('.', ',') + '€</b>');
       total += PK.price;
@@ -466,6 +503,9 @@
       out.classList.add('err'); out.textContent = document.getElementById('r-pickup-addr').value.trim().length >= 4 ? 'Le trajet se calcule. Réessayez dans deux secondes.' : 'Indiquez votre adresse pour la récupération, ou décochez cette option.'; return;
     }
 
+    const tr = traitement();
+    if (tr && !tr.detail) { out.classList.add('err'); out.textContent = 'Dites-nous quel traitement donner et à quelles heures, ou décochez cette option.'; return; }
+
     const btn = document.getElementById('r-btn'); btn.disabled = true;
     const p = App.getProfile(); const user = App.getUser();
     const ds = App.getChiens();
@@ -495,7 +535,7 @@
       heureDepart: isVisite ? '' : (document.getElementById('r-deph') || {}).value || '',
       prix: est.dataset.total || '',
       devis: (est.dataset.detail || '') + extra,
-      message: document.getElementById('r-msg').value.trim(),
+      message: (tr ? '💊 Traitement à donner : ' + tr.detail + '\n' : '') + document.getElementById('r-msg').value.trim(),
       parrainage: (document.getElementById('r-parrain') || {}).value || '',
       source: 'app',
       createdAt: Date.now()

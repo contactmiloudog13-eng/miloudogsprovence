@@ -90,6 +90,7 @@
           <div class="merci-step"><div style="font-size:1.3rem">📗</div><div><strong>Son carnet de santé</strong></div></div>
           <div class="merci-step"><div style="font-size:1.3rem">🦮</div><div><strong>La laisse et le collier</strong></div></div>
           <div class="merci-step"><div style="font-size:1.3rem">🥣</div><div><strong>Ses croquettes habituelles et sa gamelle</strong></div></div>
+          <div class="merci-step" id="merci-traitement" style="display:none;"><div style="font-size:1.3rem">💊</div><div><strong>Son traitement : l'ordonnance, le pilulier rempli jour par jour et la boîte d'origine</strong></div></div>
         </div>
         <div id="merci-sac-visite" style="display:none;">
           <h3 style="margin-bottom:12px;">🔑 Pensez à préparer</h3>
@@ -192,6 +193,7 @@ document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
   } else if (dem.loin && el('merci-test-txt')) {
     el('merci-test-txt').innerHTML = '<strong>Appel vidéo</strong><br>On fait connaissance en visio. Les 24 premières heures du séjour servent de test.';
   }
+  if (dem.traitement && el('merci-traitement')) el('merci-traitement').style.display = '';
   if (visiteSeule) {
     if (el('merci-sejour-t')) el('merci-sejour-t').textContent = 'Passages & photos à chaque visite';
     if (el('merci-sac-pension')) el('merci-sac-pension').style.display = 'none';

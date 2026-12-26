@@ -86,7 +86,7 @@ const REPONSES = [
   // ── MÉDICAMENTS ──────────────────────────────────────────
   {
     mots: ['medicament','traitement','comprime','pilule','soin','medical','ordonnance'],
-    rep: `💊 Oui, pour les comprimés, les gouttes et les pommades. Pas les piqûres.\n\nDites-le dans votre demande et laissez-nous l'ordonnance avec des instructions claires. `
+    rep: `💊 Oui, pour les comprimés, les gouttes et les pommades. Pendant une garde chez nous : 2€ par jour et par chien.\n\nCochez la case « traitement » dans la réservation, puis apportez l'ordonnance, la boîte d'origine et un pilulier rempli jour par jour. Sans ordonnance, nous ne donnons rien.\n\nPas de piqûres, insuline comprise. Si le traitement est trop lourd pour nous, on vous le dit avant de confirmer.`
   },
   // ── RACES / TAILLES ──────────────────────────────────────
   {

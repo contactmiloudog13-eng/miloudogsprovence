@@ -570,6 +570,29 @@
               <div id="test-msg" class="tp-msg"></div>
             </div>
 
+            <!-- Traitement à donner : 2 € par jour et par chien. Annoncé ici, pas le jour de l'arrivée. -->
+            <div class="addon-card" id="traitement-card" style="display:none;">
+              <label class="addon-check">
+                <input type="checkbox" id="traitement-on" onchange="toggleTraitement(this.checked)">
+                <span class="ac-txt">
+                  <span class="addon-title">💊 Un traitement à lui donner pendant la garde ?</span>
+                  <span class="addon-sub">Comprimé, gouttes, pommade : <b>2€ par jour et par chien</b>, avec l'ordonnance.</span>
+                </span>
+              </label>
+              <div id="traitement-panel" class="addon-panel" style="display:none;">
+                <label class="addon-flabel" for="traitement-detail">Quel traitement, et à quelles heures ? *</label>
+                <textarea id="traitement-detail" class="addon-input" name="Traitement" rows="2" maxlength="300" disabled placeholder="Ex : un comprimé pour le cœur, matin et soir" oninput="this.style.borderColor=''"></textarea>
+                <div id="traitement-nb-l" style="display:none;margin-top:12px;">
+                  <label class="addon-flabel" for="traitement-nb">Combien de chiens sont concernés ?</label>
+                  <select id="traitement-nb" class="addon-select" onchange="calcPrice()"><option value="1">1 chien</option></select>
+                </div>
+                <div style="font-size:.8rem;color:var(--text-muted);margin-top:12px;line-height:1.6;">
+                  <b>À apporter :</b> l'ordonnance, un pilulier que vous avez rempli jour par jour, et la boîte d'origine. Sans ordonnance, nous ne donnons rien.<br>
+                  <b>Ce que nous ne faisons pas :</b> les piqûres, insuline comprise, et les soins la nuit. Si le traitement est trop lourd pour nous, par exemple une épilepsie mal stabilisée, nous vous le disons avant de confirmer.
+                </div>
+              </div>
+            </div>
+
             <!-- Balades pendant le séjour (pension) -->
             <div class="addon-card" id="balade-card" style="display:none;">
               <label class="addon-check">
@@ -689,7 +712,7 @@
             <p class="step-title">✅ Étape 3 — Envoi de votre demande</p>
 
             <p id="note-connu" class="note-connu" style="display:none">🐾 On se connaît déjà : pas de nouveau test à prévoir pour votre chien. Le prix est à jour.</p>
-            <div class="form-group"><label for="message">Message</label><textarea id="message" name="Message" placeholder="Ses habitudes, ses allergies, un traitement, ce qui lui fait peur…"></textarea></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" name="Message" placeholder="Ses habitudes, ses allergies, ce qui lui fait peur…"></textarea></div>
             <div class="form-group">
               <label for="parrainage">🎁 Code parrain <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optionnel)</span></label>
               <input id="parrainage" name="Parrainage" type="text" placeholder="ex : SOPHIE-A3F2" style="text-transform:uppercase;letter-spacing:.08em;" oninput="this.value=this.value.toUpperCase();validateParrainCode(this.value)">
@@ -882,7 +905,8 @@ function memoriseCoordonnees(){
       chiens:mdpNbChiens(),
       test:!!(tb && tb.style.display!=='none' && !window.__testDejaFait),
       loin:!!window.__testLoin,
-      visite:_visiteSeule()
+      visite:_visiteSeule(),
+      traitement:!!window.__traitement.active
     }));
   }catch(e){}
 }
@@ -1016,6 +1040,12 @@ function _validateStep1() {   // le séjour
     if (errTransport) err = true;
   }
 
+  // Traitement coché sans dire lequel : on ne peut ni le préparer, ni l'accepter
+  let errTraitement = false;
+  const _td0 = document.getElementById('traitement-detail');
+  if (window.__traitement.active && !_detailTraitement()) { errTraitement = true; err = true; _td0.style.borderColor = '#c0392b'; }
+  else _td0.style.borderColor = '';
+
   // Test prealable : il reste obligatoire, mais ne bloque plus la demande.
   // Sans date, la demande part et Lilou rappelle pour fixer le test
   // (champ cache « Test 24 h » de l'e-mail). On ne bloque qu'une date SAISIE
@@ -1040,6 +1070,8 @@ function _validateStep1() {   // le séjour
       ? '⚠️ La date du test doit être avant votre garde (au plus tard la veille). Ou laissez-la vide : on la fixera ensemble.'
       : errTransport
       ? '⚠️ Indiquez votre adresse pour le transport, ou décochez cette option.'
+      : errTraitement
+      ? '⚠️ Dites-nous quel traitement donner et à quelles heures, ou décochez cette option.'
       : errVisite
       ? '⚠️ Pour la visite à domicile : indiquez la date du premier passage, celle du dernier, et l\'adresse.'
       : errFin
@@ -1555,6 +1587,20 @@ function toggleToilettage(on){
   var c=document.getElementById('toilettage-card'); if(c) c.classList.toggle('checked',!!on);
   calcPrice();
 }
+// Traitement : 2 € par jour et par chien, autant de jours que de nuits (un seul en garderie)
+window.__traitement={active:false,prix:2,chiens:1};
+function toggleTraitement(on){
+  window.__traitement.active=!!on;
+  document.getElementById('traitement-on').checked=!!on;
+  document.getElementById('traitement-card').classList.toggle('checked',!!on);
+  document.getElementById('traitement-panel').style.display=on?'':'none';
+  var d=document.getElementById('traitement-detail'); d.disabled=!on; d.style.borderColor='';   // éteint, le champ ne part pas dans l'e-mail
+  // Client connecté : ce que dit déjà la fiche de son chien
+  if(on && !d.value) d.value=(window.__mesAnimaux||[]).filter(function(a){ return _espece(a)==='chien'&&a.traitement==='Oui'&&a.traitementDetail; })
+    .map(function(a){ return a.nom+' : '+a.traitementDetail; }).join(', ').slice(0,300);
+  calcPrice();
+}
+function _detailTraitement(){ return window.__traitement.active ? document.getElementById('traitement-detail').value.replace(/[<>|]/g,' ').replace(/\s+/g,' ').trim() : ''; }
 function toggleEvasion(on){
   window.__evasion.active=!!on;
   if(!on) window.__evasion.dates=[];
@@ -1602,6 +1648,17 @@ function syncOptions(){
   var kinds=[].slice.call(document.querySelectorAll('.service-tag.active')).map(function(t){return t.dataset.kind;});
   var garde=kinds.indexOf('pension')>=0||kinds.indexOf('garderie-jour')>=0||kinds.indexOf('garderie-demi')>=0||kinds.indexOf('test24')>=0;
   var box=document.getElementById('options-sejour'); if(box) box.style.display=garde?'':'none';
+  // Un traitement ne se donne que pendant une garde de chien chez nous
+  var nc=mdpNbChiens(), tr=garde&&nc>0;
+  document.getElementById('traitement-card').style.display=tr?'':'none';
+  if(!tr && window.__traitement.active) toggleTraitement(false);
+  var tn=document.getElementById('traitement-nb');
+  if(tn.options.length!==Math.max(1,nc)){
+    var garde1=Math.min(Number(tn.value)||1,Math.max(1,nc)); tn.innerHTML='';
+    for(var i=1;i<=Math.max(1,nc);i++) tn.add(new Option(i+' chien'+(i>1?'s':''),i));
+    tn.value=garde1;
+  }
+  document.getElementById('traitement-nb-l').style.display=nc>1?'':'none';
   // Le toilettage seul et la promenade seule sont déjà le service principal
   var tc=document.getElementById('toilettage-card');
   if(tc) tc.style.display=kinds.indexOf('toilettage')>=0?'none':'';
@@ -1908,6 +1965,8 @@ function syncAnimaux(){
       }
     }
   }
+
+  syncOptions();   // le nombre de chiens change la question du traitement
 
   // 3. Récapitulatif + remise
   var rec=document.getElementById('an-recap');
@@ -2470,6 +2529,16 @@ function _calculePrix(){
       NOTE('🐣 Test 24 h avant la première garde : date à fixer ensemble, en plus de ce total ('+((_tg24&&_tg24.dataset.price)||25)+'€ par chien)');
   }
 
+  // ── Traitement à donner ──
+  if(window.__traitement && window.__traitement.active){
+    var _trJ=tags.some(function(t){return t.dataset.unit==='nuit';})?Math.max(1,nuits):1;
+    var _trN=Math.min(Number(document.getElementById('traitement-nb').value)||1,Math.max(1,nbChiens));
+    var _trPx=window.__traitement.prix, _trSub=_trPx*_trJ*_trN;
+    P('💊','Traitement à donner'+_xC(_trN),_trJ+' jour'+(_trJ>1?'s':''),_trPx,_trJ*_trN,_trSub);
+    NOTE('↳ à apporter : l\'ordonnance, le pilulier rempli et la boîte d\'origine');
+    total+=_trSub;
+  }
+
   // ── Toilettage pendant le séjour ──
   if(window.__toilettage && window.__toilettage.active){
     var _tTag=document.querySelector('.service-tag[data-kind="toilettage"]');
@@ -2846,12 +2915,13 @@ async function submitReservation() {
       prix      : document.getElementById('hidden-devis').value,
       message   : (window.__testLoin && (document.getElementById('test-prealable')||{style:{}}).style.display!=='none'
                     ? '🚗 J\'habite loin (plus de 100 km) : visio, puis les 24 premières heures du séjour servent de test.\n' : '')
+                  + (_detailTraitement() ? '💊 Traitement à donner : ' + _detailTraitement() + '\n' : '')
                   + document.getElementById('message').value,
       parrainage: document.getElementById('parrainage').value,
       cgvAcceptees: !!document.getElementById('cgv-accept')?.checked,
       santeAttestee: !!document.getElementById('sante-accept')?.checked,
       cgvDate     : document.getElementById('cgv-accept')?.checked ? new Date().toISOString() : null,
-      cgvVersion  : 'v3-2026',
+      cgvVersion  : 'v4-2026',
       // Champs structurés (les champs texte ci-dessus restent inchangés pour l'admin)
       animaux : Object.keys(window.__animaux||{}).map(k=>({ type:k, qte:window.__animaux[k] })),
       testPrealable : (window.__testPrealable && window.__testPrealable.date) ? {
@@ -2909,7 +2979,7 @@ async function submitReservation() {
           var d = new Date();
           return {
             acceptees    : true,
-            version      : 'v3-2026',               // articles 12 et 13 inclus
+            version      : 'v4-2026',               // articles 7 (traitements), 12 et 13 inclus
             date         : d.toISOString(),         // horodatage machine
             dateLisible  : d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'}),
             premiereFois : (anc && anc.date) ? anc.date : d.toISOString(),
@@ -2982,7 +3052,7 @@ function _texteDemande(){
     v('hidden-service'),
     (fin?'Du ':'Le ')+_frDate(v('date-debut'))+h('debut')+(fin?' au '+_frDate(fin)+h('fin'):'')]
     .concat(v('hidden-devis').split('<br>').filter(function(l){ return l&&l.indexOf('Total |')!==0; }).map(function(l){ return '- '+l.replace(/ *\| */g,' : '); }))
-    .concat([tot?'Prix annoncé : '+tot.textContent.trim():'', v('message')?'Message : '+v('message'):'']).filter(function(l,i){ return l||i===1; }).join('\n');
+    .concat([tot?'Prix annoncé : '+tot.textContent.trim():'', _detailTraitement()?'Traitement : '+_detailTraitement():'', v('message')?'Message : '+v('message'):'']).filter(function(l,i){ return l||i===1; }).join('\n');
 }
 /* Ni la base ni l'e-mail n'ont répondu */
 function _demandePasPartie(btn){

@@ -15,7 +15,7 @@ questions: Derniers détails
 | Ses croquettes | La ration du séjour, plus deux jours | Changer d'un coup donne la diarrhée |
 | Son plaid | Un, surtout pas lavé | C'est l'odeur qui le calme |
 | Harnais, laisse | Un de chaque, bien réglés | Un collier glisse quand un chien recule |
-| Médicaments | Boîtes d'origine, ordonnance | Pour vérifier une dose sans deviner |
+| Médicaments | Pilulier rempli jour par jour, boîtes d'origine, ordonnance | Pour donner la bonne dose sans deviner |
 | Un jouet connu | Un seul | Il occupe la première soirée |
 | Une vieille serviette | Une | Pour les pattes mouillées |
 

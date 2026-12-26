@@ -30,7 +30,7 @@ services tiers appelés depuis le navigateur.
 | Firebase Auth | connexion client (**hors du chemin critique**, voir plus bas) |
 | EmailJS | `service_i6phwqu` · `template_el176m5` (demande) · `template_jfbovaq` (confirmation) |
 | Web3Forms | secours e-mail — dépend des attributs `name=` des champs |
-| `app/` | PWA avec service worker (`app/sw.js`, cache `milou-app-v25`) |
+| `app/` | PWA avec service worker (`app/sw.js`, cache `milou-app-v26`) |
 
 ### Les pages fabriquées par script
 
@@ -74,6 +74,9 @@ de repli sont codées en dur dans **5 fichiers**. Toute modification de tarif do
 - visites : chat 12, chien 15, lapin, rongeur, oiseau et tortue 10, furet 13,
   poulailler entier 13, aquarium entier 8 ; + 5 € pour une heure ; 3 passages par
   jour au plus ;
+- traitement à donner (pension, garderie, test) : 2 € par jour et par chien, autant de jours
+  que de nuits ; compris dans le prix d'une visite à domicile. Ordonnance et pilulier
+  obligatoires, pas de piqûres (`toggleTraitement()`, `App.resaTrait()`, CGV article 7) ;
 - déplacement compté une fois par jour : 10 € + 0,50 €/km aller-retour, gratuit à
   Miramas. `tests/test-prix-articles.js` compare les prix écrits dans les pages à
   ceux du formulaire, `tests/test-prix-app.js` ceux de l'application.
@@ -309,7 +312,7 @@ Audit complet, puis correction de tout ce qu'il avait trouvé.
   robots des IA n'exécutent pas le JavaScript). `llms.txt` à la racine.
 - **Promesses vérifiables seulement** : ACACED annoncée **pour les chiens** ;
   « CHPPiL » (et non CHLPPi) ; « 5 ans d'expérience », « n° 1 de la région » et la
-  comparaison avec « le chenil » retirés ; CGV `v3-2026` ; mentions légales
+  comparaison avec « le chenil » retirés ; CGV `v4-2026` ; mentions légales
   complétées ; pas de bandeau cookies (mesure d'audience exemptée, carte Google
   au clic seulement).
 - **Un `<nav>` sans `aria-label` est le menu, fixe en haut** ; tout autre `<nav>` doit en
