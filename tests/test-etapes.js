@@ -96,6 +96,9 @@ const SCENARIOS = [
     await p.evaluate(() => { _montreEtape(1); const t = document.querySelector('.service-tag[data-kind="promenade"]'); toggleTag(t); });
     T('une promenade seule : la case disparaît et se décoche', !(await p.isVisible('#traitement-card')) && await p.evaluate(() => !window.__traitement.active));
     T('aucune erreur JavaScript', !p.erreurs.length, p.erreurs[0] || '');
+    p = await ouvrir(b, SEJOUR); await coche();
+    const g = await p.evaluate(() => ['2026-12-31', '2027-01-01'].map(a => { const m = (i, v) => { document.getElementById(i).value = v; }; m('date-debut', a); m('date-fin', '2027-01-05'); toggleTraitement(false); const sans = +document.querySelector('.dv-tv').dataset.brut; toggleTraitement(true); return [+document.querySelector('.dv-tv').dataset.brut - sans, /gratuit/.test(document.getElementById('price-detail').textContent)].join(); }));
+    T('gratuit si la garde commence le 31 décembre, 8 € pour 4 nuits dès le 1er janvier', g.join(' ') === '0,true 8,false', g.join(' '));
     p = await ouvrir(b, '?animal=chat');
     T('pour un chat gardé chez lui, pas de case', !(await p.isVisible('#traitement-card')));
   }],

@@ -576,7 +576,7 @@
                 <input type="checkbox" id="traitement-on" onchange="toggleTraitement(this.checked)">
                 <span class="ac-txt">
                   <span class="addon-title">💊 Un traitement à lui donner pendant la garde ?</span>
-                  <span class="addon-sub">Comprimé, gouttes, pommade : <b>2€ par jour et par chien</b>, avec l'ordonnance.</span>
+                  <span class="addon-sub">Comprimé, gouttes, pommade : <b>2€ par jour et par chien</b> pour les gardes à partir du 1ᵉʳ janvier 2027, avec l'ordonnance.</span>
                 </span>
               </label>
               <div id="traitement-panel" class="addon-panel" style="display:none;">
@@ -1587,8 +1587,9 @@ function toggleToilettage(on){
   var c=document.getElementById('toilettage-card'); if(c) c.classList.toggle('checked',!!on);
   calcPrice();
 }
-// Traitement : 2 € par jour et par chien, autant de jours que de nuits (un seul en garderie)
-window.__traitement={active:false,prix:2,chiens:1};
+// Traitement : 2 € par jour et par chien, autant de jours que de nuits (un seul en garderie).
+// Gratuit pour les gardes qui commencent avant « depuis ».
+window.__traitement={active:false,prix:2,depuis:'2027-01-01'};
 function toggleTraitement(on){
   window.__traitement.active=!!on;
   document.getElementById('traitement-on').checked=!!on;
@@ -2534,9 +2535,9 @@ function _calculePrix(){
     var _trJ=tags.some(function(t){return t.dataset.unit==='nuit';})?Math.max(1,nuits):1;
     var _trN=Math.min(Number(document.getElementById('traitement-nb').value)||1,Math.max(1,nbChiens));
     var _trPx=window.__traitement.prix, _trSub=_trPx*_trJ*_trN;
-    P('💊','Traitement à donner'+_xC(_trN),_trJ+' jour'+(_trJ>1?'s':''),_trPx,_trJ*_trN,_trSub);
+    if(d1 && d1<window.__traitement.depuis) NOTE('💊 Traitement à donner : gratuit pour les gardes qui commencent avant le 1ᵉʳ janvier 2027');
+    else { P('💊','Traitement à donner'+_xC(_trN),_trJ+' jour'+(_trJ>1?'s':''),_trPx,_trJ*_trN,_trSub); total+=_trSub; }
     NOTE('↳ à apporter : l\'ordonnance, le pilulier rempli et la boîte d\'origine');
-    total+=_trSub;
   }
 
   // ── Toilettage pendant le séjour ──
@@ -2921,7 +2922,7 @@ async function submitReservation() {
       cgvAcceptees: !!document.getElementById('cgv-accept')?.checked,
       santeAttestee: !!document.getElementById('sante-accept')?.checked,
       cgvDate     : document.getElementById('cgv-accept')?.checked ? new Date().toISOString() : null,
-      cgvVersion  : 'v4-2026',
+      cgvVersion  : 'v5-2026',
       // Champs structurés (les champs texte ci-dessus restent inchangés pour l'admin)
       animaux : Object.keys(window.__animaux||{}).map(k=>({ type:k, qte:window.__animaux[k] })),
       testPrealable : (window.__testPrealable && window.__testPrealable.date) ? {
@@ -2979,7 +2980,7 @@ async function submitReservation() {
           var d = new Date();
           return {
             acceptees    : true,
-            version      : 'v4-2026',               // articles 7 (traitements), 12 et 13 inclus
+            version      : 'v5-2026',               // articles 7 (traitements), 12 et 13 inclus
             date         : d.toISOString(),         // horodatage machine
             dateLisible  : d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'}),
             premiereFois : (anc && anc.date) ? anc.date : d.toISOString(),

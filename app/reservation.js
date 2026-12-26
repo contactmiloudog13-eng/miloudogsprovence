@@ -47,7 +47,8 @@
     ];
   }
   let _svc = null;
-  const TRAIT = 2;   // traitement à donner : € par jour et par chien, comme sur le site
+  // Traitement à donner : € par jour et par chien, gratuit pour une garde commencée avant TRAIT_DES (comme sur le site)
+  const TRAIT = 2, TRAIT_DES = '2027-01-01';
   const V = { animal: 'chien', dur: 30, freq: 1, unit: 'jour', km: null, city: '', address: '' };
   const PK = { on: false, km: null, city: '', address: '', price: 0 };
 
@@ -127,7 +128,7 @@
       '</div>' +
       // Traitement à donner (pension, garderie, test)
       '<div class="field" id="r-trait-wrap" style="display:none;"><label style="display:flex;align-items:center;gap:8px;">' +
-      '<input type="checkbox" id="r-trait" style="width:18px;height:18px;" onchange="App.resaTrait()"> 💊 Un traitement à lui donner (' + TRAIT + '€ par jour et par chien)</label>' +
+      '<input type="checkbox" id="r-trait" style="width:18px;height:18px;" onchange="App.resaTrait()"> 💊 Un traitement à lui donner (' + TRAIT + '€ par jour et par chien, dès le 1ᵉʳ janvier 2027)</label>' +
       '<div id="r-trait-panel" style="display:none;margin-top:8px;">' +
       '<textarea id="r-trait-d" rows="2" maxlength="300" aria-label="Quel traitement, et à quelles heures" placeholder="Lequel, et à quelles heures ? Ex : un comprimé pour le cœur, matin et soir"></textarea>' +
       '<div id="r-trait-nb-l" style="margin-top:8px;"><label for="r-trait-nb">Combien de chiens concernés</label><select id="r-trait-nb" onchange="App.resaCalc()"><option value="1">1 chien</option><option value="2">2 chiens</option><option value="3">3 chiens</option></select></div>' +
@@ -390,7 +391,8 @@
       total += sub;
     }
     const tr = traitement();
-    if (tr) {
+    if (tr && ((document.getElementById('r-arr') || {}).value || TRAIT_DES) < TRAIT_DES) lines.push('💊 <small>Traitement à donner : gratuit pour les gardes qui commencent avant le 1ᵉʳ janvier 2027</small>');
+    else if (tr) {
       const j = _svc.id === 'pension' ? (nights() || 1) : _svc.id === 'garderie' ? (daysBetween((document.getElementById('r-arr') || {}).value, (document.getElementById('r-dep') || {}).value) || 1) : 1;
       lines.push('💊 Traitement à donner — ' + TRAIT + '€ × ' + j + ' jour' + (j > 1 ? 's' : '') + chiens(tr.nb) + ' = <b>' + TRAIT * j * tr.nb + '€</b>');
       total += TRAIT * j * tr.nb;

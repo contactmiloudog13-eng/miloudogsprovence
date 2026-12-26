@@ -67,7 +67,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -97,7 +97,7 @@
      "testFait": true,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -208,7 +208,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -240,7 +240,7 @@
      "testFait": null,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -351,7 +351,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -379,7 +379,7 @@
      "testFait": null,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -489,7 +489,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -517,7 +517,7 @@
      "testFait": true,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -627,7 +627,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -655,7 +655,7 @@
      "testFait": true,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -765,7 +765,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -793,7 +793,7 @@
      "testFait": true,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -901,7 +901,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -929,7 +929,7 @@
      "testFait": null,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -1037,7 +1037,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -1065,7 +1065,7 @@
      "testFait": null,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -1173,7 +1173,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chat",
@@ -1201,7 +1201,7 @@
      "testFait": null,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -1311,7 +1311,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -1343,7 +1343,7 @@
      "testFait": true,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
@@ -1453,7 +1453,7 @@
      "cgvAcceptees": true,
      "santeAttestee": true,
      "cgvDate": "(instant)",
-     "cgvVersion": "v4-2026",
+     "cgvVersion": "v5-2026",
      "animaux": [
       {
        "type": "chien",
@@ -1486,7 +1486,7 @@
      "testFait": null,
      "cgv": {
       "acceptees": true,
-      "version": "v4-2026",
+      "version": "v5-2026",
       "premiereFois": "(instant)",
       "nbAcceptations": 1
      }
