@@ -16,6 +16,7 @@ questions: Derniers détails
 | Son plaid | Un, surtout pas lavé | C'est l'odeur qui le calme |
 | Harnais, laisse | Un de chaque, bien réglés | Un collier glisse quand un chien recule |
 | Médicaments | Pilulier rempli jour par jour, boîtes d'origine, ordonnance | Pour donner la bonne dose sans deviner |
+| De quoi cacher le comprimé (obligatoire) | Kiri, pâtée ou jambon, une part par prise | Sans cela, nous ne pouvons pas le donner |
 | Un jouet connu | Un seul | Il occupe la première soirée |
 | Une vieille serviette | Une | Pour les pattes mouillées |
 

@@ -588,6 +588,7 @@
                 </div>
                 <div style="font-size:.8rem;color:var(--text-muted);margin-top:12px;line-height:1.6;">
                   <b>À apporter :</b> l'ordonnance, un pilulier que vous avez rempli jour par jour, et la boîte d'origine. Sans ordonnance, nous ne donnons rien.<br>
+                  <b>🧀 Obligatoire pour un comprimé : de quoi le lui faire avaler.</b> Ce qu'il accepte déjà chez vous : un Kiri, de la pâtée, du jambon, des friandises à creuser. Prévoyez assez pour tout le séjour : <b>sans cela, nous ne pouvons pas donner le comprimé.</b><br>
                   <b>Ce que nous ne faisons pas :</b> les piqûres, insuline comprise, et les soins la nuit. Si le traitement est trop lourd pour nous, par exemple une épilepsie mal stabilisée, nous vous le disons avant de confirmer.
                 </div>
               </div>
@@ -2537,7 +2538,7 @@ function _calculePrix(){
     var _trPx=window.__traitement.prix, _trSub=_trPx*_trJ*_trN;
     if(d1 && d1<window.__traitement.depuis) NOTE('💊 Traitement à donner : gratuit pour les gardes qui commencent avant le 1ᵉʳ janvier 2027');
     else { P('💊','Traitement à donner'+_xC(_trN),_trJ+' jour'+(_trJ>1?'s':''),_trPx,_trJ*_trN,_trSub); total+=_trSub; }
-    NOTE('↳ à apporter : l\'ordonnance, le pilulier rempli et la boîte d\'origine');
+    NOTE('↳ à apporter : l\'ordonnance, le pilulier rempli, la boîte d\'origine, et, obligatoire pour un comprimé, de quoi le lui faire avaler (Kiri, pâtée, jambon…)');
   }
 
   // ── Toilettage pendant le séjour ──
@@ -2922,7 +2923,7 @@ async function submitReservation() {
       cgvAcceptees: !!document.getElementById('cgv-accept')?.checked,
       santeAttestee: !!document.getElementById('sante-accept')?.checked,
       cgvDate     : document.getElementById('cgv-accept')?.checked ? new Date().toISOString() : null,
-      cgvVersion  : 'v5-2026',
+      cgvVersion  : 'v6-2026',
       // Champs structurés (les champs texte ci-dessus restent inchangés pour l'admin)
       animaux : Object.keys(window.__animaux||{}).map(k=>({ type:k, qte:window.__animaux[k] })),
       testPrealable : (window.__testPrealable && window.__testPrealable.date) ? {
@@ -2980,7 +2981,7 @@ async function submitReservation() {
           var d = new Date();
           return {
             acceptees    : true,
-            version      : 'v5-2026',               // articles 7 (traitements), 12 et 13 inclus
+            version      : 'v6-2026',               // articles 7 (traitements), 12 et 13 inclus
             date         : d.toISOString(),         // horodatage machine
             dateLisible  : d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'}),
             premiereFois : (anc && anc.date) ? anc.date : d.toISOString(),

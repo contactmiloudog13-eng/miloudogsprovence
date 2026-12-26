@@ -86,7 +86,7 @@ const REPONSES = [
   // ── MÉDICAMENTS ──────────────────────────────────────────
   {
     mots: ['medicament','traitement','comprime','pilule','soin','medical','ordonnance'],
-    rep: `💊 Oui, pour les comprimés, les gouttes et les pommades. Pour une garde chez nous, à partir du 1er janvier 2027 : 2€ par jour et par chien.\n\nCochez la case « traitement » dans la réservation, puis apportez l'ordonnance, la boîte d'origine et un pilulier rempli jour par jour. Sans ordonnance, nous ne donnons rien.\n\nPas de piqûres, insuline comprise. Si le traitement est trop lourd pour nous, on vous le dit avant de confirmer.`
+    rep: `💊 Oui, pour les comprimés, les gouttes et les pommades. Pour une garde chez nous, à partir du 1er janvier 2027 : 2€ par jour et par chien.\n\nCochez la case « traitement » dans la réservation, puis apportez l'ordonnance, la boîte d'origine et un pilulier rempli jour par jour. \n\n🧀 Pour un comprimé, apportez obligatoirement de quoi le lui faire avaler, pour tout le séjour : Kiri, pâtée, jambon, friandises à creuser… Sans cela, nous ne pouvons pas le donner.\n\nSans ordonnance, nous ne donnons rien.\n\nPas de piqûres, insuline comprise. Si le traitement est trop lourd pour nous, on vous le dit avant de confirmer.`
   },
   // ── RACES / TAILLES ──────────────────────────────────────
   {
